@@ -39,6 +39,7 @@ public class Lever : MonoBehaviour
                 }
                 flipflop = 1;
                 break;
+
             case 1:
                 foreach (GameObject door in doors) 
                 {
