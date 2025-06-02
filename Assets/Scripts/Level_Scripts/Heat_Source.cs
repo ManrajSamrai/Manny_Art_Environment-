@@ -12,19 +12,23 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Level.Hazards;
 using UnityEngine;
 
-public class Heat_Source : MonoBehaviour
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+namespace LostRealms.Level {
+    public class Heat_Source : MonoBehaviour {
+        [SerializeField] private uint _coldDecreaseAmount = 1;
+        [SerializeField] private float _decreaseInterval = 0.25f;
+        [SerializeField] private Cold_Counter _coldCounter;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private void OnTriggerEnter(Collider other) {
+            if (!other.gameObject.CompareTag("Player")) return;
+            _coldCounter.BeginHeat(_coldDecreaseAmount, _decreaseInterval);
+        }
+
+        private void OnTriggerExit(Collider other) {
+            if (!other.gameObject.CompareTag("Player")) return;
+            _coldCounter.EndHeat();
+        }
     }
 }
