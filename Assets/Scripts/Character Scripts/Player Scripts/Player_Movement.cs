@@ -18,8 +18,8 @@ public class Player_Movement : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     Rigidbody _rb;
-    private float _movementSpeed = 5f;
-    private float _turnSpeed = 360f;
+    public float _movementSpeed = 5f;
+    public float _turnSpeed = 360f;
     private Vector3 _input;
 
 
