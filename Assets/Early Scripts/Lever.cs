@@ -53,7 +53,7 @@ public class Lever : MonoBehaviour
                 break;
         }
     }
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player")) playerCol = true;
     }
@@ -63,7 +63,7 @@ public class Lever : MonoBehaviour
         if (other.gameObject.CompareTag("Player")) playerCol = false;
     }
 
-    public void OnActivate()
+    void OnActivate()
     {
         if (playerCol)
         {
