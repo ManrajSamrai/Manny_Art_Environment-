@@ -25,6 +25,7 @@ public class TimedButton : MonoBehaviour
         Debug.Log("Activated");
         if (playerColliderEnter.gameObject.CompareTag("Player"))
         {
+            StopAllCoroutines();
             StartCoroutine(DoorTimer());
         }
     }
