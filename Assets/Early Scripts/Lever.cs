@@ -13,11 +13,13 @@
 //
 // -----------------------------------------------------------------------------
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Lever : MonoBehaviour
 {
-    [SerializeField] GameObject door;
+    [SerializeField] List<GameObject> doors;
+    [SerializeField] List<GameObject> invertDoors;
     bool playerCol = false;
     int flipflop = 0;
 
@@ -27,11 +29,25 @@ public class Lever : MonoBehaviour
         switch (flipflop)
         {
             case 0:
-                door.SetActive(false);
+                foreach (GameObject door in doors)
+                {
+                    door.SetActive(false);
+                }
+                foreach (GameObject door in invertDoors)
+                {
+                    door.SetActive(true);
+                }
                 flipflop = 1;
                 break;
             case 1:
-                door.SetActive(true);
+                foreach (GameObject door in doors) 
+                {
+                    door.SetActive(true);
+                }
+                foreach (GameObject door in invertDoors)
+                {
+                    door.SetActive(false);
+                }
                 flipflop = 0;
                 break;
         }
