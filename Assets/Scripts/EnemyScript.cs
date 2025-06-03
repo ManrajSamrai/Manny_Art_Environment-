@@ -11,7 +11,7 @@
 //              In addition, it will patrol between assigned points if the player is not in range.
 //              If the Player leaves the radius after the enemy has started chasing it, the enemy will return to its patrol points.
 // 
-// Unity Version: [6000.0.37f1 Hopefully this is the version you're on]
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]

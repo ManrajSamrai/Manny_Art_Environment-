@@ -8,7 +8,7 @@
 //
 // Description: This script kills the player when they fall below a certain height and also has a function to reset the level
 // 
-// Unity Version: [6000.0.30f1 Hopefully this is the version you're on]
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
