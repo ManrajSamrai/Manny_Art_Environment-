@@ -36,6 +36,11 @@ public class Tongue_Grapple : MonoBehaviour
     private bool tongueExtending;
     private Vector3 tongueTargetPos;
 
+    private void Start()
+    {
+        tongueLine.positionCount = 2;
+        tongueLine.enabled = false;
+    }
     void Update()
     {
         if (Input.GetMouseButtonDown(0)) // Left mouse button (subject to change)
@@ -49,9 +54,9 @@ public class Tongue_Grapple : MonoBehaviour
             tongueTimer += Time.deltaTime;
             float t = Mathf.Clamp01(tongueTimer / tongueExtendTime);
             Vector3 currentTongueEnd = Vector3.Lerp(tongueOrigin.position, tongueTargetPos, t);
-            tongueLine.SetPosition(0, tongueOrigin.position);
-            tongueLine.SetPosition(1, currentTongueEnd);
 
+            tongueLine.SetPosition(0, tongueOrigin.position);
+            tongueLine.SetPosition(1, currentTongueEnd); // Extend outward
 
             if (t >= 1f)
             {
@@ -60,12 +65,15 @@ public class Tongue_Grapple : MonoBehaviour
                 // If physics mode, add SpringJoint
                 if (usePhysicsPull && attachedEnemy)
                 {
-                    var joint = attachedEnemy.AddComponent<SpringJoint>();
-                    joint.connectedAnchor = tongueOrigin.position;
-                    joint.spring = springForce;
-                    joint.damper = springDamper;
-                    joint.minDistance = 0f;
-                    joint.maxDistance = springMaxDistance;
+                    if (!attachedEnemy.GetComponent<SpringJoint>())
+                    {
+                        var joint = attachedEnemy.AddComponent<SpringJoint>();
+                        joint.connectedAnchor = tongueOrigin.position;
+                        joint.spring = springForce;
+                        joint.damper = springDamper;
+                        joint.minDistance = 0f;
+                        joint.maxDistance = springMaxDistance;
+                    }
                 }
             }
         } 
@@ -120,15 +128,13 @@ public class Tongue_Grapple : MonoBehaviour
             if (hit.collider.CompareTag("Enemy"))
             {
                 attachedEnemy = hit.collider.gameObject;
-                tongueLine.enabled = true;
-                tongueLine.positionCount = 2;
-                tongueLine.SetPosition(0, tongueOrigin.position);
-                tongueLine.SetPosition(1, tongueOrigin.position);
-
-                // Animate tongue extending
                 tongueTargetPos = attachedEnemy.transform.position;
                 tongueTimer = 0f;
                 tongueExtending = true;
+
+                tongueLine.enabled = true;
+                tongueLine.SetPosition(0, tongueOrigin.position);
+                tongueLine.SetPosition(1, tongueOrigin.position);
             }
         }
     }
