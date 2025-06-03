@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.AI;
+
 
 public class SliderDoorsButton : MonoBehaviour
 {
@@ -20,8 +20,10 @@ public class SliderDoorsButton : MonoBehaviour
     [SerializeField] GameObject _slidingDoor;
     [SerializeField] Transform _slidingPointClosed;
     [SerializeField] Transform _slidingPointOpen;
+
+
     [SerializeField] float _slidingSpeed;
-    bool doorCloseSnap = true;
+
     [SerializeField] bool _canOpen = false;
 
 
@@ -30,19 +32,19 @@ public class SliderDoorsButton : MonoBehaviour
 
         if (playerColliderStay.tag == "Player")
         {
+            
             if (_canOpen == true)
             {
 
                 _slidingDoor.transform.position = Vector3.Lerp(_slidingDoor.transform.position, _slidingPointOpen.position, _slidingSpeed * Time.deltaTime);
-                doorCloseSnap = false;
 
+                return;
             }
             _slidingDoor.transform.position = Vector3.Lerp(_slidingDoor.transform.position, _slidingPointClosed.position, _slidingSpeed * Time.deltaTime);
-            doorCloseSnap = true;
+
 
         }
     }
-
 
 
 }

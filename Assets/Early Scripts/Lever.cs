@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.30f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/06/25]
-// Last modified by: [Mikyle Yakub]
+// Date last modified: [03/06/25]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ public class Lever : MonoBehaviour
     bool playerCol = false;
     int flipflop = 0;
 
-    void ActivateLever()
+    public void ActivateLever()
     {
         //TO DO: Add lever animation
         switch (flipflop)
@@ -63,19 +63,19 @@ public class Lever : MonoBehaviour
         if (other.gameObject.CompareTag("Player")) playerCol = false;
     }
 
-    public void OnActivate()
+    /*public void OnActivate()
     {
         if (playerCol)
         {
             ActivateLever();
         }
-    }
+    }*/
 
-/*    private void Update()
+  private void Update()
     {
         if (playerCol && Input.GetKeyDown(KeyCode.L))
         {
             ActivateLever();
         }
-    }*/
+    }
 }
