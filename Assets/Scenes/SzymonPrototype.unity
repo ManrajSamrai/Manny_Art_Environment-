@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 75762752}
   - component: {fileID: 75762751}
   - component: {fileID: 75762750}
+  - component: {fileID: 75762753}
   m_Layer: 0
   m_Name: GrabTrigger
   m_TagString: Untagged
@@ -227,6 +228,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 75762748}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &75762753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75762748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d19d012ca92eca4a9ccfa6469407028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grabPoint: {fileID: 1964206428}
+  triggerCollider: {fileID: 75762750}
+  buttonPrompt: {fileID: 345956255}
 --- !u!1 &111037769
 GameObject:
   m_ObjectHideFlags: 0
@@ -391,7 +407,6 @@ GameObject:
   - component: {fileID: 261772821}
   - component: {fileID: 261772820}
   - component: {fileID: 261772819}
-  - component: {fileID: 261772818}
   m_Layer: 0
   m_Name: GrabablePole (1)
   m_TagString: Untagged
@@ -418,20 +433,6 @@ Transform:
   - {fileID: 621726486}
   m_Father: {fileID: 286430772}
   m_LocalEulerAnglesHint: {x: 0, y: 32.283, z: 0}
---- !u!114 &261772818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 261772816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d19d012ca92eca4a9ccfa6469407028, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  grabPoint: {fileID: 433878502}
-  triggerCollider: {fileID: 1545562343}
 --- !u!65 &261772819
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1324,11 +1325,136 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 683435723}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &796831616 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+  m_PrefabInstance: {fileID: 1089035105}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &796831622 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
   m_PrefabInstance: {fileID: 1089035105}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &796831623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796831616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 702b938bd1eed884bbd9127e541eccf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grabKey: 101
+--- !u!120 &796831624
+LineRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796831616}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0.0027923584
+        value: 0.45282936
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_MaskInteraction: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1 &858970439
 GameObject:
   m_ObjectHideFlags: 0
@@ -1913,7 +2039,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       insertIndex: -1
       addedObject: {fileID: 416410068}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 796831623}
+    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 796831624}
   m_SourcePrefab: {fileID: 100100000, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
 --- !u!1 &1150078743
 GameObject:
@@ -2049,6 +2181,7 @@ GameObject:
   - component: {fileID: 1545562345}
   - component: {fileID: 1545562344}
   - component: {fileID: 1545562343}
+  - component: {fileID: 1545562346}
   m_Layer: 0
   m_Name: GrabTrigger
   m_TagString: Untagged
@@ -2145,6 +2278,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1545562341}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1545562346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545562341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d19d012ca92eca4a9ccfa6469407028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grabPoint: {fileID: 433878502}
+  triggerCollider: {fileID: 1545562343}
+  buttonPrompt: {fileID: 621726485}
 --- !u!1 &1615710926
 GameObject:
   m_ObjectHideFlags: 0
@@ -3005,7 +3153,6 @@ GameObject:
   - component: {fileID: 1987218364}
   - component: {fileID: 1987218363}
   - component: {fileID: 1987218362}
-  - component: {fileID: 1987218365}
   m_Layer: 0
   m_Name: GrabablePole
   m_TagString: Untagged
@@ -3106,20 +3253,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987218360}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1987218365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987218360}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d19d012ca92eca4a9ccfa6469407028, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  grabPoint: {fileID: 1964206428}
-  triggerCollider: {fileID: 75762750}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
