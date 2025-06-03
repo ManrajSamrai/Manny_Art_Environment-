@@ -35,7 +35,7 @@ public class HomeRadius : MonoBehaviour
             else
             {
                 // If the player is not within the home radius, you can add your logic here
-                Debug.Log("Player is outside the home radius.");
+                //Debug.Log("Player is outside the home radius.");
             }
 
             if (PlayerInRadius)
