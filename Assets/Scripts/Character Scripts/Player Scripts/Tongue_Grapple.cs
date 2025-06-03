@@ -1,0 +1,148 @@
+// -----------------------------------------------------------------------------
+// File: [Tongue_Grapple]
+// Author: [Callum Hadley]
+// Contributors: [Callum Hadley]
+// Created: [03/06/2025]
+// Description: [Give the character the ability to grapple enemies and pull them]
+// 
+// Unity Version: [6000.0.030f1]
+// Project: [Lost Realms]
+// 
+// -----------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class Tongue_Grapple : MonoBehaviour
+{
+    [Header("References")]
+    public Transform tongueOrigin; // This is where the tongue launches from
+    public LineRenderer tongueLine; // Displays the tongue
+
+    [Header("Tongue Settings")]
+    public float tongueRange = 20f; // How far the tongue will go
+    public float tongueExtendTime = 0.15f; // How fast the tongue will travel towards the enemy
+    public bool usePhysicsPull = false; // Toggle between physics and direct
+
+    [Header("Direct Pull Settings")]
+    public float pullSpeed = 3f; // How fast pulling the enemy will be
+
+    [Header("Spring Joint Settings")]
+    public float springForce = 50f;
+    public float springDamper = 5f;
+    public float springMaxDistance = 2f;
+
+    private GameObject attachedEnemy; // Reference to the enemy
+    private float tongueTimer;
+    private bool tongueExtending;
+    private Vector3 tongueTargetPos;
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) // Left mouse button (subject to change)
+        {
+            LaunchTongue();
+        }
+
+        // Animate tongue extension
+        if (tongueExtending)
+        {
+            tongueTimer += Time.deltaTime;
+            float t = Mathf.Clamp01(tongueTimer / tongueExtendTime);
+            Vector3 currentTongueEnd = Vector3.Lerp(tongueOrigin.position, tongueTargetPos, t);
+            tongueLine.SetPosition(0, tongueOrigin.position);
+            tongueLine.SetPosition(1, currentTongueEnd);
+
+
+            if (t >= 1f)
+            {
+                tongueExtending = false;
+
+                // If physics mode, add SpringJoint
+                if (usePhysicsPull && attachedEnemy)
+                {
+                    var joint = attachedEnemy.AddComponent<SpringJoint>();
+                    joint.connectedAnchor = tongueOrigin.position;
+                    joint.spring = springForce;
+                    joint.damper = springDamper;
+                    joint.minDistance = 0f;
+                    joint.maxDistance = springMaxDistance;
+                }
+            }
+        } 
+
+        if (attachedEnemy != null)
+        {
+            UpdateTongueLine();
+
+            if (usePhysicsPull)
+            {
+                // Update SpringJoint anchor as frog moves
+                var joint = attachedEnemy.GetComponent<SpringJoint>();
+                if (joint)
+                {
+                    joint.connectedAnchor = tongueOrigin.position;
+                }
+            }
+            else
+            {
+                // Directly pull while holding right mouse button
+                if (Input.GetMouseButton(1) && !tongueExtending) // Right mouse button (subject to change)
+                {
+                    PullEnemyDirectly();
+                }
+            }
+
+            // Detach if enemy is close enough
+            if (Vector3.Distance(attachedEnemy.transform.position, tongueOrigin.position) < 1f)
+            {
+                if (usePhysicsPull)
+                {
+                    var joint = attachedEnemy.GetComponent<SpringJoint>();
+                    if (joint) Destroy(joint);
+                }
+
+                attachedEnemy = null;
+                tongueLine.enabled = false;
+            }
+        }
+        else
+        {
+            tongueLine.enabled = false;
+        }
+    }
+
+    // If the tongue collides with an enemy, show the tongue
+    void LaunchTongue()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (Physics.Raycast(ray, out RaycastHit hit, tongueRange))
+        {
+            if (hit.collider.CompareTag("Enemy"))
+            {
+                attachedEnemy = hit.collider.gameObject;
+                tongueLine.enabled = true;
+                tongueLine.positionCount = 2;
+                tongueLine.SetPosition(0, tongueOrigin.position);
+                tongueLine.SetPosition(1, tongueOrigin.position);
+
+                // Animate tongue extending
+                tongueTargetPos = attachedEnemy.transform.position;
+                tongueTimer = 0f;
+                tongueExtending = true;
+            }
+        }
+    }
+
+    void UpdateTongueLine()
+    {
+        tongueLine.SetPosition(0, tongueOrigin.position);
+        tongueLine.SetPosition(1, attachedEnemy.transform.position);
+    }
+
+    // If the tongue is attached, pull the enemy towards the player
+    void PullEnemyDirectly()
+    {
+        Vector3 direction = (tongueOrigin.position - attachedEnemy.transform.position).normalized;
+        attachedEnemy.transform.position += direction * pullSpeed * Time.deltaTime;
+    }
+}
