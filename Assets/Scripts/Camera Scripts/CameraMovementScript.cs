@@ -12,7 +12,7 @@ public class CameraMovementScript : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [01/06/25]
+    // Date last modified: [03/06/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
@@ -53,7 +53,6 @@ public class CameraMovementScript : MonoBehaviour
         _yaw += _input.x * _rotSpeed * Time.deltaTime;
         _pitch -= _input.y * _rotSpeed * Time.deltaTime;
 
-        Debug.Log(_input);
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0);
         Vector3 _offset = rotation * new Vector3(0, 0, -_distance);
         transform.position = _target.position + _offset;
