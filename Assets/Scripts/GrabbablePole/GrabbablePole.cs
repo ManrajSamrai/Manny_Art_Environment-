@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class GrabbablePole : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public Transform grabPoint;
+    public Collider triggerCollider;
+    public GameObject buttonPrompt;
+    public void ButtonPromptEnable()
     {
-        
+        buttonPrompt.SetActive(true);
     }
-
-    // Update is called once per frame
-    void Update()
+    public void ButtonPromptDisable()
     {
-        
+        buttonPrompt.SetActive(false);
     }
 }
