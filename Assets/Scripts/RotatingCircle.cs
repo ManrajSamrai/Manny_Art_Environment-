@@ -1,51 +1,53 @@
+// -----------------------------------------------------------------------------
+// File: RotatingPlank
+// Author: Scott Tinsley
+// Contributors: Joshua Byrne, Scott Tinsley
+//
+// - Josh Byrne
+//
+// Created: 03/06/2025
+//
+// Description: This script is meant to replicate a circle spinning puzzle part based on captin toads adventure. https://youtu.be/mt2iDQSly4E?t=518
+// 
+// Unity Version: [6000.0.37f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  03/06/2025
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott
+
 using UnityEngine;
 using System.Collections;
 
 public class RotatingGround : MonoBehaviour
 {
+    [SerializeField] float rotationSpeed = 90f; // Degrees per second
+    [SerializeField] Transform rotationCenter; // Assign the empty GameObject in the Inspector
 
-    [SerializeField] float rotationSpeed = 10f;
     void Start()
     {
-        StartCoroutine(RunWithDelay());
+        StartCoroutine(RotateWithDelay());
     }
 
-    IEnumerator RunWithDelay()
+    IEnumerator RotateWithDelay()
     {
-        while (true) // Loop to run the code repeatedly
+        while (true) // Loop to repeat rotation
         {
-            transform.Rotate(0, 0, 90 * Time.deltaTime);
-            Debug.Log("Rotating");
-            yield return new WaitForSeconds(5);
+            float elapsedTime = 0f;
+
+            while (elapsedTime < 1f) // Rotate over 1 second smoothly
+            {
+                elapsedTime += Time.deltaTime * (rotationSpeed / 90f);
+                rotationCenter.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+                yield return null;
+            }
+
+            Debug.Log("Rotation Complete");
+            yield return new WaitForSeconds(5f); // Pause for 5 seconds
         }
     }
-
-    Quaternion startRotation;
-    Quaternion endRotation;
-    float rotationProgress = -1;
-
-    // Call this to start the rotation
-    void StartRotating(float zPosition)
-    {
-
-        // Here we cache the starting and target rotations
-        startRotation = transform.rotation;
-        endRotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, zPosition);
-
-        // This starts the rotation, but you can use a boolean flag if it's clearer for you
-        rotationProgress = 0;
-    }
-
-    void Update()
-    {
-        if (rotationProgress < 1 && rotationProgress >= 0)
-        {
-            rotationProgress += Time.deltaTime * 5;
-
-            // Here we assign the interpolated rotation to transform.rotation
-            // It will range from startRotation (rotationProgress == 0) to endRotation (rotationProgress >= 1)
-            transform.rotation = Quaternion.Lerp(startRotation, endRotation, rotationProgress);
-        }
-    }
-
 }
