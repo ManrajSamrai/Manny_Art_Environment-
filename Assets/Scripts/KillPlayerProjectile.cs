@@ -8,7 +8,7 @@
 //
 // Description: This script kills the player when the projectile hits but could be used for alternative things
 // 
-// Unity Version: [6000.0.30f1 Hopefully this is the version you're on]
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]

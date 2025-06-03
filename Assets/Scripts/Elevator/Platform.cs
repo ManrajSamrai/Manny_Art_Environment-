@@ -1,9 +1,27 @@
+// -----------------------------------------------------------------------------
+// File: Platform
+// Author: Scott Tinsley
+// Contributors: Scott Tinsley
+//
+//
+// Created: 03/06/2025
+//
+// Description: This is a script that is attached to a platform that follows waypoints to be used as a elevator or moving platform. 
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  03/06/2025 
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott tinsley
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-//This script is placed on the platform itself it gose with another scirpt that is in the same folder. This script simply makes the platform follow the points
-//that you can place and have as many as you want. The variables you should change are speed which changes how quick the platform moves to the waypoints.
 
 public class MovingPlatform : MonoBehaviour
 {
@@ -11,12 +29,12 @@ public class MovingPlatform : MonoBehaviour
     private WaypointPath _waypointPath;
 
     [SerializeField]
-    private float _speed; //Controls how quick the platform moves
+    private float _speed; 
 
     private int _targetWaypointIndex;
 
-    private Transform _previousWaypoint; //Knows what order to go in.
-    private Transform _targetWaypoint; //Gose to the next waypoint
+    private Transform _previousWaypoint; 
+    private Transform _targetWaypoint; 
 
     private float _timeToWaypoint;
     private float _elapsedTime;
@@ -58,7 +76,6 @@ public class MovingPlatform : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            // 'true' makes sure the player's world position, rotation, and scale remain unchanged
             other.transform.SetParent(transform, true);
         }
     }
