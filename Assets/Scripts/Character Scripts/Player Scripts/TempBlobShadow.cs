@@ -1,3 +1,17 @@
+// -----------------------------------------------------------------------------
+// File: TempBlobShadow
+// Author: Szymon N
+// Contributors:
+// Created: 01/06/2025
+// Description: makes a fake shadow under the poles (This is a rough temporary solution)
+// 
+// Unity Version: 6000.0.37f1
+// Project: [Lost Realms]
+// 
+// Date last modified: 03/06/2025
+// Last modified by: Szymon N
+//
+// -----------------------------------------------------------------------------
 using UnityEngine;
 
 public class TempBlobShadow : MonoBehaviour

@@ -1,3 +1,17 @@
+// -----------------------------------------------------------------------------
+// File: GrabbablePole 
+// Author: Szymon N
+// Contributors:
+// Created: 02/06/2025
+// Description: Keeps track of the poles components 
+// 
+// Unity Version: 6000.0.37f1
+// Project: [Lost Realms]
+// 
+// Date last modified: 03/06/2025
+// Last modified by: Szymon N
+//
+// -----------------------------------------------------------------------------
 using UnityEngine;
 
 public class GrabbablePole : MonoBehaviour
