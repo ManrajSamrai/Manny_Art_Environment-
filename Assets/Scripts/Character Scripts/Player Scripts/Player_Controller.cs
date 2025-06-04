@@ -10,15 +10,15 @@ public class Player_Controller : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Player_Controller]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created:  [02/06/25]
     // Description: [Super basic player movement for testing other gameplay mechanics.]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [02/06/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [03/06/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
@@ -33,6 +33,9 @@ public class Player_Controller : MonoBehaviour
     private Vector3 _input;
     private CharacterController _characterController;
 
+    private Transform _cameraObj;
+    private float _cameraRotation;
+
 
     private void Awake()
     {
@@ -40,6 +43,8 @@ public class Player_Controller : MonoBehaviour
         _playerInputActions = new InputSystem_Actions();
 
         _characterController = GetComponent<CharacterController>();
+
+        GetCamera();
 
     }
 
@@ -68,6 +73,22 @@ public class Player_Controller : MonoBehaviour
 
         Move();
 
+        UpdateCameraRotation();
+    }
+
+    private void GetCamera()
+    {
+
+        _cameraObj = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Transform>();
+
+    }
+
+    private void UpdateCameraRotation()
+    {
+
+        _cameraRotation = _cameraObj.rotation.eulerAngles.y;
+        Debug.Log(_cameraRotation);
+
     }
 
     private void GatherInput()
@@ -88,7 +109,7 @@ public class Player_Controller : MonoBehaviour
 
         }
 
-        Matrix4x4 isometricMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0));
+        Matrix4x4 isometricMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, _cameraRotation + 45, 0));
         Vector3 moveDirection = isometricMatrix.MultiplyPoint3x4(_input).normalized;
 
         _characterController.Move(moveDirection * _currentSpeed * Time.deltaTime);
@@ -125,7 +146,7 @@ public class Player_Controller : MonoBehaviour
 
         }
 
-        Matrix4x4 isometricMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0));
+        Matrix4x4 isometricMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, _cameraRotation + 45, 0));
         Vector3 lookDirection = isometricMatrix.MultiplyPoint3x4(_input);
 
         Quaternion targetRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
