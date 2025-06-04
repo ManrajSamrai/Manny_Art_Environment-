@@ -12,7 +12,6 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -70,10 +69,8 @@ namespace LostRealms.Level.Hazards {
             while (_enableBuildUp && _currentCold > 0) {
                 yield return new WaitForSeconds(_buildUpInterval);
                 _currentCold -= _increaseAmount;
-                //_coldImage.fillAmount = (float)_currentCold / 100;
-               // ClampedFloatParameter param = new ClampedFloatParameter((float)_currentCold / 100f, 0, 1);
-                //_vignette.intensity = param;
             }
+            _currentCold = Mathf.Clamp(_currentCold, 0, 100);
             if(_currentCold <= 50) {
                 _player._movementSpeed = _originalPlayerSpeed;
             }
@@ -85,10 +82,8 @@ namespace LostRealms.Level.Hazards {
                 _currentCold += _increaseAmount;
                 _currentCold = Mathf.RoundToInt(Mathf.Clamp(_currentCold, 0, 100));
                 _coldImage.fillAmount = (float)_currentCold / 100;
-                //ClampedFloatParameter param = new ClampedFloatParameter((float)_currentCold / 100f, 0, 1);
-                //_vignette.intensity.value = (float)_currentCold / 100;
-                Debug.Log($"_vignette intensity: {_vignette.intensity.GetValue<float>()} || Current Cold: {_currentCold}");
             }
+            _currentCold = Mathf.Clamp(_currentCold, 0, 100);
             if (_currentCold >= 100) {
                 _player._movementSpeed *= _movementMultiplier;
             } else {
