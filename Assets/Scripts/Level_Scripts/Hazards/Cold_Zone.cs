@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace LostRealms.Level.Hazards {
     public class Cold_Zone : MonoBehaviour {
-        [SerializeField, Min(1)] private uint _coldBuildUpAmount = 1;
+        [SerializeField, Min(1)] private int _coldBuildUpAmount = 1;
         [SerializeField, Min(0)] private float _buildUpInterval = 0.5f;
         [SerializeField] private Cold_Counter _coldCounter;
 

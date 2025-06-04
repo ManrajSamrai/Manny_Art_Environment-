@@ -28,8 +28,8 @@ namespace LostRealms.Level.Hazards {
         [Header("[== Player related stuff ==]")]
         [SerializeField] private Player_Controller _player;
         [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed. Lower value = slower speed.")] private float _movementMultiplier = 0.2f;
-        private uint _increaseAmount = 1;
-        [SerializeField, HideInInspector] private uint _currentCold = 0;
+        private int _increaseAmount = 1;
+        [SerializeField, HideInInspector] private int _currentCold = 0;
         private float _originalPlayerSpeed = 0;
         private bool _enableBuildUp = false;
         private Vignette _vignette;
@@ -39,7 +39,7 @@ namespace LostRealms.Level.Hazards {
             _scenePostProcessing.TryGet<Vignette>(out _vignette);
         }
 
-        public void BeginCold(uint increaseAmount = 1, float interval = 0.5f) {
+        public void BeginCold(int increaseAmount = 1, float interval = 0.5f) {
             _enableBuildUp = true;
             _buildUpInterval = interval;
             _increaseAmount = increaseAmount;
@@ -50,7 +50,7 @@ namespace LostRealms.Level.Hazards {
             _enableBuildUp = false;
         }
 
-        public void BeginHeat(uint decreaseAmount = 1, float interval = 0.5f) {
+        public void BeginHeat(int decreaseAmount = 1, float interval = 0.5f) {
             _increaseAmount = decreaseAmount;
             _buildUpInterval = interval;
             _enableBuildUp = true;
@@ -83,7 +83,7 @@ namespace LostRealms.Level.Hazards {
             while (_enableBuildUp && _currentCold < 100) {
                 yield return new WaitForSeconds(_buildUpInterval);
                 _currentCold += _increaseAmount;
-                _currentCold = (uint)Mathf.RoundToInt(Mathf.Clamp(_currentCold, 0, 100));
+                _currentCold = Mathf.RoundToInt(Mathf.Clamp(_currentCold, 0, 100));
                 _coldImage.fillAmount = (float)_currentCold / 100;
                 //ClampedFloatParameter param = new ClampedFloatParameter((float)_currentCold / 100f, 0, 1);
                 //_vignette.intensity.value = (float)_currentCold / 100;
