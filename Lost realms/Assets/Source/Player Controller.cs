@@ -8,25 +8,36 @@
 // Unity Version: 6000.0.50f1
 // Project: Lost Realms
 //
-// Date last modified: 3/6/2025
+// Date last modified: 4/6/2025
 // Last modified by: Charlie Wargent
 //
 // -----------------------------------------------------------------------------
+
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private Camera m_Camera;
-    private Rigidbody m_Rigidbody;
-    private static float speed = 3.0f;
-    void Start()
+   // [SerializeField] private Camera m_camera;
+
+    private Rigidbody m_rigidbody;
+    public float speed;
+
+    private void Start()
     {
-        m_Rigidbody = GetComponent<Rigidbody>();
+        m_rigidbody = GetComponent<Rigidbody>();
+
+        if (m_rigidbody == null)
+        {
+            throw new MissingReferenceException("The Rigidbody reference is not set in the inspector under the script.");
+        }
     }
-    private void GetCameraPosition()
+
+    private void FixedUpdate()
     {
-    }
-    void Update()
-    {
+        Vector3 horizontalInput = new Vector2(Input.GetAxis("Horizontal"), 0);
+
+        m_rigidbody.MovePosition(transform.position + (speed * Time.deltaTime * horizontalInput));
+
     }
 }
