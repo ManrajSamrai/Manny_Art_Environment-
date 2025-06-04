@@ -17,7 +17,7 @@ using UnityEngine;
 
 namespace LostRealms.Level {
     public class Heat_Source : MonoBehaviour {
-        [SerializeField] private uint _coldDecreaseAmount = 1;
+        [SerializeField] private int _coldDecreaseAmount = 1;
         [SerializeField] private float _decreaseInterval = 0.25f;
         [SerializeField] private Cold_Counter _coldCounter;
 
