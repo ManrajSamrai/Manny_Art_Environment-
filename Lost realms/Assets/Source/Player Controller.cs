@@ -53,5 +53,10 @@ public class PlayerController : MonoBehaviour
             m_rigidbody.linearVelocity = downRay * 8;
             m_isOnTheGround = true;
         }
+        else
+        {
+            m_isOnTheGround = false;
+            Debug.Log("player is flying in the air");
+        }
     }
 }
