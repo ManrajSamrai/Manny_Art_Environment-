@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.37f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 03/06/2025
+// Date last modified: 05/06/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -19,6 +19,9 @@ public class GrabbablePole : MonoBehaviour
     public Transform grabPoint;
     public Collider triggerCollider;
     public GameObject buttonPrompt;
+
+    public bool isSetPole = false;
+    public Transform setPoleEndLocation;
     public void ButtonPromptEnable()
     {
         buttonPrompt.SetActive(true);
