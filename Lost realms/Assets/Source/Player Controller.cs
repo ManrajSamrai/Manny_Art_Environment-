@@ -19,7 +19,6 @@ using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
-   // [SerializeField] private Camera m_camera;
 
     private Rigidbody m_rigidbody;
     public float speed;
@@ -28,10 +27,8 @@ public class PlayerController : MonoBehaviour
     
     private void Start()
     {
-        m_rigidbody = GetComponent<Rigidbody>();
-       // m_rigidbody.linearDamping = 20;
-
-        if (m_rigidbody == null)
+        
+        if (!TryGetComponent<Rigidbody>(out m_rigidbody))
         {
             throw new MissingReferenceException("The Rigidbody reference is not set in the inspector under the script.");
         }
@@ -50,7 +47,7 @@ public class PlayerController : MonoBehaviour
 
         if (Physics.Raycast(transform.position, downRay, 1f))
         {
-            m_rigidbody.linearVelocity = downRay * 8;
+            m_rigidbody.linearVelocity = downRay * 7; // Makes the player snap to the ground so they dont go flying
             m_isOnTheGround = true;
         }
         else
