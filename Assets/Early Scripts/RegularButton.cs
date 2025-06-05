@@ -25,7 +25,7 @@ public class RegularButton : MonoBehaviour
     [SerializeField] bool _stayClosed;
     private void OnTriggerStay(Collider colliderStay)
     {
-        if (colliderStay.GetComponent<Rigidbody>())
+        if (colliderStay.GetComponent<Collider>())
         {
             _levelBlock.SetActive(false);
         }
@@ -33,7 +33,7 @@ public class RegularButton : MonoBehaviour
 
     private void OnTriggerExit(Collider colliderExit)
     {
-        if (_stayClosed == true && colliderExit.GetComponent<Rigidbody>())
+        if (_stayClosed == true && colliderExit.GetComponent<Collider>())
         {
 
             _levelBlock.SetActive(true);

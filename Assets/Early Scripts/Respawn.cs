@@ -13,18 +13,14 @@ public class Respawn : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [31/05/25]
+    // Date last modified: [04/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
     [HideInInspector] public bool CubeInScene = false;
     [SerializeField] Transform _respawnPoint;
 
-    void Start() 
-    {
-        Debug.Log(CubeInScene);
 
-    }
 
     private void OnCollisionEnter(Collision collision)
     {
