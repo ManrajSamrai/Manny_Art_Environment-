@@ -22,6 +22,7 @@ public class FlyingShootingEnemy : MonoBehaviour
     public float minHeight = 5f;
     public float groundCheckDistance = 5f;
     public bool isYFrozen = false; // Whether the enemy's Y position is frozen or not
+    public float stopDistance = 5f; // Distance to stop moving towards the player or patrol point
 
 
     [Header("Shooting Settings")]
@@ -139,22 +140,7 @@ public class FlyingShootingEnemy : MonoBehaviour
 
         }
 
-
-        float currentDistance = Vector3.Distance(transform.position, target); // Gets the current distance to the target
-        float desiredDistance = 10f;
-
-        if (currentDistance > desiredDistance)
-        {
-            rb.linearVelocity = direction * moveSpeed; // Calculates the velocity based on the direction and move speed
-        }
-        else if (currentDistance < desiredDistance - 1f)
-        {
-            rb.linearVelocity = -direction * moveSpeed; // Slows down the enemy when close to the target
-        }
-        else
-        {
-            rb.linearVelocity =  Vector3.zero;
-        }
+        rb.linearVelocity = direction * moveSpeed; // Sets the linear velocity of the enemy's rigidbody to the direction multiplied by the move speed
 
         FaceDirection(direction);
     }
