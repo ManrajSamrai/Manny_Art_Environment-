@@ -12,7 +12,7 @@ public class TimedButton : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [02/06/25]
+    // Date last modified: [05/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -20,10 +20,10 @@ public class TimedButton : MonoBehaviour
 
 
     [SerializeField] float _doorTime;
-    private void OnTriggerStay(Collider playerColliderStay)
+    private void OnTriggerStay(Collider other)
     {
         Debug.Log("Activated");
-        if (playerColliderStay.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
             StopCoroutine(DoorTimer());
 
@@ -42,9 +42,9 @@ public class TimedButton : MonoBehaviour
         Debug.Log((int)_doorTime);
     }
 
-    private void OnTriggerExit(Collider playerColliderExit)
+    private void OnTriggerExit(Collider other)
     {
-        if (playerColliderExit.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
              StartCoroutine(DoorTimer());
 

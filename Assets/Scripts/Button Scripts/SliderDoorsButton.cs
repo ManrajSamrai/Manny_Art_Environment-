@@ -15,7 +15,7 @@ public class SliderDoorsButton : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [04/06/25]
+    // Date last modified: [05/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -38,10 +38,10 @@ public class SliderDoorsButton : MonoBehaviour
 
 
     }
-    private void OnTriggerStay(Collider playerColliderStay)
+    private void OnTriggerStay(Collider other)
     {
 
-        if (playerColliderStay.tag == "Player")
+        if (other.tag == "Player")
         {
  
             timerActivate = true;
@@ -53,11 +53,11 @@ public class SliderDoorsButton : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider playerColliderExit)
+    private void OnTriggerExit(Collider other)
     {
 
 
-        if (playerColliderExit.tag == "Player")
+        if (other.tag == "Player")
         {
             timerActivate = false;
             TimerManager();

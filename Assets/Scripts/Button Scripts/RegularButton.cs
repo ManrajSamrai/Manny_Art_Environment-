@@ -13,7 +13,7 @@ public class RegularButton : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [31/05/25]
+    // Date last modified: [05/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -23,17 +23,17 @@ public class RegularButton : MonoBehaviour
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
     [SerializeField] bool _stayClosed;
-    private void OnTriggerStay(Collider colliderStay)
+    private void OnTriggerStay(Collider other)
     {
-        if (colliderStay.GetComponent<Collider>())
+        if (other.GetComponent<Collider>())
         {
             _levelBlock.SetActive(false);
         }
     }
 
-    private void OnTriggerExit(Collider colliderExit)
+    private void OnTriggerExit(Collider other)
     {
-        if (_stayClosed == true && colliderExit.GetComponent<Collider>())
+        if (_stayClosed == true && other.GetComponent<Collider>())
         {
 
             _levelBlock.SetActive(true);
@@ -42,12 +42,12 @@ public class RegularButton : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider colliderEnter)
+    private void OnTriggerEnter(Collider other)
     {
         if (_stayClosed == true )
         {
             Debug.Log(_spawnNewItem.CubeInScene);
-            if (_spawnNewItem.CubeInScene == false && colliderEnter.gameObject.CompareTag("Player"))
+            if (_spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))
             {
                 Debug.Log("ahh");
                 Instantiate(_keyObject, _keySpawnPoint.position, _keySpawnPoint.rotation);
