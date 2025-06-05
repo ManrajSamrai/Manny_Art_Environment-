@@ -19,7 +19,7 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     public Transform m_player;
-    public Vector3 offset;
+    private Vector3 m_offset = new(0, 0 , -20);
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +30,7 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = m_player.position + offset;
+        transform.position = m_player.position + m_offset;
 
     }
 }
