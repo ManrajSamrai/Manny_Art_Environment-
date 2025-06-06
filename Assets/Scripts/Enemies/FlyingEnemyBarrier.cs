@@ -17,10 +17,7 @@ public class FlyingEnemyBarrier : MonoBehaviour
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
         foreach (Collider hit in hits)
         {
-            if(hit.CompareTag("FlyingEnemy)"))
-            {
-
-            }
+            
         }
     }
 }
