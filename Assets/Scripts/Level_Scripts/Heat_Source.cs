@@ -5,10 +5,10 @@
 // Created: [02/06/2025]
 // Description: [Objects that mitigate the cold mechanic on the Cold_Counter component. (Torches/Braziers)]
 // 
-// Unity Version: [6000.0.37f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/06/2025]
+// Date last modified: [06/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -18,17 +18,36 @@ using UnityEngine;
 namespace LostRealms.Level {
     public class Heat_Source : MonoBehaviour {
         [SerializeField] private int _coldDecreaseAmount = 1;
-        [SerializeField] private float _decreaseInterval = 0.25f;
+        [SerializeField, Range(0f, 2f)] private float _decreaseInterval = 0.25f;
         [SerializeField] private Cold_Counter _coldCounter;
+        [SerializeField] private Lit_Flammable_Object _flammableState;
+        [SerializeField] private Transform _respawnLocation;
+
+        private void Start() {
+            if(_flammableState == null) _flammableState = GetComponent<Lit_Flammable_Object>();
+            _flammableState.OnStateUpdate += OnSourceLit;
+        }
+
+        private void OnSourceLit(FlammableType type) {
+            if (type != FlammableType.Lit) return;
+            _coldCounter.UpdateRespawnLocation(_respawnLocation);
+        }
 
         private void OnTriggerEnter(Collider other) {
+            if (_flammableState.State != FlammableType.Lit) return;
             if (!other.gameObject.CompareTag("Player")) return;
             _coldCounter.BeginHeat(_coldDecreaseAmount, _decreaseInterval);
+            _coldCounter.UpdateRespawnLocation(_respawnLocation);
         }
 
         private void OnTriggerExit(Collider other) {
+            if (_flammableState.State != FlammableType.Lit) return;
             if (!other.gameObject.CompareTag("Player")) return;
             _coldCounter.EndHeat();
+        }
+
+        private void OnDisable() {
+            _flammableState.OnStateUpdate -= OnSourceLit;
         }
     }
 }
