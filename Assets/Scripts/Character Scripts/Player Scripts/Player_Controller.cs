@@ -17,8 +17,8 @@ public class Player_Controller : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [03/06/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [06/06/25]
+    // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
 
