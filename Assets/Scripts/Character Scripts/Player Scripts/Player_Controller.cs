@@ -36,6 +36,9 @@ public class Player_Controller : MonoBehaviour
     private Transform _cameraObj;
     private float _cameraRotation;
 
+    //Animation Variables
+    bool _isPlayerMoving;
+
 
     private void Awake()
     {
@@ -74,6 +77,11 @@ public class Player_Controller : MonoBehaviour
         Move();
 
         UpdateCameraRotation();
+
+        CastRays();
+
+        Animations();
+
     }
 
     private void GetCamera()
@@ -87,7 +95,6 @@ public class Player_Controller : MonoBehaviour
     {
 
         _cameraRotation = _cameraObj.rotation.eulerAngles.y;
-        Debug.Log(_cameraRotation);
 
     }
 
@@ -151,6 +158,45 @@ public class Player_Controller : MonoBehaviour
 
         Quaternion targetRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, _turnSpeed * Time.deltaTime);
+
+    }
+
+    private void Animations() // This is for when we want player movement animations in future.
+    {
+
+        if (_input != Vector3.zero)
+        {
+
+            _isPlayerMoving = true;
+        //    Debug.Log("Player is moving");
+
+        }
+        else
+        {
+
+            _isPlayerMoving = false;
+        //    Debug.Log("Player is not moving");
+
+        }
+
+    }
+
+    private void CastRays() // This is for if we want to change animations/ Behaviours based on the kind of ground under the player via tags.
+    {
+
+        Vector3 down = transform.TransformDirection(Vector3.down);
+
+        Ray downwardsRay = new Ray(transform.position, down);
+        RaycastHit hitDown;
+
+        if (Physics.Raycast(downwardsRay, out hitDown, 1.5f))
+        {
+
+            string groundUnderPlayer = hitDown.collider.tag;
+
+        //    Debug.Log("The ground beneath the player is " + groundUnderPlayer);
+
+        }
 
     }
 
