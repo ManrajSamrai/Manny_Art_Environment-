@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections;
-public class TimedButton : MonoBehaviour
+public class TimedPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [TimedButton]
+    // File: [TimedPressurePlate]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin]
     // Created: [30/05/25]
@@ -12,7 +12,7 @@ public class TimedButton : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [05/06/25]
+    // Date last modified: [07/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------

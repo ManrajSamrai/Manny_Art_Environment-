@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 
-public class SliderDoorsButton : MonoBehaviour
+public class SliderDoorsTrigger : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [SliderDoorsButton]
+    // File: [SliderDoorsTrigger]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin]
     // Created: [02/06/25]
@@ -15,7 +15,7 @@ public class SliderDoorsButton : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [05/06/25]
+    // Date last modified: [07/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -74,14 +74,14 @@ public class SliderDoorsButton : MonoBehaviour
     {
         if (timerActivate) 
         {
-            holdTimerOn();
+            HoldTimerOn();
             return;
         }
-        holdTimerOff();
+        HoldTimerOff();
         
     }
 
-    void doorSnapping() 
+    void DoorSnapping() 
     {
         if (_snapClosed == true) 
         {
@@ -97,7 +97,7 @@ public class SliderDoorsButton : MonoBehaviour
 
     }
 
-    void holdTimerOn()
+    void HoldTimerOn()
     {
         holdTime = Time.time + _holdAmount;
         if (Time.time <= holdTime)
@@ -123,18 +123,18 @@ public class SliderDoorsButton : MonoBehaviour
             return;
         }
 
-        doorSnapping();
+        DoorSnapping();
         holdTime = 0;   
 
 
     }
 
-    void holdTimerOff()
+    void HoldTimerOff()
     {
         
         if (Time.time <= holdTime)
         {
-            doorSnapping();
+            DoorSnapping();
             _slidingDoor.transform.position = currentSnapPoint.position;
 
 
