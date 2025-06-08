@@ -22,6 +22,10 @@ public class GrabbablePole : MonoBehaviour
 
     public bool isSetPole = false;
     public Transform setPoleEndLocation;
+
+    [Header("optional reverse swing location")]
+    public Collider returnTriggerCollider;
+    public Transform returnEndLocation;
     public void ButtonPromptEnable()
     {
         buttonPrompt.SetActive(true);

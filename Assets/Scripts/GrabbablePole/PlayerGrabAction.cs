@@ -28,7 +28,7 @@ public class PlayerGrabAction : MonoBehaviour
     private LineRenderer _lineRenderer;
     private Rigidbody _rb;
     private SpringJoint _joint;
-
+    private bool _isReversing = false;
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -41,6 +41,9 @@ public class PlayerGrabAction : MonoBehaviour
     {
         if (_currentPole != null && Input.GetKeyDown(grabKey))
         {
+            if (_isGrabbing && _currentPole.isSetPole)
+                return;
+
             if (_isGrabbing)
             {
                 ReleasePole();
@@ -98,8 +101,10 @@ public class PlayerGrabAction : MonoBehaviour
         {
             Destroy(_joint);
         }
-
-        _currentPole = null;
+        
+        //bug fixes where player velocity stacks if they hold direction while swinging
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
     }
 
     private void HandleSwingInput()
@@ -127,7 +132,7 @@ public class PlayerGrabAction : MonoBehaviour
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
-        Vector3 end = _currentPole.setPoleEndLocation.position;
+        Vector3 end = _isReversing ? _currentPole.returnEndLocation.position : _currentPole.setPoleEndLocation.position;
         Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f + Vector3.up * 3f;
 
         while (timeElapsed < duration)
@@ -152,16 +157,28 @@ public class PlayerGrabAction : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        var pole = other.GetComponent<GrabbablePole>();
-        if (pole != null && other == pole.triggerCollider)
+        var pole = other.GetComponentInParent<GrabbablePole>();
+
+        if (pole != null)
         {
-            _currentPole = pole;
-            _currentPole.ButtonPromptEnable();
+            if (other == pole.triggerCollider)
+            {
+                _currentPole = pole;
+                _isReversing = false;
+                _currentPole.ButtonPromptEnable();
+            }
+            else if (other == pole.returnTriggerCollider)
+            {
+                _currentPole = pole;
+                _isReversing = true;
+                _currentPole.ButtonPromptEnable();
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
+        var pole = other.GetComponentInParent<GrabbablePole>();
         if (_currentPole != null && other == _currentPole.triggerCollider)
         {
             _currentPole.ButtonPromptDisable();
