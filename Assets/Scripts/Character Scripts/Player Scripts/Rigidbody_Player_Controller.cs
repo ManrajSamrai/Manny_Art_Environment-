@@ -24,6 +24,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour
     public float Gravity = 9.62f;
 
     [SerializeField] private float _movementForce = 50f;
+    [SerializeField] private float _rotationSpeed = 10f;
     [SerializeField] private Rigidbody _rb;
 
     private Vector3 _moveVector;
@@ -32,7 +33,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour
     private void Start() {
         _inputActions = new InputSystem_Actions();
         _inputActions.Player.Enable();
-        _inputActions.Player.Move.started += OnMovement;
+        _inputActions.Player.Move.performed += OnMovement;
         _inputActions.Player.Move.canceled += OnMovement;
 
         if(_rb == null) _rb = GetComponent<Rigidbody>();
@@ -45,13 +46,20 @@ public class Rigidbody_Player_Controller : MonoBehaviour
 
 
     private void FixedUpdate() {
-        _rb.linearDamping = _moveVector.magnitude > 0 ? MovingDrag : StaticDrag;
-
+        if(Physics.Raycast(_rb.position, Vector3.down, out RaycastHit hit, 1.25f)) {
+            _rb.linearDamping = _moveVector.magnitude > 0 ? MovingDrag : StaticDrag;
+        } else {
+            _rb.linearDamping = 0.05f; //Falling
+        }
+        if (_moveVector != Vector3.zero) {
+            _rb.rotation = Quaternion.Slerp(_rb.rotation, Quaternion.LookRotation(_moveVector, Vector3.up), _rotationSpeed * Time.fixedDeltaTime);
+        }
         _rb.AddForce(_moveVector * _movementForce, ForceMode.Force);
-        _rb.AddForce(Vector3.down * Gravity, ForceMode.Force);
-
-        if (_rb.linearVelocity.magnitude >= MovementSpeed) {
-            _rb.linearVelocity = _rb.linearVelocity.normalized * MovementSpeed;
+        _rb.AddForce(Vector3.down * Gravity, ForceMode.Acceleration);
+        float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
+        if (totalSpeed >= MovementSpeed) {
+            _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_moveVector.x * MovementSpeed, 0, _moveVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
+            
         }
     }
 }
