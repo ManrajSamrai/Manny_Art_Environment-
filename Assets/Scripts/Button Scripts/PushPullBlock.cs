@@ -7,7 +7,7 @@
 // Unity Version: [6000.0.30f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [05/06/25]
+// Date last modified: [09/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -16,6 +16,7 @@ using UnityEngine;
 
 public class PushPullBlock : MonoBehaviour
 {
+
     //Adjustables
     [SerializeField] Vector3 blockOffset;
     [SerializeField] float speedReduction;
@@ -28,6 +29,7 @@ public class PushPullBlock : MonoBehaviour
     Player_Controller playerScript;
     float cachedTurnSpeed;
 
+    Vector3 initialPosition;
     bool isPushing;
     bool moveableCol;
 
@@ -42,16 +44,17 @@ public class PushPullBlock : MonoBehaviour
         if (isPushing == false) //This triggers when the player grabs the block
         {
             moveableRB.useGravity = false;
-            moveableRB.position = transform.position;
 
             //Reduce player speed & turn speed
             playerScript._movementSpeed -= speedReduction;
             cachedTurnSpeed = playerScript._turnSpeed;
             playerScript._turnSpeed = 0;
 
+            //transform.position = moveableRB.transform.position;
+            initialPosition = transform.position;
             transform.rotation = Quaternion.RotateTowards(transform.rotation, new Quaternion(transform.rotation.x, transform.rotation.y, moveable.transform.rotation.z, transform.rotation.w), 360);    //Rotate player towards moveable's Z direction
             moveable.transform.SetParent(transform);
-            moveable.transform.localPosition = blockOffset; //Offsets the moveable from the player to prevent clipping
+            moveableRB.transform.localPosition = blockOffset; //Offsets the moveable from the player to prevent clipping
             isPushing = true;
         }
         else //This triggers when the player lets go of the block
@@ -115,5 +118,31 @@ public class PushPullBlock : MonoBehaviour
                 moveable.transform.localPosition = CalculateNewPos(1.1f);
             }
         }*/
+    }
+
+    void CheckThresholds(float input, float input2, float input3)
+    {
+        if (input > initialPosition.z + 1 && isPushing == true)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1);
+        }
+        else if (transform.position.y < initialPosition.y - 1 && isPushing == true)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1);
+        }
+
+        if (transform.position.z > initialPosition.z + 1 && isPushing == true)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1);
+        }
+        else if (transform.position.z < initialPosition.z - 1 && isPushing == true)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        CheckThresholds();
     }
 }
