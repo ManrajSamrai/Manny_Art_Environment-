@@ -205,7 +205,7 @@ public class Tongue_Grapple : MonoBehaviour
     void FindNearestEnemy()
     {
         float minDist = Mathf.Infinity;
-        GameObject closet = null;
+        GameObject closest = null;
 
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
 
@@ -215,11 +215,11 @@ public class Tongue_Grapple : MonoBehaviour
             if (dist < grapplePromptDistance && dist < minDist)
             {
                 minDist = dist;
-                closet = enemy;
+                closest = enemy;
             }
         }
 
-        nearestEnemy = closet;
+        nearestEnemy = closest;
     }
 
     void ShowPrompt(GameObject enemy)
