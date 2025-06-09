@@ -14321,6 +14321,7 @@ Transform:
   m_Children:
   - {fileID: 2060664161}
   - {fileID: 1689936985}
+  - {fileID: 2040846011}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1552400826
@@ -15518,8 +15519,8 @@ Transform:
   m_GameObject: {fileID: 1689936984}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.86859, y: 0, z: 0}
-  m_LocalScale: {x: 1.7372012, y: 0.18629, z: 3.4183471}
+  m_LocalPosition: {x: -0.01, y: 0, z: 1.738}
+  m_LocalScale: {x: 3.7454057, y: 0.18629, z: 3.4183471}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1537910744}
@@ -15613,7 +15614,6 @@ MonoBehaviour:
   speed: 19
   intensity: 0.2
   originalPosition: {x: 0, y: 0, z: 0}
-  originalRotation: {fileID: 0}
 --- !u!114 &1689936990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15626,11 +15626,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5de04595187fd94391504ba8ffb1776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pivotPoint: {fileID: 1537910744}
+  pivotPoint: {fileID: 2040846011}
   rotationSpeed: 150
   maxAngle: 45
   isClosing: 0
-  CanClose: 1
+  isOpening: 0
   currentAngle: 0
 --- !u!1 &1694008029
 GameObject:
@@ -18617,6 +18617,53 @@ Transform:
   - {fileID: 647111196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2040846010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2040846011}
+  - component: {fileID: 2040846012}
+  m_Layer: 0
+  m_Name: PivotPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2040846011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040846010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1537910744}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2040846012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040846010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 0
+  intensity: 0
+  originalPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &2060664160
 GameObject:
   m_ObjectHideFlags: 0
@@ -18647,8 +18694,8 @@ Transform:
   m_GameObject: {fileID: 2060664160}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.86859, y: 0, z: 0}
-  m_LocalScale: {x: 1.7372012, y: 0.18629, z: 3.4183471}
+  m_LocalPosition: {x: 0, y: 0, z: -1.719}
+  m_LocalScale: {x: 3.6637208, y: 0.18629, z: 3.4183471}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1537910744}
@@ -18741,8 +18788,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 19
   intensity: 0.2
-  originalPosition: {x: 0, y: 0, z: 0}
-  originalRotation: {fileID: 0}
+  originalPosition: {x: 0.86859, y: 0, z: 0}
 --- !u!114 &2060664166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18755,11 +18801,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5de04595187fd94391504ba8ffb1776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pivotPoint: {fileID: 1537910744}
+  pivotPoint: {fileID: 2040846011}
   rotationSpeed: 150
   maxAngle: 45
   isClosing: 0
-  CanClose: 1
+  isOpening: 0
   currentAngle: 0
 --- !u!1 &2067978682
 GameObject:

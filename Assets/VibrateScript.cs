@@ -10,19 +10,14 @@ public class VibrateScript : MonoBehaviour
 
 
     public Vector3 originalPosition; // Store the original position of the GameObject
-    public Transform originalRotation; // Store the original rotation of the GameObject (not used in this script, but can be useful for future modifications)
+    
     private float randomOffset; // Random offset for the vibration effect
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-
-
-
-        originalPosition = transform.localPosition; // Store the original position of the GameObject
-        randomOffset = Random.Range(0f, 100f); // Generate a random offset for the vibration effect
+        StoreOriginalPosition();
     }
 
     // Update is called once per frame
@@ -37,5 +32,11 @@ public class VibrateScript : MonoBehaviour
     public void ResetPosition()
     {
         transform.localPosition = originalPosition; // Reset the GameObject's position to its original position
+    }
+
+    public void StoreOriginalPosition()
+    {
+        originalPosition = transform.localPosition; // Store the original position of the GameObject
+        randomOffset = Random.Range(0f, 100f); // Generate a random offset for the vibration effect
     }
 }
