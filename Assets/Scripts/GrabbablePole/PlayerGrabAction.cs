@@ -29,6 +29,7 @@ public class PlayerGrabAction : MonoBehaviour
     private Rigidbody _rb;
     private SpringJoint _joint;
     private bool _isReversing = false;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -62,73 +63,13 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    private void GrabPole()
-    {
-        _isGrabbing = true;
-        _lineRenderer.enabled = true;
-        _rb.useGravity = true;
-        _rb.linearVelocity = Vector3.zero;
-
-        if (_currentPole.isSetPole)
-        {
-            StartCoroutine(PerformSetPoleSwing());
-            return;
-        }
-
-        _joint = gameObject.AddComponent<SpringJoint>();
-        _joint.autoConfigureConnectedAnchor = false;
-        _joint.connectedAnchor = _currentPole.grabPoint.position;
-
-        float ropeLength = Vector3.Distance(transform.position, _currentPole.grabPoint.position);
-        _joint.maxDistance = ropeLength;
-        _joint.minDistance = 0.1f;
-
-        _joint.spring = spring;
-        _joint.damper = damper;
-        _joint.enableCollision = true;
-
-        Vector3 pullDirection = (_currentPole.grabPoint.position - transform.position).normalized;
-        _rb.AddForce(pullDirection * liftForce, ForceMode.Impulse);
-    }
-
-    private void ReleasePole()
-    {
-        //making sure everything is turned off and the last pole touched is forgoten.
-        _isGrabbing = false;
-        _lineRenderer.enabled = false;
-
-        if (_joint != null)
-        {
-            Destroy(_joint);
-        }
-        
-        //bug fixes where player velocity stacks if they hold direction while swinging
-        _rb.linearVelocity = Vector3.zero;
-        _rb.angularVelocity = Vector3.zero;
-    }
-
-    private void HandleSwingInput()
-    {
-        Vector3 ropeDir = (_currentPole.grabPoint.position - transform.position).normalized;
-
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");   
-
-        Vector3 inputDir = (transform.forward * vertical + transform.right * horizontal).normalized;
-
-        if (inputDir.sqrMagnitude > 0.01f)
-        {
-            Vector3 swingDir = Vector3.ProjectOnPlane(inputDir, ropeDir).normalized;
-
-            _rb.AddForce(swingDir * swingForce, ForceMode.Acceleration);
-        }
-    }
-
+    // --- SET POLE METHODS -------------------------------------------------------------------------------------------
 
     private IEnumerator PerformSetPoleSwing()
     {
         //set poles will swing the player from the starting position to the end position, while disabling input
-        float duration = 1.5f;
+
+        float duration = 1f; // speed of the swing
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
@@ -155,6 +96,88 @@ public class PlayerGrabAction : MonoBehaviour
         transform.position = end;
         ReleasePole();
     }
+
+    // --- POLE METHODS -------------------------------------------------------------------------------------------------
+
+    private void GrabPole()
+    {
+        _isGrabbing = true;
+        _lineRenderer.enabled = true;
+        _rb.useGravity = true;
+        _rb.linearVelocity = Vector3.zero;
+
+        if (_currentPole.isSetPole)
+        {
+            StartCoroutine(PerformSetPoleSwing());
+            return;
+        }
+
+        if (_joint == null)
+            _joint = gameObject.AddComponent<SpringJoint>();
+
+        _joint.autoConfigureConnectedAnchor = false;
+        _joint.connectedAnchor = _currentPole.grabPoint.position;
+        _joint.anchor = Vector3.zero;
+
+        Vector3 midPoint = (transform.position + _currentPole.grabPoint.position) / 2f;
+        transform.position = midPoint;
+
+        float ropeLength = Vector3.Distance(transform.position, _currentPole.grabPoint.position);
+        _joint.minDistance = ropeLength;
+        _joint.maxDistance = ropeLength;
+
+ 
+        _joint.spring = spring; 
+        _joint.damper = damper; 
+
+        _joint.enableCollision = true;
+
+    }
+
+    private void ReleasePole()
+    {
+        //making sure everything is turned off and the last pole touched is forgoten.
+        _isGrabbing = false;
+        _lineRenderer.enabled = false;
+
+        if (_joint != null)
+        {
+            Destroy(_joint);
+        }
+
+        _rb.useGravity = true;
+        _rb.constraints = RigidbodyConstraints.None;
+        
+        
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+        //bug fixes where player velocity stacks if they hold direction while swinging
+
+    }
+
+    private void HandleSwingInput()
+    {
+        if (_currentPole == null) return;
+
+        Vector3 ropeDir = (_currentPole.grabPoint.position - transform.position).normalized;
+
+        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
+        Vector3 inputDir = Camera.main.transform.TransformDirection(input);
+        inputDir.y = 0f; 
+        inputDir.Normalize();
+
+        Vector3 swingForceDir = Vector3.ProjectOnPlane(inputDir, ropeDir).normalized;
+
+        if (swingForceDir.sqrMagnitude > 0.01f)
+        {
+            _rb.AddForce(swingForceDir * swingForce, ForceMode.Force);
+        }
+
+        _rb.angularVelocity *= 0.95f;
+    }
+
+    // --- TRIGGERS ------------------------------------------------------------------------------------------
+
     private void OnTriggerEnter(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
@@ -179,9 +202,19 @@ public class PlayerGrabAction : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
-        if (_currentPole != null && other == _currentPole.triggerCollider)
+
+        if (_currentPole != null && pole == _currentPole &&
+            (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))
         {
-            _currentPole.ButtonPromptDisable();
+            if (!_isGrabbing)
+            {
+                _currentPole.ButtonPromptDisable();
+                _currentPole = null;
+            }
+            else
+            {
+                _currentPole.ButtonPromptDisable();
+            }
         }
     }
 }
