@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: Lost Realms
 //
-// Date last modified: 5/6/2025
+// Date last modified: 9/6/2025
 // Last modified by: Charlie Wargent
 //
 // -----------------------------------------------------------------------------
@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
         
         if (!TryGetComponent<Rigidbody>(out m_rigidbody))
         {
-            throw new MissingReferenceException("The Rigidbody reference is not set in the inspector under the script.");
+            throw new MissingComponentException("There is no rigidbody component under the game object");
         }
     }
 
@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+
+        // TO DO/FIX: FIX THIS SHIT CODE. MAKE IT SO THE PLAYER DOES NOT KEEP SNAPPING INTO THE GROUND AND ALLOW SMOOTH MOVEMENT IN GENERAL
 
         Vector3 horizontalInput = new Vector2(Input.GetAxis("Horizontal"), 0);
 

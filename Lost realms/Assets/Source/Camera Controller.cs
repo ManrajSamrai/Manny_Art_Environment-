@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// File: Player Controller
+// File: Camera Controller
 // Author: Charlie Wargent
 // Contributors: N/A
 // Created: 4/6/2025
