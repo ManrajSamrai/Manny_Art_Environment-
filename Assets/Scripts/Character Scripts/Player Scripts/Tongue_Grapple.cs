@@ -44,6 +44,7 @@ public class Tongue_Grapple : MonoBehaviour
     private float tongueTimer;
     private bool tongueExtending;
     private bool promptVisible = false;
+    private bool autoPulling = false;
     private Vector3 tongueTargetPos;
 
     private void Start()
@@ -99,6 +100,10 @@ public class Tongue_Grapple : MonoBehaviour
                         joint.maxDistance = springMaxDistance;
                     }
                 }
+                else
+                {
+                    autoPulling = true;
+                }
             }
         } 
 
@@ -117,13 +122,9 @@ public class Tongue_Grapple : MonoBehaviour
                     joint.connectedAnchor = tongueOrigin.position;
                 }
             }
-            else
+            else if(autoPulling && !tongueExtending)
             {
-                // Directly pull while holding right mouse button
-                if (Input.GetMouseButton(1) && !tongueExtending) // Right mouse button (subject to change)
-                {
-                    PullEnemyDirectly();
-                }
+                AutoPullEnemy();
             }
 
             // Detach if enemy is close enough
@@ -137,6 +138,7 @@ public class Tongue_Grapple : MonoBehaviour
 
                 attachedEnemy = null;
                 tongueLine.enabled = false;
+                autoPulling = false;
 
                 // After detach, check if near enemy and show prompt again
                 FindNearestEnemy(); ;
@@ -149,6 +151,7 @@ public class Tongue_Grapple : MonoBehaviour
         else
         {
             tongueLine.enabled = false;
+            autoPulling = false;
         }
     }
 
@@ -249,5 +252,11 @@ public class Tongue_Grapple : MonoBehaviour
         tongueLine.enabled = true;
         tongueLine.SetPosition(0, tongueOrigin.position);
         tongueLine.SetPosition(1, tongueOrigin.position);
+    }
+
+    void AutoPullEnemy()
+    {
+        float step = pullSpeed * Time.deltaTime;
+        attachedEnemy.transform.position = Vector3.MoveTowards(attachedEnemy.transform.position, tongueOrigin.position, step);
     }
 }
