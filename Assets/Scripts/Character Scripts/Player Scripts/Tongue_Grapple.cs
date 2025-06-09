@@ -7,7 +7,9 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// 
+// Date last modified: 09/06/2025 [The date the last changes were made to this script, again in DD/MM/YY format]
+// Last modified by: Callum Hadley [If you're the last person to modify this script, put your name here and update the date above.]
+//
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
@@ -80,6 +82,8 @@ public class Tongue_Grapple : MonoBehaviour
 
         if (attachedEnemy != null)
         {
+            FaceEnemy();
+
             UpdateTongueLine();
 
             if (usePhysicsPull)
@@ -150,5 +154,16 @@ public class Tongue_Grapple : MonoBehaviour
     {
         Vector3 direction = (tongueOrigin.position - attachedEnemy.transform.position).normalized;
         attachedEnemy.transform.position += direction * pullSpeed * Time.deltaTime;
+    }
+
+    void FaceEnemy()
+    {
+        Vector3 directionToEnemy = attachedEnemy.transform.position - transform.position;
+        directionToEnemy.y = 0; // Keeps player's rotation only on the horizontal plane
+        if (directionToEnemy != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy); // Creates a rotation looking towards the enemy
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime); // Smoothly rotates the player from its current rotation to face the enemy
+        }
     }
 }
