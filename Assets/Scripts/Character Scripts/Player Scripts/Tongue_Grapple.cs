@@ -33,6 +33,12 @@ public class Tongue_Grapple : MonoBehaviour
     public float springDamper = 5f;
     public float springMaxDistance = 2f;
 
+    public float grapplePromptDistance = 5f; // Distance at which prompt appears
+    public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
+    public GameObject grapplePromptPrefab; // The UI prompt prefab
+
+    private GameObject nearestEnemy;
+    private GameObject activePrompt;
     private GameObject attachedEnemy; // Reference to the enemy
     private float tongueTimer;
     private bool tongueExtending;
@@ -45,10 +51,26 @@ public class Tongue_Grapple : MonoBehaviour
     }
     void Update()
     {
-        if (Input.GetMouseButtonDown(0)) // Left mouse button (subject to change)
+        FindNearestEnemy();
+
+        if (nearestEnemy != null)
         {
-            LaunchTongue();
+            ShowPrompt(nearestEnemy);
+
+            if (Input.GetKeyDown(grappleKey))
+            {
+                AttachTongueToEnemy(nearestEnemy);
+            }
         }
+        else
+        {
+            HidePrompt();
+        }
+
+        //if (Input.GetMouseButtonDown(0)) // Left mouse button (subject to change)
+        //{
+        //    LaunchTongue();
+        //}
 
         // Animate tongue extension
         if (tongueExtending)
@@ -124,24 +146,24 @@ public class Tongue_Grapple : MonoBehaviour
     }
 
     // If the tongue collides with an enemy, show the tongue
-    void LaunchTongue()
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        if (Physics.Raycast(ray, out RaycastHit hit, tongueRange))
-        {
-            if (hit.collider.CompareTag("Enemy"))
-            {
-                attachedEnemy = hit.collider.gameObject;
-                tongueTargetPos = attachedEnemy.transform.position;
-                tongueTimer = 0f;
-                tongueExtending = true;
+    //void LaunchTongue()
+    //{
+    //    Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+    //    if (Physics.Raycast(ray, out RaycastHit hit, tongueRange))
+    //    {
+    //        if (hit.collider.CompareTag("Enemy"))
+    //        {
+    //            attachedEnemy = hit.collider.gameObject;
+    //            tongueTargetPos = attachedEnemy.transform.position;
+    //            tongueTimer = 0f;
+    //            tongueExtending = true;
 
-                tongueLine.enabled = true;
-                tongueLine.SetPosition(0, tongueOrigin.position);
-                tongueLine.SetPosition(1, tongueOrigin.position);
-            }
-        }
-    }
+    //            tongueLine.enabled = true;
+    //            tongueLine.SetPosition(0, tongueOrigin.position);
+    //            tongueLine.SetPosition(1, tongueOrigin.position);
+    //        }
+    //    }
+    //}
 
     void UpdateTongueLine()
     {
@@ -165,5 +187,71 @@ public class Tongue_Grapple : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy); // Creates a rotation looking towards the enemy
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime); // Smoothly rotates the player from its current rotation to face the enemy
         }
+    }
+
+    void FindNearestEnemy()
+    {
+        float minDist = Mathf.Infinity;
+        GameObject closet = null;
+
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        foreach (var enemy in enemies)
+        {
+            float dist = Vector3.Distance(transform.position, enemy.transform.position);
+            if (dist < grapplePromptDistance && dist < minDist)
+            {
+                minDist = dist;
+                closet = enemy;
+            }
+        }
+
+        nearestEnemy = closet;
+    }
+
+    void ShowPrompt(GameObject enemy)
+    {
+        if (activePrompt == null)
+        {
+            activePrompt = Instantiate(grapplePromptPrefab);
+        }
+
+        // Position prompt above enemy's head
+        Vector3 promptPos = enemy.transform.position + Vector3.up * 2f;
+        activePrompt.transform.position = promptPos;
+
+        // Make prompt face the camera
+        Camera camera = Camera.main;
+
+        if (camera != null)
+        {
+            activePrompt.transform.LookAt(activePrompt.transform.position + camera.transform.rotation * Vector3.forward, camera.transform.rotation * Vector3.up);
+        }
+    }
+
+    void HidePrompt()
+    {
+        if (activePrompt != null)
+        {
+            Destroy(activePrompt);
+            activePrompt = null;
+        }
+    }
+
+    void AttachTongueToEnemy(GameObject enemy)
+    {
+        if (attachedEnemy != null)
+        {
+            return; // Already attached to one
+        }
+
+        attachedEnemy = enemy;
+        tongueTargetPos = attachedEnemy.transform.position;
+        tongueTimer = 0f;
+        tongueExtending = true;
+
+        tongueLine.enabled = true;
+        tongueLine.SetPosition(0, tongueOrigin.position);
+        tongueLine.SetPosition(1, tongueOrigin.position);
     }
 }
