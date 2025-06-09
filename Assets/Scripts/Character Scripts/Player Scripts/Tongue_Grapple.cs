@@ -33,6 +33,7 @@ public class Tongue_Grapple : MonoBehaviour
     public float springDamper = 5f;
     public float springMaxDistance = 2f;
 
+    [Header("Grapple Prompt Settings")]
     public float grapplePromptDistance = 5f; // Distance at which prompt appears
     public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
     public GameObject grapplePromptPrefab; // The UI prompt prefab
@@ -42,6 +43,7 @@ public class Tongue_Grapple : MonoBehaviour
     private GameObject attachedEnemy; // Reference to the enemy
     private float tongueTimer;
     private bool tongueExtending;
+    private bool promptVisible = false;
     private Vector3 tongueTargetPos;
 
     private void Start()
@@ -53,24 +55,22 @@ public class Tongue_Grapple : MonoBehaviour
     {
         FindNearestEnemy();
 
-        if (nearestEnemy != null)
+        // Show prompt only if not currently attached to enemy
+        if (attachedEnemy == null && nearestEnemy != null)
         {
             ShowPrompt(nearestEnemy);
 
+            // On press, attach tongue and hide prompt
             if (Input.GetKeyDown(grappleKey))
             {
                 AttachTongueToEnemy(nearestEnemy);
+                HidePrompt();
             }
         }
         else
         {
             HidePrompt();
         }
-
-        //if (Input.GetMouseButtonDown(0)) // Left mouse button (subject to change)
-        //{
-        //    LaunchTongue();
-        //}
 
         // Animate tongue extension
         if (tongueExtending)
@@ -137,6 +137,13 @@ public class Tongue_Grapple : MonoBehaviour
 
                 attachedEnemy = null;
                 tongueLine.enabled = false;
+
+                // After detach, check if near enemy and show prompt again
+                FindNearestEnemy(); ;
+                if (nearestEnemy != null)
+                {
+                    ShowPrompt(nearestEnemy);
+                }
             }
         }
         else
@@ -145,25 +152,28 @@ public class Tongue_Grapple : MonoBehaviour
         }
     }
 
-    // If the tongue collides with an enemy, show the tongue
-    //void LaunchTongue()
-    //{
-    //    Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-    //    if (Physics.Raycast(ray, out RaycastHit hit, tongueRange))
-    //    {
-    //        if (hit.collider.CompareTag("Enemy"))
-    //        {
-    //            attachedEnemy = hit.collider.gameObject;
-    //            tongueTargetPos = attachedEnemy.transform.position;
-    //            tongueTimer = 0f;
-    //            tongueExtending = true;
+    private void LateUpdate()
+    {
+        if (promptVisible && activePrompt != null && nearestEnemy != null)
+        {
+            Vector3 promptPos = nearestEnemy.transform.position + Vector3.up * 2f;
+            activePrompt.transform.position = promptPos;
 
-    //            tongueLine.enabled = true;
-    //            tongueLine.SetPosition(0, tongueOrigin.position);
-    //            tongueLine.SetPosition(1, tongueOrigin.position);
-    //        }
-    //    }
-    //}
+            Camera camera = Camera.main;
+            if (camera != null)
+            {
+                // Make Prompt face camera
+                activePrompt.transform.rotation = Quaternion.LookRotation(activePrompt.transform.position - camera.transform.position);
+            }
+
+            if (!activePrompt.activeSelf)
+                activePrompt.SetActive(true);
+        }
+        else if (activePrompt != null && activePrompt.activeSelf)
+        {
+            activePrompt.SetActive(false);
+        }
+    }
 
     void UpdateTongueLine()
     {
@@ -216,26 +226,12 @@ public class Tongue_Grapple : MonoBehaviour
             activePrompt = Instantiate(grapplePromptPrefab);
         }
 
-        // Position prompt above enemy's head
-        Vector3 promptPos = enemy.transform.position + Vector3.up * 2f;
-        activePrompt.transform.position = promptPos;
-
-        // Make prompt face the camera
-        Camera camera = Camera.main;
-
-        if (camera != null)
-        {
-            activePrompt.transform.LookAt(activePrompt.transform.position + camera.transform.rotation * Vector3.forward, camera.transform.rotation * Vector3.up);
-        }
+        promptVisible = true;
     }
 
     void HidePrompt()
     {
-        if (activePrompt != null)
-        {
-            Destroy(activePrompt);
-            activePrompt = null;
-        }
+        promptVisible = false;
     }
 
     void AttachTongueToEnemy(GameObject enemy)
