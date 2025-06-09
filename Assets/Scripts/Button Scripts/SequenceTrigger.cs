@@ -18,9 +18,11 @@ public class SequenceTrigger : MonoBehaviour
 {
     SequenceManager sequenceManager;
     Collider buttonCollider;
+    Material material;
 
     private void Awake()
     {
+        material = GetComponent<Material>();
         buttonCollider = GetComponent<Collider>();
         sequenceManager = GameObject.Find("TriggerSequence").GetComponent<SequenceManager>();
     }
@@ -30,6 +32,7 @@ public class SequenceTrigger : MonoBehaviour
         {
             sequenceManager.ButtonsPressed++;
             buttonCollider.enabled = false;
+
         }
     }
 }
