@@ -1,39 +1,47 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class RegularButton : MonoBehaviour
+public class OnOffPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [RegularButton]
+    // File: [OnOffPressurePlate]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin]
     // Created: [30/05/25]
-    // Description: [the button will open a pathway when triggered]
+    // Description: [the pressure plate will open a pathway when an object is triggering it at all times]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [31/05/25]
+    // Date last modified: [07/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField] GameObject _levelBlock;
-  [SerializeField]  Respawn _spawnNewItem;
+    Respawn spawnNewItem;
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
-    [SerializeField] bool _stayClosed;
-    private void OnTriggerStay(Collider colliderStay)
+    [SerializeField] bool _canSpawnCube;
+
+    private void Awake()
     {
-        if (colliderStay.GetComponent<Collider>())
+        if (_canSpawnCube)
+        {
+            spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
+        }
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.GetComponent<Collider>())
         {
             _levelBlock.SetActive(false);
         }
     }
 
-    private void OnTriggerExit(Collider colliderExit)
+    private void OnTriggerExit(Collider other)
     {
-        if (_stayClosed == true && colliderExit.GetComponent<Collider>())
+        if (other.GetComponent<Collider>())
         {
 
             _levelBlock.SetActive(true);
@@ -42,22 +50,21 @@ public class RegularButton : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider colliderEnter)
+    private void OnTriggerEnter(Collider other)
     {
-        if (_stayClosed == true )
+
+        if (_canSpawnCube)
         {
-            Debug.Log(_spawnNewItem.CubeInScene);
-            if (_spawnNewItem.CubeInScene == false && colliderEnter.gameObject.CompareTag("Player"))
+            Debug.Log(spawnNewItem.CubeInScene);
+            if (spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))
             {
                 Debug.Log("ahh");
                 Instantiate(_keyObject, _keySpawnPoint.position, _keySpawnPoint.rotation);
 
-               _spawnNewItem.CubeInScene = true;
+                spawnNewItem.CubeInScene = true;
 
             }
-
         }
-
 
     }
 

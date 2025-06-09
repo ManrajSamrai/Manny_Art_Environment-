@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // -----------------------------------------------------------------------------
-// File: [SequenceButton]
+// File: [SequenceTrigger]
 // Author: [Alex Costin]
 // Contributors: [Alex Costin]
 // Created: [03/06/25]
@@ -10,25 +10,26 @@ using UnityEngine;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [03/06/25]
+// Date last modified: [07/06/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
-public class SequenceButton : MonoBehaviour
+public class SequenceTrigger : MonoBehaviour
 {
-    [SerializeField] SequenceManager _sequenceManager;
-    Collider _collider;
+    SequenceManager sequenceManager;
+    Collider buttonCollider;
 
     private void Awake()
     {
-        _collider = GetComponent<Collider>();
+        buttonCollider = GetComponent<Collider>();
+        sequenceManager = GameObject.Find("TriggerSequence").GetComponent<SequenceManager>();
     }
-    private void OnTriggerEnter(Collider playercollderEnter)
+    private void OnTriggerEnter(Collider other)
     {
-        if(playercollderEnter.tag == "Player")
+        if(other.tag == "Player")
         {
-            _sequenceManager.ButtonsPressed++;
-            _collider.enabled = false;
+            sequenceManager.ButtonsPressed++;
+            buttonCollider.enabled = false;
         }
     }
 }
