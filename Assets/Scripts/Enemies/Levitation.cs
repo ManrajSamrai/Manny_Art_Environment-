@@ -1,11 +1,18 @@
+using System.Collections;
 using UnityEngine;
 
 public class Levitation : MonoBehaviour
 {
+    private SphereCollider sc; // This is used to find the player beforehand for ease of reuse for the designers
+
     [Header("Enemy Stats")]
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    [Range(0f, 1f)]
+    public float BumpMultiplier = 2f; // This is the multiplier for the speed when the enemy is bumped by the player, it will return to its original speed after 2 seconds
+    public float BumpTimer = 2f;
+
 
     [Header("Patrol Stats")]
     public Transform[] PatrolPoints;
@@ -17,6 +24,9 @@ public class Levitation : MonoBehaviour
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
     public bool chasingPlayer = false;
+    public bool isBumped = false; // This is used to check if the enemy has been bumped by the player, and if so it will return to its patrol point at a faster speed
+    private float originalSpeed; // This is used to store the original speed of the enemy before it gets bumped
+
 
     [Header("Floating Settings")]
     public float minHeight = 5f;
@@ -26,13 +36,26 @@ public class Levitation : MonoBehaviour
     void Start()
     {
 
-        //-----------------------
 
-        // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
 
-        rb = GetComponent<Rigidbody>();
+
+        SphereCollider[] sphereColliders = GetComponents<SphereCollider>();
+        foreach (SphereCollider col in sphereColliders)
+        {
+            if (col.isTrigger)
+            {
+                sc = col; // Finds the first SphereCollider that is a trigger and assigns it to the sc variable
+                break;
+            }
+        }
+
+            //-----------------------
+
+            // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
+
+            rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
-        rb.constraints = RigidbodyConstraints.FreezeRotationX;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
 
         //-----------------------
@@ -155,6 +178,56 @@ public class Levitation : MonoBehaviour
         //-----------------------
 
     }
+
+
+
+
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        //-----------------------
+
+        if (other.CompareTag("Player") && !isBumped)
+        {
+            isBumped = true; // If the enemy collides with the player, it sets isBumped to true
+            StartCoroutine(BumpCoroutine());
+        }
+
+        //-----------------------
+    }
+
+    IEnumerator BumpCoroutine()
+    {
+        //-----------------------
+
+        originalSpeed = moveSpeed; // Stores the original speed of the enemy
+
+        sc.enabled = false; // Disables the SphereCollider to prevent further collisions while bumped
+
+        moveSpeed = moveSpeed * BumpMultiplier;
+
+        yield return new WaitForSeconds(BumpTimer); // Waits for 2 seconds before returning to the original speed
+
+        moveSpeed = originalSpeed; // Resets the speed back to the original speed
+
+        sc.enabled = true; // Re-enables the SphereCollider after the bump effect is over
+
+        isBumped = false; // Resets isBumped to false
+
+        //-----------------------
+    }
+
+    public void Knockback(Vector3 sourcePosition, float force = 5f)
+    {
+        Vector3 direction = (transform.position - sourcePosition).normalized;
+        direction.y = 0f; // Ensures the knockback is horizontal
+
+        rb.AddForce(direction * force, ForceMode.Impulse); // Applies an impulse force in the direction away from the source position
+    }
+
+
+
 
     public void FaceDirection(Vector3 direction)
     {

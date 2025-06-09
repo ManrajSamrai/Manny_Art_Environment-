@@ -1,7 +1,8 @@
 using UnityEngine;
 
-public class FlyingShootingEnemy : MonoBehaviour
+public class RunningShootingEnemy : MonoBehaviour
 {
+
     [Header("Enemy Stats")]
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
@@ -17,11 +18,6 @@ public class FlyingShootingEnemy : MonoBehaviour
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
     public bool chasingPlayer = false;
-
-    [Header("Floating Settings")]
-    public float minHeight = 5f;
-    public float groundCheckDistance = 5f;
-    public bool isYFrozen = false; // Whether the enemy's Y position is frozen or not
 
 
     [Header("Shooting Settings")]
@@ -40,8 +36,7 @@ public class FlyingShootingEnemy : MonoBehaviour
         // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
 
         rb = GetComponent<Rigidbody>();
-        rb.useGravity = false;
-        rb.constraints = RigidbodyConstraints.FreezeRotationX;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
 
         //-----------------------
@@ -106,8 +101,8 @@ public class FlyingShootingEnemy : MonoBehaviour
 
         if (chasingPlayer)
         {
-
-            MoveTowards(player.position);
+            FacePlayer();
+            MoveTowards();
             ShootTimer();
         }
         else
@@ -122,41 +117,15 @@ public class FlyingShootingEnemy : MonoBehaviour
     // This is used to Move the enemy towards the player
     // // It calculates the direction from the enemy to the player, normalizes it, and then multiplies it by the move speed.
 
-    public void MoveTowards(Vector3 target)
+    public void MoveTowards()
     {
-        Vector3 direction = (target - transform.position).normalized; //Gets direction of the player from the enemy's position
+        Vector3 direction = (player.position - transform.position).normalized; //Gets direction of the player from the enemy's position
 
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance))
-        {
+        Vector3 velocity = direction * moveSpeed; // Calculates the velocity based on the direction and move speed
 
-            float distanceToGround = hit.distance; // Gets the distance to the ground
+        velocity.y = rb.linearVelocity.y; // Preserve gravity
 
-            if (distanceToGround < minHeight && direction.y < 0)
-            {
-                direction.y = 0.5f;
-            }
-
-
-        }
-
-
-        float currentDistance = Vector3.Distance(transform.position, target); // Gets the current distance to the target
-        float desiredDistance = 10f;
-
-        if (currentDistance > desiredDistance)
-        {
-            rb.linearVelocity = direction * moveSpeed; // Calculates the velocity based on the direction and move speed
-        }
-        else if (currentDistance < desiredDistance - 1f)
-        {
-            rb.linearVelocity = -direction * moveSpeed; // Slows down the enemy when close to the target
-        }
-        else
-        {
-            rb.linearVelocity =  Vector3.zero;
-        }
-
-        FaceDirection(direction);
+        rb.linearVelocity = velocity; // Apply the correct velocity   
     }
 
     public void Patrol()
@@ -172,30 +141,71 @@ public class FlyingShootingEnemy : MonoBehaviour
 
         //-----------------------
 
-        MoveTowards(patrolTarget.position);
+        FaceTarget(patrolTarget.position);
 
+        //-----------------------
 
+        //The Code Below is reused from the MoveTowards function, but instead of moving towards the player it moves towards the patrol point.
+        // See above fror more information on how this works.
+
+        Vector3 direction = (patrolTarget.position - transform.position).normalized;
+        Vector3 velocity = direction * moveSpeed;
+        velocity.y = rb.linearVelocity.y;
+        rb.linearVelocity = velocity;
 
         //-----------------------
 
     }
 
-    public void FaceDirection(Vector3 direction)
+    public void FacePlayer()
     {
         //-----------------------
 
+        Vector3 direction = player.position - transform.position; // gets the direction from the enemy to the player
+        direction.y = 0; // Sets the Y component to 0 to keep the enemy upright
 
+        //-----------------------
 
         if (direction != Vector3.zero) // Checks if the direction is not zero to avoid errors when looking at the player
         {
-            Quaternion TargetRotation = Quaternion.LookRotation(direction, Vector3.up); // Creates a target rotation based on the direction to the player
-            rb.rotation = Quaternion.Slerp(rb.rotation, TargetRotation, Time.fixedDeltaTime * rotationSpeed); // Smoothly rotates the enemy towards the player using Slerp
+            Quaternion TargetRotation = Quaternion.LookRotation(direction); // Creates a target rotation based on the direction to the player
+            transform.rotation = Quaternion.Slerp(transform.rotation, TargetRotation, Time.deltaTime * rotationSpeed); // Smoothly rotates the enemy towards the player using Slerp
         }
 
         //-----------------------
     }
 
 
+
+
+    //
+    // For more info read above ^^^
+    // The below function is used to face a target position, which is useful for the patrol points.
+    // The main difference is the FacePlayer is for rotating towards the player, while this is for rotating towards a specific target position.
+    // The below code is also just a reused version of the FacePlayer function, but it takes a Vector3 target instead of the player Transform.
+    //
+
+    public void FaceTarget(Vector3 target)
+    {
+        //-----------------------
+
+        Vector3 direction = target - transform.position;
+        direction.y = 0;
+
+        //-----------------------
+
+        if (direction != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+        }
+
+        //-----------------------
+    }
+
+    //-----------------------
+
+    // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
 
     void ShootTimer()
     {
@@ -226,10 +236,6 @@ public class FlyingShootingEnemy : MonoBehaviour
     }
 
 
-
-    // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
-
-
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
@@ -239,19 +245,13 @@ public class FlyingShootingEnemy : MonoBehaviour
         {
             Gizmos.color = Color.green;
             foreach (Transform point in PatrolPoints)
-            {
                 if (point != null)
                     Gizmos.DrawWireSphere(point.position, 0.3f);
-            }
         }
-
-        // Show raycast for debugging hover check
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance);
     }
 
 
 
 
-
+    //-----------------------
 }
