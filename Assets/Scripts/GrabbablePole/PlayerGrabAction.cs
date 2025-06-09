@@ -145,13 +145,13 @@ public class PlayerGrabAction : MonoBehaviour
             Destroy(_joint);
         }
 
-        _rb.useGravity = true;
-        _rb.constraints = RigidbodyConstraints.None;
-        
-        
+        _rb.useGravity = true; 
+        if (_currentPole.isSetPole) 
+        { 
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         //bug fixes where player velocity stacks if they hold direction while swinging
+        }
 
     }
 
