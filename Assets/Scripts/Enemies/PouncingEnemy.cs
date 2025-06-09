@@ -6,6 +6,9 @@ public class PouncingEnemy : MonoBehaviour
     [SerializeField] float detectionradius;
     [SerializeField] float pouncespeed;
     [SerializeField] GameObject mesh;
+    [SerializeField] Transform player;
+    [SerializeField] bool movetoplayer;
+    private Vector3 pouncedirection;
     private bool ispounced;
 
     private void Start()
@@ -16,14 +19,18 @@ public class PouncingEnemy : MonoBehaviour
 
     private void Update()
     {
-        
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (!ispounced && other.CompareTag("Player"))
+        if(!ispounced)
         {
-            Pounce();
+            float distance = Vector3.Distance(transform.position, player.position);
+            if(distance <= detectionradius)
+            {
+                Pounce();
+            }
+        }
+
+        else
+        {
+            transform.position += pouncedirection * pouncespeed * Time.deltaTime;
         }
     }
 
@@ -31,6 +38,15 @@ public class PouncingEnemy : MonoBehaviour
     {
         ispounced = true;
 
+        if (movetoplayer)
+        {
+            pouncedirection = (player.position - transform.position).normalized;
+        }
+
+        else
+        {
+            pouncedirection = transform.forward;
+        }
     }
 
 }
