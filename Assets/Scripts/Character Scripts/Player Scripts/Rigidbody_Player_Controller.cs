@@ -8,10 +8,11 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [09/06/2025]
+// Date last modified: [10/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,6 +23,8 @@ public class Rigidbody_Player_Controller : MonoBehaviour
     public float StaticDrag = 10f;
     public float MovingDrag = 0.1f;
     public float Gravity = 9.62f;
+    public bool ControlsFrozen { get => !_inputEnabled; private set { } }
+    public bool Respawning { get => _respawning; private set { } }
 
     [SerializeField] private float _movementForce = 50f;
     [SerializeField] private float _rotationSpeed = 10f;
@@ -29,6 +32,11 @@ public class Rigidbody_Player_Controller : MonoBehaviour
 
     private Vector3 _moveVector;
     private InputSystem_Actions _inputActions;
+    private Camera _mainCam;
+    private float _cameraRotation = 0;
+    private bool _inputEnabled = true;
+    private bool _respawning = false;
+
 
     private void Start() {
         _inputActions = new InputSystem_Actions();
@@ -37,6 +45,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour
         _inputActions.Player.Move.canceled += OnMovement;
 
         if(_rb == null) _rb = GetComponent<Rigidbody>();
+        if (_mainCam == null) _mainCam = Camera.main;
     }
 
     private void OnMovement(InputAction.CallbackContext context) {
@@ -44,21 +53,46 @@ public class Rigidbody_Player_Controller : MonoBehaviour
         _moveVector = new Vector3(temp.x, 0, temp.y);
     }
 
+    public void FreezeControls() => _inputEnabled = false;
+
+    public void ResumeControls() => _inputEnabled = true;
+
+    public void Respawn(Vector3 respawnPosition, float delay = 0) => StartCoroutine(DoRespawn(respawnPosition, delay));
+
+    private IEnumerator DoRespawn(Vector3 respawnPosition, float delay = 0) {
+        _respawning = true;
+        _rb.isKinematic = true;
+        yield return new WaitForSeconds(delay);
+        _rb.position = respawnPosition;
+        _rb.isKinematic = false;
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+        _respawning = false;
+    }
 
     private void FixedUpdate() {
+        if (Respawning) return;
+        _cameraRotation = _mainCam.transform.rotation.eulerAngles.y;
+        Vector3 camVector = _mainCam.transform.right * _moveVector.x + _mainCam.transform.forward * _moveVector.z;
+        if (_moveVector == Vector3.zero) camVector = Vector3.zero;
+
         if(Physics.Raycast(_rb.position, Vector3.down, out RaycastHit hit, 1.25f)) {
             _rb.linearDamping = _moveVector.magnitude > 0 ? MovingDrag : StaticDrag;
         } else {
             _rb.linearDamping = 0.05f; //Falling
         }
-        if (_moveVector != Vector3.zero) {
-            _rb.rotation = Quaternion.Slerp(_rb.rotation, Quaternion.LookRotation(_moveVector, Vector3.up), _rotationSpeed * Time.fixedDeltaTime);
-        }
-        _rb.AddForce(_moveVector * _movementForce, ForceMode.Force);
         _rb.AddForce(Vector3.down * Gravity, ForceMode.Acceleration);
+
+        if (!_inputEnabled) return;
+
+        if (_moveVector != Vector3.zero) {
+            _rb.rotation = Quaternion.Slerp(_rb.rotation, Quaternion.LookRotation(new Vector3(camVector.x, 0, camVector.z), Vector3.up), _rotationSpeed * Time.fixedDeltaTime);
+        }
+
+        _rb.AddForce(camVector * _movementForce, ForceMode.Force);
         float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
         if (totalSpeed >= MovementSpeed) {
-            _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_moveVector.x * MovementSpeed, 0, _moveVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
+            _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(camVector.x * MovementSpeed, 0, camVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
             
         }
     }
