@@ -22,8 +22,7 @@ namespace LostRealms.Level.Hazards {
         [SerializeField, Range(0f, 25f)] private float _windStrength = 0f;
         private Dictionary<Transform, Flammable_Object_Base> _caughtFlammables;
         private Dictionary<Transform, Rigidbody> _caughtRigidbodies;
-
-
+        private Rigidbody_Player_Controller _caughtPlayer;
 
         private void Awake() {
             _caughtFlammables = new Dictionary<Transform, Flammable_Object_Base> ();
@@ -38,6 +37,9 @@ namespace LostRealms.Level.Hazards {
             Rigidbody rb = other.GetComponent<Rigidbody>();
             if (rb == null || _windDirectionTransform == null) return;
             _caughtRigidbodies.Add(other.transform, rb);
+            if (other.transform.CompareTag("Player")) {
+                _caughtPlayer = other.transform.GetComponent<Rigidbody_Player_Controller>();
+            }
             if (!WindCheck(other.transform)) return;
             rb.AddForce(_windDirectionTransform.forward * _windStrength, ForceMode.Impulse);
         }
@@ -47,9 +49,13 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 1);
                 return;
             }
+            if (other.transform.CompareTag("Player") && _caughtPlayer == null) {
+                _caughtPlayer = other.transform.GetComponent<Rigidbody_Player_Controller>();
+            }
             if (!_caughtRigidbodies.ContainsKey(other.transform) || !WindCheck(other.transform)) return;
             _caughtRigidbodies.TryGetValue(other.transform, out Rigidbody rb);
             if (rb == null) return;
+            if (other.transform.CompareTag("Player") && !_caughtPlayer.ControlsFrozen) _caughtPlayer.FreezeControls();
             rb.AddForce(_windDirectionTransform.forward * _windStrength, ForceMode.Impulse);
         }
 
@@ -58,10 +64,13 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 2);
                 return;
             }
-            if(_caughtRigidbodies.ContainsKey(other.transform)) _caughtRigidbodies.Remove(other.transform);
+            if (other.transform.CompareTag("Player")) {
+                other.transform.GetComponent<Rigidbody_Player_Controller>().ResumeControls();
+            }
+            if (_caughtRigidbodies.ContainsKey(other.transform)) _caughtRigidbodies.Remove(other.transform);
         }
 
-        private bool WindCheck(Transform obj) => !Physics.Raycast(obj.position, -_windDirectionTransform.forward, 5f);
+        private bool WindCheck(Transform obj) => !Physics.Raycast(obj.position, -_windDirectionTransform.forward, 10f);
 
         private void UpdateFlammable(Transform other, int updateType = 0) { //0 = enter, 1 = stay, 2 = exit
             Flammable_Object_Base flamObj;

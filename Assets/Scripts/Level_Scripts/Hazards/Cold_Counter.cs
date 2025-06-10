@@ -8,13 +8,12 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [06/06/2025]
+// Date last modified: [10/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace LostRealms.Level.Hazards {
@@ -28,7 +27,8 @@ namespace LostRealms.Level.Hazards {
         [SerializeField] private Rigidbody_Player_Controller _player;
         [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed. Lower value = slower speed.")] private float _movementMultiplier = 0.2f;
         [SerializeField, Tooltip("The last heat source they were near, used to respawn the player in a safe location when they die to the cold.")] private Transform _respawnLocation;
-        [SerializeField] GameObject _playerIceBlock;
+        [SerializeField] private GameObject _playerIceBlock;
+        [SerializeField] private Rigidbody _playerRB;
         private int _increaseAmount = 1;
         private const float _voronoiMaxColdIntensity = 2f;
         private const float _vignetteMaxColdIntensity = 1.4f;
@@ -44,10 +44,10 @@ namespace LostRealms.Level.Hazards {
         [SerializeField, HideInInspector] private int _currentCold = 0;
         private float _originalPlayerSpeed = 0;
         private bool _enableBuildUp = false;
-        private Vignette _vignette;
 
         private void Awake() {
             _originalPlayerSpeed = _player.MovementSpeed;
+            if(_playerRB == null) _playerRB = _player.GetComponent<Rigidbody>();
             _fullscreenFreezeFeature.SetActive(false);
             //_scenePostProcessing.TryGet<Vignette>(out _vignette);
         }
@@ -62,6 +62,7 @@ namespace LostRealms.Level.Hazards {
         }
 
         public void EndCold() {
+            Debug.Log("End cold called!");
             _enableBuildUp = false;
         }
 
@@ -109,21 +110,21 @@ namespace LostRealms.Level.Hazards {
             _fullscreenFreezeFeature.SetActive(true);
             while (_enableBuildUp && _currentCold < 100) {
                 yield return new WaitForSeconds(_buildUpInterval);
+                if (!_enableBuildUp) break;
                 _currentCold += _increaseAmount;
                 _currentCold = Mathf.RoundToInt(Mathf.Clamp(_currentCold, 0, 100));
             }
             _enableBuildUp = false;
             _currentCold = Mathf.Clamp(_currentCold, 0, 100);
-            if (_currentCold >= 100) {
+            if (_currentCold >= 100 && !_player.Respawning) {
+                _playerIceBlock.SetActive(true);
+                _player.Respawn(new Vector3(_respawnLocation.position.x, _player.transform.position.y, _respawnLocation.position.z), 1);
                 //_player.MovementSpeed *= _movementMultiplier;
                 //kill player
                 Debug.LogWarning("Player died!");
-                _playerIceBlock.SetActive(true);
-                _player.enabled = false;
                 yield return new WaitForSeconds(1f);
                 ResetValues();
-                _player.transform.position = new Vector3(_respawnLocation.position.x, _player.transform.position.y, _respawnLocation.position.z);
-                _player.enabled = true;
+                //_playerRB.linearVelocity = Vector3.zero;
                 _playerIceBlock.SetActive(false);
             } else {
                 _player.MovementSpeed = _originalPlayerSpeed;
