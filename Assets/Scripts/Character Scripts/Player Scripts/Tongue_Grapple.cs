@@ -7,8 +7,8 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 10/06/2025 [The date the last changes were made to this script, again in DD/MM/YY format]
-// Last modified by: Callum Hadley [If you're the last person to modify this script, put your name here and update the date above.]
+// Date last modified: 10/06/2025
+// Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
 
