@@ -25,7 +25,7 @@ namespace LostRealms.Level.Hazards {
         [SerializeField] private ScriptableRendererFeature _fullscreenFreezeFeature;
         
         [Header("[== Player related stuff ==]")]
-        [SerializeField] private Player_Controller _player;
+        [SerializeField] private Rigidbody_Player_Controller _player;
         [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed. Lower value = slower speed.")] private float _movementMultiplier = 0.2f;
         [SerializeField, Tooltip("The last heat source they were near, used to respawn the player in a safe location when they die to the cold.")] private Transform _respawnLocation;
         [SerializeField] GameObject _playerIceBlock;
@@ -47,7 +47,7 @@ namespace LostRealms.Level.Hazards {
         private Vignette _vignette;
 
         private void Awake() {
-            _originalPlayerSpeed = _player._movementSpeed;
+            _originalPlayerSpeed = _player.MovementSpeed;
             _fullscreenFreezeFeature.SetActive(false);
             //_scenePostProcessing.TryGet<Vignette>(out _vignette);
         }
@@ -100,7 +100,7 @@ namespace LostRealms.Level.Hazards {
             _enableBuildUp = false;
             _currentCold = Mathf.Clamp(_currentCold, 0, 100);
             if(_currentCold <= 50) {
-                _player._movementSpeed = _originalPlayerSpeed;
+                _player.MovementSpeed = _originalPlayerSpeed;
             }
             
         }
@@ -115,7 +115,7 @@ namespace LostRealms.Level.Hazards {
             _enableBuildUp = false;
             _currentCold = Mathf.Clamp(_currentCold, 0, 100);
             if (_currentCold >= 100) {
-                //_player._movementSpeed *= _movementMultiplier;
+                //_player.MovementSpeed *= _movementMultiplier;
                 //kill player
                 Debug.LogWarning("Player died!");
                 _playerIceBlock.SetActive(true);
@@ -126,7 +126,7 @@ namespace LostRealms.Level.Hazards {
                 _player.enabled = true;
                 _playerIceBlock.SetActive(false);
             } else {
-                _player._movementSpeed = _originalPlayerSpeed;
+                _player.MovementSpeed = _originalPlayerSpeed;
             }
         }
 
