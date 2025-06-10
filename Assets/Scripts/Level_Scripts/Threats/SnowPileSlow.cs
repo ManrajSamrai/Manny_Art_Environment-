@@ -1,5 +1,19 @@
+// -----------------------------------------------------------------------------
+// File: [SnowPile]
+// Author: [Veronica]
+// Contributors: [Veronica]
+// Created: [02/06/25]
+// Description: [Slows player when in the snow pile ]
+// 
+// Unity Version: [6000.0.37f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [10/06/23]
+// Last modified by: [Veronica]
+//
+// -----------------------------------------------------------------------------
 using UnityEngine;
-
+//NEED TO CHANGE TO REFRENCE THE RIGIDBODY CHARACTER CONTROLLER 
 namespace LostRealms.Level.Hazards
 {
     public class SnowPileSlow : MonoBehaviour
