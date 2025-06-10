@@ -7,11 +7,14 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 09/06/2025 [The date the last changes were made to this script, again in DD/MM/YY format]
+// Date last modified: 10/06/2025 [The date the last changes were made to this script, again in DD/MM/YY format]
 // Last modified by: Callum Hadley [If you're the last person to modify this script, put your name here and update the date above.]
 //
 // -----------------------------------------------------------------------------
 
+using NUnit.Framework;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Tongue_Grapple : MonoBehaviour
@@ -38,6 +41,9 @@ public class Tongue_Grapple : MonoBehaviour
     public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
     public GameObject grapplePromptPrefab; // The UI prompt prefab
 
+    private List<GameObject> nearbyEnemies = new List<GameObject>();
+    private int selectedEnemyIndex = 0;
+
     private GameObject nearestEnemy;
     private GameObject activePrompt;
     private GameObject attachedEnemy; // Reference to the enemy
@@ -46,6 +52,7 @@ public class Tongue_Grapple : MonoBehaviour
     private bool promptVisible = false;
     private bool autoPulling = false;
     private Vector3 tongueTargetPos;
+    
 
     private void Start()
     {
@@ -54,7 +61,31 @@ public class Tongue_Grapple : MonoBehaviour
     }
     void Update()
     {
-        FindNearestEnemy();
+        FindNearbyEnemies();
+
+        if (nearbyEnemies.Count > 0)
+        {
+            // Clamp index just in case
+            selectedEnemyIndex = Mathf.Clamp(selectedEnemyIndex, 0, nearbyEnemies.Count - 1);
+
+            // Cycle enemies with arrow keys (left/right)
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                selectedEnemyIndex = (selectedEnemyIndex + 1) % nearbyEnemies.Count;
+            }
+            else if (Input.GetKeyDown(KeyCode.Q))
+            {
+                selectedEnemyIndex--;
+                if (selectedEnemyIndex < 0) selectedEnemyIndex = nearbyEnemies.Count - 1;
+            }
+
+            nearestEnemy = nearbyEnemies[selectedEnemyIndex];
+        }
+        else
+        {
+            nearestEnemy = null;
+            selectedEnemyIndex = 0;
+        }
 
         // Show prompt only if not currently attached to enemy
         if (attachedEnemy == null && nearestEnemy != null)
@@ -141,9 +172,11 @@ public class Tongue_Grapple : MonoBehaviour
                 autoPulling = false;
 
                 // After detach, check if near enemy and show prompt again
-                FindNearestEnemy(); ;
-                if (nearestEnemy != null)
+                FindNearbyEnemies(); ;
+                if (nearbyEnemies.Count > 0)
                 {
+                    selectedEnemyIndex = 0;
+                    nearestEnemy = nearbyEnemies[selectedEnemyIndex];
                     ShowPrompt(nearestEnemy);
                 }
             }
@@ -202,24 +235,18 @@ public class Tongue_Grapple : MonoBehaviour
         }
     }
 
-    void FindNearestEnemy()
+    void FindNearbyEnemies()
     {
-        float minDist = Mathf.Infinity;
-        GameObject closest = null;
-
+        nearbyEnemies.Clear();
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-
         foreach (var enemy in enemies)
         {
             float dist = Vector3.Distance(transform.position, enemy.transform.position);
-            if (dist < grapplePromptDistance && dist < minDist)
+            if (dist < grapplePromptDistance)
             {
-                minDist = dist;
-                closest = enemy;
+                nearbyEnemies.Add(enemy);
             }
         }
-
-        nearestEnemy = closest;
     }
 
     void ShowPrompt(GameObject enemy)
