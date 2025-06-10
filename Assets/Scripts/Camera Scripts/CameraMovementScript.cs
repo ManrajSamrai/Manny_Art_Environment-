@@ -20,12 +20,12 @@ public class CameraMovementScript : MonoBehaviour
     [SerializeField]
     private Transform _target;
 
-    private float _rotSpeed = 200f;
-    private float _distance = 5f;
+    public float _rotSpeed = 200f;
+    public float _distance = 5f;
 
     private Vector3 _input;
-    private float _yaw;
-    private float _pitch;
+    public float _yaw;
+    public float _pitch;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

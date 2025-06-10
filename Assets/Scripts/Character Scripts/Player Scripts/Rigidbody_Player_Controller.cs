@@ -1,0 +1,65 @@
+// -----------------------------------------------------------------------------
+// File: [Rigidbody_Player_Controller]
+// Author: [Jake Finney]
+// Contributors: [Jake Finney]
+// Created: [09/06/2025]
+// Description: [Basic rigidbody player controller]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [09/06/2025]
+// Last modified by: [Jake Finney]
+//
+// -----------------------------------------------------------------------------
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody))]
+public class Rigidbody_Player_Controller : MonoBehaviour
+{
+    public float MovementSpeed = 10f;
+    public float StaticDrag = 10f;
+    public float MovingDrag = 0.1f;
+    public float Gravity = 9.62f;
+
+    [SerializeField] private float _movementForce = 50f;
+    [SerializeField] private float _rotationSpeed = 10f;
+    [SerializeField] private Rigidbody _rb;
+
+    private Vector3 _moveVector;
+    private InputSystem_Actions _inputActions;
+
+    private void Start() {
+        _inputActions = new InputSystem_Actions();
+        _inputActions.Player.Enable();
+        _inputActions.Player.Move.performed += OnMovement;
+        _inputActions.Player.Move.canceled += OnMovement;
+
+        if(_rb == null) _rb = GetComponent<Rigidbody>();
+    }
+
+    private void OnMovement(InputAction.CallbackContext context) {
+        Vector2 temp = context.ReadValue<Vector2>();
+        _moveVector = new Vector3(temp.x, 0, temp.y);
+    }
+
+
+    private void FixedUpdate() {
+        if(Physics.Raycast(_rb.position, Vector3.down, out RaycastHit hit, 1.25f)) {
+            _rb.linearDamping = _moveVector.magnitude > 0 ? MovingDrag : StaticDrag;
+        } else {
+            _rb.linearDamping = 0.05f; //Falling
+        }
+        if (_moveVector != Vector3.zero) {
+            _rb.rotation = Quaternion.Slerp(_rb.rotation, Quaternion.LookRotation(_moveVector, Vector3.up), _rotationSpeed * Time.fixedDeltaTime);
+        }
+        _rb.AddForce(_moveVector * _movementForce, ForceMode.Force);
+        _rb.AddForce(Vector3.down * Gravity, ForceMode.Acceleration);
+        float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
+        if (totalSpeed >= MovementSpeed) {
+            _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_moveVector.x * MovementSpeed, 0, _moveVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
+            
+        }
+    }
+}
