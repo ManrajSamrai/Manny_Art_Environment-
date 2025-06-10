@@ -3,36 +3,59 @@ using UnityEngine;
 
 public class VenusTrap : MonoBehaviour
 {
-
-
-
-
     [Header("Venus Settings")]
-    [Range(0f, 5f)] public float detectionRadius; // The radius in which the Venus Trap will detect the player
+    [Range(0f, 5f)] public float detectionRadius;
+    public bool CanTrigger = true;
+    private bool TrapTriggered = false;
 
-    public bool CanTrigger = true; // Flag to control whether the trap can trigger or not
-    private bool TrapTriggered = false; // Flag to check if the trap has already been triggered
+    [Header("Page Settings")]
+    public GameObject leftPage;
+    public GameObject rightPage;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private VibrateScript leftVibrate;
+    private VibrateScript rightVibrate;
+    private VenusJaw leftJaw;
+    private VenusJaw rightJaw;
+
+    [Header("Timing Settings")]
+
+    [Range(0f, 10f)] public int WarningSpeed;
+    [Range(0f, 10f)] public int AttackDelay;
+    [Range(0f, 10f)] public int PlayerHold;
+    [Range(0f, 10f)] public int ResetTime;
+
+    private Player_Controller player;
+
     void Start()
     {
-        foreach (Transform child in transform)
+        // Cache references
+        if (leftPage != null)
         {
-            VibrateScript vibrateScript = child.GetComponent<VibrateScript>();
-            if (vibrateScript != null)
+            leftVibrate = leftPage.GetComponent<VibrateScript>();
+            leftJaw = leftPage.GetComponent<VenusJaw>();
+            if (leftVibrate != null)
             {
-                
-                vibrateScript.StoreOriginalPosition(); // Store the original position of the child GameObjects
-                vibrateScript.enabled = false; // Disable the vibration effect on the child GameObjects initially
+                leftVibrate.StoreOriginalPosition();
+                leftVibrate.enabled = false;
+            }
+        }
+
+        if (rightPage != null)
+        {
+            rightVibrate = rightPage.GetComponent<VibrateScript>();
+            rightJaw = rightPage.GetComponent<VenusJaw>();
+            if (rightVibrate != null)
+            {
+                rightVibrate.StoreOriginalPosition();
+                rightVibrate.enabled = false;
             }
         }
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
+        bool playerDetected = false;
 
-        bool playerDetected = false; // Flag to check if the player is detected
 
 
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
@@ -40,95 +63,93 @@ public class VenusTrap : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                playerDetected = true; // Set the flag to true if the player is detected
+                playerDetected = true;
+
+                player = hit.gameObject.GetComponent<Player_Controller>();
+
+                
+
                 break;
             }
-
-            
-
         }
 
         if (playerDetected && !TrapTriggered)
         {
-
-            TrapTriggered = true; // Set the trap as triggered to prevent multiple triggers
-            StartCoroutine(TriggerTrap()); // Start the coroutine to trigger the trap effect
-
+            TrapTriggered = true;
+            StartCoroutine(TriggerTrap());
         }
     }
-
-
 
     IEnumerator TriggerTrap()
     {
+        yield return new WaitForSeconds(WarningSpeed); //WarningSpeed
 
-        yield return new WaitForSeconds(2f); // Wait for 1 second before finishing the attack
+        if (leftVibrate != null) leftVibrate.enabled = true;
+        if (rightVibrate != null) rightVibrate.enabled = true;
 
+        Debug.Log("Is Vibrating");
 
-        foreach (Transform child in transform)
+        yield return new WaitForSeconds(AttackDelay); //AttackDelay
+
+        if (leftVibrate != null)
         {
-            VibrateScript vibrateScript = child.GetComponent<VibrateScript>();
-            vibrateScript.enabled = true; // Enable the vibration effect on the child GameObjects
+            leftVibrate.enabled = false;
+        }
+        if (rightVibrate != null)
+        {
+            rightVibrate.enabled = false;
         }
 
-        yield return new WaitForSeconds(2f); // Wait for 1 second before closing the trap
+        Debug.Log("Is Closing");
 
-
-        foreach (Transform child in transform)
+        if (leftJaw != null)
         {
-            VibrateScript vibrateScript = child.GetComponent<VibrateScript>();
-            VenusJaw venusJaw = child.GetComponent<VenusJaw>();
-            if (vibrateScript != null)
-            {
-                vibrateScript.enabled = false; // Disable the vibration effect on the child GameObjects initially
-                venusJaw.isClosing = true; // Set the Venus Jaw to closing state
-                venusJaw.isOpening = false; // Ensure the Venus Jaw is not in opening state
-            }
+            leftJaw.isClosing = true;
+            leftJaw.isOpening = false;
+            player.enabled = false;
         }
 
-        yield return new WaitForSeconds(4f); // Wait for 1 second before finishing the attack
-
-
-        foreach (Transform child in transform)
+        if (rightJaw != null)
         {
-            VibrateScript vibrateScript = child.GetComponent<VibrateScript>();
-            VenusJaw venusJaw = child.GetComponent<VenusJaw>();
-            if (vibrateScript != null)
-            {
-
-                venusJaw.isOpening = true; // Set the Venus Jaw to closing state
-                venusJaw.isClosing = false; // Allow the Venus Jaw to close
-            }
+            rightJaw.isClosing = true;
+            rightJaw.isOpening = false;
         }
 
 
-        yield return new WaitForSeconds(1f); // Wait for 1 second before finishing the attack
+        yield return new WaitForSeconds(PlayerHold); //PlayerHold
 
-        foreach (Transform child in transform)
+
+        Debug.Log("Is Opening");
+
+        if (leftJaw != null)
         {
-            VibrateScript vibrateScript = child.GetComponent<VibrateScript>();
-            if (vibrateScript != null)
-            {
-                vibrateScript.ResetPosition();
-            }
+            leftJaw.isOpening = true;
+            leftJaw.isClosing = false;
         }
 
-        yield return new WaitForSeconds(2f);
+        if (rightJaw != null)
+        {
+            rightJaw.isOpening = true;
+            rightJaw.isClosing = false;
+        }
 
+        player.enabled = true;
 
-        TrapTriggered = false; // Reset the trap triggered flag to allow future triggers
+        yield return new WaitForSeconds(1f);
 
+        if (leftVibrate != null) leftVibrate.ResetPosition();
+        if (rightVibrate != null) rightVibrate.ResetPosition();
+
+        yield return new WaitForSeconds(ResetTime); //ResetTime
+
+        TrapTriggered = false;
 
         Debug.Log("Shit happened!");
-
     }
-
 
     private void OnDrawGizmos()
     {
-        // Draw a sphere in the editor to visualize the detection radius
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
-
 }

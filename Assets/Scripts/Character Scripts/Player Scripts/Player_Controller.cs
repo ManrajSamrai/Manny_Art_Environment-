@@ -87,7 +87,7 @@ public class Player_Controller : MonoBehaviour
     {
 
         _cameraRotation = _cameraObj.rotation.eulerAngles.y;
-        Debug.Log(_cameraRotation);
+        
 
     }
 
