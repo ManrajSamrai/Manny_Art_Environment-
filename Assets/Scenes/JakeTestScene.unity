@@ -370,13 +370,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10735788}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1601265, y: 0.37452093, z: -0.065835975, w: 0.9109112}
-  m_LocalPosition: {x: -5.47, y: 4.1, z: -4.7}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1292149634}
-  m_LocalEulerAnglesHint: {x: 19.94, y: 44.7, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &23488354
 GameObject:
   m_ObjectHideFlags: 0
@@ -7782,7 +7782,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _target: {fileID: 2017273435}
   _rotSpeed: 200
-  _distance: 5
+  _distance: 8
   _yaw: 0
   _pitch: 0
 --- !u!4 &1292149634
@@ -7794,7 +7794,7 @@ Transform:
   m_GameObject: {fileID: 1292149632}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.79, y: 8.95, z: -7.82}
+  m_LocalPosition: {x: -5, y: 9, z: -8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23016,7 +23016,7 @@ MonoBehaviour:
   _movementForce: 100
   _rotationSpeed: 10
   _rb: {fileID: 2017273437}
-  debugSpeed: 0
+  _cameraRotation: 0
 --- !u!54 &2017273437
 Rigidbody:
   m_ObjectHideFlags: 0
