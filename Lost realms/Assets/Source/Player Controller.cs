@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody m_rigidbody;
     public float speed;
 
-    private bool m_isOnTheGround;
+
     
     private void Start()
     {
@@ -39,23 +39,11 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
 
-        // TO DO/FIX: FIX THIS SHIT CODE. MAKE IT SO THE PLAYER DOES NOT KEEP SNAPPING INTO THE GROUND AND ALLOW SMOOTH MOVEMENT IN GENERAL
 
         Vector3 horizontalInput = new Vector2(Input.GetAxis("Horizontal"), 0);
 
         m_rigidbody.MovePosition(transform.position + (speed * Time.deltaTime * horizontalInput));
 
-        Vector3 downRay = transform.TransformDirection(Vector3.down); // Creates a raycast to the floor to check if the player is on the ground
 
-        if (Physics.Raycast(transform.position, downRay, 1f))
-        {
-            m_rigidbody.linearVelocity = downRay * 7; // Makes the player snap to the ground so they dont go flying
-            m_isOnTheGround = true;
-        }
-        else
-        {
-            m_isOnTheGround = false;
-            Debug.Log("player is flying in the air");
-        }
     }
 }
