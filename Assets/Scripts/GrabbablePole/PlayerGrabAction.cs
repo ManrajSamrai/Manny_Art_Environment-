@@ -120,7 +120,7 @@ public class PlayerGrabAction : MonoBehaviour
         {
             if (!hit.collider.transform.IsChildOf(_currentPole.transform) && hit.collider != _currentPole.grabPoint.GetComponent<Collider>())
             {
-                Debug.Log("Grab blocked");
+                Debug.Log("-GRAB BLOCKED-");
                 return;
             }
         }
