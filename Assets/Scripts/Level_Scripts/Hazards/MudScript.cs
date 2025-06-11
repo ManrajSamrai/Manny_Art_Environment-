@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class MudScript : MonoBehaviour
 {
-    private Player_Controller playercontroller;
-    public float mudthickness = 0.5f; // The factor by which the player's speed is reduced in the mud
+    private Rigidbody_Player_Controller playercontroller;
+    [Range(15f, 40f)]public int mudthickness; // The factor by which the player's speed is reduced in the mud
     public string targetObject = "Player"; // The name of the target object to check for collision
     private float previousSpeed; // Variable to store the previous speed of the player
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GetComponent<Player_Controller>();
+        GetComponent<Rigidbody_Player_Controller>();
     }
 
     // Update is called once per frame
@@ -29,13 +29,13 @@ public class MudScript : MonoBehaviour
 
             if (target != null)
             {
-                Player_Controller playercontroller = target.GetComponent<Player_Controller>();
+                Rigidbody_Player_Controller playercontroller = target.GetComponent<Rigidbody_Player_Controller>();
 
                 if (playercontroller != null)
                 {
-                    previousSpeed = playercontroller._movementSpeed; // Store the previous speed before changing it
+                    previousSpeed = playercontroller.MovingDrag; // Store the previous speed before changing it
 
-                    playercontroller._movementSpeed *= mudthickness; // Example: Reduce player speed by half
+                    playercontroller.MovingDrag = mudthickness; // Example: Reduce player speed by half
                 }
                 else
                 {
@@ -59,7 +59,7 @@ public class MudScript : MonoBehaviour
 
             if (target != null)
             {
-                Player_Controller playercontroller = target.GetComponent<Player_Controller>();
+                Rigidbody_Player_Controller playercontroller = target.GetComponent<Rigidbody_Player_Controller>();
 
                 if (playercontroller != null)
                 {
@@ -67,7 +67,7 @@ public class MudScript : MonoBehaviour
                     
 
 
-                    playercontroller._movementSpeed = previousSpeed; // Example: Reduce player speed by half
+                    playercontroller.MovingDrag = previousSpeed; // Example: Reduce player speed by half
                 }
                 else
                 {

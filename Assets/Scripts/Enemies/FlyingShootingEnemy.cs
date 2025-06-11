@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class FlyingShootingEnemy : MonoBehaviour
 {
@@ -6,6 +7,7 @@ public class FlyingShootingEnemy : MonoBehaviour
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    [Range(0f, 50f)]public float stoppingDistance = 1f; // This is the distance at which the enemy will stop moving towards the player, it will still face the player though
 
     [Header("Patrol Stats")]
     public Transform[] PatrolPoints;
@@ -125,25 +127,35 @@ public class FlyingShootingEnemy : MonoBehaviour
 
     public void MoveTowards(Vector3 target)
     {
-        Vector3 direction = (target - transform.position).normalized; //Gets direction of the player from the enemy's position
+        Vector3 direction = (target - transform.position);
+        float distance = direction.magnitude;
 
+        if (distance <= stoppingDistance && chasingPlayer)
+        {
+            // Stop moving if we're close enough to the player
+            rb.linearVelocity = Vector3.zero;
+            FaceDirection(direction.normalized);
+            return;
+        }
+
+        direction.Normalize();
+
+        // Floating logic
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance))
         {
-
-            float distanceToGround = hit.distance; // Gets the distance to the ground
-
+            float distanceToGround = hit.distance;
             if (distanceToGround < minHeight && direction.y < 0)
             {
                 direction.y = 0.5f;
             }
-
-
         }
 
-        rb.linearVelocity = direction * moveSpeed; // Sets the linear velocity of the enemy's rigidbody to the direction multiplied by the move speed
+        // Movement
+        rb.linearVelocity = direction * moveSpeed;
 
         FaceDirection(direction);
     }
+
 
     public void Patrol()
     {

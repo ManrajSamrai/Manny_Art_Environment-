@@ -9,8 +9,9 @@ public class Levitation : MonoBehaviour
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
-    [Range(0f, 1f)]
-    public float BumpMultiplier = 2f; // This is the multiplier for the speed when the enemy is bumped by the player, it will return to its original speed after 2 seconds
+    [Range(0f, 50f)]  public float stoppingDistance = 1f; // This is the distance at which the enemy will stop moving towards the player, it will still face the player though
+    [Range(0f, 1f)] public float BumpMultiplier = 2f; // This is the multiplier for the speed when the enemy is bumped by the player, it will return to its original speed after 2 seconds
+
     public float BumpTimer = 2f;
 
 
@@ -137,26 +138,35 @@ public class Levitation : MonoBehaviour
 
     public void MoveTowards(Vector3 target)
     {
-        Vector3 direction = (target - transform.position).normalized; //Gets direction of the player from the enemy's position
+        Vector3 direction = (target - transform.position);
+        float distance = direction.magnitude;
 
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance ))
+        if (distance <= stoppingDistance && chasingPlayer)
         {
+            // Stop moving if we're close enough to the player
+            rb.linearVelocity = Vector3.zero;
+            FaceDirection(direction.normalized);
+            return;
+        }
 
-            float distanceToGround = hit.distance; // Gets the distance to the ground
+        direction.Normalize();
 
+        // Floating logic
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance))
+        {
+            float distanceToGround = hit.distance;
             if (distanceToGround < minHeight && direction.y < 0)
             {
                 direction.y = 0.5f;
             }
-
-
         }
 
-        
-        rb.linearVelocity = direction * moveSpeed; // Calculates the velocity based on the direction and move speed
+        // Movement
+        rb.linearVelocity = direction * moveSpeed;
 
         FaceDirection(direction);
     }
+
 
     public void Patrol()
     {

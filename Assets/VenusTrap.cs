@@ -24,7 +24,7 @@ public class VenusTrap : MonoBehaviour
     [Range(0f, 10f)] public int PlayerHold;
     [Range(0f, 10f)] public int ResetTime;
 
-    private Player_Controller player;
+    private Rigidbody_Player_Controller player;
 
     void Start()
     {
@@ -65,9 +65,10 @@ public class VenusTrap : MonoBehaviour
             {
                 playerDetected = true;
 
-                player = hit.gameObject.GetComponent<Player_Controller>();
-
+                player = hit.gameObject.GetComponent<Rigidbody_Player_Controller>();
                 
+
+
 
                 break;
             }
@@ -107,6 +108,7 @@ public class VenusTrap : MonoBehaviour
             leftJaw.isClosing = true;
             leftJaw.isOpening = false;
             player.enabled = false;
+            player.GetComponent<Rigidbody>().isKinematic = true;
         }
 
         if (rightJaw != null)
@@ -134,6 +136,7 @@ public class VenusTrap : MonoBehaviour
         }
 
         player.enabled = true;
+        player.GetComponent<Rigidbody>().isKinematic = false;
 
         yield return new WaitForSeconds(1f);
 
