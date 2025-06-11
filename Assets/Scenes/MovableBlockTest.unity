@@ -275,10 +275,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22c1fb3f5ae15ac4d8d7a5775352caa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  blockOffset: {x: 0, y: 2, z: 5}
+  positiveConstraints: {x: 1, y: 1, z: 1}
+  negativeConstraints: {x: -1, y: -1, z: -1}
+  basedAroundPoint: {x: 0, y: 16.36, z: 0}
+  blockOffset: {x: 0, y: 4, z: 5}
   speedReduction: 0
-  threshold1: {fileID: 698503578}
-  threshold2: {fileID: 184578836}
 --- !u!1 &488774363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,6 +1372,10 @@ PrefabInstance:
       propertyPath: _levelBlock
       value: 
       objectReference: {fileID: 1736353033}
+    - target: {fileID: 3358668509910596462, guid: 004b8126535821c4d8ab3db65580abc6, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5739735807384008705, guid: 004b8126535821c4d8ab3db65580abc6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.2

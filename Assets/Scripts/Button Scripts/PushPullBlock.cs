@@ -4,20 +4,22 @@
 // Created: [05/06/25]
 // Description: [A script to make objects push & pullable]
 // 
-// Unity Version: [6000.0.30f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [09/06/25]
+// Date last modified: [10/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
+using NUnit.Framework;
 using UnityEngine;
 
 public class PushPullBlock : MonoBehaviour
 {
 
     //Adjustables
+    [SerializeField] Vector3 positiveConstraints, negativeConstraints, basedAroundPoint;
     [SerializeField] Vector3 blockOffset;
     [SerializeField] float speedReduction;
 
@@ -36,6 +38,7 @@ public class PushPullBlock : MonoBehaviour
 
     private void Start()
     {
+        initialPosition = basedAroundPoint;
         playerScript = gameObject.GetComponent<Player_Controller>();
     }
 
@@ -51,7 +54,7 @@ public class PushPullBlock : MonoBehaviour
             playerScript._turnSpeed = 0;
 
             //transform.position = moveableRB.transform.position;
-            initialPosition = transform.position;
+            //initialPosition = transform.position;
             transform.rotation = Quaternion.RotateTowards(transform.rotation, new Quaternion(transform.rotation.x, transform.rotation.y, moveable.transform.rotation.z, transform.rotation.w), 360);    //Rotate player towards moveable's Z direction
             moveable.transform.SetParent(transform);
             moveableRB.transform.localPosition = blockOffset; //Offsets the moveable from the player to prevent clipping
@@ -120,29 +123,50 @@ public class PushPullBlock : MonoBehaviour
         }*/
     }
 
-    void CheckThresholds(float input, float input2, float input3)
+    void CheckThresholds(float axisCurrentPosition, float axisInitialPosition, Vector3 newVector, bool isPositiveThreshold)
     {
-        if (input > initialPosition.z + 1 && isPushing == true)
+        switch(isPositiveThreshold)
         {
-            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1);
-        }
-        else if (transform.position.y < initialPosition.y - 1 && isPushing == true)
-        {
-            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1);
-        }
+            case true:
+                if (axisCurrentPosition > axisInitialPosition + 1)
+                {
+                    transform.position = newVector;
+                }
+                break;
 
-        if (transform.position.z > initialPosition.z + 1 && isPushing == true)
-        {
-            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1);
-        }
-        else if (transform.position.z < initialPosition.z - 1 && isPushing == true)
-        {
-            transform.position = new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1);
+            case false:
+                if (axisCurrentPosition < axisInitialPosition - 1)
+                {
+                    transform.position = newVector;
+                }
+                break;
         }
     }
 
     private void FixedUpdate()
     {
-        CheckThresholds();
+        //Positive & negative thresholds applied while player is grabbing the moveable block
+        //Imagine a square within which the player is confined
+        if(isPushing == true)
+        {
+            transform.position = new Vector3
+                (
+                    Mathf.Clamp(transform.position.x, initialPosition.x + negativeConstraints.x, initialPosition.x + positiveConstraints.x),
+                    Mathf.Clamp(transform.position.y, initialPosition.y + negativeConstraints.y, initialPosition.y + positiveConstraints.y),
+                    Mathf.Clamp(transform.position.z, initialPosition.z + negativeConstraints.z, initialPosition.z + positiveConstraints.z)
+                );
+
+/*            //X axis
+            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x + 1, transform.position.y, transform.position.z), true);
+            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x - 1, transform.position.y, transform.position.z), false);
+
+            //Y axis
+            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y + 1, transform.position.z), true);
+            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y - 1, transform.position.z), false);
+
+            //Z axis
+            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1), true);
+            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1), false);*/
+        }
     }
 }
