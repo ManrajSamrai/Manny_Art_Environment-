@@ -9,7 +9,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 09/06/2025
+// Date last modified: 11/06/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -18,11 +18,14 @@ using UnityEngine;
 
 public class PlayerGrabAction : MonoBehaviour
 {
+
     public KeyCode grabKey = KeyCode.E;
     public float swingForce = 10f;
-    public float spring = 100f;
-    public float damper = 5f;
     public float liftForce = 10f;
+
+    [Header("SpringJoint Settings")]
+    public float spring = 0f;
+    public float damper = 0f;
 
     private GrabbablePole _currentPole;
     private bool _isGrabbing;
@@ -58,9 +61,16 @@ public class PlayerGrabAction : MonoBehaviour
 
         if (_isGrabbing && _currentPole != null)
         {
+            HandleSwingInput();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (_isGrabbing && _currentPole != null)
+        {
             _lineRenderer.SetPosition(0, transform.position);
             _lineRenderer.SetPosition(1, _currentPole.grabPoint.position);
-            HandleSwingInput();
         }
     }
 
@@ -68,9 +78,7 @@ public class PlayerGrabAction : MonoBehaviour
 
     private IEnumerator PerformSetPoleSwing()
     {
-        //set poles will swing the player from the starting position to the end position, while disabling input
-
-        float duration = 1f; // speed of the swing
+        float duration = 1f;
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
@@ -98,10 +106,26 @@ public class PlayerGrabAction : MonoBehaviour
         ReleasePole();
     }
 
-    // --- POLE METHODS -------------------------------------------------------------------------------------------------
+    // --- POLE METHODS -------------------------------------------------------------------------------------------
 
     private void GrabPole()
     {
+        //line of sight check
+        Vector3 start = transform.position + Vector3.up * 0.5f;
+        Vector3 end = _currentPole.grabPoint.position;
+        Vector3 dir = end - start;
+        float distance = dir.magnitude;
+
+        if (Physics.Raycast(start, dir.normalized, out RaycastHit hit, distance))
+        {
+            if (!hit.collider.transform.IsChildOf(_currentPole.transform) && hit.collider != _currentPole.grabPoint.GetComponent<Collider>())
+            {
+                Debug.Log("Grab blocked");
+                return;
+            }
+        }
+
+        //if grab isnt blocked then proceed
         _isGrabbing = true;
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
@@ -120,24 +144,22 @@ public class PlayerGrabAction : MonoBehaviour
         _joint.connectedAnchor = _currentPole.grabPoint.position;
         _joint.anchor = Vector3.zero;
 
-        Vector3 midPoint = (transform.position + _currentPole.grabPoint.position) / 2f;
-        transform.position = midPoint;
+        Vector3 midpoint = (transform.position + _currentPole.grabPoint.position) * 0.5f;
+        transform.position = midpoint;
 
-        float ropeLength = Vector3.Distance(transform.position, _currentPole.grabPoint.position);
-        _joint.minDistance = ropeLength;
-        _joint.maxDistance = ropeLength;
+        float halfDistance = Vector3.Distance(midpoint, _currentPole.grabPoint.position);
+        _joint.maxDistance = halfDistance;
+        _joint.minDistance = 0f;
 
- 
-        _joint.spring = spring; 
-        _joint.damper = damper; 
-
+        _joint.spring = spring;
+        _joint.damper = damper;
         _joint.enableCollision = true;
-
+        _joint.tolerance = 0f;
+        _joint.enablePreprocessing = false;
     }
 
     private void ReleasePole()
     {
-        //making sure everything is turned off and the last pole touched is forgoten.
         _isGrabbing = false;
         _lineRenderer.enabled = false;
 
@@ -146,14 +168,33 @@ public class PlayerGrabAction : MonoBehaviour
             Destroy(_joint);
         }
 
-        _rb.useGravity = true; 
-        if (_currentPole.isSetPole) 
-        { 
-        _rb.linearVelocity = Vector3.zero;
-        _rb.angularVelocity = Vector3.zero;
-        //bug fixes where player velocity stacks if they hold direction while swinging
-        }
+        _rb.useGravity = true;
 
+        if (_currentPole.isSetPole)
+        {
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
+        else
+        {
+            //momentum boost and temporary lower gravity
+            Vector3 horizontalVel = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
+            float upwardBoost = 2f;
+            _rb.linearVelocity = horizontalVel + Vector3.up * upwardBoost;
+
+            StartCoroutine(TemporarilyReduceGravity());
+        }
+        _currentPole = null;
+    }
+
+    private IEnumerator TemporarilyReduceGravity()
+    {
+        var controller = GetComponent<Rigidbody_Player_Controller>();
+        float originalGravity = controller.Gravity;
+
+        controller.Gravity = 3f;
+        yield return new WaitForSeconds(1.2f);
+        controller.Gravity = originalGravity;
     }
 
     private void HandleSwingInput()
@@ -164,7 +205,7 @@ public class PlayerGrabAction : MonoBehaviour
 
         Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
         Vector3 inputDir = Camera.main.transform.TransformDirection(input);
-        inputDir.y = 0f; 
+        inputDir.y = 0f;
         inputDir.Normalize();
 
         Vector3 swingForceDir = Vector3.ProjectOnPlane(inputDir, ropeDir).normalized;
@@ -174,12 +215,12 @@ public class PlayerGrabAction : MonoBehaviour
             _rb.AddForce(swingForceDir * swingForce, ForceMode.Force);
         }
 
-        _rb.angularVelocity *= 0.95f;
+        _rb.angularVelocity *= 0.98f;
     }
 
-    // --- TRIGGERS ------------------------------------------------------------------------------------------
+    // --- TRIGGERS -------------------------------------------------------------------------------------------
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
 
@@ -207,14 +248,11 @@ public class PlayerGrabAction : MonoBehaviour
         if (_currentPole != null && pole == _currentPole &&
             (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))
         {
+            _currentPole.ButtonPromptDisable();
+
             if (!_isGrabbing)
             {
-                _currentPole.ButtonPromptDisable();
                 _currentPole = null;
-            }
-            else
-            {
-                _currentPole.ButtonPromptDisable();
             }
         }
     }
