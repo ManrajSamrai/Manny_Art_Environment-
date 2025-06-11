@@ -1,84 +1,145 @@
-using UnityEngine;
-using TMPro;
 using System.Collections;
-using NUnit.Framework.Constraints;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI; // Ensure you have the UI namespace for Text
+using TMPro; // Ensure you have the TextMeshPro namespace for TextMeshProUGUI
 
 public class EggScript : MonoBehaviour
 {
-    [Header("Egg Settings")]
+    [Header("Detection Settings")]
+    [Range(0f, 10f)] public float detectionRadius = 3f;
+    public float eggTriggerTime = 3f;
 
+    private float proximityTimer = 0f;
+    private bool isVibrating = false;
 
-    [Range(0f, 30f)] public float spawnDelay;
+    private List<VibrateScript> eggScripts = new List<VibrateScript>();
+    private Transform playerTransform;
 
-    public float timer;
+    private Vector3 eggPos; // Position of the egg when triggered
 
-    public GameObject enemyPrefab;
+    [Header("Enemy Prefab")]
+    public GameObject enemytoSpawn; // Prefab to spawn when eggs are triggered
 
-    public TextMeshPro EggTimer;
-
-    public float showTextRange;
-
-    private Transform player;
-
-    private bool spawned = false;
-
-    public bool PlayerDetected = false;
-    
-
-
+    [Header("Timer Text")]
+    public TextMeshPro countdownText; // Reference to the TextMeshProUGUI component for displaying the countdown
 
     void Start()
     {
-        timer = spawnDelay;
-        EggTimer.text = "";
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-    }
-
-    void Update()
-    {
-        if (spawned) return;
-
-        float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
-
-        if (distanceToPlayer <= showTextRange)
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
         {
-            PlayerDetected = true;
-            timer += Time.deltaTime;
-            if (timer > spawnDelay) timer = spawnDelay;
-
-            EggTimer.text = Mathf.CeilToInt(spawnDelay - timer).ToString();
-
-            if (timer >= spawnDelay)
-            {
-                SpawnEnemies();
-                spawned = true;
-                EggTimer.text = "";
-            }
+            playerTransform = playerObj.transform;
         }
-        else 
-        {
-            PlayerDetected = false;
-            EggTimer.text = "";
-            timer = 0f;
-        }
-    }
 
-    void SpawnEnemies()
-    {
+        // Cache VibrateScripts from all child objects tagged as "Egg"
         foreach (Transform child in transform)
         {
             if (child.CompareTag("Egg"))
             {
-                Instantiate(enemyPrefab, child.position, Quaternion.identity);
+                VibrateScript vibrate = child.GetComponent<VibrateScript>();
+                if (vibrate != null)
+                {
+                    eggScripts.Add(vibrate);
+                    vibrate.enabled = false; // Ensure all are off initially
+                }
             }
+        }
+
+        if (countdownText == null)
+        {
+            Debug.LogError("Countdown Text is not assigned in the EggScript.");
+        }
+        else
+        {
+            countdownText.text = ""; // Clear the countdown text initially
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (playerTransform == null) return;
+
+        // Use OverlapSphere to detect player
+        Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
+        bool playerInside = false;
+
+        foreach (var hit in hits)
+        {
+            if (hit.CompareTag("Player"))
+            {
+                playerInside = true;
+                break;
+            }
+        }
+
+        if (playerInside)
+        {
+            proximityTimer += Time.fixedDeltaTime;
+
+            if (!isVibrating)
+            {
+                foreach (var vibrate in eggScripts)
+                {
+                    vibrate.StoreOriginalPosition();
+                    vibrate.enabled = true;
+                }
+                isVibrating = true;
+                Debug.Log("Eggs are now vibrating due to proximity to player.");
+            }
+
+            float timeLeft = Mathf.Max(0, eggTriggerTime - proximityTimer);
+            if(countdownText != null)
+            {
+                countdownText.text = $"{timeLeft:F1}"; // Update countdown text
+            }
+
+            if (proximityTimer >= eggTriggerTime)
+            {
+                Debug.Log("Eggs have spawned!");
+                // Optional: stop vibrating after spawn
+                foreach (var vibrate in eggScripts)
+                {
+
+                    eggPos = vibrate.transform.position;
+
+                    Destroy(vibrate.gameObject); // Destroy the VibrateScript GameObject
+
+                    Instantiate(enemytoSpawn, eggPos, Quaternion.identity);
+                }
+
+                Destroy(countdownText.gameObject); // Destroy the countdown text object after spawning enemies
+
+                isVibrating = false;
+                proximityTimer = 0f;
+            }
+        }
+        else
+        {
+            // Reset timer and stop vibrating
+            if (isVibrating)
+            {
+                foreach (var vibrate in eggScripts)
+                {
+                    vibrate.ResetPosition();
+                    vibrate.enabled = false;
+                }
+                isVibrating = false;
+                Debug.Log("Player left, vibration stopped.");
+            }
+
+            if (countdownText != null)
+                countdownText.text = "";
+
+            proximityTimer = 0f;
         }
     }
 
     
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, showTextRange);
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
 }
