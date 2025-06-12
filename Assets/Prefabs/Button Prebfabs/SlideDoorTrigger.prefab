@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6516334185807431214}
   - component: {fileID: 3083638638968386582}
   - component: {fileID: 3817919897929195884}
-  - component: {fileID: 3496177813450897584}
+  - component: {fileID: 9207168212314517621}
   m_Layer: 0
   m_Name: SlideDoorTrigger
   m_TagString: Untagged
@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2768366973013906748}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.049999, y: -0.5100002, z: 3.8000166}
   m_LocalScale: {x: 4.5267, y: 0.87360454, z: 4.5267}
   m_ConstrainProportionsScale: 0
@@ -109,7 +109,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.40774134
   m_Center: {x: -0.05166785, y: -0.11816177, z: 0.017786615}
---- !u!114 &3496177813450897584
+--- !u!114 &9207168212314517621
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,11 +118,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2768366973013906748}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47432103e12d3c64ba3c7c4b36753f47, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ca089477c941c34c90841226120a4e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _slidingDoor: {fileID: 0}
   _slidingPointClosed: {fileID: 0}
   _slidingPointOpen: {fileID: 0}
+  _slidingSpeed: 3
   _holdAmount: 5
-  _slidingSpeed: 1
