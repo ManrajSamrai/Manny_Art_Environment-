@@ -12,7 +12,6 @@
 //
 // -----------------------------------------------------------------------------
 
-using NUnit.Framework;
 using UnityEngine;
 
 public class PushPullBlock : MonoBehaviour
@@ -99,6 +98,20 @@ public class PushPullBlock : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
+        if (playerBlockDistance > 10 && isPushing) Push();
+        if (playerBlockDistance < 2)
+        {
+            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
+            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
+            moveableRB.AddExplosionForce(50, moveableRB.transform.position, 0, 0, ForceMode.VelocityChange);
+        }
+        else
+        {
+            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
+            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionY;
+        }
+
         //Inputs
         if (Input.GetKeyDown(KeyCode.K) && moveableCol == true || Input.GetKeyDown(KeyCode.K) && isPushing == true)
         {
@@ -111,36 +124,16 @@ public class PushPullBlock : MonoBehaviour
         {
             //transform.localPosition = new Vector3(transform.parent.localPosition.x, transform.parent.localPosition.y, transform.localPosition.z);
             moveableRB.position = moveable.transform.position;
-            if (moveable.transform.localPosition.z - transform.localPosition.z > 20)
+            if (moveableRB.transform.localPosition.z - transform.localPosition.z > 50)
             {
-                moveable.transform.localPosition = CalculateNewPos(0.9f);
+                moveableRB.transform.localPosition = CalculateNewPos(0.9f);
             }
 
-            if (moveable.transform.localPosition.z - transform.localPosition.z < 10)
+            if (moveableRB.transform.localPosition.z - transform.localPosition.z < 1)
             {
-                moveable.transform.localPosition = CalculateNewPos(1.1f);
+                moveableRB.transform.localPosition = CalculateNewPos(1.1f);
             }
         }*/
-    }
-
-    void CheckThresholds(float axisCurrentPosition, float axisInitialPosition, Vector3 newVector, bool isPositiveThreshold)
-    {
-        switch(isPositiveThreshold)
-        {
-            case true:
-                if (axisCurrentPosition > axisInitialPosition + 1)
-                {
-                    transform.position = newVector;
-                }
-                break;
-
-            case false:
-                if (axisCurrentPosition < axisInitialPosition - 1)
-                {
-                    transform.position = newVector;
-                }
-                break;
-        }
     }
 
     private void FixedUpdate()
@@ -149,24 +142,12 @@ public class PushPullBlock : MonoBehaviour
         //Imagine a square within which the player is confined
         if(isPushing == true)
         {
-            transform.position = new Vector3
+            moveable.transform.position = new Vector3
                 (
-                    Mathf.Clamp(transform.position.x, initialPosition.x + negativeConstraints.x, initialPosition.x + positiveConstraints.x),
-                    Mathf.Clamp(transform.position.y, initialPosition.y + negativeConstraints.y, initialPosition.y + positiveConstraints.y),
-                    Mathf.Clamp(transform.position.z, initialPosition.z + negativeConstraints.z, initialPosition.z + positiveConstraints.z)
+                    Mathf.Clamp(moveableRB.transform.position.x, initialPosition.x + negativeConstraints.x, initialPosition.x + positiveConstraints.x),
+                    Mathf.Clamp(moveableRB.transform.position.y, initialPosition.y + negativeConstraints.y, initialPosition.y + positiveConstraints.y),
+                    Mathf.Clamp(moveableRB.transform.position.z, initialPosition.z + negativeConstraints.z, initialPosition.z + positiveConstraints.z)
                 );
-
-/*            //X axis
-            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x + 1, transform.position.y, transform.position.z), true);
-            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x - 1, transform.position.y, transform.position.z), false);
-
-            //Y axis
-            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y + 1, transform.position.z), true);
-            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y - 1, transform.position.z), false);
-
-            //Z axis
-            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1), true);
-            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1), false);*/
         }
     }
 }
