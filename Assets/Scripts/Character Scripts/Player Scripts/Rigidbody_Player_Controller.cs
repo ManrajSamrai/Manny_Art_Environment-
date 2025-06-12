@@ -8,24 +8,28 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [10/06/2025]
+// Date last modified: [12/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Player;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
-public class Rigidbody_Player_Controller : MonoBehaviour
+public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement speed to always be x value when holding an item of a higher weight type than Light
 {
-    public float MovementSpeed = 10f;
+    public float MovementSpeed { get => _movementSpeed; set => UpdateMovementSpeed(value); }
     public float StaticDrag = 10f;
     public float MovingDrag = 0.1f;
     public float Gravity = 9.62f;
     public bool ControlsFrozen { get => !_inputEnabled; private set { } }
     public bool Respawning { get => _respawning; private set { } }
+    public float BaseSpeed { get; private set; }
 
+    [SerializeField] private Player_item_Handler _itemHandler;
+    [SerializeField] private float _movementSpeed = 10f;
     [SerializeField] private float _movementForce = 50f;
     [SerializeField] private float _rotationSpeed = 10f;
     [SerializeField] private Rigidbody _rb;
@@ -37,13 +41,16 @@ public class Rigidbody_Player_Controller : MonoBehaviour
     private bool _inputEnabled = true;
     private bool _respawning = false;
 
-
-    private void Start() {
+    private void Awake() {
         _inputActions = new InputSystem_Actions();
         _inputActions.Player.Enable();
         _inputActions.Player.Move.performed += OnMovement;
         _inputActions.Player.Move.canceled += OnMovement;
 
+        BaseSpeed = MovementSpeed;
+    }
+
+    private void Start() {
         if(_rb == null) _rb = GetComponent<Rigidbody>();
         if (_mainCam == null) _mainCam = Camera.main;
     }
@@ -59,6 +66,8 @@ public class Rigidbody_Player_Controller : MonoBehaviour
 
     public void Respawn(Vector3 respawnPosition, float delay = 0) => StartCoroutine(DoRespawn(respawnPosition, delay));
 
+    public InputSystem_Actions GetActionMap() => _inputActions;
+
     private IEnumerator DoRespawn(Vector3 respawnPosition, float delay = 0) {
         _respawning = true;
         _rb.isKinematic = true;
@@ -68,6 +77,16 @@ public class Rigidbody_Player_Controller : MonoBehaviour
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         _respawning = false;
+    }
+
+    private void UpdateMovementSpeed(float speed) {
+        if(_itemHandler.State == Player_item_Handler.InventoryState.HasItem && _itemHandler.HeldItem.ItemWeight != LostRealms.Items.WeightGroup.Light) {
+            //Check item weight
+            float targSpeed = BaseSpeed * _itemHandler.HeldItem.SpeedMultiplier;
+            _movementSpeed = Mathf.Clamp(speed, 0, targSpeed);
+            return;
+        }
+        _movementSpeed = speed;
     }
 
     private void FixedUpdate() {

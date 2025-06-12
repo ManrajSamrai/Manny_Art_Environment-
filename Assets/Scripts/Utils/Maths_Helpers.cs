@@ -32,5 +32,21 @@ namespace LostRealms.Util {
             Matrix4x4 rotMatrix = Matrix4x4.Rotate(rot);
             return rotMatrix.MultiplyPoint3x4(vector);
         }
+
+        public static Vector3 GetPointOnBezier(Vector3 point0, Vector3 point1, Vector3 point2, Vector3 point3, float time) {
+            float u = 1f - time;
+            float t2 = time * time;
+            float u2 = u * u;
+            float t3 = t2 * time;
+            float u3 = u2 * u;
+
+            Vector3 result =
+                u3 * point0 +
+                (3f * u2 * time) * point1 +
+                (3f * u * t2) * point2 +
+                (t3) * point3;
+
+            return result;
+        }
     }
 }
