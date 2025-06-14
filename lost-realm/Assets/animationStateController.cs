@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // File: animationStateController 
 // Author: Nawraa A     
-// Contributors: N/A
+// Contributors: Jaedon D
 // Created: 01/06/25
 // Description: this script helps control the animation state of the player and also consuming/respawning the gem
 // 
@@ -15,9 +15,11 @@
 
 using UnityEngine;
 using System.Collections;
+using GameVariables;
 
 public class animationStateController : MonoBehaviour
 {
+    public PlayerData Player; // For updating stats
     Animator animator;
     int isWalkingHash;
     public float moveSpeed = 2.0f;
@@ -26,6 +28,7 @@ public class animationStateController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         isWalkingHash = Animator.StringToHash("isWalking");
+        Player = gameObject.AddComponent<PlayerData>();
     }
 
     void Update()
@@ -56,6 +59,7 @@ public class animationStateController : MonoBehaviour
         if (other.CompareTag("Gem"))
         {
             StartCoroutine(RespawnGem(other.gameObject));
+            Player.PickUpGem();
         }
     }
 
