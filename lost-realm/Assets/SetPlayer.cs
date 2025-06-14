@@ -1,5 +1,5 @@
 using UnityEngine;
-using GameVariables
+using GameVariables;
 
 public class SetPlayer : MonoBehaviour
 {
