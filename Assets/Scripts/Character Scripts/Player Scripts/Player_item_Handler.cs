@@ -16,6 +16,7 @@ using LostRealms.Items;
 using LostRealms.Level;
 using LostRealms.Util;
 using System.Collections;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,12 +28,10 @@ namespace LostRealms.Player {
         [SerializeField] private AnimationCurve _throwCurve;
         [SerializeField, Min(0)] private float _interactionRadius = 5f;
         [SerializeField, Min(0)] private float _throwDetectionRadius = 15f;
-        [SerializeField, Min(0)] private float _throwSpeed = 10f; 
         [SerializeField] private Rigidbody_Player_Controller _player;
         private Pickupable_Item_Base _heldItem;
         private InputSystem_Actions _inputActions;
-        [SerializeField] private Transform _tempTarget;
-        [SerializeField] private bool _allowThrow = true;
+
         private void Start() {
             if(_player == null) _player = GetComponent<Rigidbody_Player_Controller>();
             _inputActions = _player.GetActionMap();
@@ -60,15 +59,19 @@ namespace LostRealms.Player {
             foreach (Collider coll in caught) {
                 if (coll.transform.IsChildOf(_player.transform)) continue;
                 if (Vector3.Dot(transform.forward, (coll.transform.position - transform.position).normalized) < 0.3f) continue;
-                float dist = Vector3.Distance(transform.position, coll.transform.position);
+                float dist = Vector3.Distance(transform.position, new Vector3(coll.transform.position.x, transform.position.y, coll.transform.position.z));//coll.transform.position);
                 if (dist > prevDist) continue;
-                prevDist = dist;
                 if (coll.gameObject.CompareTag("Pickupable")) {
                     Pickupable_Item_Base tmp = coll.gameObject.GetComponent<Pickupable_Item_Base>();
-                    if (tmp.LockedInPlace) continue;
+                    if (tmp.LockedInPlace) {
+                        Debug.Log($"Item is locked! Item: {coll.gameObject.name}");
+                        continue;
+                    }
+                    prevDist = dist;
                     item = tmp;
                     continue;
                 }
+                prevDist = dist;
                 IInteractable inter = coll.gameObject.GetComponent<IInteractable>();
                 if(inter != null) interactable = inter;
             }

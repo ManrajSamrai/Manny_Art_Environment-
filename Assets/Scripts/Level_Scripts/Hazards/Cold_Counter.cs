@@ -25,7 +25,6 @@ namespace LostRealms.Level.Hazards {
         
         [Header("[== Player related stuff ==]")]
         [SerializeField] private Rigidbody_Player_Controller _player;
-        [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed. Lower value = slower speed.")] private float _movementMultiplier = 0.2f;
         [SerializeField, Tooltip("The last heat source they were near, used to respawn the player in a safe location when they die to the cold.")] private Transform _respawnLocation;
         [SerializeField] private GameObject _playerIceBlock;
         [SerializeField] private Rigidbody _playerRB;

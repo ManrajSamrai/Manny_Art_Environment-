@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 using LostRealms.Items;
 using LostRealms.Player;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -34,6 +35,7 @@ namespace LostRealms.Level {
         [SerializeField] private Core_Charge _socketType = Core_Charge.Uncharged;
         [SerializeField] private Core_Colour _requiredCoreColour = Core_Colour.Red;
         [SerializeField] private Transform _socketPosition;
+        [SerializeField] private Switchable_Base[] _switchTargets;
         private Power_Core_Pickup _sockettedCore;
         private Player_item_Handler _player;
 
@@ -63,6 +65,10 @@ namespace LostRealms.Level {
             _sockettedCore.transform.parent = transform;
             _sockettedCore.transform.position = _socketPosition.position;
 
+            if (_switchTargets == null || _switchTargets.Length == 0) return;
+            for(int x = 0; x < _switchTargets.Length; x++) {
+                _switchTargets[x].Switch(this);
+            }
         }
 
         private void DropSocketted() {
@@ -71,6 +77,10 @@ namespace LostRealms.Level {
             _sockettedCore.transform.parent = null;
             _player.PickupItem(_sockettedCore);
             _sockettedCore = null;
+            if (_switchTargets == null || _switchTargets.Length == 0) return;
+            for (int x = 0; x < _switchTargets.Length; x++) {
+                _switchTargets[x].Switch(this, false);
+            }
         }
     }
 }
