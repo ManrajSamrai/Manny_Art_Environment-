@@ -4,6 +4,7 @@
 // Contributors: [Everyone who's made modifications to this script]
 //
 // - Josh Byrne
+// - Scott Tinsley
 //
 // Created: 30/05/2025
 //
@@ -16,11 +17,12 @@
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  31/05/2025 
+//  16/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Josh
+// - Scott
 
 
 
@@ -104,12 +106,23 @@ public class RollingEnemy : MonoBehaviour
         // The chunk below checks all of the objects within the determined radius, and if any of them have the tag "Player" it will set chasingPlayer to true
 
 
-        foreach (Collider hit in hits)  
+        foreach (Collider hit in hits)
         {
             if (hit.CompareTag("Player"))
             {
-                chasingPlayer = true;
-                break;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
+
+                else if (hitInfo.collider.CompareTag("Player"))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
             }
         }
 
@@ -164,7 +177,7 @@ public class RollingEnemy : MonoBehaviour
         //-----------------------
 
         //The Code Below is reused from the MoveTowards function, but instead of moving towards the player it moves towards the patrol point.
-        // See above fror more information on how this works.
+        //See above fror more information on how this works.
 
         Vector3 direction = (patrolTarget.position - transform.position).normalized;
         Vector3 velocity = direction * moveSpeed;
