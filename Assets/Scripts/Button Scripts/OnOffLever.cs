@@ -1,22 +1,22 @@
 // -----------------------------------------------------------------------------
-// File: [Lever]
+// File: [OnOffLever]
 // Author: [Mikyle Yakub]
-// Contributors: [Mikyle Yakub]
+// Contributors: [Mikyle Yakub, Alex Costin]
 // Created: [02/06/25]
 // Description: [a general purpose lever]
 // 
-// Unity Version: [6000.0.30f1]
+// Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [05/06/25]
-// Last modified by: [Mikyle Yakub]
+// Date last modified: [09/06/25]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Lever : MonoBehaviour
+public class OnOffLever : MonoBehaviour
 {
     [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
@@ -30,8 +30,14 @@ public class Lever : MonoBehaviour
         //Implementation 1: This simply flips the door's active state
         foreach (GameObject door in doors)
         {
-            if (door.activeSelf == true) door.SetActive(false);
-            else door.SetActive(true);
+            if (door.activeSelf == true)
+            {
+                door.SetActive(false);
+            }
+            else
+            {
+                door.SetActive(true);
+            }
         }
 
         //Implementation 2: This is a more rigid system that decides, based on what's in each array, what doors to set active or false
@@ -64,12 +70,18 @@ public class Lever : MonoBehaviour
     }
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.CompareTag("Player")) playerCol = true;
+        if (other.gameObject.CompareTag("Player"))
+        {
+            playerCol = true;
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.CompareTag("Player")) playerCol = false;
+        if (other.gameObject.CompareTag("Player"))
+        {
+            playerCol = false;
+        }
     }
 
     /*public void OnActivate()
