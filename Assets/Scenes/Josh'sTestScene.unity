@@ -2001,7 +2001,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44a10f4f5835c72449f7de97b1564fce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 14.9
 --- !u!1 &541479332
 GameObject:
   m_ObjectHideFlags: 0
@@ -4493,6 +4492,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 950080099}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &963772620
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 369.1246
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 95.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 533.97217
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 11299792731586272, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2034576233794994640, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
+      propertyPath: m_Name
+      value: StaticRangedEnemy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 125835ace4b77734ebc8e3d15c8681ed, type: 3}
 --- !u!1 &970153727
 GameObject:
   m_ObjectHideFlags: 0
@@ -5141,7 +5197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 433.3
+      value: 357.2
       objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5149,7 +5205,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 556.1
+      value: 534.7
       objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5280,6 +5336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0651668f5bd6ba4d84470aeeb96e682, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  searchRadius: 15
 --- !u!1 &1161850712
 GameObject:
   m_ObjectHideFlags: 0
@@ -14720,3 +14777,4 @@ SceneRoots:
   - {fileID: 697739888}
   - {fileID: 1732754594}
   - {fileID: 1868956598}
+  - {fileID: 963772620}
