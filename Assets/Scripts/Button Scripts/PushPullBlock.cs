@@ -33,6 +33,7 @@ public class PushPullBlock : MonoBehaviour
     Vector3 initialPosition;
     bool isPushing;
     bool moveableCol;
+    RaycastHit hit;
 
 
     private void Start()
@@ -74,7 +75,7 @@ public class PushPullBlock : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Movable") == true)
+        if (other.CompareTag("Movable") == true && isPushing == false)
         {
             moveable = other.transform.parent.gameObject;
             moveableCol = true;
@@ -98,17 +99,24 @@ public class PushPullBlock : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (moveableRB == null) return;
+        Debug.Log(isPushing);
         float playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
         if (playerBlockDistance > 10 && isPushing) Push();
-        if (playerBlockDistance < 2)
+        if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
         {
-            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
-            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
-            moveableRB.AddExplosionForce(50, moveableRB.transform.position, 0, 0, ForceMode.VelocityChange);
+            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
+            moveable.GetComponent<Collider>().enabled = false;
+            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
+            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
+
+            //Seek away from player on X & Z axes
+            Vector3 direction = transform.position - moveableRB.position; // Find difference between player position & block position
+            moveable.transform.Translate(new Vector3(direction.x * -0.01f, 0, direction.z * -0.01f) * 1000 * Time.deltaTime); //Multiply the difference between the player's position & the block's
         }
         else
         {
-            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
+            moveable.GetComponent<Collider>().enabled = true;
             moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionY;
         }
 
