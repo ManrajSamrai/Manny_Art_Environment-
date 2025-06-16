@@ -29,6 +29,8 @@ namespace LostRealms.Player {
     public class Player_item_Handler : MonoBehaviour {
         [field: SerializeField] public InventoryState State { get; private set; } = InventoryState.EmptyHanded;
         public Pickupable_Item_Base HeldItem => _heldItem;
+        public Lit_Flammable_Object HeldTorch => _heldTorch;
+        [SerializeField] private Lit_Flammable_Object _heldTorch;
         [SerializeField, Range(0, 10f)] private float _interactionRadius = 5f;
         [SerializeField, Range(0, 25f)] private float _throwDetectionRadius = 15f;
         [SerializeField] private Rigidbody_Player_Controller _player;
@@ -92,7 +94,6 @@ namespace LostRealms.Player {
                 return;
             }
             if(_nearestInteractable != null) {
-                Debug.Log("Interacted with interactable!");
                 _nearestInteractable.Interact(this);
             }
         }
@@ -111,12 +112,12 @@ namespace LostRealms.Player {
                 _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 _nearestInteractable = null;
             }
-            if (_previousItem.Renderer != null && Vector3.Distance(transform.position, _previousItem.Renderer.transform.position) > _interactionRadius ) {
+            if (_previousItem.Renderer != null && (Vector3.Distance(transform.position, _previousItem.Renderer.transform.position) > _interactionRadius || _heldItem != null) ) {
                 _previousItem.Renderer.material = _previousItem.PreviousMaterial;
                 _nearestItem = null;
             }
             //Check if they're within the vision cone & looking at the target
-            if (_previousTarget.Renderer != null && Vector3.Distance(transform.position, _previousTarget.Renderer.transform.position) > _throwDetectionRadius) {
+            if (_previousTarget.Renderer != null && (Vector3.Distance(transform.position, _previousTarget.Renderer.transform.position) > _throwDetectionRadius || Vector3.Dot(transform.forward, _previousTarget.Renderer.transform.position - transform.position) < 0.5f)) {
                 _previousTarget.Renderer.material = _previousTarget.PreviousMaterial;
                 _nearestTarget = null;
             }
@@ -152,7 +153,7 @@ namespace LostRealms.Player {
                 }
             }
             Renderer renderer = null;
-            if(item != null) {
+            if(item != null && _heldItem == null) {
                 _nearestItem = item;
                 renderer = item.GetComponent<Renderer>();
                 if(_previousItem.Renderer != null) {
@@ -208,6 +209,7 @@ namespace LostRealms.Player {
         //Fire a Throw() method on the item, for items that have unique logic when thrown
         private void ThrowItem() {
             if (_heldItem == null || !HeldItem.Throwable) return;
+            if (_nearestTarget == null) return;
             //Collider[] caught = Physics.OverlapSphere(transform.position, _throwDetectionRadius);
             //Transform target = null;
             //float prevDist = float.MaxValue;
@@ -245,7 +247,7 @@ namespace LostRealms.Player {
             Transform item = _heldItem.transform;
             Pickupable_Item_Base itemBase = _heldItem;
             float currentTime = 0;
-            while (currentTime < 1f) {
+            while (currentTime < 1f && item != null) {
                 currentTime += Time.deltaTime;
                 item.position = Maths_Helpers.GetPointOnBezier(path.Point0, path.Point1, path.Point2, path.Point3, currentTime);
                 yield return new WaitForEndOfFrame();

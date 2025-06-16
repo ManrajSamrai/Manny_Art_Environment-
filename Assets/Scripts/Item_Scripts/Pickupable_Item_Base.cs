@@ -47,7 +47,10 @@ namespace LostRealms.Items {
                 return ret;
             } set { } }
 
-        public virtual void PickUp(Player_item_Handler player) { }
+        public virtual void PickUp(Player_item_Handler player) {
+            transform.parent = player.transform;
+            transform.localPosition = Vector3.up * 2;
+        }
 
         public virtual void Drop(Player_item_Handler player) { }
 
@@ -56,6 +59,6 @@ namespace LostRealms.Items {
         /// Provides the calculated curved path to the target. Feed the points into GetPointOnBezier in Maths_Helpers to get current point.
         /// </summary>
         /// <param name="throwPath"></param>
-        public virtual void Throw(Throw_Path throwPath, Transform target) { }
+        public virtual void Throw(Throw_Path throwPath, Transform target) { Debug.Log("Base throw called"); }
     }
 }
