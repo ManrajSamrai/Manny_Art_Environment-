@@ -22,6 +22,7 @@ namespace GameVariables
         static int maxCoins = 100;      // Amount of coins needed for a life (Default: 100)
         static int maxGems = 3;         // Number of gems needed to end level ? (Default: 3)
         [SerializeField] private int coins, gems;        // Number of gems player has
+        enum Status { Beam, Shield }
         public int Coins 
         { 
             get { return coins; }
