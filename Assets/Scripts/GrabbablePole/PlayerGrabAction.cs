@@ -20,12 +20,11 @@ public class PlayerGrabAction : MonoBehaviour
 {
 
     public KeyCode grabKey = KeyCode.E;
-    public float swingForce = 10f;
-    public float liftForce = 10f;
-
-    [Header("SpringJoint Settings")]
-    public float spring = 0f;
-    public float damper = 0f;
+    public float swingForce = 15f;
+    [SerializeField, Tooltip("Elasticity of the rope")]
+    public float spring = 200f;
+    [SerializeField, Tooltip("Hardness of the rope")]
+    public float damper = 20f;
 
     private GrabbablePole _currentPole;
     private bool _isGrabbing;

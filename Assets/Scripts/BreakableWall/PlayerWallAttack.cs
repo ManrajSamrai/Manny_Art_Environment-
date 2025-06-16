@@ -16,9 +16,12 @@ using UnityEngine;
 
 public class PlayerWallAttack : MonoBehaviour
 {
+    [SerializeField, Tooltip("How fast the player can attack")]
     public float playerAttackSpeed;
     public KeyCode attackKey = KeyCode.E;
+    [SerializeField, Tooltip("Ammount of damage the player will deal to the wall")]
     public int damageAmmount;
+    [SerializeField, Tooltip("Tag for the breakable wall")]
     public string wallTag = "BreakableWall";
 
     private Collider _wallInRange;
