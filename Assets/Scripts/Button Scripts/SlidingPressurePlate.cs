@@ -5,7 +5,7 @@ using UnityEngine;
 public class SlidingPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [SliderDoorsTrigger]
+    // File: [SliderPressurePlate]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin, Luis Crichton ]
     // Created: [12/06/25]
