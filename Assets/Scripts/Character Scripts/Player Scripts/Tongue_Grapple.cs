@@ -3,11 +3,11 @@
 // Author: [Callum Hadley]
 // Contributors: [Callum Hadley]
 // Created: [03/06/2025]
-// Description: [Give the character the ability to grapple enemies and pull them]
+// Description: [Give the character the ability to grapple objects and pull them]
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 10/06/2025
+// Date last modified: 16/06/2025
 // Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
@@ -25,11 +25,11 @@ public class Tongue_Grapple : MonoBehaviour
 
     [Header("Tongue Settings")]
     public float tongueRange = 20f; // How far the tongue will go
-    public float tongueExtendTime = 0.15f; // How fast the tongue will travel towards the enemy
+    public float tongueExtendTime = 0.15f; // How fast the tongue will travel towards the object
     public bool usePhysicsPull = false; // Toggle between physics and direct
 
     [Header("Direct Pull Settings")]
-    public float pullSpeed = 3f; // How fast pulling the enemy will be
+    public float pullSpeed = 3f; // How fast pulling the object will be
 
     [Header("Spring Joint Settings")]
     public float springForce = 50f;
@@ -41,12 +41,12 @@ public class Tongue_Grapple : MonoBehaviour
     public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
     public GameObject grapplePromptPrefab; // The UI prompt prefab
 
-    private List<GameObject> nearbyEnemies = new List<GameObject>();
-    private int selectedEnemyIndex = 0;
+    private List<GameObject> nearbyObjects = new List<GameObject>();
+    private int selectedObjectIndex = 0;
 
-    private GameObject nearestEnemy;
+    private GameObject nearestObject;
     private GameObject activePrompt;
-    private GameObject attachedEnemy; // Reference to the enemy
+    private GameObject attachedObject; // Reference to the object
     private float tongueTimer;
     private bool tongueExtending;
     private bool promptVisible = false;
@@ -61,41 +61,41 @@ public class Tongue_Grapple : MonoBehaviour
     }
     void Update()
     {
-        FindNearbyEnemies();
+        FindNearbyObjects();
 
-        if (nearbyEnemies.Count > 0)
+        if (nearbyObjects.Count > 0)
         {
             // Clamp index just in case
-            selectedEnemyIndex = Mathf.Clamp(selectedEnemyIndex, 0, nearbyEnemies.Count - 1);
+            selectedObjectIndex = Mathf.Clamp(selectedObjectIndex, 0, nearbyObjects.Count - 1);
 
             // Cycle enemies with arrow keys (left/right)
             if (Input.GetKeyDown(KeyCode.E))
             {
-                selectedEnemyIndex = (selectedEnemyIndex + 1) % nearbyEnemies.Count;
+                selectedObjectIndex = (selectedObjectIndex + 1) % nearbyObjects.Count;
             }
             else if (Input.GetKeyDown(KeyCode.Q))
             {
-                selectedEnemyIndex--;
-                if (selectedEnemyIndex < 0) selectedEnemyIndex = nearbyEnemies.Count - 1;
+                selectedObjectIndex--;
+                if (selectedObjectIndex < 0) selectedObjectIndex = nearbyObjects.Count - 1;
             }
 
-            nearestEnemy = nearbyEnemies[selectedEnemyIndex];
+            nearestObject = nearbyObjects[selectedObjectIndex];
         }
         else
         {
-            nearestEnemy = null;
-            selectedEnemyIndex = 0;
+            nearestObject = null;
+            selectedObjectIndex = 0;
         }
 
         // Show prompt only if not currently attached to enemy
-        if (attachedEnemy == null && nearestEnemy != null)
+        if (attachedObject == null && nearestObject != null)
         {
-            ShowPrompt(nearestEnemy);
+            ShowPrompt(nearestObject);
 
             // On press, attach tongue and hide prompt
             if (Input.GetKeyDown(grappleKey))
             {
-                AttachTongueToEnemy(nearestEnemy);
+                AttachTongueToObject(nearestObject);
                 HidePrompt();
             }
         }
@@ -119,11 +119,11 @@ public class Tongue_Grapple : MonoBehaviour
                 tongueExtending = false;
 
                 // If physics mode, add SpringJoint
-                if (usePhysicsPull && attachedEnemy)
+                if (usePhysicsPull && attachedObject)
                 {
-                    if (!attachedEnemy.GetComponent<SpringJoint>())
+                    if (!attachedObject.GetComponent<SpringJoint>())
                     {
-                        var joint = attachedEnemy.AddComponent<SpringJoint>();
+                        var joint = attachedObject.AddComponent<SpringJoint>();
                         joint.connectedAnchor = tongueOrigin.position;
                         joint.spring = springForce;
                         joint.damper = springDamper;
@@ -138,16 +138,16 @@ public class Tongue_Grapple : MonoBehaviour
             }
         } 
 
-        if (attachedEnemy != null)
+        if (attachedObject != null)
         {
-            FaceEnemy();
+            FaceObject();
 
             UpdateTongueLine();
 
             if (usePhysicsPull)
             {
                 // Update SpringJoint anchor as frog moves
-                var joint = attachedEnemy.GetComponent<SpringJoint>();
+                var joint = attachedObject.GetComponent<SpringJoint>();
                 if (joint)
                 {
                     joint.connectedAnchor = tongueOrigin.position;
@@ -155,29 +155,29 @@ public class Tongue_Grapple : MonoBehaviour
             }
             else if(autoPulling && !tongueExtending)
             {
-                AutoPullEnemy();
+                AutoPullObject();
             }
 
             // Detach if enemy is close enough
-            if (Vector3.Distance(attachedEnemy.transform.position, tongueOrigin.position) < 1f)
+            if (Vector3.Distance(attachedObject.transform.position, tongueOrigin.position) < 1f)
             {
                 if (usePhysicsPull)
                 {
-                    var joint = attachedEnemy.GetComponent<SpringJoint>();
+                    var joint = attachedObject.GetComponent<SpringJoint>();
                     if (joint) Destroy(joint);
                 }
 
-                attachedEnemy = null;
+                attachedObject = null;
                 tongueLine.enabled = false;
                 autoPulling = false;
 
                 // After detach, check if near enemy and show prompt again
-                FindNearbyEnemies(); ;
-                if (nearbyEnemies.Count > 0)
+                FindNearbyObjects(); ;
+                if (nearbyObjects.Count > 0)
                 {
-                    selectedEnemyIndex = 0;
-                    nearestEnemy = nearbyEnemies[selectedEnemyIndex];
-                    ShowPrompt(nearestEnemy);
+                    selectedObjectIndex = 0;
+                    nearestObject = nearbyObjects[selectedObjectIndex];
+                    ShowPrompt(nearestObject);
                 }
             }
         }
@@ -190,9 +190,9 @@ public class Tongue_Grapple : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (promptVisible && activePrompt != null && nearestEnemy != null)
+        if (promptVisible && activePrompt != null && nearestObject != null)
         {
-            Vector3 promptPos = nearestEnemy.transform.position + Vector3.up * 2f;
+            Vector3 promptPos = nearestObject.transform.position + Vector3.up * 2f;
             activePrompt.transform.position = promptPos;
 
             Camera camera = Camera.main;
@@ -214,42 +214,42 @@ public class Tongue_Grapple : MonoBehaviour
     void UpdateTongueLine()
     {
         tongueLine.SetPosition(0, tongueOrigin.position);
-        tongueLine.SetPosition(1, attachedEnemy.transform.position);
+        tongueLine.SetPosition(1, attachedObject.transform.position);
     }
 
-    // If the tongue is attached, pull the enemy towards the player
-    void PullEnemyDirectly()
+    // If the tongue is attached, pull the object towards the player
+    void PullObjectDirectly()
     {
-        Vector3 direction = (tongueOrigin.position - attachedEnemy.transform.position).normalized;
-        attachedEnemy.transform.position += direction * pullSpeed * Time.deltaTime;
+        Vector3 direction = (tongueOrigin.position - attachedObject.transform.position).normalized;
+        attachedObject.transform.position += direction * pullSpeed * Time.deltaTime;
     }
 
-    void FaceEnemy()
+    void FaceObject()
     {
-        Vector3 directionToEnemy = attachedEnemy.transform.position - transform.position;
-        directionToEnemy.y = 0; // Keeps player's rotation only on the horizontal plane
-        if (directionToEnemy != Vector3.zero)
+        Vector3 directionToObject = attachedObject.transform.position - transform.position;
+        directionToObject.y = 0; // Keeps player's rotation only on the horizontal plane
+        if (directionToObject != Vector3.zero)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy); // Creates a rotation looking towards the enemy
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime); // Smoothly rotates the player from its current rotation to face the enemy
+            Quaternion targetRotation = Quaternion.LookRotation(directionToObject); // Creates a rotation looking towards the object
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime); // Smoothly rotates the player from its current rotation to face the object
         }
     }
 
-    void FindNearbyEnemies()
+    void FindNearbyObjects()
     {
-        nearbyEnemies.Clear();
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        foreach (var enemy in enemies)
+        nearbyObjects.Clear();
+        GameObject[] objects = GameObject.FindGameObjectsWithTag("Object");
+        foreach (var obj in objects)
         {
-            float dist = Vector3.Distance(transform.position, enemy.transform.position);
+            float dist = Vector3.Distance(transform.position, obj.transform.position);
             if (dist < grapplePromptDistance)
             {
-                nearbyEnemies.Add(enemy);
+                nearbyObjects.Add(obj);
             }
         }
     }
 
-    void ShowPrompt(GameObject enemy)
+    void ShowPrompt(GameObject obj)
     {
         if (activePrompt == null)
         {
@@ -264,15 +264,15 @@ public class Tongue_Grapple : MonoBehaviour
         promptVisible = false;
     }
 
-    void AttachTongueToEnemy(GameObject enemy)
+    void AttachTongueToObject(GameObject obj)
     {
-        if (attachedEnemy != null)
+        if (attachedObject != null)
         {
             return; // Already attached to one
         }
 
-        attachedEnemy = enemy;
-        tongueTargetPos = attachedEnemy.transform.position;
+        attachedObject = obj;
+        tongueTargetPos = attachedObject.transform.position;
         tongueTimer = 0f;
         tongueExtending = true;
 
@@ -281,9 +281,9 @@ public class Tongue_Grapple : MonoBehaviour
         tongueLine.SetPosition(1, tongueOrigin.position);
     }
 
-    void AutoPullEnemy()
+    void AutoPullObject()
     {
         float step = pullSpeed * Time.deltaTime;
-        attachedEnemy.transform.position = Vector3.MoveTowards(attachedEnemy.transform.position, tongueOrigin.position, step);
+        attachedObject.transform.position = Vector3.MoveTowards(attachedObject.transform.position, tongueOrigin.position, step);
     }
 }
