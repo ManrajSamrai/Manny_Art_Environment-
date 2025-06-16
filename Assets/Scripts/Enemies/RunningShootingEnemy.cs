@@ -1,3 +1,30 @@
+// -----------------------------------------------------------------------------
+// File: RunningShootingEnemy
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+// - Scott Tinsley
+//
+// Created: 10/06/2025
+//
+// Description: This is meant to detect the player, find its position, then move the enemy towards the player.
+//              In addition, it will patrol between assigned points if the player is not in range.
+//              If the Player leaves the radius after the enemy has started chasing it, the enemy will return to its patrol points.
+//              This enemy also shoots whilst targeting the player casuing a diffrent type of technique to escape it.
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  10/06/2025 
+//  16/06/2025
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott
+
 using UnityEngine;
 
 public class RunningShootingEnemy : MonoBehaviour

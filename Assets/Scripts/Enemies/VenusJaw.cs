@@ -1,3 +1,25 @@
+// -----------------------------------------------------------------------------
+// File: VenusJaw
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+// Created: 09/06/2025
+//
+// Description: This is the the script that causes the two sides of the venus fly trap to close in on each other squishing the player. 
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//
+//  09/06/2025
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Josh
+
 using System.ComponentModel;
 using UnityEngine;
 

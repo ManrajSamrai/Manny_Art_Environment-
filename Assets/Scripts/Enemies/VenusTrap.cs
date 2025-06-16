@@ -1,3 +1,29 @@
+// -----------------------------------------------------------------------------
+// File: VenusTrap
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+//
+// Created: 09/06/2025
+//
+// Description: This is a venus fly trap script that closes after a few seconds of the player standing on it and can kill or disable to players movement temporarily.
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  09/06/2025 
+// 
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Josh
+
+
+
 using System.Collections;
 using UnityEngine;
 
