@@ -45,6 +45,7 @@ public class PouncingEnemy : MonoBehaviour
     private void Start()
     {
         //mesh.SetActive(false);
+        player = GameObject.FindWithTag("Player")?.transform;
         startY = transform.position.y;
     }
 
