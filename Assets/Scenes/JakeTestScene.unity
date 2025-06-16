@@ -370,13 +370,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10735788}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1601265, y: 0.37452093, z: -0.065835975, w: 0.9109112}
-  m_LocalPosition: {x: -5.47, y: 4.1, z: -4.7}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1292149634}
-  m_LocalEulerAnglesHint: {x: 19.94, y: 44.7, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &23488354
 GameObject:
   m_ObjectHideFlags: 0
@@ -655,7 +655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _windDirectionTransform: {fileID: 346123316}
-  _windStrength: 12.6
+  _windStrength: 8.2
 --- !u!65 &91414455
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24143,7 +24143,6 @@ MonoBehaviour:
   _iceFullscreenMaterial: {fileID: 2100000, guid: d21e9c06bf4506c48909dd2eec76845f, type: 2}
   _fullscreenFreezeFeature: {fileID: 5970930036407509944, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   _player: {fileID: 2017273436}
-  _movementMultiplier: 0.4
   _respawnLocation: {fileID: 1446020408}
   _playerIceBlock: {fileID: 489725205}
   _playerRB: {fileID: 0}
@@ -29528,18 +29527,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
-  _throwCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   _interactionRadius: 5
   _throwDetectionRadius: 15
-  _throwSpeed: 10
   _player: {fileID: 2017273436}
-  _tempTarget: {fileID: 1508280242}
-  _allowThrow: 1
+  _highlightMaterial: {fileID: 0}
 --- !u!1 &2127872809
 GameObject:
   m_ObjectHideFlags: 0
