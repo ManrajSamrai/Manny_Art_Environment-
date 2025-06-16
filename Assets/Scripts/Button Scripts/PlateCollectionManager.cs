@@ -2,7 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 // -----------------------------------------------------------------------------
-// File: [SequenceManager]
+// File: [PlateCollectionManager]
 // Author: [Alex Costin]
 // Contributors: [Alex Costin]
 // Created: [03/06/25]
@@ -15,7 +15,7 @@ using UnityEngine;
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
-public class SequenceManager : MonoBehaviour
+public class PlateCollectionManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> _buttonList;
     [SerializeField] GameObject _sequenceDoor;
@@ -23,7 +23,7 @@ public class SequenceManager : MonoBehaviour
 
     private void Update()
     {
-        if(ButtonsPressed >= _buttonList.Count) 
+        if (ButtonsPressed >= _buttonList.Count)
         {
             Destroy(_sequenceDoor);
         }

@@ -21,7 +21,7 @@ public class SlidingPressurePlate : MonoBehaviour
     [SerializeField] GameObject _slidingDoor;
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
     [SerializeField] float _slidingSpeed;
-    [SerializeField] float _holdAmount;
+    [SerializeField] float _holdTime;
 
     float interval = 0;
    public IEnumerator SlidingDoor(Transform target, bool opening) 
@@ -30,7 +30,7 @@ public class SlidingPressurePlate : MonoBehaviour
         while (opening ? interval <= 1 : interval >= 0)
         {
             float invert = opening ? 1 : -1;
-            interval += ((1/_holdAmount) * invert) * Time.deltaTime;
+            interval += ((1/_holdTime) * invert) * Time.deltaTime;
             _slidingDoor.transform.position = Vector3.Lerp(startPos, endPos, interval);
             yield return new WaitForEndOfFrame();
         }

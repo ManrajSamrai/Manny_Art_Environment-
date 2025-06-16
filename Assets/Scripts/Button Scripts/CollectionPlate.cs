@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // -----------------------------------------------------------------------------
-// File: [SequenceTrigger]
+// File: [CollectionPlate]
 // Author: [Alex Costin]
 // Contributors: [Alex Costin]
 // Created: [03/06/25]
@@ -14,23 +14,23 @@ using UnityEngine;
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
-public class SequenceTrigger : MonoBehaviour
+public class CollectionPlate : MonoBehaviour
 {
-    SequenceManager sequenceManager;
+    PlateCollectionManager plateCollectionManager;
     Collider buttonCollider;
-    Material material;
+
 
     private void Awake()
     {
-        material = GetComponent<Material>();
+
         buttonCollider = GetComponent<Collider>();
-        sequenceManager = GameObject.Find("TriggerSequence").GetComponent<SequenceManager>();
+        plateCollectionManager = GameObject.Find("PlateCollection").GetComponent<PlateCollectionManager>();
     }
     private void OnTriggerEnter(Collider other)
     {
         if(other.tag == "Player")
         {
-            sequenceManager.ButtonsPressed++;
+            plateCollectionManager.ButtonsPressed++;
             buttonCollider.enabled = false;
 
         }

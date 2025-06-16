@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7768505716175472756}
   - component: {fileID: 3854564759784905165}
   - component: {fileID: 1720153812873770208}
-  - component: {fileID: 3149191290155299265}
+  - component: {fileID: 5229345896341713840}
   m_Layer: 0
-  m_Name: TriggerSequence
+  m_Name: PlateCollection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,7 +112,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3149191290155299265
+--- !u!114 &5229345896341713840
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3782220975229777067}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a17852386a50dad4199a007b06599c24, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c785d712becd6642b8aeee718bb1932, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _buttonList:
@@ -142,9 +142,9 @@ GameObject:
   - component: {fileID: 6704801403258461418}
   - component: {fileID: 4111232266398381252}
   - component: {fileID: 8617257499636990366}
-  - component: {fileID: 7068261773766516912}
+  - component: {fileID: 1506535862768292272}
   m_Layer: 0
-  m_Name: SequenceButton3
+  m_Name: CollectionPlate3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -159,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 5736510442755601330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.247852, y: -6.84, z: -2.6482859}
+  m_LocalPosition: {x: -8, y: -6.84, z: 10.6}
   m_LocalScale: {x: 4.5267, y: 0.87360454, z: 4.5267}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -239,7 +239,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.47719583
   m_Center: {x: 0, y: -0.11816177, z: 0}
---- !u!114 &7068261773766516912
+--- !u!114 &1506535862768292272
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -251,7 +251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sequenceManager: {fileID: 3149191290155299265}
 --- !u!1 &7898669828546024256
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,9 +263,9 @@ GameObject:
   - component: {fileID: 2282725489631367387}
   - component: {fileID: 415995704183342352}
   - component: {fileID: 9099165048144973501}
-  - component: {fileID: 8463581213330907838}
+  - component: {fileID: 5155474967011312600}
   m_Layer: 0
-  m_Name: SequenceButton2
+  m_Name: CollectionPlate2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -281,7 +280,7 @@ Transform:
   m_GameObject: {fileID: 7898669828546024256}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.4921465, y: -6.84, z: -1.8582854}
+  m_LocalPosition: {x: 4.9, y: -6.84, z: 10}
   m_LocalScale: {x: 4.5267, y: 0.87360454, z: 4.5267}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -361,7 +360,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.47719583
   m_Center: {x: 0, y: -0.11816177, z: 0}
---- !u!114 &8463581213330907838
+--- !u!114 &5155474967011312600
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -373,7 +372,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sequenceManager: {fileID: 3149191290155299265}
 --- !u!1 &9039450571871524828
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,9 +384,9 @@ GameObject:
   - component: {fileID: 3656162802216765774}
   - component: {fileID: 9039305844928624730}
   - component: {fileID: 6311018445793174675}
-  - component: {fileID: 3848725535057793636}
+  - component: {fileID: 4561372109253334220}
   m_Layer: 0
-  m_Name: SequenceButton1
+  m_Name: CollectionPlate1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -483,7 +481,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.47719583
   m_Center: {x: 0, y: -0.11816177, z: 0}
---- !u!114 &3848725535057793636
+--- !u!114 &4561372109253334220
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -495,4 +493,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sequenceManager: {fileID: 3149191290155299265}
