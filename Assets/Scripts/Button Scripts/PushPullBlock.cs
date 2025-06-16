@@ -7,7 +7,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [10/06/25]
+// Date last modified: [16/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -18,9 +18,9 @@ public class PushPullBlock : MonoBehaviour
 {
 
     //Adjustables
-    [SerializeField] Vector3 positiveConstraints, negativeConstraints, basedAroundPoint;
-    [SerializeField] Vector3 blockOffset;
-    [SerializeField] float speedReduction;
+    [SerializeField] [Tooltip("Points around which the block will be confined")]Vector3 positiveConstraints, negativeConstraints, basedAroundPoint;
+    [SerializeField] [Tooltip("Offset block from player while it is grabbed")] Vector3 blockOffset;
+    [SerializeField] [Tooltip("Amount to reduce player's speed by while pushing/pulling")] float speedReduction;
 
     //Moveable variables
     GameObject moveable;
@@ -30,15 +30,13 @@ public class PushPullBlock : MonoBehaviour
     Player_Controller playerScript;
     float cachedTurnSpeed;
 
-    Vector3 initialPosition;
     bool isPushing;
     bool moveableCol;
-    RaycastHit hit;
+    float playerBlockDistance;
 
 
     private void Start()
     {
-        initialPosition = basedAroundPoint;
         playerScript = gameObject.GetComponent<Player_Controller>();
     }
 
@@ -91,71 +89,48 @@ public class PushPullBlock : MonoBehaviour
         }
     }
 
-    Vector3 CalculateNewPos(float modifier)
-    {
-        return new Vector3(0, 0, moveable.transform.localPosition.z * modifier);
-    }
-
     // Update is called once per frame
     void Update()
     {
         if (moveableRB == null) return;
-        Debug.Log(isPushing);
-        float playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
-        if (playerBlockDistance > 10 && isPushing) Push();
-        if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
-        {
-            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
-            moveable.GetComponent<Collider>().enabled = false;
-            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
-            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
 
-            //Seek away from player on X & Z axes
-            Vector3 direction = transform.position - moveableRB.position; // Find difference between player position & block position
-            moveable.transform.Translate(new Vector3(direction.x * -0.01f, 0, direction.z * -0.01f) * 1000 * Time.deltaTime); //Multiply the difference between the player's position & the block's
-        }
-        else
-        {
-            moveable.GetComponent<Collider>().enabled = true;
-            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionY;
-        }
+        //Apply confinements to block
+        //Imagine a square within which the block is confined
+        moveable.transform.position = new Vector3
+        (
+            Mathf.Clamp(moveableRB.transform.position.x, basedAroundPoint.x + negativeConstraints.x, basedAroundPoint.x + positiveConstraints.x),
+            Mathf.Clamp(moveableRB.transform.position.y, basedAroundPoint.y + negativeConstraints.y, basedAroundPoint.y + positiveConstraints.y),
+            Mathf.Clamp(moveableRB.transform.position.z, basedAroundPoint.z + negativeConstraints.z, basedAroundPoint.z + positiveConstraints.z)
+        );
+
+        playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
+        if (playerBlockDistance > 10 && isPushing) Push();
 
         //Inputs
         if (Input.GetKeyDown(KeyCode.K) && moveableCol == true || Input.GetKeyDown(KeyCode.K) && isPushing == true)
         {
             Push();
         }
-
-        //Dynamically adjust position of block based on distance from player
-
-/*        if (isPushing == true)
-        {
-            //transform.localPosition = new Vector3(transform.parent.localPosition.x, transform.parent.localPosition.y, transform.localPosition.z);
-            moveableRB.position = moveable.transform.position;
-            if (moveableRB.transform.localPosition.z - transform.localPosition.z > 50)
-            {
-                moveableRB.transform.localPosition = CalculateNewPos(0.9f);
-            }
-
-            if (moveableRB.transform.localPosition.z - transform.localPosition.z < 1)
-            {
-                moveableRB.transform.localPosition = CalculateNewPos(1.1f);
-            }
-        }*/
     }
 
     private void FixedUpdate()
     {
-        //Positive & negative thresholds applied while player is grabbing the moveable block
-        //Imagine a square within which the player is confined
-        if(isPushing == true)
+        if (moveableRB == null) return;
+        if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
         {
-            moveable.transform.position = new Vector3
-                (
-                    Mathf.Clamp(moveableRB.transform.position.x, initialPosition.x + negativeConstraints.x, initialPosition.x + positiveConstraints.x),
-                    Mathf.Clamp(moveableRB.transform.position.y, initialPosition.y + negativeConstraints.y, initialPosition.y + positiveConstraints.y),
-                    Mathf.Clamp(moveableRB.transform.position.z, initialPosition.z + negativeConstraints.z, initialPosition.z + positiveConstraints.z)
-                );
+            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
+            //moveable.GetComponent<Collider>().enabled = false;
+            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
+            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
+
+            //Seek away from player on X & Z axes
+            Vector3 direction = transform.position - moveableRB.position; // Find difference between player position & block position
+            moveable.transform.Translate(new Vector3(direction.x * -0.01f, 0, direction.z * -0.01f) * 200 * Time.deltaTime); //Multiply the difference between the player's position & the block's
+        }
+        else
+        {
+            //moveable.GetComponent<Collider>().enabled = true;
+            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionY;
         }
     }
 }
