@@ -17,11 +17,11 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  31/05/2025 
 //  02/05/2025
+//  16/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Josh
 // - Scott
 
 
@@ -105,8 +105,19 @@ public class StaticRangedEnemy : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                AimingAtPlayer = true;
-                break;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                {
+                    AimingAtPlayer = true;
+                    break;
+                }
+
+                else if (hitInfo.collider.CompareTag("Player"))
+                {
+                    AimingAtPlayer = true;
+                    break;
+                }
             }
         }
 

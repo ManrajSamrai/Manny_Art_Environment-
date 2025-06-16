@@ -1,3 +1,26 @@
+// -----------------------------------------------------------------------------
+// File: Levitation
+// Author: Joshua Byrne
+// Contributors: Joshua Byrne, Scott Tinsley
+//
+// - Josh Byrne
+//
+// Created: 02/06/2025
+//
+// Description: This is a floating enemy that when in line of sight will target and go towards the player.
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//
+//  02/06/2025
+//  16/06/2025
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott
+
 using System.Collections;
 using UnityEngine;
 
@@ -109,8 +132,19 @@ public class Levitation : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                chasingPlayer = true;
-                break;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
+
+                else if (hitInfo.collider.CompareTag("Player"))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
             }
         }
 

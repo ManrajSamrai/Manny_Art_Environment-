@@ -89,8 +89,19 @@ public class RunningShootingEnemy : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                chasingPlayer = true;
-                break;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
+
+                else if (hitInfo.collider.CompareTag("Player"))
+                {
+                    chasingPlayer = true;
+                    break;
+                }
             }
         }
 
