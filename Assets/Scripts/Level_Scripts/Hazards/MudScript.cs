@@ -1,3 +1,27 @@
+// -----------------------------------------------------------------------------
+// File: MudScript
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+//
+// Created: 05/06/2025
+//
+// Description: This script adds slowness to the player when they walk into the mud. 
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  05/06/2025 
+// 
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Josh
+
 using UnityEngine;
 
 public class MudScript : MonoBehaviour
