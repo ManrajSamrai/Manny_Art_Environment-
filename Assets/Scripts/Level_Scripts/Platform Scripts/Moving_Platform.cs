@@ -64,7 +64,7 @@ namespace LostRealms.Level {
             StartCoroutine(DoSwitchCheck());
         }
 
-        public override void Switch(object switcher, bool enabled = true, int pathIndex = 0) {
+        public override void Switch(object switcher, int pathIndex = 0, bool enabled = true) {
             if (_switchQueued) return;
             _currentStations += enabled ? 1 : -1;
             _currentStations = Mathf.Max(_currentStations, 0);

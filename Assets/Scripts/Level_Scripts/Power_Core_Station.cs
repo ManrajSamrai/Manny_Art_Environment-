@@ -73,7 +73,7 @@ namespace LostRealms.Level {
             for(int x = 0; x < _switchTargets.Length; x++) {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
-                    _switchTargets[x].SwitchTargets[y].Switch(this, true, _switchTargets[x].ValueToPass);
+                    _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, true);
                 }
             }
         }
@@ -88,7 +88,7 @@ namespace LostRealms.Level {
             for (int x = 0; x < _switchTargets.Length; x++) {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
-                    _switchTargets[x].SwitchTargets[y].Switch(this, false, _switchTargets[x].ValueToPass);
+                    _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
                 }
             }
         }

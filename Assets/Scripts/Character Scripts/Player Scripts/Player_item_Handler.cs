@@ -64,12 +64,22 @@ namespace LostRealms.Player {
         private void OnDrop(InputAction.CallbackContext context) => DropItem();
 
         private void OnInteract(InputAction.CallbackContext context) {
+            if (_nearestInteractable != null && _nearestItem != null) {
+                float interactableDist = Vector3.Distance(transform.position, _previousInteractable.Renderer.transform.position);
+                float itemDist = Vector3.Distance(transform.position, _previousItem.Renderer.transform.position);
+                if (interactableDist < itemDist) {
+                    _nearestInteractable.Interact(this);
+                } else if(_heldItem == null) {
+                    PickupItem(_nearestItem);
+                }
+                return;
+            }
             if(_nearestInteractable != null) {
                 _nearestInteractable.Interact(this);
+                return;
             }
             if(_nearestItem != null && _heldItem == null) {
                 PickupItem(_nearestItem);
-                //return;
             }
         }
 
