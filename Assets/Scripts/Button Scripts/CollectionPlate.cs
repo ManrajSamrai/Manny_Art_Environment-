@@ -7,7 +7,7 @@ using UnityEngine;
 // Created: [03/06/25]
 // Description: [these buttons are a collection, where all of them need to be pressed to open the door]
 // 
-// Unity Version: [6000.0.37f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
 // Date last modified: [07/06/25]
