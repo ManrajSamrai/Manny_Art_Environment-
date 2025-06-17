@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// File: EnemyScript
+// File: StaticRangedEnemy
 // Author: Joshua Byrne
 // Contributors: Joshua Byrne, Scott Tinsley
 //
@@ -17,11 +17,12 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  31/05/2025 
 //  02/05/2025
+//  16/06/2025
+//  17/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Josh
 // - Scott
 
 
@@ -35,11 +36,11 @@ public class StaticRangedEnemy : MonoBehaviour
 {
 
     [Header("Enemy Stats")]
-    public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
-    public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
-    public float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
-    public Transform firePoint;
-    [SerializeField] float ShotPower;
+    [SerializeField] float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
+    [SerializeField] float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    [SerializeField] float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
+    [SerializeField] Transform firePoint; //Sets the location of the turrent 
+    [SerializeField] float ShotPower; //How powerful the shot it fired
 
 
     [Header("Private Variables")]
@@ -48,7 +49,7 @@ public class StaticRangedEnemy : MonoBehaviour
     private bool AimingAtPlayer = false;
     public ParticleSystem EnemyShot; // This is the particle system that will be used to show the enemy shooting at the player
     private float shootTimer = 0f;
-    public GameObject projectilePrefab;
+    public GameObject projectilePrefab; //The projectile you want to shoot can be changed
 
 
 
@@ -62,6 +63,19 @@ public class StaticRangedEnemy : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
+        if (firePoint == null)
+        {
+            Transform found = transform.Find("firepoint");
+            if (found != null)
+            {
+                firePoint = found; //This is just ensuring that the firepoint is assigned to the prefab it should be anyways but is a extra protective step
+            }
+
+            else
+            {
+                Debug.Log("Firepoint on the static ranged enemy cannot be found please add a firepoint.");
+            }
+        }
 
         //-----------------------
 
@@ -105,8 +119,19 @@ public class StaticRangedEnemy : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                AimingAtPlayer = true;
-                break;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo)) //This checks if a line can be drawn towards the player if not it stops shooting
+                {
+                    AimingAtPlayer = true;
+                    break;
+                }
+
+                else if (hitInfo.collider.CompareTag("Player"))
+                {
+                    AimingAtPlayer = true;
+                    break;
+                }
             }
         }
 
@@ -176,10 +201,10 @@ public class StaticRangedEnemy : MonoBehaviour
             Rigidbody rb = projectile.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = firePoint.forward * ShotPower;
+                rb.linearVelocity = firePoint.forward * ShotPower; //Perpells the bullet forwards
             }
 
-            EnemyShot.Play();
+            EnemyShot.Play(); //Plays the partical affects for the shooting
         }
     }
 

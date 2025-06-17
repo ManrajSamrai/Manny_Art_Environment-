@@ -1,3 +1,25 @@
+// -----------------------------------------------------------------------------
+// File: EnemyScript
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+// - Scott Tinsley
+//
+// Created: 30/05/2025
+//
+// Description: This script is literally just a vibration effect that can be applied to any GameObject.
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  11/06/2025 
+//  16/06/2025
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+// - Josh
+
 using UnityEngine;
 
 public class VibrateScript : MonoBehaviour
@@ -10,19 +32,14 @@ public class VibrateScript : MonoBehaviour
 
 
     public Vector3 originalPosition; // Store the original position of the GameObject
-    public Transform originalRotation; // Store the original rotation of the GameObject (not used in this script, but can be useful for future modifications)
+    
     private float randomOffset; // Random offset for the vibration effect
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-
-
-
-        originalPosition = transform.localPosition; // Store the original position of the GameObject
-        randomOffset = Random.Range(0f, 100f); // Generate a random offset for the vibration effect
+        StoreOriginalPosition();
     }
 
     // Update is called once per frame
@@ -37,5 +54,11 @@ public class VibrateScript : MonoBehaviour
     public void ResetPosition()
     {
         transform.localPosition = originalPosition; // Reset the GameObject's position to its original position
+    }
+
+    public void StoreOriginalPosition()
+    {
+        originalPosition = transform.localPosition; // Store the original position of the GameObject
+        randomOffset = Random.Range(0f, 100f); // Generate a random offset for the vibration effect
     }
 }
