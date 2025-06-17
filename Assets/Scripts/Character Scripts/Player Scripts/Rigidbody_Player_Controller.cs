@@ -40,6 +40,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private float _cameraRotation = 0;
     private bool _inputEnabled = true;
     private bool _respawning = false;
+    private Vector3 _externalForce = Vector3.zero;
 
     private void Awake() {
         _inputActions = new InputSystem_Actions();
@@ -67,6 +68,14 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     public void Respawn(Vector3 respawnPosition, float delay = 0) => StartCoroutine(DoRespawn(respawnPosition, delay));
 
     public InputSystem_Actions GetActionMap() => _inputActions;
+
+    public void AddExternalForce(Vector3 force, bool reset = false) {
+        if(force == Vector3.zero || reset) {
+            _externalForce = Vector3.zero;
+            return;
+        }
+        _externalForce += force;
+    }
 
     private IEnumerator DoRespawn(Vector3 respawnPosition, float delay = 0) {
         _respawning = true;
@@ -108,7 +117,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
             _rb.rotation = Quaternion.Slerp(_rb.rotation, Quaternion.LookRotation(new Vector3(camVector.x, 0, camVector.z), Vector3.up), _rotationSpeed * Time.fixedDeltaTime);
         }
 
-        _rb.AddForce(camVector * _movementForce, ForceMode.Force);
+        _rb.AddForce(new Vector3(camVector.x, 0, camVector.z) * _movementForce + _externalForce, ForceMode.Force); //Creating a new vector to ensure y is always 0, due to a bug where angling the camera downwards could allow the player to "fly"
         float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
         if (totalSpeed >= MovementSpeed) {
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(camVector.x * MovementSpeed, 0, camVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
