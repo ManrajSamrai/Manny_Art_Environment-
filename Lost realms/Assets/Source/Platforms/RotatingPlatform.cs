@@ -18,13 +18,10 @@ using UnityEngine;
 
 public class RotatingPlatform : MonoBehaviour
 {
+
+    [SerializeField] private Transform m_target;
     private float m_movespeed = 5.0f;
-    private float m_smoothness = 1.0f;
-
-    Quaternion m_startrotation = Quaternion.identity;
-    Quaternion m_endrotation = Quaternion.Euler(0, 90, 0);
-
-
+   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,11 +31,10 @@ public class RotatingPlatform : MonoBehaviour
 
     private IEnumerator Rotation()
     {
-        while (true)
-        {
-            transform.rotation = Quaternion.Euler(m_startrotation.x, m_startrotation.y, m_startrotation.z * Time.deltaTime * m_movespeed);
-            yield return new WaitForSeconds(5);
-        }
+        var step = m_movespeed * Time.deltaTime;
+
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, m_target.rotation, step);
+        yield return new WaitForSeconds(5);
     }
 
 

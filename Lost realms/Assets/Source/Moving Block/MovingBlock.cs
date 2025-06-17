@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: Lost Realms
 //
-// Date last modified: 10/6/2025
+// Date last modified: 17/6/2025
 // Last modified by: Charlie Wargent
 //
 // -----------------------------------------------------------------------------
@@ -17,15 +17,19 @@ using UnityEngine;
 
 public class MovingBlock : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private GameObject m_parentobject;
+    [SerializeField] private GameObject m_childobject;
+
     void Start()
     {
+        m_parentobject = GetComponent<GameObject>();     
         
     }
 
     // Update is called once per frame
     void Update()
     {
+
         
     }
 }
