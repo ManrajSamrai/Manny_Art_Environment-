@@ -10,7 +10,7 @@ public class OnOffPressurePlate : MonoBehaviour
     // Created: [30/05/25]
     // Description: [the pressure plate will open a pathway when an object is triggering it at all times]
     // 
-    // Unity Version: [6000.0.37f1]
+    // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
     // Date last modified: [07/06/25]

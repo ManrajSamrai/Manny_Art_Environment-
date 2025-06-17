@@ -9,7 +9,7 @@ public class TimedPressurePlate : MonoBehaviour
     // Created: [30/05/25]
     // Description: [the button will open a pathway when triggered and then will closed after a certain amount of time]
     // 
-    // Unity Version: [6000.0.37f1]
+    // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
     // Date last modified: [09/06/25]

@@ -10,7 +10,7 @@ public class Respawn : MonoBehaviour
     // Created: [31/05/25]
     // Description: [this creates a death trap for the player to respawn and for the cube key to be destroyed allowing another one to be instantiated]
     // 
-    // Unity Version: [6000.0.37f1]
+    // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
     // Date last modified: [04/06/25]
