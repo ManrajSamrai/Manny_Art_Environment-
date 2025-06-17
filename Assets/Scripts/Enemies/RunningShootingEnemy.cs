@@ -31,9 +31,9 @@ public class RunningShootingEnemy : MonoBehaviour
 {
 
     [Header("Enemy Stats")]
-    public float moveSpeed = 5f; // This is the enemy's movement speed
-    public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
-    public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    [SerializeField] float moveSpeed = 5f; // This is the enemy's movement speed
+    [SerializeField] float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
+    [SerializeField] float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
 
     [Header("Patrol Stats")]
     public Transform[] PatrolPoints;
@@ -44,15 +44,15 @@ public class RunningShootingEnemy : MonoBehaviour
     [Header("Private Variables")]
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
-    public bool chasingPlayer = false;
+    [SerializeField] bool chasingPlayer = false;
 
 
     [Header("Shooting Settings")]
     public ParticleSystem EnemyShot; // This is the particle system that will be used to show the enemy shooting at the player
     private float shootTimer = 0f;
-    public GameObject projectilePrefab;
-    public float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
-    public Transform firePoint;
+    [SerializeField] GameObject projectilePrefab; //The projectile the enemy shoots
+    [SerializeField] float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
+    [SerializeField] Transform firePoint;
     [SerializeField] float ShotPower;
 
     void Start()
@@ -83,6 +83,20 @@ public class RunningShootingEnemy : MonoBehaviour
             Debug.Log("Player Not Found :( ");
         }
 
+
+        if (firePoint == null)
+        {
+            Transform found = transform.Find("firepoint");
+            if (found != null)
+            {
+                firePoint = found; //This is just ensuring that the firepoint is assigned to the prefab it should be anyways but is a extra protective step
+            }
+
+            else
+            {
+                Debug.Log("Firepoint on the static ranged enemy cannot be found please add a firepoint.");
+            }
+        }
         //-----------------------
 
 
