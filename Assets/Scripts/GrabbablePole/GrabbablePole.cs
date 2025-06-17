@@ -21,7 +21,7 @@ public class GrabbablePole : MonoBehaviour
     public Transform grabPoint;
     [SerializeField, Tooltip("Where the player needs to stand to swing")]
     public Collider triggerCollider;
-    public GameObject buttonPrompt;
+
 
     [Header("Set Pole toggle")]
     [SerializeField, Tooltip("Toggle on too set an exact location for the swing")]
@@ -34,12 +34,5 @@ public class GrabbablePole : MonoBehaviour
     public Collider returnTriggerCollider;
     [SerializeField, Tooltip("Where the player will end up")]
     public Transform returnEndLocation;
-    public void ButtonPromptEnable()
-    {
-        buttonPrompt.SetActive(true);
-    }
-    public void ButtonPromptDisable()
-    {
-        buttonPrompt.SetActive(false);
-    }
+
 }
