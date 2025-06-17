@@ -12,6 +12,7 @@
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Level;
 using LostRealms.Player;
 using System.Collections;
 using Unity.VisualScripting;
@@ -44,6 +45,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isMoving = false;
     private bool _doneMoving = false;
     private bool _onCooldown = false;
+
+
     //Animation 
     private Vector3 _blockTargetPosition;
     private InputSystem_Actions _input;
@@ -81,6 +84,28 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             _playerController = player.Player;
         }
 
+        Vector3 localPlayerDir = transform.InverseTransformPoint(_playerController.transform.position);
+
+        bool validDirection = false;
+
+        switch (onSelect)
+        {
+            case DirectionSelector.ForwardBackDirection:
+                validDirection = Mathf.Abs(localPlayerDir.z) > Mathf.Abs(localPlayerDir.x);
+                break;
+            case DirectionSelector.SidewaysDirection:
+                validDirection = Mathf.Abs(localPlayerDir.x) > Mathf.Abs(localPlayerDir.z);
+                break;
+            case DirectionSelector.AllDirection:
+                validDirection = true; // Allow from any direction
+                break;
+        }
+
+        if (!validDirection)
+        {
+            Debug.Log("Cannot interact: not facing correct side of block.");
+            return;
+        }
         _interacting = !_interacting;
         if (_interacting)
         {
@@ -118,6 +143,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             return;
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
+        Debug.Log(temp);
+
+ 
+
         PushPull(); 
         _isMoving = true;
         StartCoroutine(CoolDown());
@@ -169,56 +198,121 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.position, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
+    //public void PushPull()
+    //{
+    //    _blockRB.isKinematic = false;
+    //    _frontDot = Vector3.Dot(transform.forward, _blockRB.transform.forward);
+    //    _rightDot = Vector3.Dot(transform.forward, _blockRB.transform.right);
+    //    Vector3 direction = Vector3.zero;
+
+    //    switch (onSelect)
+    //    {
+    //        case DirectionSelector.ForwardBackDirection:
+
+    //            if (_frontDot <= -0.9f || _frontDot >= 0.9f)
+    //            {
+    //                Debug.Log(_frontDot <= -0.9f ? Vector3.back : Vector3.forward);
+    //                direction = _frontDot <= -0.9f ? Vector3.back : Vector3.forward;
+    //                // _blockTargetPosition = _blockRB.transform.position + (_frontDot <= -0.9f ? Vector3.back : Vector3.forward);
+    //                //Behind or in front
+    //                if (_facingVector.y < 0)
+    //                {
+    //                    direction = -direction;
+    //                }
+
+    //            }
+    //            break;
+    //        case DirectionSelector.SidewaysDirection:
+
+    //            if (_rightDot <= -0.9f || _rightDot >= 0.9f)
+    //            {
+    //                direction = _rightDot <= -0.9f ? Vector3.left : Vector3.right;
+    //                //_blockTargetPosition = _blockRB.transform.position + (_rightDot <= -0.9f ? Vector3.left : Vector3.right);
+    //                //On either the left or right face
+    //                if (_facingVector.y < 0)
+    //                {
+    //                    direction = -direction;
+    //                }
+    //            }
+    //            break;
+    //        case DirectionSelector.AllDirection:
+
+
+    //            break;
+    //    };
+    //    //If front dot is < -0.9 or > 0.9 then it's either in front or behind
+    //    //If the right dot is <-0.9 or >0.9 then it's either on the left or right side
+    //    _blockTargetPosition = _blockRB.transform.position + direction;       
+    //    _isActive = true;
+    //    _blockRB.isKinematic = true;
+    //    _isActive = false;
+
+    //}
     public void PushPull()
     {
+        if (_blockRB == null || _playerController == null)
+            return;
+
         _blockRB.isKinematic = false;
-        _frontDot = Vector3.Dot(transform.forward, _blockRB.transform.forward);
-        _rightDot = Vector3.Dot(transform.forward, _blockRB.transform.right);
+
         Vector3 direction = Vector3.zero;
+
+        Vector3 localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         switch (onSelect)
         {
             case DirectionSelector.ForwardBackDirection:
-
-                if (_frontDot <= -0.9f || _frontDot >= 0.9f)
+                if (Mathf.Abs(localPlayerDirection.z) > Mathf.Abs(localPlayerDirection.x))
                 {
-                    Debug.Log(_frontDot <= -0.9f ? Vector3.back : Vector3.forward);
-                    direction = _frontDot <= -0.9f ? Vector3.back : Vector3.forward;
-                    // _blockTargetPosition = _blockRB.transform.position + (_frontDot <= -0.9f ? Vector3.back : Vector3.forward);
-                    //Behind or in front
+                    direction = (localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
                     if (_facingVector.y < 0)
                     {
                         direction = -direction;
-                    }
 
+                    }
                 }
+
                 break;
+
             case DirectionSelector.SidewaysDirection:
-
-                if (_rightDot <= -0.9f || _rightDot >= 0.9f)
+                if (Mathf.Abs(localPlayerDirection.x) > Mathf.Abs(localPlayerDirection.z))
                 {
-                    direction = _rightDot <= -0.9f ? Vector3.left : Vector3.right;
-                    //_blockTargetPosition = _blockRB.transform.position + (_rightDot <= -0.9f ? Vector3.left : Vector3.right);
-                    //On either the left or right face
+                    direction = (localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
                     if (_facingVector.y < 0)
                     {
                         direction = -direction;
+
                     }
                 }
                 break;
+
             case DirectionSelector.AllDirection:
+                if (Mathf.Abs(localPlayerDirection.z) > Mathf.Abs(localPlayerDirection.x))
+                {
+                    direction = (localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
+                    if (_facingVector.y < 0)
+                    {
+                        direction = -direction;
 
+                    }
+                }
+                else
+                {
+                    direction = (localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
+                    if (_facingVector.y < 0)
+                    {
+                        direction = -direction;
 
+                    }
+                }
                 break;
-        };
-        //If front dot is < -0.9 or > 0.9 then it's either in front or behind
-        //If the right dot is <-0.9 or >0.9 then it's either on the left or right side
-        _blockTargetPosition = _blockRB.transform.position + direction;       
-        _isActive = true;
-        _blockRB.isKinematic = true;
-        _isActive = false;
+        }
 
+        _blockTargetPosition = _blockRB.transform.position + direction;
+        _isMoving = true;
+        _blockRB.isKinematic = true;
     }
+
 
     private IEnumerator CoolDown()
     {
