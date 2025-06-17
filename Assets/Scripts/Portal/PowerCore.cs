@@ -1,3 +1,17 @@
+// -----------------------------------------------------------------------------
+// File: [Tongue_Grapple]
+// Author: [Callum Hadley]
+// Contributors: [Callum Hadley]
+// Created: [03/06/2025]
+// Description: [Once a power core is picked up, it will unlock the colour coded portals]
+// 
+// Unity Version: [6000.0.030f1]
+// Project: [Lost Realms]
+// Date last modified: 17/06/2025
+// Last modified by: Callum Hadley
+//
+// -----------------------------------------------------------------------------
+
 using UnityEngine;
 
 public class PowerCore : MonoBehaviour
