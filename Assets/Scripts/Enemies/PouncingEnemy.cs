@@ -44,8 +44,7 @@ public class PouncingEnemy : MonoBehaviour
 
     private void Start()
     {
-        //mesh.SetActive(false);
-        player = GameObject.FindWithTag("Player")?.transform;
+        player = GameObject.FindWithTag("Player")?.transform; //Force the player to be assigned to the player variable
         startY = transform.position.y;
     }
 
@@ -54,7 +53,7 @@ public class PouncingEnemy : MonoBehaviour
         if(!ispounced)
         {
             float distance = Vector3.Distance(transform.position, player.position);
-            if(distance <= detectionradius)
+            if(distance <= detectionradius) //If the player is within the detection radius is calls pounce
             {
                 Pounce();
             }
@@ -67,9 +66,9 @@ public class PouncingEnemy : MonoBehaviour
                 pounceprogress += Time.deltaTime / pounceduration;
             }
 
-            Vector3 flatPos = Vector3.Lerp(startPosition, endPosition, pounceprogress);
+            Vector3 flatPos = Vector3.Lerp(startPosition, endPosition, pounceprogress); //Puches the enemy to the player
 
-            float arc = 4 * arcHeight * (pounceprogress * (1 - pounceprogress));
+            float arc = 4 * arcHeight * (pounceprogress * (1 - pounceprogress)); //It checks the arc height which is a variable that the player can change how high the pounce is
 
             flatPos.y = startY + arc;
             transform.position = flatPos;
@@ -80,7 +79,7 @@ public class PouncingEnemy : MonoBehaviour
     {
         if (player == null)
         {
-            Debug.Log("PouncingEnemy - Player is not assigned");
+            Debug.Log("PouncingEnemy - Player is not assigned"); //Ensure the player is assigned if not it alerts the developers
         }
     }
 
@@ -99,7 +98,7 @@ public class PouncingEnemy : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, detectionradius);
+        Gizmos.DrawWireSphere(transform.position, detectionradius); //Shows the radius
     }
 
 }
