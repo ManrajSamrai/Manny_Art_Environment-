@@ -76,6 +76,14 @@ public class PouncingEnemy : MonoBehaviour
         }
     }
 
+    private void OnValidate()
+    {
+        if (player == null)
+        {
+            Debug.Log("PouncingEnemy - Player is not assigned");
+        }
+    }
+
     void Pounce()
     {
         ispounced = true;

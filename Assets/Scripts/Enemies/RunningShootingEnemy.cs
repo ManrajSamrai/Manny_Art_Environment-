@@ -19,6 +19,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  10/06/2025 
 //  16/06/2025
+//  17/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
@@ -132,7 +133,7 @@ public class RunningShootingEnemy : MonoBehaviour
             {
                 Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
 
-                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo)) //THis draws a line to the player and if it dose not hit the player or gets interrupted it stops
                 {
                     chasingPlayer = true;
                     break;
@@ -280,10 +281,10 @@ public class RunningShootingEnemy : MonoBehaviour
             Rigidbody rb = projectile.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = firePoint.forward * ShotPower;
+                rb.linearVelocity = firePoint.forward * ShotPower; //The power that pushed the projectile
             }
 
-            EnemyShot.Play();
+            EnemyShot.Play(); //Plays the shot animation
         }
     }
 
