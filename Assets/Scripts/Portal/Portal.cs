@@ -19,14 +19,20 @@ public enum PortalColor
     Red,
     Green,
     Yellow,
+    Blue,
+    Pink,
+    Purple,
     // Add more below if needed
 }
 public class Portal : MonoBehaviour
 {
+    [Header("What colour is the Portal?")]
     public PortalColor portalColor;
-    public Transform teleportDestination; // Assign in inspector
-    private bool isActive = false;
 
+    [Header("This is where the player will teleport to")]
+    public Transform teleportDestination; // Assign in inspector
+
+    private bool isActive = false;
     private Renderer portalRenderer;
     private Color inactiveColor = Color.grey; // Grey when inactive
     private Color activeColor;

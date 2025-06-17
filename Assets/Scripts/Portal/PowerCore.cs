@@ -16,6 +16,7 @@ using UnityEngine;
 
 public class PowerCore : MonoBehaviour
 {
+    [Header("What colour is the Power Core?")]
     public PortalColor coreColor;
     private bool isActivated = false;
 
