@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [17/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -18,7 +18,6 @@ using LostRealms.Util;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.GraphicsBuffer;
 
 namespace LostRealms.Player {
     internal struct PreviousEntry {
@@ -28,6 +27,7 @@ namespace LostRealms.Player {
     
     public class Player_item_Handler : MonoBehaviour {
         [field: SerializeField] public InventoryState State { get; private set; } = InventoryState.EmptyHanded;
+        public Rigidbody_Player_Controller Player => _player;
         public Pickupable_Item_Base HeldItem => _heldItem;
         public Lit_Flammable_Object HeldTorch => _heldTorch;
         [SerializeField] private Lit_Flammable_Object _heldTorch;
