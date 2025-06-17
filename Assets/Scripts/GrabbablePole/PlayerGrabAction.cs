@@ -228,14 +228,12 @@ public class PlayerGrabAction : MonoBehaviour
             if (other == pole.triggerCollider)
             {
                 _currentPole = pole;
-                _isReversing = false;
-                _currentPole.ButtonPromptEnable();
+                _isReversing = false;;
             }
             else if (other == pole.returnTriggerCollider)
             {
                 _currentPole = pole;
                 _isReversing = true;
-                _currentPole.ButtonPromptEnable();
             }
         }
     }
@@ -247,7 +245,6 @@ public class PlayerGrabAction : MonoBehaviour
         if (_currentPole != null && pole == _currentPole &&
             (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))
         {
-            _currentPole.ButtonPromptDisable();
 
             if (!_isGrabbing)
             {
