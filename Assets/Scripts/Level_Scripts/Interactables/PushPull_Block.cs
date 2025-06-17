@@ -116,7 +116,7 @@ public class PushPull_Block : MonoBehaviour
 
     private void OnInteractEnd(InputAction.CallbackContext context)
     {
-        if (!_isMoving) { return; }
+        //if (!_isMoving) { return; }
         _interacting = false;
         _block = null;
         _blockRB = null;
@@ -142,7 +142,7 @@ public class PushPull_Block : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (_blockRB == null || !_isMoving) return;
+        if (_blockRB == null || !_isMoving) return; // || !_isMoving
         _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.position, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
@@ -203,8 +203,8 @@ public class PushPull_Block : MonoBehaviour
         _onCooldown = true;
         yield return new WaitForSeconds(_cd);
 
-        if (_blockRB != null)
-            _blockRB.isKinematic = false;
+        //if (_blockRB != null)
+        //    _blockRB.isKinematic = false;
 
         _isMoving = false; 
         _moveVector = Vector3.zero;
