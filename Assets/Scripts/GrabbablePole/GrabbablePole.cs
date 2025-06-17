@@ -16,15 +16,23 @@ using UnityEngine;
 
 public class GrabbablePole : MonoBehaviour
 {
+    [Header("Grab Points")]
+    [SerializeField, Tooltip("Where The tongue grabs onto the pole")]
     public Transform grabPoint;
+    [SerializeField, Tooltip("Where the player needs to stand to swing")]
     public Collider triggerCollider;
     public GameObject buttonPrompt;
 
+    [Header("Set Pole toggle")]
+    [SerializeField, Tooltip("Toggle on too set an exact location for the swing")]
     public bool isSetPole = false;
+    [SerializeField, Tooltip("Location where the player will end up")]
     public Transform setPoleEndLocation;
 
-    [Header("optional reverse swing location")]
+    [Header("Optional reverse swing location")]
+    [SerializeField, Tooltip("Where the player needs to stand")]
     public Collider returnTriggerCollider;
+    [SerializeField, Tooltip("Where the player will end up")]
     public Transform returnEndLocation;
     public void ButtonPromptEnable()
     {
