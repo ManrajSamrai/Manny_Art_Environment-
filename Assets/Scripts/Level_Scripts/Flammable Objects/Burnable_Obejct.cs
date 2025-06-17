@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/06/25]
+// Date last modified: [16/06/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -17,12 +17,11 @@ using UnityEngine;
 
 namespace LostRealms.Level {
     public class Burnable_Obejct : Flammable_Object_Base
-    {        
-        [SerializeField] private float _radius = 5f;
-        [SerializeField] private GameObject _burnableObjects;
-        [SerializeField] private GameObject[] _lightSources;
+    {    
+        [SerializeField, Tooltip("Drag in what objects you want to burn and make sure to tag it as Flammable in the Tags")] private GameObject _burnableObjects; 
+        [SerializeField, Tooltip("Just a visual cue dont need to touch")] private GameObject[] _lightSources;
+        [SerializeField, Range(0,5f)] private float _burnDuration = 2f;
 
-        [SerializeField] private float _burnDuration = 2f;
         private float _burnTimer = 0f;
         private bool _isBurning = false;
 

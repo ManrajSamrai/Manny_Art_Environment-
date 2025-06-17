@@ -5425,11 +5425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30557cd6525416408c93f827da28a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionDistance: 5
-  _fallSpeed: 12
-  _spikeOnGround: 0
-  _isFalling: 0
-  _startPos: {x: 0, y: 0, z: 0}
+  _fallSpeed: 10
   _shakeDuration: 1
   _curve:
     serializedVersion: 2
@@ -5465,6 +5461,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   spikeManager: {fileID: 1198981528}
+  _spikeOnGround: 0
+  _isFalling: 0
+  _startPos: {x: 0, y: 0, z: 0}
 --- !u!65 &371074545
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5842,11 +5841,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30557cd6525416408c93f827da28a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionDistance: 5
-  _fallSpeed: 12
-  _spikeOnGround: 0
-  _isFalling: 0
-  _startPos: {x: 0, y: 0, z: 0}
+  _fallSpeed: 10
   _shakeDuration: 1
   _curve:
     serializedVersion: 2
@@ -5882,6 +5877,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   spikeManager: {fileID: 1198981528}
+  _spikeOnGround: 0
+  _isFalling: 0
+  _startPos: {x: 0, y: 0, z: 0}
 --- !u!65 &482507067
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6504,7 +6502,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 3
-  _radius: 5
   _burnableObjects: {fileID: 857320386}
   _lightSources:
   - {fileID: 1936989480}
@@ -6605,7 +6602,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a186e9cdb2f6831428e138a40535e4c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _respawnTimer: 0
   _respawDuration: 2
 --- !u!1 &1226933958
 GameObject:
@@ -6619,6 +6615,7 @@ GameObject:
   - component: {fileID: 1226933962}
   - component: {fileID: 1226933961}
   - component: {fileID: 1226933960}
+  - component: {fileID: 1226933963}
   m_Layer: 6
   m_Name: Horn
   m_TagString: Pickupable
@@ -6635,8 +6632,8 @@ Transform:
   m_GameObject: {fileID: 1226933958}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.278746, y: -2.5050764, z: 3.7292717}
-  m_LocalScale: {x: 0.63, y: 0.6939861, z: 1.36728}
+  m_LocalPosition: {x: 4.5277, y: -2.5496, z: 4.0414}
+  m_LocalScale: {x: 0.63874626, y: 0.66687334, z: 0.8202901}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 140616751}
@@ -6715,6 +6712,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226933958}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1226933963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226933958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7030a0f835225e04d9c1cd4c0dad4869, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <ItemWeight>k__BackingField: 1
+  <Throwable>k__BackingField: 0
+  <UsesOwnThrowLogic>k__BackingField: 0
+  LockedInPlace: 0
 --- !u!1001 &1310792421
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11738,11 +11751,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30557cd6525416408c93f827da28a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionDistance: 5
   _fallSpeed: 12
-  _spikeOnGround: 0
-  _isFalling: 0
-  _startPos: {x: 0, y: 0, z: 0}
   _shakeDuration: 1
   _curve:
     serializedVersion: 2
@@ -11778,6 +11787,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   spikeManager: {fileID: 1198981528}
+  _spikeOnGround: 0
+  _isFalling: 0
+  _startPos: {x: 0, y: 0, z: 0}
 --- !u!65 &1394009103
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21978,11 +21990,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c71542fab2a9332439e9c0d6ea3a138b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onSelect: 0
   _block: {fileID: 0}
   _blockRB: {fileID: 0}
-  _raylength: 1
   _pushSpeed: 2
-  _cd: 3
+  _cd: 1
 --- !u!114 &2043184218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22056,10 +22068,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   _interactionRadius: 5
   _throwDetectionRadius: 15
-  _throwSpeed: 10
   _player: {fileID: 2043184218}
-  _tempTarget: {fileID: 839815283}
-  _allowThrow: 1
 --- !u!1 &2086582328
 GameObject:
   m_ObjectHideFlags: 0
