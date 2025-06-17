@@ -12,6 +12,7 @@
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Player;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -19,7 +20,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Windows;
 
-public class PushPull_Block : MonoBehaviour
+public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 {
     public enum DirectionSelector
     {
@@ -58,23 +59,45 @@ public class PushPull_Block : MonoBehaviour
     private float _frontDot;
     private float _rightDot;
 
-    private void Start()
-    {
-        _input = new InputSystem_Actions();
-        _input.Enable();
 
-        _input.Player.Interact.started += OnInteract;
-        _input.Player.Interact.canceled += OnInteractEnd;
-
-        _input.Player.Move.performed += OnMovement;
-        _input.Player.Move.canceled += OnMovement;
-    }
     private void Awake()
     {
         _rayStartPoint = transform.position;
         _playerController = GetComponent<Rigidbody_Player_Controller>();
 
     }
+
+    public void Interact(Player_item_Handler player)
+    {
+        if (_input == null)
+        {
+            _input = player.Player.GetActionMap();
+            _input.Player.Move.performed += OnMovement;
+            _input.Player.Move.canceled += OnMovement;
+        }
+
+        if (_playerController == null)
+        {
+            _playerController = player.Player;
+        }
+
+        _interacting = !_interacting;
+        if (_interacting)
+        {
+            _playerController.FreezeControls();
+        }
+        else
+        {
+            _playerController.ResumeControls();
+        }
+        _block = transform.gameObject;
+        _blockRB = GetComponent<Rigidbody>();
+        _isMoving = false;
+        _facingVector = Vector2.zero;
+        player.transform.SetParent(_blockRB.transform);
+
+    }
+
     private void OnMovement(InputAction.CallbackContext context)
     {
         //Vector2 temp = context.ReadValue<Vector2>();
@@ -101,28 +124,28 @@ public class PushPull_Block : MonoBehaviour
 
     }
 
-    private void OnInteract(InputAction.CallbackContext context)
-    {
-        RaycastHit hit;
-        _interacting = true;
-        if (!Physics.Raycast(transform.position, transform.forward, out hit, _raylength)) return;
-        if (!hit.transform.CompareTag("Moveable")) return;
-        _playerController.FreezeControls();
-        _block = hit.transform.gameObject;
-        _blockRB = hit.transform.GetComponent<Rigidbody>();
-        _isMoving = false;
-        _facingVector = Vector2.zero;
-    }
+    //private void OnInteract(InputAction.CallbackContext context)
+    //{
+    //    RaycastHit hit;
+    //    _interacting = true;
+    //    if (!Physics.Raycast(transform.position, transform.forward, out hit, _raylength)) return;
+    //    if (!hit.transform.CompareTag("Moveable")) return;
+    //    _playerController.FreezeControls();
+    //    _block = hit.transform.gameObject;
+    //    _blockRB = hit.transform.GetComponent<Rigidbody>();
+    //    _isMoving = false;
+    //    _facingVector = Vector2.zero;
+    //}
 
-    private void OnInteractEnd(InputAction.CallbackContext context)
-    {
-        //if (!_isMoving) { return; }
-        _interacting = false;
-        _block = null;
-        _blockRB = null;
-        _playerController.ResumeControls();
+    //private void OnInteractEnd(InputAction.CallbackContext context)
+    //{
+    //    //if (!_isMoving) { return; }
+    //    _interacting = false;
+    //    _block = null;
+    //    _blockRB = null;
+    //    _playerController.ResumeControls();
 
-    }
+    //}
     private void Update()
     {
         //if (_interacting && _block != null && Mathf.Abs(_facingVector.y) > 0)
@@ -190,8 +213,7 @@ public class PushPull_Block : MonoBehaviour
         };
         //If front dot is < -0.9 or > 0.9 then it's either in front or behind
         //If the right dot is <-0.9 or >0.9 then it's either on the left or right side
-        _blockTargetPosition = _blockRB.transform.position + direction;
-        transform.parent = _blockRB.transform;
+        _blockTargetPosition = _blockRB.transform.position + direction;       
         _isActive = true;
         _blockRB.isKinematic = true;
         _isActive = false;
@@ -217,4 +239,6 @@ public class PushPull_Block : MonoBehaviour
     {
         Gizmos.DrawRay(transform.position, transform.forward * _raylength);
     }
+    
+
 }

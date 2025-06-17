@@ -4965,7 +4965,8 @@ GameObject:
   - component: {fileID: 109808796}
   - component: {fileID: 109808795}
   - component: {fileID: 109808793}
-  m_Layer: 0
+  - component: {fileID: 109808799}
+  m_Layer: 6
   m_Name: PushPull_Block
   m_TagString: Moveable
   m_Icon: {fileID: 0}
@@ -5088,6 +5089,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -0.337, y: -0.003, z: 0.942}
+--- !u!114 &109808799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109808792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c71542fab2a9332439e9c0d6ea3a138b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onSelect: 0
+  _block: {fileID: 0}
+  _blockRB: {fileID: 0}
+  _pushSpeed: 2
+  _cd: 0.5
 --- !u!1 &140616750
 GameObject:
   m_ObjectHideFlags: 0
@@ -6809,9 +6827,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2043184218}
-    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2043184217}
     - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2043184226}
@@ -21978,23 +21993,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
   m_PrefabInstance: {fileID: 1310792421}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2043184217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2043184216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c71542fab2a9332439e9c0d6ea3a138b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  onSelect: 0
-  _block: {fileID: 0}
-  _blockRB: {fileID: 0}
-  _pushSpeed: 2
-  _cd: 1
 --- !u!114 &2043184218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22060,15 +22058,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
-  _throwCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _heldTorch: {fileID: 0}
   _interactionRadius: 5
   _throwDetectionRadius: 15
   _player: {fileID: 2043184218}
+  _highlightMaterial: {fileID: 0}
 --- !u!1 &2086582328
 GameObject:
   m_ObjectHideFlags: 0
