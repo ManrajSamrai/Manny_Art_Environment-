@@ -21,6 +21,8 @@
 // - Scott tinsley
 
 using UnityEngine;
+using System.Collections;
+
 
 public class PouncingEnemy : MonoBehaviour
 {
@@ -55,7 +57,7 @@ public class PouncingEnemy : MonoBehaviour
             float distance = Vector3.Distance(transform.position, player.position);
             if(distance <= detectionradius) //If the player is within the detection radius is calls pounce
             {
-                Pounce();
+                StartCoroutine(pouncecooldown());
             }
         }
 
@@ -93,6 +95,13 @@ public class PouncingEnemy : MonoBehaviour
         endPosition = startPosition + direction * Mathf.Min(pouncedistance, Vector3.Distance(startPosition, player.position));
 
        endPosition.y = startY;
+    }
+
+    IEnumerator pouncecooldown()
+    {
+        Pounce();
+        yield return new WaitForSeconds(2f);
+        Pounce();
     }
 
     private void OnDrawGizmos()
