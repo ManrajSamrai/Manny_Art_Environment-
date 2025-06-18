@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraMovementScript : MonoBehaviour
@@ -28,13 +29,23 @@ public class CameraMovementScript : MonoBehaviour
     public float _pitch;
 
     // Limited camera pitch
+    [SerializeField]
     private float _minYAngle = -7.5f;
+    [SerializeField]
     private float _maxYAngle = 7.5f;
+
+    //Limited camera zoom
+    [SerializeField]
+    private float _minCameraDistance = 4f;
+    [SerializeField]
+    private float _maxCameraDistance = 8f;
+    float leftTrigger;
+    float rightTrigger;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -42,6 +53,7 @@ public class CameraMovementScript : MonoBehaviour
     {
         GetInputs();
         UpdatePosition();
+        CameraZoom();
     }
 
     private void GetInputs()
@@ -55,7 +67,7 @@ public class CameraMovementScript : MonoBehaviour
     {
 
         _yaw += _input.x * _rotSpeed * Time.deltaTime;
-        _pitch -= _input.y * (_rotSpeed * 0.25f) * Time.deltaTime;
+        _pitch -= _input.y * (_rotSpeed * 0.20f) * Time.deltaTime; // Limits the rotation speed on the Y axis to 20% of _rotSpeed
 
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0);
         _pitch = Mathf.Clamp(_pitch, _minYAngle, _maxYAngle); // Applies the min and max angle to the camera's pitch.
@@ -64,4 +76,26 @@ public class CameraMovementScript : MonoBehaviour
         transform.LookAt(_target);
 
     }
+
+    private void CameraZoom()
+    {
+
+        if (Input.GetKey(KeyCode.Joystick1Button4))
+        {
+
+            _distance -= 15f * Time.deltaTime;
+
+        }
+
+        if (Input.GetKey(KeyCode.Joystick1Button5))
+        {
+
+            _distance += 15f * Time.deltaTime;
+
+        }
+
+        _distance = Mathf.Clamp(_distance, _minCameraDistance, _maxCameraDistance);
+
+    }
+
 }
