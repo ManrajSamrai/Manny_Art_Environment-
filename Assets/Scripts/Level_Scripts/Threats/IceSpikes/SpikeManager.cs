@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/06/25]
+// Date last modified: [16/06/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -20,8 +20,8 @@ namespace LostRealms.Level.Hazards
 {
     public class SpikeManager : MonoBehaviour
     {
-        [SerializeField] private float _respawnTimer;
-        [SerializeField] private float _respawDuration = 2f;
+        [SerializeField, Range(0,5f)] private float _respawDuration = 2f;
+        private float _respawnTimer;
 
         public void Update()
         {

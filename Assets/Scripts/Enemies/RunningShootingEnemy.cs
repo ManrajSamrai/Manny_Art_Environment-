@@ -19,6 +19,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  10/06/2025 
 //  16/06/2025
+//  17/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
@@ -31,9 +32,9 @@ public class RunningShootingEnemy : MonoBehaviour
 {
 
     [Header("Enemy Stats")]
-    public float moveSpeed = 5f; // This is the enemy's movement speed
-    public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
-    public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    [SerializeField] float moveSpeed = 5f; // This is the enemy's movement speed
+    [SerializeField] float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
+    [SerializeField] float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
 
     [Header("Patrol Stats")]
     public Transform[] PatrolPoints;
@@ -44,15 +45,15 @@ public class RunningShootingEnemy : MonoBehaviour
     [Header("Private Variables")]
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
-    public bool chasingPlayer = false;
+    [SerializeField] bool chasingPlayer = false;
 
 
     [Header("Shooting Settings")]
     public ParticleSystem EnemyShot; // This is the particle system that will be used to show the enemy shooting at the player
     private float shootTimer = 0f;
-    public GameObject projectilePrefab;
-    public float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
-    public Transform firePoint;
+    [SerializeField] GameObject projectilePrefab; //The projectile the enemy shoots
+    [SerializeField] float ShootCooldown = 1f; // This is the time between shots when the enemy is shooting at the player
+    [SerializeField] Transform firePoint;
     [SerializeField] float ShotPower;
 
     void Start()
@@ -83,6 +84,20 @@ public class RunningShootingEnemy : MonoBehaviour
             Debug.Log("Player Not Found :( ");
         }
 
+
+        if (firePoint == null)
+        {
+            Transform found = transform.Find("firepoint");
+            if (found != null)
+            {
+                firePoint = found; //This is just ensuring that the firepoint is assigned to the prefab it should be anyways but is a extra protective step
+            }
+
+            else
+            {
+                Debug.Log("Firepoint on the static ranged enemy cannot be found please add a firepoint.");
+            }
+        }
         //-----------------------
 
 
@@ -118,7 +133,7 @@ public class RunningShootingEnemy : MonoBehaviour
             {
                 Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
 
-                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
+                if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo)) //THis draws a line to the player and if it dose not hit the player or gets interrupted it stops
                 {
                     chasingPlayer = true;
                     break;
@@ -266,10 +281,10 @@ public class RunningShootingEnemy : MonoBehaviour
             Rigidbody rb = projectile.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = firePoint.forward * ShotPower;
+                rb.linearVelocity = firePoint.forward * ShotPower; //The power that pushed the projectile
             }
 
-            EnemyShot.Play();
+            EnemyShot.Play(); //Plays the shot animation
         }
     }
 
