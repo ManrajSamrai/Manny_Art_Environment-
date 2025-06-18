@@ -14,17 +14,24 @@ public class SlidingPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [12/06/25]
+    // Date last modified: [18/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
     [SerializeField] GameObject _slidingDoor;
+
+    [Tooltip(" defines the points that the door will snap to when opening or closing ")]
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
+
     [SerializeField] float _slidingSpeed;
+
+    [Tooltip("defines ho long the player shoulsd stay on the plate to open/close the door ")]
     [SerializeField] float _holdTime;
 
     float interval = 0;
-   public IEnumerator SlidingDoor(Transform target, bool opening) 
+
+    // this Coroutine below will cause the door to open or close based on the starting position of the Lerp
+    public IEnumerator SlidingDoor(Transform target, bool opening) 
     {
         Vector3 startPos = _slidingPointClosed.position, endPos = _slidingPointOpen.position;
         while (opening ? interval <= 1 : interval >= 0)
