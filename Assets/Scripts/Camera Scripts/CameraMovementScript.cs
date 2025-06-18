@@ -5,15 +5,15 @@ public class CameraMovementScript : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [CameraMovementScript]
     // Author: [George Barrett]
-    // Contributors: [George Barrett]
+    // Contributors: [George Barrett, Ethan Cherrington]
     // Created: [30/05/25]
     // Description: [Simple Camera controller to move camera perspective]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [03/06/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [018/06/25]
+    // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
 
@@ -26,6 +26,10 @@ public class CameraMovementScript : MonoBehaviour
     private Vector3 _input;
     public float _yaw;
     public float _pitch;
+
+    // Limited camera pitch
+    private float _minYAngle = -7.5f;
+    private float _maxYAngle = 7.5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,9 +55,10 @@ public class CameraMovementScript : MonoBehaviour
     {
 
         _yaw += _input.x * _rotSpeed * Time.deltaTime;
-        _pitch -= _input.y * _rotSpeed * Time.deltaTime;
+        _pitch -= _input.y * (_rotSpeed * 0.25f) * Time.deltaTime;
 
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0);
+        _pitch = Mathf.Clamp(_pitch, _minYAngle, _maxYAngle); // Applies the min and max angle to the camera's pitch.
         Vector3 _offset = rotation * new Vector3(0, 0, -_distance);
         transform.position = _target.position + _offset;
         transform.LookAt(_target);
