@@ -13,20 +13,24 @@ public class OnOffPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/06/25]
+    // Date last modified: [18/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
-    [SerializeField] GameObject _levelBlock;
+    [Tooltip(" the door that will be opened")]
+    [SerializeField] GameObject _levelDoor;
+
     Respawn spawnNewItem;
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
-    [SerializeField] bool _canSpawnCube;
+
+    [Tooltip(" can cause a key item to be spawned or not")]
+    [SerializeField] bool _canSpawnKey;
 
     private void Awake()
     {
-        if (_canSpawnCube)
+        if (_canSpawnKey)
         {
             spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
         }
@@ -35,7 +39,7 @@ public class OnOffPressurePlate : MonoBehaviour
     {
         if (other.GetComponent<Collider>())
         {
-            _levelBlock.SetActive(false);
+            _levelDoor.SetActive(false);
         }
     }
 
@@ -44,7 +48,7 @@ public class OnOffPressurePlate : MonoBehaviour
         if (other.GetComponent<Collider>())
         {
 
-            _levelBlock.SetActive(true);
+            _levelDoor.SetActive(true);
         }
 
 
@@ -53,7 +57,7 @@ public class OnOffPressurePlate : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
 
-        if (_canSpawnCube)
+        if (_canSpawnKey)
         {
             Debug.Log(spawnNewItem.CubeInScene);
             if (spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))

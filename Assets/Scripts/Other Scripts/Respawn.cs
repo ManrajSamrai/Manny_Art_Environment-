@@ -13,11 +13,13 @@ public class Respawn : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [04/06/25]
+    // Date last modified: [18/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
     [HideInInspector] public bool CubeInScene = false;
+
+    [Tooltip("this is where the respawn point will be stored for the player")]
     [SerializeField] Transform _respawnPoint;
 
 
