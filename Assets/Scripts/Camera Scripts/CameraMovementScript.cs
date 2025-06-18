@@ -28,7 +28,9 @@ public class CameraMovementScript : MonoBehaviour
     public float _pitch;
 
     // Limited camera pitch
+    [SerializeField]
     private float _minYAngle = -7.5f;
+    [SerializeField]
     private float _maxYAngle = 7.5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
