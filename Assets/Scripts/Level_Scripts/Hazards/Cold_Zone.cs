@@ -22,7 +22,6 @@ namespace LostRealms.Level.Hazards {
 
         private void OnTriggerEnter(Collider other) {
             if (!other.gameObject.CompareTag("Player")) return;
-            Debug.Log($"Starting cold buildup! Name: {transform.name}");
             _coldCounter.BeginCold(_coldBuildUpAmount, _buildUpInterval);
         }
 

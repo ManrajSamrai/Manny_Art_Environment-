@@ -28,5 +28,7 @@ namespace LostRealms.Level {
         /// </summary>
         /// <param name="switcher"></param>
         public virtual void Switch(object switcher, bool enabled = true) { }
+
+        public virtual void Switch(object switcher, bool enabled = true, int pathIndex = 0) { }
     }
 }

@@ -8,13 +8,12 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [12/06/2025]
+// Date last modified: [17/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Items;
 using LostRealms.Player;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -31,11 +30,16 @@ namespace LostRealms.Level {
         Pink,
         Purple,
     }
+    [System.Serializable]
+    public struct Power_Core_Target {
+        [Tooltip("The switch targets for the power core station to attempt to trigger after being socketted.")] public Switchable_Base[] SwitchTargets;
+        [Tooltip("The number value to pass to the switch target, such as the path ID if switching a platform's path.")] public int ValueToPass;
+    }
     public class Power_Core_Station : MonoBehaviour, IInteractable {
         [SerializeField] private Core_Charge _socketType = Core_Charge.Uncharged;
         [SerializeField] private Core_Colour _requiredCoreColour = Core_Colour.Red;
         [SerializeField] private Transform _socketPosition;
-        [SerializeField] private Switchable_Base[] _switchTargets;
+        [SerializeField] private Power_Core_Target[] _switchTargets;
         private Power_Core_Pickup _sockettedCore;
         private Player_item_Handler _player;
 
@@ -67,7 +71,10 @@ namespace LostRealms.Level {
 
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for(int x = 0; x < _switchTargets.Length; x++) {
-                _switchTargets[x].Switch(this);
+                //_switchTargets[x].Switch(this);
+                for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
+                    _switchTargets[x].SwitchTargets[y].Switch(this, true, _switchTargets[x].ValueToPass);
+                }
             }
         }
 
@@ -79,7 +86,10 @@ namespace LostRealms.Level {
             _sockettedCore = null;
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for (int x = 0; x < _switchTargets.Length; x++) {
-                _switchTargets[x].Switch(this, false);
+                //_switchTargets[x].Switch(this);
+                for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
+                    _switchTargets[x].SwitchTargets[y].Switch(this, false, _switchTargets[x].ValueToPass);
+                }
             }
         }
     }
