@@ -53,7 +53,7 @@ namespace LostRealms.Items {
                 }
             }
             if(_onHitEffect != null) {
-                Instantiate(_onHitEffect, transform.position, Quaternion.identity);
+                Instantiate(_onHitEffect, transform.position, _onHitEffect.transform.rotation);
             }
             Destroy(gameObject);
         }
