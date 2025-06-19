@@ -7,24 +7,30 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/25]
+// Date last modified: [19/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
+using System;
 
 public class PushPullBlock : MonoBehaviour
 {
 
     //Adjustables
-    [SerializeField] [Tooltip("Points around which the block will be confined")]Vector3 positiveConstraints, negativeConstraints, basedAroundPoint;
+    [SerializeField][Tooltip("Points around which the block will be confined")] Vector3 positiveConstraints, negativeConstraints;
     [SerializeField] [Tooltip("Offset block from player while it is grabbed")] Vector3 blockOffset;
     [SerializeField] [Tooltip("Amount to reduce player's speed by while pushing/pulling")] float speedReduction;
+
+    //Working around limitations of serialize field (does not work with dictionaries)
+    [SerializeField] [Tooltip("Positions around which the constraints will be based")] Transform[] transforms;
+    [SerializeField] [Tooltip("Objects you want to make push/pullable, at corresponding transforms index")] GameObject[] pushPullBlocks;
 
     //Moveable variables
     GameObject moveable;
     Rigidbody moveableRB;
+    Vector3 basedAroundPoint;
 
     //Player script variables
     Player_Controller playerScript;
@@ -37,6 +43,12 @@ public class PushPullBlock : MonoBehaviour
 
     private void Start()
     {
+        //Ensuring there's a transform for every push/pull block
+        if (transforms.Length != pushPullBlocks.Length)
+        {
+            throw new System.Exception("Every push/pull block must have a corresponding transform");
+        }
+
         playerScript = gameObject.GetComponent<Player_Controller>();
     }
 
@@ -76,6 +88,7 @@ public class PushPullBlock : MonoBehaviour
         if (other.CompareTag("Movable") == true && isPushing == false)
         {
             moveable = other.transform.parent.gameObject;
+            basedAroundPoint = transforms[Array.IndexOf(pushPullBlocks, moveable)].position;
             moveableCol = true;
             moveableRB = moveable.GetComponent<Rigidbody>();
         }
@@ -116,7 +129,8 @@ public class PushPullBlock : MonoBehaviour
     private void FixedUpdate()
     {
         if (moveableRB == null) return;
-        if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
+        //if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
+        if (moveableCol)
         {
             moveableRB.constraints = RigidbodyConstraints.FreezeAll;
             //moveable.GetComponent<Collider>().enabled = false;
