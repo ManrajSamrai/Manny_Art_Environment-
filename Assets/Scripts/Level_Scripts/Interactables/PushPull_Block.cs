@@ -61,7 +61,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     //Cube Face Checks 
     private float _frontDot;
     private float _rightDot;
-
+    private Vector3 _localPlayerDirection;
 
     private void Awake()
     {
@@ -97,15 +97,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 validDirection = Mathf.Abs(localPlayerDir.x) > Mathf.Abs(localPlayerDir.z);
                 break;
             case DirectionSelector.AllDirection:
-                validDirection = true; // Allow from any direction
+                validDirection = true; 
                 break;
         }
 
-        if (!validDirection)
-        {
-            Debug.Log("Cannot interact: not facing correct side of block.");
-            return;
-        }
+        if (!validDirection){return;}
         _interacting = !_interacting;
         if (_interacting)
         {
@@ -143,11 +139,17 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             return;
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
-        Debug.Log(temp);
-
- 
-
-        PushPull(); 
+        switch (onSelect)
+        {
+            case DirectionSelector.ForwardBackDirection:
+                //A&D is disabled 
+                
+                break;
+            case DirectionSelector.SidewaysDirection:
+                //W&S is disabled
+                break;
+        }
+        PushPull();
         _isMoving = true;
         StartCoroutine(CoolDown());
 
@@ -250,64 +252,42 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     //}
     public void PushPull()
     {
-        if (_blockRB == null || _playerController == null)
-            return;
-
+        if (_blockRB == null || _playerController == null)  return;
         _blockRB.isKinematic = false;
-
         Vector3 direction = Vector3.zero;
-
-        Vector3 localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
+         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         switch (onSelect)
         {
             case DirectionSelector.ForwardBackDirection:
-                if (Mathf.Abs(localPlayerDirection.z) > Mathf.Abs(localPlayerDirection.x))
+                if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
                 {
-                    direction = (localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
-                    if (_facingVector.y < 0)
-                    {
-                        direction = -direction;
-
-                    }
+                    direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
                 }
-
                 break;
 
             case DirectionSelector.SidewaysDirection:
-                if (Mathf.Abs(localPlayerDirection.x) > Mathf.Abs(localPlayerDirection.z))
+                if (Mathf.Abs(_localPlayerDirection.x) > Mathf.Abs(_localPlayerDirection.z))
                 {
-                    direction = (localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
-                    if (_facingVector.y < 0)
-                    {
-                        direction = -direction;
-
-                    }
+                    direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
                 }
                 break;
 
             case DirectionSelector.AllDirection:
-                if (Mathf.Abs(localPlayerDirection.z) > Mathf.Abs(localPlayerDirection.x))
+                if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
                 {
-                    direction = (localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
-                    if (_facingVector.y < 0)
-                    {
-                        direction = -direction;
-
-                    }
+                    direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
                 }
                 else
                 {
-                    direction = (localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
-                    if (_facingVector.y < 0)
-                    {
-                        direction = -direction;
-
-                    }
+                    direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
                 }
                 break;
         }
-
+        if (_facingVector.y < 0)
+        {
+            direction = -direction;
+        }
         _blockTargetPosition = _blockRB.transform.position + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
@@ -318,21 +298,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     {
         _onCooldown = true;
         yield return new WaitForSeconds(_cd);
-
-        //if (_blockRB != null)
-        //    _blockRB.isKinematic = false;
-
         _isMoving = false; 
         _moveVector = Vector3.zero;
         _facingVector = Vector2.zero;
         _onCooldown = false;
 
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawRay(transform.position, transform.forward * _raylength);
-    }
-    
-
 }
