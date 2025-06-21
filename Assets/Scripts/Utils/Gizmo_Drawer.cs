@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [19/06/2025]
+// Date last modified: [21/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -27,11 +27,21 @@ namespace LostRealms.CustomEditors {
 
         //General settings
         private Color _gizmoColour;
-        [SerializeField] private EditorGizmo _gizmoType = EditorGizmo.None;
+        private EditorGizmo _gizmoType = EditorGizmo.None;
+        private bool _enabled = true;
+        private bool _useOwnPosition = false;
+        private GizmoSettings _settings;
 
         private void Start() {
+            foreach(Gizmo_Drawer draw in GetComponents<Gizmo_Drawer>()) {
+                if (draw == this) continue;
+                DestroyImmediate(draw);
+            }
             this.hideFlags = HideFlags.HideInInspector;
+            //this.hideFlags = HideFlags.HideInHierarchy;
         }
+
+        public GizmoSettings GetSettings() => _settings;
 
         public void SetSettings(GizmoSettings settings) {
             this._cubeOffset = settings.Offset;
@@ -40,21 +50,31 @@ namespace LostRealms.CustomEditors {
             this._radius = settings.Radius;
             this._gizmoColour = settings.GizmoColour;
             this._gizmoType = settings.GizmoType;
+            this._useOwnPosition = settings.UseOwnPosition;
+
+            this._settings = settings;
+        }
+
+        public void Toggle() {
+            _enabled = !_enabled;
+        }
+
+        public void Toggle(bool forceValue) {
+            _enabled = forceValue;
         }
 
         private void OnDrawGizmos() {
 
-            if (_gizmoType == EditorGizmo.None) {
+            if (_gizmoType == EditorGizmo.None || !_enabled) {
                 return;
             }
+            Gizmos.color = _gizmoColour;
             switch (_gizmoType) {
                 case EditorGizmo.Cube:
-                    Gizmos.color = Color.red;
                     Gizmos.DrawWireCube(_cubeOffset, _cubeSize);
                     break;
                 case EditorGizmo.Sphere:
-                    Gizmos.color = new Color(1f, 0.2705882f, 0f, 1f);
-                    Gizmos.DrawWireSphere(_position, _radius);
+                    Gizmos.DrawWireSphere(_useOwnPosition ? transform.position : _position, _radius);
                     break;
             }
         }
@@ -72,6 +92,7 @@ namespace LostRealms.CustomEditors {
             public float Radius;
             public Color GizmoColour;
             public EditorGizmo GizmoType;
+            public bool UseOwnPosition;
         }
     }
 }
