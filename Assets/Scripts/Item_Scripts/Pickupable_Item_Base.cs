@@ -25,10 +25,10 @@ namespace LostRealms.Items {
         Heavy
     }
     public abstract class Pickupable_Item_Base : MonoBehaviour {
-        [field: SerializeField] public WeightGroup ItemWeight { get; private set; } = WeightGroup.Light;
-        [field: SerializeField] public bool Throwable { get; protected set; } = false;
-        [field: SerializeField] public bool UsesOwnThrowLogic { get; protected set; } = false;
-        public bool LockedInPlace = false;
+        [field: SerializeField, HideInInspector] public WeightGroup ItemWeight { get; private set; } = WeightGroup.Light;
+        [field: SerializeField, HideInInspector] public bool Throwable { get; protected set; } = false;
+        [SerializeField] public bool UsesOwnThrowLogic { get; protected set; } = false;
+        [HideInInspector] public bool LockedInPlace = false;
         public Transform OriginalParent => _originalParent;
         protected Transform _originalParent = null;
         public float SpeedMultiplier { get {
