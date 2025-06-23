@@ -35,12 +35,12 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     [Header("Grabbed Object"), Tooltip("Shows what object you're interacting with, and make sure the object youre interacting with has the tag Moveable")]
     [SerializeField] private GameObject _block;
     [SerializeField] private Rigidbody _blockRB;
+
     [Header("Speed & CD")]
     [SerializeField, Range(0,5f)] private float _pushSpeed = 2;
     [SerializeField] private float _cd = 3f;
 
     //Checks
-    private bool _isActive = false;
     private bool _interacting = false;
     private bool _isMoving = false;
     private bool _doneMoving = false;
@@ -48,36 +48,43 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isFalling = false;
     private bool validDirection = false;
 
-
     //Animation 
     private Vector3 _blockTargetPosition;
-    private InputSystem_Actions _input;
+
     //Player Controller
+    private InputSystem_Actions _input;
     private Rigidbody_Player_Controller _playerController;
     private Vector3 _moveVector;
     private Vector2 _facingVector;
-    //Rays
-    RaycastHit _hit;
+    private bool grounded;
+
+    //Rays/falling check
+    private RaycastHit _hit;
     private Vector3 _rayStartPoint;
     private float _detectionDistance = 1f;
-    Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
+    private Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
     float _offset = 0.1f;
-    [SerializeField]LayerMask groundLayer;
-    private bool grounded;
-    //Cube Face Checks 
-    private float _frontDot;
-    private float _rightDot;
     private Vector3 _localPlayerDirection;
-    Vector3 _origin;
-    Vector3 _localPlayerDir;
+    private Vector3 _origin;
+    private Vector3 _startPos;
+    private Vector3 _localPlayerDir;
+
+    ////Cube Face Checks 
+    //private float _frontDot;
+    //private float _rightDot;
 
     private void Awake()
     {
+        _block = transform.gameObject;
+        _blockRB = GetComponent<Rigidbody>();
+        _isMoving = false;
+        _facingVector = Vector2.zero;
+        _startPos = transform.position;
         _rayStartPoint = transform.position;
         _playerController = GetComponent<Rigidbody_Player_Controller>();
-
+        StartCoroutine(FallingCheck());
+        StartCoroutine(Respawner());
     }
-
     public void Interact(Player_item_Handler player)
     {
         if (_input == null)
@@ -119,17 +126,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             _playerController.ResumeControls();
         }
-        _block = transform.gameObject;
-        _blockRB = GetComponent<Rigidbody>();
-        _isMoving = false;
-        _facingVector = Vector2.zero;
+
         player.transform.SetParent(_blockRB.transform);
-
     }
-
     private void OnMovement(InputAction.CallbackContext context)
     {
-
         Vector2 temp = context.ReadValue<Vector2>(); 
         if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
             return;
@@ -157,20 +158,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         PushPull();
         _isMoving = true;
         StartCoroutine(CoolDown());
-
     }
 
-    private void Update()
-    {
-        FallingCheck();
-    }
     private void FixedUpdate()
     {
         if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
         _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.position, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
-
     public void PushPull()
     {
         if (_blockRB == null || _playerController == null)  return;
@@ -212,25 +207,26 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _blockTargetPosition = _blockRB.transform.position + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
-
     }
-
-    private void  FallingCheck()
+    private IEnumerator  FallingCheck()
     {
-        if (_blockRB == null || _isMoving) return;
+        if (_blockRB == null || _isMoving) yield break;
 
-        _origin = transform.position + Vector3.up * _offset;
-        grounded = Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance, groundLayer);
-
-        if (!grounded && !_isFalling)
+        while (_blockRB != null)
         {
-            Debug.Log("WORKING");
-            _isFalling = true;
-            _playerController.transform.SetParent(null);
-            _blockRB.isKinematic = false;
-            _playerController.ResumeControls();
+            yield return new WaitForSeconds(.5f);
+            _origin = transform.position + Vector3.up * _offset;
+            grounded = Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+            Debug.Log(hit.transform);
+            if (!grounded && !_isFalling)
+            {
+                Debug.Log("WORKING");
+                _isFalling = true;
+                _playerController.transform.SetParent(null);
+                _blockRB.isKinematic = false;
+                _playerController.ResumeControls();
+            }
         }
-
     }
     private IEnumerator CoolDown()
     {
@@ -241,7 +237,23 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _facingVector = Vector2.zero;
         _onCooldown = false;
     }
-
+    private IEnumerator Respawner()
+    {
+        while (_blockRB != null)
+        {
+            yield return new WaitForSeconds(.5f);
+            if (_isFalling && !grounded)
+            {
+                 yield return new WaitForSeconds(5f);
+                _blockRB.transform.position = _startPos;
+                _blockRB.isKinematic = true;
+                grounded = true;
+                _isFalling = false;
+                _interacting = false;
+                _playerController.transform.SetParent(null);
+            }
+        }
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
