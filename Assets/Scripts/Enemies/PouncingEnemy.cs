@@ -14,6 +14,7 @@
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  09/06/2025 
+//  23/06/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
@@ -23,91 +24,79 @@
 using UnityEngine;
 using System.Collections;
 
-
+[RequireComponent(typeof(Rigidbody))]
 public class PouncingEnemy : MonoBehaviour
 {
-    [Header("Enemy variables")]
-    [Range(0f,100f)]
-    [SerializeField] float detectionradius = 3f;
-    [SerializeField] float pouncespeed = 5f;
-    [SerializeField] float pouncedistance = 5f;
-    [SerializeField] GameObject mesh;
-    [SerializeField] Transform player;
-    [SerializeField] bool movetoplayer;
-    [SerializeField] float arcHeight = 2f;
-    private Vector3 startPosition;
-    private Vector3 endPosition;
-    private float pounceprogress = 0f;
-    private float pounceduration = 0.5f;
-    private Vector3 pouncedirection;
-    private bool ispounced;
-    private float startY;
-    
+    [Range(0f, 100f)][SerializeField] float detectionRange = 10f; //The red circle to see when it attacks the player
+    [SerializeField] float jumpForce = 10f; //How powerfull the jump
+    [SerializeField] float returnSpeed = 2f; //How quick it floats back
+    [SerializeField] float waitTime = 3f; //Delay before attacking again
 
-    private void Start()
+    private Vector3 originalPosition;
+    private Rigidbody rb;
+    private bool isMoving = false;
+    private bool returning = false;
+
+    void Start()
     {
-        player = GameObject.FindWithTag("Player")?.transform; //Force the player to be assigned to the player variable
-        startY = transform.position.y;
+        rb = GetComponent<Rigidbody>();
+        originalPosition = transform.position; //Get and save original position
+        StartCoroutine(JumpRoutine()); //Start the sequence to jump
     }
 
-    private void Update()
+    IEnumerator JumpRoutine()
     {
-        if(!ispounced)
+        while (true)
         {
-            float distance = Vector3.Distance(transform.position, player.position);
-            if(distance <= detectionradius) //If the player is within the detection radius is calls pounce
+            GameObject player = GameObject.FindGameObjectWithTag("Player"); //Find player
+
+            if (player != null && !isMoving && !returning)
             {
-                StartCoroutine(pouncecooldown());
+                float distance = Vector3.Distance(transform.position, player.transform.position);
+                if (distance <= detectionRange)
+                {
+                    isMoving = true;
+
+                    Vector3 targetPosition = player.transform.position;
+                    Vector3 direction = targetPosition - transform.position;
+
+                    direction.y += 2f;
+
+                    rb.AddForce(direction.normalized * jumpForce, ForceMode.Impulse); //Push the enemy towards the player
+
+                    yield return new WaitUntil(() => rb.linearVelocity.magnitude < 0.1f);
+                    yield return new WaitForSeconds(0.5f);
+
+                    StartCoroutine(ReturnToOrigin()); //Once the enemy has attacked start the sequence to return to original position
+                }
             }
-        }
 
-        else
+            yield return null;
+        }
+    }
+
+    IEnumerator ReturnToOrigin()
+    {
+        returning = true;
+
+        rb.isKinematic = true; //Turn of iskinematic so that the player returns to position no matter what
+        while (Vector3.Distance(transform.position, originalPosition) > 0.01f)
         {
-            if (pounceprogress < 1f)
-            {
-                pounceprogress += Time.deltaTime / pounceduration;
-            }
-
-            Vector3 flatPos = Vector3.Lerp(startPosition, endPosition, pounceprogress); //Puches the enemy to the player
-
-            float arc = 4 * arcHeight * (pounceprogress * (1 - pounceprogress)); //It checks the arc height which is a variable that the player can change how high the pounce is
-
-            flatPos.y = startY + arc;
-            transform.position = flatPos;
+            transform.position = Vector3.MoveTowards(transform.position, originalPosition, returnSpeed * Time.deltaTime);
+            yield return null;
         }
-    }
 
-    private void OnValidate()
-    {
-        if (player == null)
-        {
-            Debug.Log("PouncingEnemy - Player is not assigned"); //Ensure the player is assigned if not it alerts the developers
-        }
-    }
+        transform.position = originalPosition; //Move to original positon
+        rb.isKinematic = false;
 
-    void Pounce()
-    {
-        ispounced = true;
-
-       startPosition = transform.position;
-       Vector3 direction = (player.position - startPosition).normalized;
-
-        endPosition = startPosition + direction * Mathf.Min(pouncedistance, Vector3.Distance(startPosition, player.position));
-
-       endPosition.y = startY;
-    }
-
-    IEnumerator pouncecooldown()
-    {
-        Pounce();
-        yield return new WaitForSeconds(2f);
-        Pounce();
+        yield return new WaitForSeconds(waitTime);
+        isMoving = false;
+        returning = false;
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, detectionradius); //Shows the radius
+        Gizmos.DrawWireSphere(transform.position, detectionRange); //Draws a rec circle so developer is awear of detection range
     }
-
 }
