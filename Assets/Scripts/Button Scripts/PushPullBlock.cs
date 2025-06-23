@@ -7,55 +7,38 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/25]
+// Date last modified: [10/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
+using NUnit.Framework;
 using UnityEngine;
-using System;
-using System.Linq;
 
 public class PushPullBlock : MonoBehaviour
 {
 
     //Adjustables
-    [Header("\n\nPlayer Adjustments\n\n")]
-    [SerializeField] [Tooltip("Offset block from player while it is grabbed")] Vector3 blockOffset;
-    [SerializeField] [Tooltip("Amount to reduce player's speed by while pushing/pulling")] float speedReduction;
-
-    [Header("\n\nPush & Pull Adjustments\n\n")]
-    //Working around limitations of serialize field (does not work with dictionaries & multi-dimensional arrays)
-    [SerializeField][Tooltip("Objects you want to make push/pullable")] GameObject[] pushPullBlocks;
-    [SerializeField] [Tooltip("Positions around which the constraints will be based\n\nMust be assigned corresponding to element # of push/pull block")] Transform[] transforms;
-    [SerializeField][Tooltip("Points around which the block will be confined\n\nMust be assigned corresponding to element # of push/pull block")] Vector3[] positiveConstraints, negativeConstraints;
-
-    //Storing Serialized Data
-    Vector3 basedAroundPoint;
-    Vector3 positiveConstraint, negativeConstraint;
+    [SerializeField] Vector3 positiveConstraints, negativeConstraints, basedAroundPoint;
+    [SerializeField] Vector3 blockOffset;
+    [SerializeField] float speedReduction;
 
     //Moveable variables
     GameObject moveable;
     Rigidbody moveableRB;
-    float playerBlockDistance;
 
     //Player script variables
     Player_Controller playerScript;
     float cachedTurnSpeed;
 
-    //Status Checks
+    Vector3 initialPosition;
     bool isPushing;
     bool moveableCol;
 
 
     private void Start()
     {
-        //Ensuring there's a transform & constraint for every push/pull block
-        if (transforms.Length < pushPullBlocks.Length || positiveConstraints.Length < pushPullBlocks.Length || negativeConstraints.Length < pushPullBlocks.Length)
-        {
-            throw new Exception("Every push/pull block must have a corresponding transform & positive/negative constraint");
-        }
-
+        initialPosition = basedAroundPoint;
         playerScript = gameObject.GetComponent<Player_Controller>();
     }
 
@@ -92,19 +75,9 @@ public class PushPullBlock : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (pushPullBlocks.Contains(other.transform.parent.gameObject) == true && isPushing == false)
+        if (other.CompareTag("Movable") == true)
         {
             moveable = other.transform.parent.gameObject;
-            try
-            {
-                basedAroundPoint = transforms[Array.IndexOf(pushPullBlocks, moveable)].position;
-            }
-            catch (Exception e)
-            {
-                throw new Exception(e.Message + "\nLikely caused by unassigned transforms & push/pull blocks.");
-            }
-            positiveConstraint = positiveConstraints[Array.IndexOf(pushPullBlocks, moveable)];
-            negativeConstraint = negativeConstraints[Array.IndexOf(pushPullBlocks, moveable)];
             moveableCol = true;
             moveableRB = moveable.GetComponent<Rigidbody>();
         }
@@ -112,55 +85,88 @@ public class PushPullBlock : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (pushPullBlocks.Contains(other.transform.parent.gameObject) == true)
+        if (other.CompareTag("Movable") == true)
         {
             moveableCol = false;
         }
     }
 
+    Vector3 CalculateNewPos(float modifier)
+    {
+        return new Vector3(0, 0, moveable.transform.localPosition.z * modifier);
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (moveableRB == null) return;
-
-        //Apply confinements to block
-        //Imagine a square within which the block is confined
-        moveable.transform.position = new Vector3
-        (
-            Mathf.Clamp(moveableRB.transform.position.x, basedAroundPoint.x + negativeConstraint.x, basedAroundPoint.x + positiveConstraint.x),
-            Mathf.Clamp(moveableRB.transform.position.y, basedAroundPoint.y + negativeConstraint.y, basedAroundPoint.y + positiveConstraint.y),
-            Mathf.Clamp(moveableRB.transform.position.z, basedAroundPoint.z + negativeConstraint.z, basedAroundPoint.z + positiveConstraint.z)
-        );
-
-        playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
-        if (playerBlockDistance > 10 && isPushing) Push();
-
         //Inputs
         if (Input.GetKeyDown(KeyCode.K) && moveableCol == true || Input.GetKeyDown(KeyCode.K) && isPushing == true)
         {
             Push();
         }
+
+        //Dynamically adjust position of block based on distance from player
+
+/*        if (isPushing == true)
+        {
+            //transform.localPosition = new Vector3(transform.parent.localPosition.x, transform.parent.localPosition.y, transform.localPosition.z);
+            moveableRB.position = moveable.transform.position;
+            if (moveable.transform.localPosition.z - transform.localPosition.z > 20)
+            {
+                moveable.transform.localPosition = CalculateNewPos(0.9f);
+            }
+
+            if (moveable.transform.localPosition.z - transform.localPosition.z < 10)
+            {
+                moveable.transform.localPosition = CalculateNewPos(1.1f);
+            }
+        }*/
+    }
+
+    void CheckThresholds(float axisCurrentPosition, float axisInitialPosition, Vector3 newVector, bool isPositiveThreshold)
+    {
+        switch(isPositiveThreshold)
+        {
+            case true:
+                if (axisCurrentPosition > axisInitialPosition + 1)
+                {
+                    transform.position = newVector;
+                }
+                break;
+
+            case false:
+                if (axisCurrentPosition < axisInitialPosition - 1)
+                {
+                    transform.position = newVector;
+                }
+                break;
+        }
     }
 
     private void FixedUpdate()
     {
-        if (moveableRB == null) return;
-        //if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
-        if (moveableCol)
+        //Positive & negative thresholds applied while player is grabbing the moveable block
+        //Imagine a square within which the player is confined
+        if(isPushing == true)
         {
-            moveableRB.constraints = RigidbodyConstraints.FreezeAll;
-            //moveable.GetComponent<Collider>().enabled = false;
-            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionZ;
-            //moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionX;
+            transform.position = new Vector3
+                (
+                    Mathf.Clamp(transform.position.x, initialPosition.x + negativeConstraints.x, initialPosition.x + positiveConstraints.x),
+                    Mathf.Clamp(transform.position.y, initialPosition.y + negativeConstraints.y, initialPosition.y + positiveConstraints.y),
+                    Mathf.Clamp(transform.position.z, initialPosition.z + negativeConstraints.z, initialPosition.z + positiveConstraints.z)
+                );
 
-            //Seek away from player on X & Z axes
-            Vector3 direction = transform.position - moveableRB.position; // Find difference between player position & block position
-            moveable.transform.Translate(new Vector3(direction.x * -0.01f, 0, direction.z * -0.01f) * 200 * Time.deltaTime); //Multiply the difference between the player's position & the block's
-        }
-        else
-        {
-            //moveable.GetComponent<Collider>().enabled = true;
-            moveableRB.constraints &= ~RigidbodyConstraints.FreezePositionY;
+/*            //X axis
+            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x + 1, transform.position.y, transform.position.z), true);
+            CheckThresholds(transform.position.x, initialPosition.x, new Vector3(initialPosition.x - 1, transform.position.y, transform.position.z), false);
+
+            //Y axis
+            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y + 1, transform.position.z), true);
+            CheckThresholds(transform.position.y, initialPosition.y, new Vector3(transform.position.x, initialPosition.y - 1, transform.position.z), false);
+
+            //Z axis
+            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z + 1), true);
+            CheckThresholds(transform.position.z, initialPosition.z, new Vector3(transform.position.x, transform.position.y, initialPosition.z - 1), false);*/
         }
     }
 }

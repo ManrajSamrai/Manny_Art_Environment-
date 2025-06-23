@@ -5,10 +5,10 @@
 // Created: [09/06/25]
 // Description: [a  lever that actvates a timer]
 // 
-// Unity Version: [6000.0.50f1]
+// Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/06/25]
+// Date last modified: [09/06/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -21,12 +21,10 @@ using UnityEngine;
 public class TimedLever : MonoBehaviour
 {
     [SerializeField] GameObject _timedDoor;
-
+    //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
     bool playerCol = false;
-
-    [Tooltip(" the amount of time the door will stay open for when activated by player")]
+    int flipflop = 0;
     [SerializeField] float _doorTime;
-    
     float leverTimer;
 
 

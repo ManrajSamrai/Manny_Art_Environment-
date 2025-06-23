@@ -10,27 +10,23 @@ public class OnOffPressurePlate : MonoBehaviour
     // Created: [30/05/25]
     // Description: [the pressure plate will open a pathway when an object is triggering it at all times]
     // 
-    // Unity Version: [6000.0.50f1]
+    // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [18/06/25]
+    // Date last modified: [07/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
-    [Tooltip(" the door that will be opened")]
-    [SerializeField] GameObject _levelDoor;
-
+    [SerializeField] GameObject _levelBlock;
     Respawn spawnNewItem;
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
-
-    [Tooltip(" can cause a key item to be spawned or not")]
-    [SerializeField] bool _canSpawnKey;
+    [SerializeField] bool _canSpawnCube;
 
     private void Awake()
     {
-        if (_canSpawnKey)
+        if (_canSpawnCube)
         {
             spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
         }
@@ -39,7 +35,7 @@ public class OnOffPressurePlate : MonoBehaviour
     {
         if (other.GetComponent<Collider>())
         {
-            _levelDoor.SetActive(false);
+            _levelBlock.SetActive(false);
         }
     }
 
@@ -48,7 +44,7 @@ public class OnOffPressurePlate : MonoBehaviour
         if (other.GetComponent<Collider>())
         {
 
-            _levelDoor.SetActive(true);
+            _levelBlock.SetActive(true);
         }
 
 
@@ -57,7 +53,7 @@ public class OnOffPressurePlate : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
 
-        if (_canSpawnKey)
+        if (_canSpawnCube)
         {
             Debug.Log(spawnNewItem.CubeInScene);
             if (spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))
