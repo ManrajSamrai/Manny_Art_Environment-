@@ -15,6 +15,7 @@
 using LostRealms.Level;
 using LostRealms.Player;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -68,10 +69,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _origin;
     private Vector3 _startPos;
     private Vector3 _localPlayerDir;
-
-    ////Cube Face Checks 
-    //private float _frontDot;
-    //private float _rightDot;
 
     private void Awake()
     {
@@ -253,6 +250,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 _playerController.transform.SetParent(null);
             }
         }
+    }
+    private IEnumerator PlayerTooFar()
+    {
+
+        yield break;
     }
     private void OnDrawGizmos()
     {
