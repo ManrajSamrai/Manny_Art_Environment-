@@ -52,11 +52,6 @@ public class Debug_UI : MonoBehaviour
         }
     }
 
-    //public void ScreenshotScene()
-    //{
-    //    ScreenCapture.CaptureScreenshot("ScreenShot.png");
-    //}
-
     public void TakeScreenShot()
     {
 
@@ -72,7 +67,7 @@ public class Debug_UI : MonoBehaviour
         }
 
         ScreenCapture.CaptureScreenshot(_fullPath);
-        Debug.Log("Screenshot saved to" +  _fullPath);
+        Debug.Log($"Screenshot saved to: { _fullPath}");
 
     }
 }
