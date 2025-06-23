@@ -16,12 +16,18 @@ using UnityEngine;
 
 public class Minecart : MonoBehaviour
 {
+    [Header("Assignables")]
+    [SerializeField, Tooltip("Waypoints are points where the minecart will travel to in order")]
     public Transform[] waypoints;
     public float speed = 5f;
+    [SerializeField, Tooltip("Where The player will sit in the minecart")]
     public Transform enterSeat;
+    [SerializeField, Tooltip("Where The player needs to stand to enter the minecart")]
     public Collider triggerCollider;
-    public bool isMoving = false;
+    [SerializeField, Tooltip("Where The player will exit the minecart")]
     public Transform exitPoint;
+    [Header("Ignore")]
+    public bool isMoving = false;
     public bool hasCompletedRide = false;
 
     private int _currentWaypointIndex = 0;

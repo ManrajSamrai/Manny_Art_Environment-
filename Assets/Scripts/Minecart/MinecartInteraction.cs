@@ -91,7 +91,59 @@ public class MinecartInteraction : MonoBehaviour
             }
         }
     }
+    //============================  MINECART METHOD ========================================================================
+    private void EnterCart()
+    {
+        if (_minecart == null || _minecart.enterSeat == null) return;
 
+        _playerInCart = true;
+
+        if (_playerController != null)
+            _playerController.enabled = false;
+
+        if (_playerRb != null)
+        {
+            _playerRb.isKinematic = true;
+            _playerRb.detectCollisions = false;
+            _playerRb.linearVelocity = Vector3.zero;
+            _playerRb.angularVelocity = Vector3.zero;
+        }
+
+        transform.SetParent(_minecart.transform);
+        transform.position = _minecart.enterSeat.position;
+        transform.rotation = _minecart.enterSeat.rotation;
+
+        _minecart.StartMoving();
+    }
+
+    private void ExitCart()
+    {
+        if (_minecart == null || _minecart.exitPoint == null) return;
+
+        _playerInCart = false;
+
+        if (_playerController != null)
+            _playerController.enabled = false;
+
+        transform.SetParent(null);
+
+        Vector3 targetPosition = _minecart.exitPoint.position + Vector3.up * 0.2f;
+        transform.position = targetPosition;
+
+        if (_playerRb != null)
+        {
+            _playerRb.isKinematic = false;
+            _playerRb.detectCollisions = true;
+            _playerRb.linearVelocity = Vector3.zero;
+            _playerRb.angularVelocity = Vector3.zero;
+        }
+
+        if (_playerController != null)
+            _playerController.enabled = true;
+
+        _minecart = null;
+    }
+    //============================  ATTACK METHODS ========================================================================
     private void HandleAttack()
     {
         if (attackActiveTimer <= 0 && attackCooldownTimer <= 0)
@@ -145,57 +197,6 @@ public class MinecartInteraction : MonoBehaviour
                 lever.TryActivate(this);
             }
         }
-    }
-    private void EnterCart()
-    {
-        if (_minecart == null || _minecart.enterSeat == null) return;
-
-        _playerInCart = true;
-
-        if (_playerController != null)
-            _playerController.enabled = false;
-
-        if (_playerRb != null)
-        {
-            _playerRb.isKinematic = true;
-            _playerRb.detectCollisions = false;
-            _playerRb.linearVelocity = Vector3.zero;
-            _playerRb.angularVelocity = Vector3.zero;
-        }
-
-        transform.SetParent(_minecart.transform);
-        transform.position = _minecart.enterSeat.position;
-        transform.rotation = _minecart.enterSeat.rotation;
-
-        _minecart.StartMoving();
-    }
-
-    private void ExitCart()
-    {
-        if (_minecart == null || _minecart.exitPoint == null) return;
-
-        _playerInCart = false;
-
-        if (_playerController != null)
-            _playerController.enabled = false;
-
-        transform.SetParent(null);
-
-        Vector3 targetPosition = _minecart.exitPoint.position + Vector3.up * 0.2f;
-        transform.position = targetPosition;
-
-        if (_playerRb != null)
-        {
-            _playerRb.isKinematic = false;
-            _playerRb.detectCollisions = true;
-            _playerRb.linearVelocity = Vector3.zero;
-            _playerRb.angularVelocity = Vector3.zero;
-        }
-
-        if (_playerController != null)
-            _playerController.enabled = true;
-
-        _minecart = null;
     }
 
     private void OnDrawGizmos()

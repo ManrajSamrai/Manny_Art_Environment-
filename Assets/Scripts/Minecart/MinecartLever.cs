@@ -16,25 +16,17 @@ using UnityEngine;
 
 public class MinecartLever : MonoBehaviour
 {
+    [SerializeField, Tooltip("Which minecart the lever will affect")]
     public Minecart targetMinecart;
+    [SerializeField, Tooltip("New waypoints once the lever is hit")]
     public Transform[] alternatePath;
 
-    private void OnDrawGizmos()
-    {
-        if (alternatePath == null || alternatePath.Length == 0) return;
-
-        Gizmos.color = Color.green;
-        for (int i = 0; i < alternatePath.Length - 1; i++)
-        {
-            Gizmos.DrawLine(alternatePath[i].position, alternatePath[i + 1].position);
-        }
-    }
     public void TryActivate(MinecartInteraction interaction)
     {
         if (interaction != null && interaction.IsInCart() && targetMinecart != null)
         {
             targetMinecart.SwapPath(alternatePath);
-            Debug.Log("Minecart lever triggered! Swapped path.");
+            Debug.Log("Minecart lever triggered");
         }
     }
 }
