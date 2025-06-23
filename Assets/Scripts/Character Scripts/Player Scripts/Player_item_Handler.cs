@@ -64,37 +64,22 @@ namespace LostRealms.Player {
         private void OnDrop(InputAction.CallbackContext context) => DropItem();
 
         private void OnInteract(InputAction.CallbackContext context) {
-            //Collider[] caught = Physics.OverlapSphere(transform.position, 10f, LayerMask.GetMask("Interactable"));
-            //if (caught.Length <= 0) return;
-            //float prevDist = float.MaxValue;
-            //IInteractable interactable = null;
-            //Pickupable_Item_Base item = null;
-
-            //foreach (Collider coll in caught) {
-            //    if (coll.transform.IsChildOf(_player.transform)) continue;
-            //    if (Vector3.Dot(transform.forward, (coll.transform.position - transform.position).normalized) < 0.3f) continue;
-            //    float dist = Vector3.Distance(transform.position, new Vector3(coll.transform.position.x, transform.position.y, coll.transform.position.z));//coll.transform.position);
-            //    if (dist > prevDist) continue;
-            //    if (coll.gameObject.CompareTag("Pickupable")) {
-            //        Pickupable_Item_Base tmp = coll.gameObject.GetComponent<Pickupable_Item_Base>();
-            //        if (tmp.LockedInPlace) {
-            //            Debug.Log($"Item is locked! Item: {coll.gameObject.name}");
-            //            continue;
-            //        }
-            //        prevDist = dist;
-            //        item = tmp;
-            //        continue;
-            //    }
-            //    prevDist = dist;
-            //    IInteractable inter = coll.gameObject.GetComponent<IInteractable>();
-            //    if(inter != null) interactable = inter;
-            //}
-            if(_nearestItem != null && _heldItem == null) {
-                PickupItem(_nearestItem);
+            if (_nearestInteractable != null && _nearestItem != null) {
+                float interactableDist = Vector3.Distance(transform.position, _previousInteractable.Renderer.transform.position);
+                float itemDist = Vector3.Distance(transform.position, _previousItem.Renderer.transform.position);
+                if (interactableDist < itemDist) {
+                    _nearestInteractable.Interact(this);
+                } else if(_heldItem == null) {
+                    PickupItem(_nearestItem);
+                }
                 return;
             }
             if(_nearestInteractable != null) {
                 _nearestInteractable.Interact(this);
+                return;
+            }
+            if(_nearestItem != null && _heldItem == null) {
+                PickupItem(_nearestItem);
             }
         }
 
@@ -107,17 +92,32 @@ namespace LostRealms.Player {
             }
         }
 
+        private bool AllowInteractableHighlight(PreviousEntry toCheck, float maxRadius) {
+            if (toCheck.Renderer == null) return false;
+            if (Vector3.Distance(transform.position, toCheck.Renderer.transform.position) > maxRadius) {
+                return false;
+            }
+            if (Vector3.Dot(transform.forward, toCheck.Renderer.transform.position - transform.position) < 0.5f) {
+                return false;
+            }
+            if(Physics.Raycast(transform.position, toCheck.Renderer.transform.position - transform.position, out RaycastHit hit, maxRadius)) {
+                return (hit.transform == toCheck.Renderer.transform || hit.transform.IsChildOf(toCheck.Renderer.transform));
+            }
+
+            return true;
+        }
+
         private void CleanupHighlighted() {
-            if(_previousInteractable.Renderer != null && Vector3.Distance(transform.position, _previousInteractable.Renderer.transform.position) > _interactionRadius) { //Check if too far away
+            if (_previousInteractable.Renderer != null && !AllowInteractableHighlight(_previousInteractable, _interactionRadius)) {
                 _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 _nearestInteractable = null;
+
             }
-            if (_previousItem.Renderer != null && (Vector3.Distance(transform.position, _previousItem.Renderer.transform.position) > _interactionRadius || _heldItem != null) ) {
+            if (_previousItem.Renderer != null && !AllowInteractableHighlight(_previousItem, _interactionRadius)) {
                 _previousItem.Renderer.material = _previousItem.PreviousMaterial;
                 _nearestItem = null;
             }
-            //Check if they're within the vision cone & looking at the target
-            if (_previousTarget.Renderer != null && (Vector3.Distance(transform.position, _previousTarget.Renderer.transform.position) > _throwDetectionRadius || Vector3.Dot(transform.forward, _previousTarget.Renderer.transform.position - transform.position) < 0.5f)) {
+            if (_previousTarget.Renderer != null && !AllowInteractableHighlight(_previousTarget, _throwDetectionRadius)) {
                 _previousTarget.Renderer.material = _previousTarget.PreviousMaterial;
                 _nearestTarget = null;
             }
@@ -210,18 +210,6 @@ namespace LostRealms.Player {
         private void ThrowItem() {
             if (_heldItem == null || !HeldItem.Throwable) return;
             if (_nearestTarget == null) return;
-            //Collider[] caught = Physics.OverlapSphere(transform.position, _throwDetectionRadius);
-            //Transform target = null;
-            //float prevDist = float.MaxValue;
-            //foreach (Collider coll in caught) {
-            //    if (!coll.gameObject.CompareTag("Targetable")) continue;
-            //    if (Vector3.Dot(transform.forward, (coll.transform.position - transform.position)) < 0.5f) continue;
-            //    float dist = Vector3.Distance(transform.position, coll.transform.position);
-            //    if (dist > prevDist) continue;
-            //    prevDist = dist;
-            //    target = coll.transform;
-            //}
-            //if (target == null) return;
             Throw_Path path = new Throw_Path() { Point0 = _heldItem.transform.position, Point1 = _heldItem.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
             StartCoroutine(DoThrow(path));
             _heldItem.LockedInPlace = true;

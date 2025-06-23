@@ -98,6 +98,10 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         _movementSpeed = speed;
     }
 
+    public void ResetMovementSpeed() {
+        _movementSpeed = BaseSpeed;
+    }
+
     private void FixedUpdate() {
         if (Respawning) return;
         _cameraRotation = _mainCam.transform.rotation.eulerAngles.y;

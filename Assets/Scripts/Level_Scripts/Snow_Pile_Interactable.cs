@@ -47,7 +47,7 @@ namespace LostRealms.Level {
             _currentCount--;
             float perc = (float)_currentCount / (float)_maxSnowballAmount;
             transform.localScale = _originalScale -  (_originalScale * (1 - perc));
-            
+            if (_currentCount <= 0) Destroy(gameObject);
         }
     }
 }
