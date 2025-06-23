@@ -286,4 +286,20 @@ public class Tongue_Grapple : MonoBehaviour
         float step = pullSpeed * Time.deltaTime;
         attachedObject.transform.position = Vector3.MoveTowards(attachedObject.transform.position, tongueOrigin.position, step);
     }
+
+    public void DetachIfAttached(GameObject obj)
+    {
+        if (attachedObject == obj)
+        {
+            if (usePhysicsPull)
+            {
+                var joint = attachedObject.GetComponent<SpringJoint>();
+                if (joint) Destroy(joint);
+            }
+
+            attachedObject = null;
+            tongueLine.enabled = false;
+            autoPulling = false;
+        }
+    }
 }

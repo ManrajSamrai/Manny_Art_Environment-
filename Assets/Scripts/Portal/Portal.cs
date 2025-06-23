@@ -7,7 +7,7 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 17/06/2025
+// Date last modified: 23/06/2025
 // Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
@@ -37,6 +37,8 @@ public class Portal : MonoBehaviour
     private Color inactiveColor = Color.grey; // Grey when inactive
     private Color activeColor;
 
+    private Tongue_Grapple tongueGrapple;
+
     private void Start()
     {
         portalRenderer = GetComponent<Renderer>();
@@ -44,6 +46,8 @@ public class Portal : MonoBehaviour
         activeColor = GetColorFromPortalColor(portalColor);
 
         SetInactiveState();
+
+        tongueGrapple = Object.FindFirstObjectByType<Tongue_Grapple>();
     }
 
     private void SetInactiveState()
@@ -79,6 +83,7 @@ public class Portal : MonoBehaviour
     {
         if (!isActive) return;
 
+        // Move object to destination
         if (other.CompareTag("Player"))
         {
             CharacterController cc = other.GetComponent<CharacterController>();
@@ -92,6 +97,16 @@ public class Portal : MonoBehaviour
             {
                 other.transform.position = teleportDestination.position;
             }
+        }
+        else if (other.CompareTag("Object"))
+        {
+            other.transform.position = teleportDestination.position;
+        }
+
+        // If tongue is pulling this object, detach it
+        if (tongueGrapple != null)
+        {
+            tongueGrapple.DetachIfAttached(other.gameObject);
         }
     }
 }
