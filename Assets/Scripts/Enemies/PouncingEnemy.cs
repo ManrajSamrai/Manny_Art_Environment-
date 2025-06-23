@@ -79,7 +79,7 @@ public class PouncingEnemy : MonoBehaviour
     {
         returning = true;
 
-        rb.isKinematic = true; //Turn of iskinematic so that the player returns to position no matter what
+        //rb.isKinematic = true; //Turn of iskinematic so that the player returns to position no matter what
         while (Vector3.Distance(transform.position, originalPosition) > 0.01f)
         {
             transform.position = Vector3.MoveTowards(transform.position, originalPosition, returnSpeed * Time.deltaTime);
@@ -87,7 +87,7 @@ public class PouncingEnemy : MonoBehaviour
         }
 
         transform.position = originalPosition; //Move to original positon
-        rb.isKinematic = false;
+        //rb.isKinematic = false;
 
         yield return new WaitForSeconds(waitTime);
         isMoving = false;
