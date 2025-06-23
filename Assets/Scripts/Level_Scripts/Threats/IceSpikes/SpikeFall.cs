@@ -3,12 +3,12 @@
 // Author: [Veronica]
 // Contributors: [Veronica]
 // Created: [29/05/23]
-// Description: [Detects when the player is in range of icespike shakes for 1s falls deals damage]
+// Description: [Detects when the player is in range of icespike shakes for an amount of time and falls deals damage]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [29/05/23]
+// Date last modified: [16/06/23]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -21,22 +21,26 @@ namespace LostRealms.Level.Hazards
 
     public class SpikeFall : MonoBehaviour
     {
-        //DETECTION
-        [SerializeField] private float _detectionDistance = 5f;
 
-        //FALLING && RESPAWN
-        [SerializeField] private float _fallSpeed = 5f;
+        [SerializeField, Range(0, 10f)] private float _fallSpeed = 5f;
+
+        [Header("Shake Animation and the shake duartion ")]
+        [SerializeField] private float _shakeDuration = 1f;
+        [SerializeField] private AnimationCurve _curve;
+
+        [SerializeField, Tooltip("This script can not work unless you drag in the spikeManager script in this slot")] SpikeManager spikeManager;
+
+        //DETECTION
+        private float _detectionDistance = 5f;
+        //CHECKS
         public bool _spikeOnGround = false;
         public bool _isFalling = false;
-
         //SHAKE
         public Vector3 _startPos;
         private float _shakeTimer;
-        [SerializeField] private float _shakeDuration = 1f;
-        [SerializeField] private AnimationCurve _curve;
         private float _strength;
 
-        [SerializeField] SpikeManager spikeManager;
+
         private Rigidbody _rb;
 
         private void Awake()

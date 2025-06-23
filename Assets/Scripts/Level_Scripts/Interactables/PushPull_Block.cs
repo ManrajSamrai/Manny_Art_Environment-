@@ -1,0 +1,251 @@
+// -----------------------------------------------------------------------------
+// File: [Push_Block]
+// Author: [Veronica]
+// Contributors: [Veronica, Jake Finney]
+// Created: [10/06/25]
+// Description: [Push and pull block ]
+// 
+// Unity Version: [6000.0.37f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [23/06/23]
+// Last modified by: [Veronica]
+//
+// -----------------------------------------------------------------------------
+using LostRealms.Level;
+using LostRealms.Player;
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Windows;
+
+public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
+{
+    public enum DirectionSelector
+    {
+        ForwardBackDirection,
+        SidewaysDirection,
+        AllDirection
+    }
+    public DirectionSelector onSelect;
+
+    //Item to push and pull
+    [Header("Grabbed Object"), Tooltip("Shows what object you're interacting with, and make sure the object youre interacting with has the tag Moveable")]
+    [SerializeField] private GameObject _block;
+    [SerializeField] private Rigidbody _blockRB;
+    [Header("Speed & CD")]
+    [SerializeField, Range(0,5f)] private float _pushSpeed = 2;
+    [SerializeField] private float _cd = 3f;
+
+    //Checks
+    private bool _isActive = false;
+    private bool _interacting = false;
+    private bool _isMoving = false;
+    private bool _doneMoving = false;
+    private bool _onCooldown = false;
+    private bool _isFalling = false;
+    private bool validDirection = false;
+
+
+    //Animation 
+    private Vector3 _blockTargetPosition;
+    private InputSystem_Actions _input;
+    //Player Controller
+    private Rigidbody_Player_Controller _playerController;
+    private Vector3 _moveVector;
+    private Vector2 _facingVector;
+    //Rays
+    RaycastHit _hit;
+    private Vector3 _rayStartPoint;
+    private float _detectionDistance = 1f;
+    Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
+    float _offset = 0.1f;
+    [SerializeField]LayerMask groundLayer;
+    private bool grounded;
+    //Cube Face Checks 
+    private float _frontDot;
+    private float _rightDot;
+    private Vector3 _localPlayerDirection;
+    Vector3 _origin;
+    Vector3 _localPlayerDir;
+
+    private void Awake()
+    {
+        _rayStartPoint = transform.position;
+        _playerController = GetComponent<Rigidbody_Player_Controller>();
+
+    }
+
+    public void Interact(Player_item_Handler player)
+    {
+        if (_input == null)
+        {
+            _input = player.Player.GetActionMap();
+            _input.Player.Move.performed += OnMovement;
+            _input.Player.Move.canceled += OnMovement;
+        }
+
+        if (_playerController == null)
+        {
+            _playerController = player.Player;
+        }
+
+        _localPlayerDir = transform.InverseTransformPoint(_playerController.transform.position);
+
+        validDirection = false;
+
+        switch (onSelect)
+        {
+            case DirectionSelector.ForwardBackDirection:
+                validDirection = Mathf.Abs(_localPlayerDir.z) > Mathf.Abs(_localPlayerDir.x);
+                break;
+            case DirectionSelector.SidewaysDirection:
+                validDirection = Mathf.Abs(_localPlayerDir.x) > Mathf.Abs(_localPlayerDir.z);
+                break;
+            case DirectionSelector.AllDirection:
+                validDirection = true; 
+                break;
+        }
+
+        if (!validDirection){return;}
+        _interacting = !_interacting;
+        if (_interacting)
+        {
+            _playerController.FreezeControls();
+        }
+        else
+        {
+            _playerController.ResumeControls();
+        }
+        _block = transform.gameObject;
+        _blockRB = GetComponent<Rigidbody>();
+        _isMoving = false;
+        _facingVector = Vector2.zero;
+        player.transform.SetParent(_blockRB.transform);
+
+    }
+
+    private void OnMovement(InputAction.CallbackContext context)
+    {
+
+        Vector2 temp = context.ReadValue<Vector2>(); 
+        if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
+            return;
+        switch (onSelect)
+        {
+            case DirectionSelector.ForwardBackDirection:
+                if (Mathf.Abs(temp.y) <= 0.1f) return;
+                break;
+            case DirectionSelector.SidewaysDirection:
+                if (Mathf.Abs(temp.x) >= 0.1f) return;
+                break;
+            case DirectionSelector.AllDirection:
+                if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
+                {
+                    temp.y = 0; 
+                }
+                else
+                {
+                    temp.x = 0;
+                }
+                break;
+        }
+        _moveVector = new Vector3(temp.x, 0, temp.y);
+        _facingVector = new Vector2(temp.x, temp.y);
+        PushPull();
+        _isMoving = true;
+        StartCoroutine(CoolDown());
+
+    }
+
+    private void Update()
+    {
+        FallingCheck();
+    }
+    private void FixedUpdate()
+    {
+        if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.position, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
+        _blockRB.isKinematic = true;
+    }
+
+    public void PushPull()
+    {
+        if (_blockRB == null || _playerController == null)  return;
+        _blockRB.isKinematic = false;
+        Vector3 direction = Vector3.zero;
+         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
+
+        switch (onSelect)
+        {
+            case DirectionSelector.ForwardBackDirection:
+                if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
+                {
+                    direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
+                }
+                break;
+
+            case DirectionSelector.SidewaysDirection:
+                if (Mathf.Abs(_localPlayerDirection.x) > Mathf.Abs(_localPlayerDirection.z))
+                {
+                    direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
+                }
+                break;
+
+            case DirectionSelector.AllDirection:
+                if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
+                {
+                    direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
+                }
+                else
+                {
+                    direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
+                }
+                break;
+        }
+        if (_facingVector.y < 0)
+        {
+            direction = -direction;
+        }
+        _blockTargetPosition = _blockRB.transform.position + direction;
+        _isMoving = true;
+        _blockRB.isKinematic = true;
+
+    }
+
+    private void  FallingCheck()
+    {
+        if (_blockRB == null || _isMoving) return;
+
+        _origin = transform.position + Vector3.up * _offset;
+        grounded = Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance, groundLayer);
+
+        if (!grounded && !_isFalling)
+        {
+            Debug.Log("WORKING");
+            _isFalling = true;
+            _playerController.transform.SetParent(null);
+            _blockRB.isKinematic = false;
+            _playerController.ResumeControls();
+        }
+
+    }
+    private IEnumerator CoolDown()
+    {
+        _onCooldown = true;
+        yield return new WaitForSeconds(_cd);
+        _isMoving = false; 
+        _moveVector = Vector3.zero;
+        _facingVector = Vector2.zero;
+        _onCooldown = false;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        _origin = transform.position - Vector3.up * _offset;
+        Gizmos.DrawWireCube(_origin, _boxHalfExtents * 2f);
+    }
+}
