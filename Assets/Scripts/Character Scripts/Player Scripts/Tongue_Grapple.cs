@@ -19,25 +19,25 @@ using UnityEngine;
 
 public class Tongue_Grapple : MonoBehaviour
 {
-    [Header("References")]
+    [Header("References - Origin is where tongue will appear from")]
     public Transform tongueOrigin; // This is where the tongue launches from
     public LineRenderer tongueLine; // Displays the tongue
 
     [Header("Tongue Settings")]
     public float tongueRange = 20f; // How far the tongue will go
-    public float tongueExtendTime = 0.15f; // How fast the tongue will travel towards the object
-    public bool usePhysicsPull = false; // Toggle between physics and direct
+    public float tongueExtendTime = 0.25f; // How fast the tongue will travel towards the object
+    private bool usePhysicsPull = false; // Toggle between physics and direct
 
     [Header("Direct Pull Settings")]
-    public float pullSpeed = 3f; // How fast pulling the object will be
+    public float pullSpeed = 50f; // How fast pulling the object will be
 
-    [Header("Spring Joint Settings")]
+    [Header("Spring Joint Settings (Unsure if works)")]
     public float springForce = 50f;
     public float springDamper = 5f;
     public float springMaxDistance = 2f;
 
     [Header("Grapple Prompt Settings")]
-    public float grapplePromptDistance = 5f; // Distance at which prompt appears
+    public float grapplePromptDistance = 20f; // Distance at which prompt appears
     public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
     public GameObject grapplePromptPrefab; // The UI prompt prefab
 
