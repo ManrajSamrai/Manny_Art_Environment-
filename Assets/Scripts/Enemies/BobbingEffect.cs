@@ -1,3 +1,27 @@
+// -----------------------------------------------------------------------------
+// File: BobbingEffect
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+//
+// Created: 11/06/2025
+//
+// Description: This causes the flying enemies to moves up and down adding more realism to the floating. 
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  11/06/2025 
+// 
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Josh
+
 using UnityEngine;
 
 public class BobbingEffect : MonoBehaviour

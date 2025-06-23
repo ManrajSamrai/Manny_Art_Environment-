@@ -19,16 +19,11 @@
 //  31/05/2025 
 //  16/06/2025
 //
-//
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-//
 // - Scott
 
-
-
-
-
 using UnityEngine;
+using System.Collections;
 
 public class RollingEnemy : MonoBehaviour
 {
@@ -37,21 +32,23 @@ public class RollingEnemy : MonoBehaviour
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
+    public float stoppingDistance = 1.5f; // This is the distance at which the enemy will stop moving towards the player
+    public float WarhornCooldown = 2f; // This is the cooldown for the warhorn ability, which overrides the patrol to chase the player
 
     [Header("Patrol Stats")]
     public Transform[] PatrolPoints;
     private int CurrentPatrolIndex = 0;
     public float returnSpeedMultiplier = 1.2f;
 
-
     [Header("Private Variables")]
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
     public bool chasingPlayer = false;
+    public bool overrideToPatrol = false;
+    private bool isCoolingDown = false; 
 
     void Start()
     {
-
         //-----------------------
 
         // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
@@ -59,15 +56,13 @@ public class RollingEnemy : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
-
         //-----------------------
 
         // This is used to find the player beforehand for ease of reuse for the designers
         // It finds the gameobject with the tag of Player, and if its not found it outputs
         // it to the debug log
 
-
-        GameObject PlayerObj = GameObject.FindGameObjectWithTag("Player"); 
+        GameObject PlayerObj = GameObject.FindGameObjectWithTag("Player");
         if (PlayerObj != null)
         {
             player = PlayerObj.transform;
@@ -79,7 +74,6 @@ public class RollingEnemy : MonoBehaviour
 
         //-----------------------
 
-
         // The below is just checking if there's any patrol points assigned to the Enemy
 
         if (PatrolPoints.Length == 0)
@@ -87,12 +81,16 @@ public class RollingEnemy : MonoBehaviour
             Debug.LogWarning("No Patrol Points Assigned :(");
         }
 
-
         //-----------------------
     }
 
     void FixedUpdate()
     {
+        if (overrideToPatrol)
+        {
+            Cooldown(WarhornCooldown); // Start the cooldown coroutine when overrideToPatrol is true
+            isCoolingDown = true; // Set the cooldown flag to true
+        }
 
         //-----------------------
 
@@ -105,7 +103,6 @@ public class RollingEnemy : MonoBehaviour
 
         // The chunk below checks all of the objects within the determined radius, and if any of them have the tag "Player" it will set chasingPlayer to true
 
-
         foreach (Collider hit in hits)
         {
             if (hit.CompareTag("Player"))
@@ -117,7 +114,6 @@ public class RollingEnemy : MonoBehaviour
                     chasingPlayer = true;
                     break;
                 }
-
                 else if (hitInfo.collider.CompareTag("Player"))
                 {
                     chasingPlayer = true;
@@ -130,6 +126,12 @@ public class RollingEnemy : MonoBehaviour
 
         // We then check if chasingPlayer is true, and if it is we face the player and move towards them.
         // If not, we will patrol the assigned patrol points.
+
+        if (overrideToPatrol) // If overrideToPatrol is true, we will patrol regardless of the player being in range.
+        {
+            chasingPlayer = false; // Set chasingPlayer to false so it doesn't chase the player.
+            Patrol(); // Call the Patrol function.
+        }
 
         if (chasingPlayer)
         {
@@ -146,16 +148,25 @@ public class RollingEnemy : MonoBehaviour
     }
 
     // This is used to Move the enemy towards the player
-    // // It calculates the direction from the enemy to the player, normalizes it, and then multiplies it by the move speed.
+    // It calculates the direction from the enemy to the player, normalizes it, and then multiplies it by the move speed.
+    // Now includes stopping distance so the enemy doesn't get too close
 
     public void MoveTowards()
     {
-        Vector3 direction = (player.position - transform.position).normalized; //Gets direction of the player from the enemy's position
+        Vector3 direction = (player.position - transform.position);
+
+        if (direction.magnitude <= stoppingDistance) // Check if enemy is within stopping distance
+        {
+            rb.linearVelocity = Vector3.zero; // Stop moving
+            return;
+        }
+
+        direction.Normalize(); // Normalize direction after checking distance
 
         Vector3 velocity = direction * moveSpeed; // Calculates the velocity based on the direction and move speed
-        
+
         velocity.y = rb.linearVelocity.y; // Preserve gravity
-        
+
         rb.linearVelocity = velocity; // Apply the correct velocity   
     }
 
@@ -167,7 +178,7 @@ public class RollingEnemy : MonoBehaviour
 
         Transform patrolTarget = PatrolPoints[CurrentPatrolIndex]; // Gets the current patrol point based on the CurrentPatrolIndex
 
-        if (Vector3.Distance(transform.position, patrolTarget.position) < 0.5) // Checks if the enemy is close enough to the patrol point to switch to the next one
+        if (Vector3.Distance(transform.position, patrolTarget.position) < 0.5f) // Checks if the enemy is close enough to the patrol point to switch to the next one
             CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length; // If so, it increments the CurrentPatrolIndex and wraps it around if it exceeds the length of the PatrolPoints array
 
         //-----------------------
@@ -176,16 +187,18 @@ public class RollingEnemy : MonoBehaviour
 
         //-----------------------
 
-        //The Code Below is reused from the MoveTowards function, but instead of moving towards the player it moves towards the patrol point.
-        //See above fror more information on how this works.
+        // The Code Below is reused from the MoveTowards function, but instead of moving towards the player it moves towards the patrol point.
+        // See above for more information on how this works.
 
-        Vector3 direction = (patrolTarget.position - transform.position).normalized;
+        Vector3 direction = (patrolTarget.position - transform.position);
+
+
+        direction.Normalize();
         Vector3 velocity = direction * moveSpeed;
         velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
 
         //-----------------------
-
     }
 
     public void FacePlayer()
@@ -205,9 +218,6 @@ public class RollingEnemy : MonoBehaviour
 
         //-----------------------
     }
-
-
-
 
     //
     // For more info read above ^^^
@@ -236,8 +246,28 @@ public class RollingEnemy : MonoBehaviour
 
     //-----------------------
 
-    // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
 
+
+
+
+
+
+    IEnumerator Cooldown(float cooldownTime)
+    {
+        isCoolingDown = true; // Set the cooldown flag to true
+        yield return new WaitForSeconds(cooldownTime); // Wait for the specified cooldown time
+        isCoolingDown = false; // Reset the cooldown flag after waiting
+        overrideToPatrol = false; // Reset the override to patrol after the cooldown
+    }
+
+
+
+
+
+
+
+
+    // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
 
     void OnDrawGizmosSelected()
     {
@@ -253,9 +283,5 @@ public class RollingEnemy : MonoBehaviour
         }
     }
 
-
-
-
     //-----------------------
 }
-

@@ -18,9 +18,13 @@ using UnityEngine.Rendering.Universal;
 
 namespace LostRealms.Level.Hazards {
     public class Cold_Counter : MonoBehaviour {
+        #region singleton
+        private static Cold_Counter _instance;
+        public static Cold_Counter Instance { get => _instance; private set { } }
+        #endregion
         [HideInInspector] public bool IsHeatingUp => _isInHeat;
         [Min(0)] private float _buildUpInterval = 0.5f;
-        [SerializeField, Min(0)] private float _vignetteFadeInSpeed = 1.5f;
+        [SerializeField, Range(0f, 10f)] private float _vignetteFadeInSpeed = 1.5f;
         [SerializeField] private Material _iceFullscreenMaterial;
         [SerializeField] private ScriptableRendererFeature _fullscreenFreezeFeature;
 
@@ -28,11 +32,9 @@ namespace LostRealms.Level.Hazards {
         [HideInInspector(), SerializeField, Tooltip("How many seconds to wait before increasing the cold meter by _constantIncrement when the player is near no heat source"), Range(0, 5)] private float _constantTickRate = 1f;
         [HideInInspector(), SerializeField, Range(0, 20)] private int _constantIncrement = 1;
 
-        [Header("[== Player related stuff ==]")]
         [SerializeField] private Rigidbody_Player_Controller _player;
         [SerializeField, Tooltip("The last heat source they were near, used to respawn the player in a safe location when they die to the cold.")] private Transform _respawnLocation;
         [SerializeField] private GameObject _playerIceBlock;
-        [SerializeField] private Rigidbody _playerRB;
         private int _increaseAmount = 1;
         #region cold_visual_values
         private const float _voronoiMaxColdIntensity = 2f;
@@ -52,8 +54,8 @@ namespace LostRealms.Level.Hazards {
         private bool _isInHeat = false;
 
         private void Awake() {
+            _instance = this;
             _originalPlayerSpeed = _player.MovementSpeed;
-            if(_playerRB == null) _playerRB = _player.GetComponent<Rigidbody>();
             //_fullscreenFreezeFeature.SetActive(false);
             //_scenePostProcessing.TryGet<Vignette>(out _vignette);
             //_iceFullscreenMaterial.SetFloat(_voronoiIntensityID, _minColdVoronValue);

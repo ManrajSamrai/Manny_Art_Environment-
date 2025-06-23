@@ -43,7 +43,7 @@ public class EggScript : MonoBehaviour
     private Vector3 eggPos; // Position of the egg when triggered
 
     [Header("Enemy Prefab")]
-    public GameObject enemytoSpawn; // Prefab to spawn when eggs are triggered
+    [SerializeField] GameObject enemytoSpawn; // Prefab to spawn when eggs are triggered
 
     [Header("Timer Text")]
     public TextMeshPro countdownText; // Reference to the TextMeshProUGUI component for displaying the countdown
@@ -77,6 +77,15 @@ public class EggScript : MonoBehaviour
         else
         {
             countdownText.text = ""; // Clear the countdown text initially
+        }
+
+    }
+
+    private void OnValidate()
+    {
+        if (enemytoSpawn == null)
+        {
+            Debug.Log("Eggscript - Enemy to spawn is not assigned"); //Lets the developers know if this variable is not assigned
         }
     }
 
