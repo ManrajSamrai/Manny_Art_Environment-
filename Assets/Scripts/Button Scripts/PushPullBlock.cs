@@ -7,46 +7,53 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [19/06/25]
+// Date last modified: [23/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
 using System;
+using System.Linq;
 
 public class PushPullBlock : MonoBehaviour
 {
 
     //Adjustables
-    [SerializeField][Tooltip("Points around which the block will be confined")] Vector3 positiveConstraints, negativeConstraints;
+    [Header("\n\nPlayer Adjustments\n\n")]
     [SerializeField] [Tooltip("Offset block from player while it is grabbed")] Vector3 blockOffset;
     [SerializeField] [Tooltip("Amount to reduce player's speed by while pushing/pulling")] float speedReduction;
 
-    //Working around limitations of serialize field (does not work with dictionaries)
-    [SerializeField] [Tooltip("Positions around which the constraints will be based")] Transform[] transforms;
-    [SerializeField] [Tooltip("Objects you want to make push/pullable, at corresponding transforms index")] GameObject[] pushPullBlocks;
+    [Header("\n\nPush & Pull Adjustments\n\n")]
+    //Working around limitations of serialize field (does not work with dictionaries & multi-dimensional arrays)
+    [SerializeField][Tooltip("Objects you want to make push/pullable")] GameObject[] pushPullBlocks;
+    [SerializeField] [Tooltip("Positions around which the constraints will be based\n\nMust be assigned corresponding to element # of push/pull block")] Transform[] transforms;
+    [SerializeField][Tooltip("Points around which the block will be confined\n\nMust be assigned corresponding to element # of push/pull block")] Vector3[] positiveConstraints, negativeConstraints;
+
+    //Storing Serialized Data
+    Vector3 basedAroundPoint;
+    Vector3 positiveConstraint, negativeConstraint;
 
     //Moveable variables
     GameObject moveable;
     Rigidbody moveableRB;
-    Vector3 basedAroundPoint;
+    float playerBlockDistance;
 
     //Player script variables
     Player_Controller playerScript;
     float cachedTurnSpeed;
 
+    //Status Checks
     bool isPushing;
     bool moveableCol;
-    float playerBlockDistance;
 
 
     private void Start()
     {
-        //Ensuring there's a transform for every push/pull block
-        if (transforms.Length != pushPullBlocks.Length)
+        //Ensuring there's a transform & constraint for every push/pull block
+        if (transforms.Length != pushPullBlocks.Length || positiveConstraints.Length != pushPullBlocks.Length || negativeConstraints.Length != pushPullBlocks.Length)
         {
-            throw new System.Exception("Every push/pull block must have a corresponding transform");
+            throw new Exception("Every push/pull block must have a corresponding transform & positive/negative constraint");
         }
 
         playerScript = gameObject.GetComponent<Player_Controller>();
@@ -85,10 +92,19 @@ public class PushPullBlock : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Movable") == true && isPushing == false)
+        if (pushPullBlocks.Contains(other.transform.parent.gameObject) == true && isPushing == false)
         {
             moveable = other.transform.parent.gameObject;
-            basedAroundPoint = transforms[Array.IndexOf(pushPullBlocks, moveable)].position;
+            try
+            {
+                basedAroundPoint = transforms[Array.IndexOf(pushPullBlocks, moveable)].position;
+            }
+            catch (Exception e)
+            {
+                throw new Exception(e.Message + "\nLikely caused by unassigned transforms & push/pull blocks.");
+            }
+            positiveConstraint = positiveConstraints[Array.IndexOf(pushPullBlocks, moveable)];
+            negativeConstraint = negativeConstraints[Array.IndexOf(pushPullBlocks, moveable)];
             moveableCol = true;
             moveableRB = moveable.GetComponent<Rigidbody>();
         }
@@ -96,7 +112,7 @@ public class PushPullBlock : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Movable") == true)
+        if (pushPullBlocks.Contains(other.transform.parent.gameObject) == true)
         {
             moveableCol = false;
         }
@@ -111,9 +127,9 @@ public class PushPullBlock : MonoBehaviour
         //Imagine a square within which the block is confined
         moveable.transform.position = new Vector3
         (
-            Mathf.Clamp(moveableRB.transform.position.x, basedAroundPoint.x + negativeConstraints.x, basedAroundPoint.x + positiveConstraints.x),
-            Mathf.Clamp(moveableRB.transform.position.y, basedAroundPoint.y + negativeConstraints.y, basedAroundPoint.y + positiveConstraints.y),
-            Mathf.Clamp(moveableRB.transform.position.z, basedAroundPoint.z + negativeConstraints.z, basedAroundPoint.z + positiveConstraints.z)
+            Mathf.Clamp(moveableRB.transform.position.x, basedAroundPoint.x + negativeConstraint.x, basedAroundPoint.x + positiveConstraint.x),
+            Mathf.Clamp(moveableRB.transform.position.y, basedAroundPoint.y + negativeConstraint.y, basedAroundPoint.y + positiveConstraint.y),
+            Mathf.Clamp(moveableRB.transform.position.z, basedAroundPoint.z + negativeConstraint.z, basedAroundPoint.z + positiveConstraint.z)
         );
 
         playerBlockDistance = Vector3.Distance(moveableRB.transform.position, transform.position);
