@@ -45,7 +45,7 @@ public class RollingEnemy : MonoBehaviour
     private Rigidbody rb; // This is the Enemy's rigidbody
     public bool chasingPlayer = false;
     public bool overrideToPatrol = false;
-    private bool isCoolingDown = false; 
+    private bool isCoolingDown = false;
 
     void Start()
     {
@@ -88,9 +88,7 @@ public class RollingEnemy : MonoBehaviour
     {
         if (overrideToPatrol)
         {
-            Patrol(); // If overrideToPatrol is true, we will patrol the assigned patrol points
-            Debug.Log("CoolingDown Started");
-            Cooldown(WarhornCooldown); // Start the cooldown coroutine when overrideToPatrol is true
+            StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
             isCoolingDown = true; // Set the cooldown flag to true
         }
 
@@ -129,6 +127,11 @@ public class RollingEnemy : MonoBehaviour
         // We then check if chasingPlayer is true, and if it is we face the player and move towards them.
         // If not, we will patrol the assigned patrol points.
 
+        if (overrideToPatrol) // If overrideToPatrol is true, we will patrol regardless of the player being in range.
+        {
+            chasingPlayer = false; // Set chasingPlayer to false so it doesn't chase the player.
+            Patrol(); // Call the Patrol function.
+        }
 
         if (chasingPlayer)
         {
@@ -252,11 +255,9 @@ public class RollingEnemy : MonoBehaviour
     IEnumerator Cooldown(float cooldownTime)
     {
         isCoolingDown = true; // Set the cooldown flag to true
-        chasingPlayer = false; // Stop chasing the player during cooldown
         yield return new WaitForSeconds(cooldownTime); // Wait for the specified cooldown time
         isCoolingDown = false; // Reset the cooldown flag after waiting
         overrideToPatrol = false; // Reset the override to patrol after the cooldown
-        Debug.Log("Cooldown ended, returning to patrol.");
     }
 
 
