@@ -51,7 +51,7 @@ public class PushPullBlock : MonoBehaviour
     private void Start()
     {
         //Ensuring there's a transform & constraint for every push/pull block
-        if (transforms.Length != pushPullBlocks.Length || positiveConstraints.Length != pushPullBlocks.Length || negativeConstraints.Length != pushPullBlocks.Length)
+        if (transforms.Length < pushPullBlocks.Length || positiveConstraints.Length < pushPullBlocks.Length || negativeConstraints.Length < pushPullBlocks.Length)
         {
             throw new Exception("Every push/pull block must have a corresponding transform & positive/negative constraint");
         }
