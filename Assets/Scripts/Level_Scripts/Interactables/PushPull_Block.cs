@@ -224,8 +224,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             {
                 _isFalling = true;
                 _blockRB.isKinematic = false;
-                _playerController.transform.SetParent(null);
-                _playerController.ResumeControls();
+                if (_playerController != null) {
+                    _playerController.transform.SetParent(null);
+                    _playerController.ResumeControls();
+                }
             }
         }
     }
