@@ -8,13 +8,14 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [19/06/2025]
+// Date last modified: [21/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 using UnityEditor;
 using UnityEngine;
 using System.Collections.Generic;
+using LostRealms.Level;
 
 namespace LostRealms.CustomEditors {
     public class Ice_Biome_Scene_Tool : EditorWindow { //Show bounds of level via gizmo component on an empty transform when button clicked. | Add a draw gizmo component to all heat sources and destroy when the button is clicked to hide them.
@@ -23,38 +24,95 @@ namespace LostRealms.CustomEditors {
         private bool _showHeatSources = false;
         private bool _showLevelBounds = false;
         //
-        private List<Gizmo_Drawer> _sceneHeatSources;
-        private Transform _sceneLevelBounds;
+        private Dictionary<Heat_Source, Gizmo_Drawer> _sceneHeatSources;
+        private Gizmo_Drawer _sceneLevelBounds;
+        private Vector3 _levelBounds = new Vector3(14, 12, 14);
+        private Vector3 _levelOffset = new Vector3(0, 6, 0);
+        private Color _heatSourceColour = new Color(1f, 0.6470588f, 0f, 1f);
 
         [MenuItem("Tools/Lost Realms/Ice Biome")]
         public static void ShowWindow() {
-            EditorWindow.GetWindow(typeof(Ice_Biome_Scene_Tool));
+            Ice_Biome_Scene_Tool tool = EditorWindow.GetWindow<Ice_Biome_Scene_Tool>();
+            tool.titleContent = new GUIContent("Ice Biome Tool");
         }
 
         private void OnEnable() {
-            _sceneHeatSources = new List<Gizmo_Drawer>();
-            
+            _sceneHeatSources = new Dictionary<Heat_Source, Gizmo_Drawer>();
+            _levelBounds = Editor_Value_Holder.instance.LevelBounds;
+            _heatSourceColour = Editor_Value_Holder.instance.HeatSourceColour;
         }
 
         private void OnDisable() {
+            Editor_Value_Holder.instance.LevelBounds = _levelBounds;
+            Editor_Value_Holder.instance.HeatSourceColour = _heatSourceColour;
+            Editor_Value_Holder.instance.Modify();
             if(_sceneLevelBounds != null) DestroyImmediate(_sceneLevelBounds.gameObject);
-            foreach (Gizmo_Drawer drawer in _sceneHeatSources) {
+            foreach (Gizmo_Drawer drawer in _sceneHeatSources.Values) {
                 DestroyImmediate(drawer);
             }
+            _sceneHeatSources.Clear();
+        }
+
+        private void UpdateHeatSources() {
+            foreach(Heat_Source heat in GameObject.FindObjectsByType<Heat_Source>(FindObjectsSortMode.None)) {
+                if (_sceneHeatSources.ContainsKey(heat)) {
+                    _sceneHeatSources.TryGetValue(heat, out Gizmo_Drawer draw);
+                    //if (draw == null) continue;
+                    Gizmo_Drawer.GizmoSettings sett = draw.GetSettings();
+                    sett.GizmoColour = _heatSourceColour;
+                    draw.SetSettings(sett);
+                    continue;
+                }
+                Gizmo_Drawer drawer = heat.gameObject.AddComponent<Gizmo_Drawer>();
+                Gizmo_Drawer.GizmoSettings settings = new Gizmo_Drawer.GizmoSettings() { Position = heat.transform.position, GizmoColour = _heatSourceColour, GizmoType = Gizmo_Drawer.EditorGizmo.Sphere, UseOwnPosition = true };
+
+                foreach(Collider coll in heat.gameObject.GetComponents<Collider>()) {
+                    if (!coll.isTrigger) continue;
+                    if (coll.GetType() != typeof(SphereCollider) && coll.GetType() != typeof(CapsuleCollider)) continue;
+                    if(coll.GetType() == typeof(SphereCollider)) {
+                        settings.Radius = ((SphereCollider)coll).radius;
+                    }
+                    if (coll.GetType() == typeof(CapsuleCollider)) settings.Radius = ((CapsuleCollider)coll).radius;
+                }
+                drawer.SetSettings(settings);
+                _sceneHeatSources.Add(heat, drawer);
+            }
+
+            foreach(Gizmo_Drawer drawer in _sceneHeatSources.Values) {
+                drawer.Toggle(_showHeatSources);
+            }
+
+            
         }
 
         private void OnGUI() {
-            GUILayout.Label("Testing string", EditorStyles.boldLabel);
+            
             //Gizmos.DrawWireCube(new Vector3(0, 5, 0), new Vector3(10, 10, 10));
             if (GUILayout.Button((_showHeatSources ? "Hide" : "Show") + " All Heat Source Radius")) {
                 _showHeatSources = !_showHeatSources;
             }
+
+            if (_showHeatSources) {
+                EditorGUI.indentLevel++;
+                _heatSourceColour = EditorGUILayout.ColorField("Heat Source Colour", _heatSourceColour);
+                EditorGUI.indentLevel--;
+            }
+
+            UpdateHeatSources();
+
             if (GUILayout.Button((_showLevelBounds ? "Hide" : "Show") + " Level Bounds")) {
                 _showLevelBounds = !_showLevelBounds;
             }
 
-            if (_showHeatSources) {
-
+            if (_showLevelBounds && _sceneLevelBounds != null) {
+                EditorGUI.indentLevel++;
+                _levelBounds = EditorGUILayout.Vector3Field("Level Bounds", _levelBounds);
+                Gizmo_Drawer.GizmoSettings settings = _sceneLevelBounds.GetSettings();
+                _levelOffset = new Vector3(0, _levelBounds.y / 2, 0);
+                settings.Size = _levelBounds;
+                settings.Offset = _levelOffset;
+                _sceneLevelBounds.SetSettings(settings);
+                EditorGUI.indentLevel--;
             }
 
             if (_showLevelBounds && _sceneLevelBounds == null) {
@@ -62,8 +120,8 @@ namespace LostRealms.CustomEditors {
                 obj.transform.position = Vector3.zero;
                 obj.name = "[=== SCENE DRAWER ===]";
                 Gizmo_Drawer drawer = obj.AddComponent<Gizmo_Drawer>();
-                drawer.SetSettings(new Gizmo_Drawer.GizmoSettings() { Size = Vector3.one * 10, Offset = new Vector3(0, 5, 0), GizmoType = Gizmo_Drawer.EditorGizmo.Cube });
-                _sceneLevelBounds = obj.transform;
+                drawer.SetSettings(new Gizmo_Drawer.GizmoSettings() { Size = _levelBounds, Offset = _levelOffset, GizmoType = Gizmo_Drawer.EditorGizmo.Cube, GizmoColour = Color.red });
+                _sceneLevelBounds = drawer;
             } else if(_sceneLevelBounds != null && !_showLevelBounds) {
                 DestroyImmediate(_sceneLevelBounds.gameObject);
             }
