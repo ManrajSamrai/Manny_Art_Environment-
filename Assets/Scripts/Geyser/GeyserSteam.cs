@@ -16,9 +16,14 @@ using UnityEngine;
 
 public class GeyserSteam : MonoBehaviour
 {
+    [Header("Steam Settings")]
+    [SerializeField, Tooltip("Drag and drop your Particle System here")]
     public GameObject steamParticles;
-    public float steamDuration = 3f; // How long steam lasts
-    public float cooldownDuration = 2f; // How long before it steams again
+    [SerializeField, Tooltip("How long will the steam last")]
+    public float steamDuration = 3f;
+    [SerializeField, Tooltip("How long the steam will be turned off for")]
+    public float cooldownDuration = 2f;
+    [SerializeField, Tooltip("If turned on, the geyser will constantly be on")]
     public bool alwaysOn = false;
 
     private float timer = 0f;
