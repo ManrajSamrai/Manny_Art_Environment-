@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.37f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: N/A
-// Last modified by: N/A
+// Date last modified: 17/06
+// Last modified by: Jaedon D
 //
 // -----------------------------------------------------------------------------
 
@@ -59,7 +59,12 @@ public class animationStateController : MonoBehaviour
         if (other.CompareTag("Gem"))
         {
             StartCoroutine(RespawnGem(other.gameObject));
-            Player.PickUpGem();
+        }
+        // Added by Jaedon
+        else if (other.CompareTag("Coin"))
+        {
+            if (other.GetComponent<PickUp>().CoinInfo.respawnTime <=0) { Destroy(other.gameObject); return; } // Destroys if respawntimer is 0
+            StartCoroutine(RespawnGem(other.gameObject));
         }
     }
 
