@@ -71,5 +71,12 @@ namespace LostRealms.Items
                 }
             }
         }
+
+        void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, searchRadius);
+        }
+
     }
 }
