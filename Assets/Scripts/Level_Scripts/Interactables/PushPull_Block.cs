@@ -66,7 +66,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _rayStartPoint;
     private float _detectionDistance = 1f;
     private Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
-    private float _offset = 0.1f;
+    private float _offset = .5f;
     private Vector3 _localPlayerDirection;
     private Vector3 _origin;
     private Vector3 _startPos;
@@ -217,9 +217,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         while (_blockRB != null)
         {
             yield return new WaitForSeconds(.5f);
-            _origin = transform.position + Vector3.up * _offset;
-            grounded = Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
-            Debug.Log(hit.transform);
+            _origin = transform.position + Vector3.down * _offset;
+            //grounded = Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 2f);//Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+            grounded = OnGround();
+            
+            
             if (!grounded && !_isFalling)
             {
                 _isFalling = true;
@@ -241,11 +243,29 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _onCooldown = false;
     }
 
+    private bool OnGround()
+    {
+        for (int x = 0; x < 4; x++)
+        {
+            Vector3 rayOffset = Vector3.zero;
+            if (x == 0 || x == 1)
+            {
+                rayOffset = x == 1 ? new Vector3(-transform.localScale.x, 0, transform.localScale.z) : new Vector3(-transform.localScale.x, 0, -transform.localScale.z);
+            }
+            else
+            {
+                rayOffset = x == 2 ? new Vector3(transform.localScale.x, 0, -transform.localScale.z) : new Vector3(transform.localScale.x, 0, transform.localScale.z);
+            }
+            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 2f)) return true;
+        }
+        return false;
+    }
+
     private IEnumerator Respawner()
     {
         WaitForSeconds halfSecond = new WaitForSeconds(0.5f);
 
-        while (true)
+        while (gameObject.activeSelf)
         {
             yield return halfSecond;
 
@@ -259,8 +279,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 yield return halfSecond;
                 elapsedTime += 0.5f;
 
-                _origin = transform.position + Vector3.down * 0.1f;
-                bool hasLanded = Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+                _origin = transform.position + Vector3.down * 1f;
+                bool hasLanded = OnGround();//Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
 
                 if (hasLanded)
                 {
@@ -310,7 +330,12 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        _origin = transform.position - Vector3.up * _offset;
-        Gizmos.DrawWireCube(_origin, _boxHalfExtents * 2f);
+        //_origin = transform.position - Vector3.up * _offset;
+        //Gizmos.DrawWireCube(_origin, _boxHalfExtents);
+
+        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
+        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
+        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
+        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
     }
 }
