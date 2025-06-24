@@ -30,6 +30,7 @@ public class Portal : MonoBehaviour
     public PortalColor portalColor;
 
     [Header("This is where the player will teleport to")]
+    [SerializeField, Tooltip("Drag and drop your empty game object in here that you have created")]
     public Transform teleportDestination; // Assign in inspector
 
     private bool isActive = false;
