@@ -27,6 +27,7 @@ public enum PortalColor
 public class Portal : MonoBehaviour
 {
     [Header("What colour is the Portal?")]
+    [SerializeField, Tooltip("Displays the colour of the portal")]
     public PortalColor portalColor;
 
     [Header("This is where the player will teleport to")]

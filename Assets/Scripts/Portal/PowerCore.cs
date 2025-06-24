@@ -17,6 +17,7 @@ using UnityEngine;
 public class PowerCore : MonoBehaviour
 {
     [Header("What colour is the Power Core?")]
+    [SerializeField, Tooltip("Make sure this is the same colour as the portal you want this to work with")]
     public PortalColor coreColor;
     private bool isActivated = false;
 
