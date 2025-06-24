@@ -1,32 +1,3 @@
-// -----------------------------------------------------------------------------
-// File: StairController
-// Author: Joshua Byrne
-// Contributors: [Everyone who's made modifications to this script]
-//
-// - Josh Byrne
-//
-//
-// Created: 24/06/2025
-//
-// Description: This is the controller for the stairs trap that triggers when the stairs are triggered
-// 
-// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
-// Project: [Lost Realms]
-// 
-// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
-//  24/06/2025 
-// 
-//
-//
-// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-//
-// - Josh
-
-
-
-
-using NUnit.Framework;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,58 +8,53 @@ public class StairController : MonoBehaviour
     private bool TrapTriggered = false;
     public bool slideSwitch = false;
     public bool stairsActivated = false;
-    
 
     [Header("Page Settings")]
-    public GameObject leftPage;
-    [SerializeField]private List<GameObject> StepList;
-    
-
-    private VibrateScript stepVibrate;
-    
-    private StairSteps leftJaw;
-    private StairSteps rightJaw;
-
-    
-
-    private Rigidbody_Player_Controller player;
+    [SerializeField] private List<GameObject> StepList = new List<GameObject>();
 
     void Start()
     {
+        StepList.Clear();
 
+        // Loop over children (first level)
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Transform firstLevelChild = transform.GetChild(i);
+
+            if (firstLevelChild.CompareTag("Steps"))
+            {
+                // Add all grandchildren of this "Steps" child
+                for (int j = 0; j < firstLevelChild.childCount; j++)
+                {
+                    GameObject grandchild = firstLevelChild.GetChild(j).gameObject;
+                    StepList.Add(grandchild);
+                }
+            }
+        }
     }
 
     void FixedUpdate()
     {
-        // Enable slideswitch in other script
-
         if (slideSwitch && !TrapTriggered)
         {
             TrapTriggered = true;
-            ActivateStairs(); // Activates the stairs trap
-            
+            ActivateStairs();
         }
-        
     }
-
-
 
     public void ActivateStairs()
     {
         foreach (GameObject obj in StepList)
         {
-            StairSteps stairSteps = obj.GetComponent<StairSteps>();
-            if (stairSteps != null)
+            StairSteps stairStep = obj.GetComponent<StairSteps>();
+            if (stairStep != null)
             {
-                stairSteps.isClosing = true; // Start closing the stairs
-                stairSteps.isOpening = false; // Ensure opening is false
+                stairStep.isClosing = true;
+                stairStep.isOpening = false;
             }
         }
 
-        stairsActivated = true; // Set the stairs as activated
-
-
-
+        stairsActivated = true;
         Debug.Log("Stairs Activated");
     }
 
@@ -96,17 +62,16 @@ public class StairController : MonoBehaviour
     {
         foreach (GameObject obj in StepList)
         {
-            StairSteps stairSteps = obj.GetComponent<StairSteps>();
-            if (stairSteps != null)
+            StairSteps stairStep = obj.GetComponent<StairSteps>();
+            if (stairStep != null)
             {
-                stairSteps.isClosing = false; // Start closing the stairs
-                stairSteps.isOpening = true; // Ensure opening is false
+                stairStep.isClosing = false;
+                stairStep.isOpening = true;
             }
         }
+
         Debug.Log("Stairs Re-Activated");
         TrapTriggered = false;
-        stairsActivated = false; // Reset the stairs activation state
+        stairsActivated = false;
     }
-
-   
 }

@@ -13,13 +13,6 @@ public class StairSteps : MonoBehaviour
 
     private float currentAngle = 0f;
 
-    private StairController stairController;
-
-    private void Start()
-    {
-        stairController = GetComponent<StairController>();
-    }
-
     private void Update()
     {
         float rotationThisFrame = rotationSpeed * Time.deltaTime;
@@ -39,12 +32,12 @@ public class StairSteps : MonoBehaviour
 
         float finalAngle = flipRotation ? -currentAngle : currentAngle;
 
-        // Rotate around the pivot point (should be set correctly in the editor)
+        // Rotate around pivot point or fallback to parent
         if (pivotPoint != null)
         {
             pivotPoint.localRotation = Quaternion.Euler(finalAngle, 0, 0);
         }
-        else
+        else if (transform.parent != null)
         {
             transform.parent.localRotation = Quaternion.Euler(finalAngle, 0, 0);
         }
