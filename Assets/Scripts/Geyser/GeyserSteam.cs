@@ -3,7 +3,7 @@
 // Author: [Callum Hadley]
 // Contributors: [Callum Hadley]
 // Created: [24/06/2025]
-// Description: []
+// Description: [Enables and disables geysers after a short period of time but can also be constantly turned on]
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
