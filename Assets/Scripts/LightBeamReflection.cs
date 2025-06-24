@@ -27,6 +27,10 @@ public class LightBeamReflection : MonoBehaviour
     [SerializeField] float maxDistance = 100f; //How far the beam can travel before it stops
     public LineRenderer lineRenderer; //Draws the beam
 
+    private void Start()
+    {
+        lineRenderer = GetComponent<LineRenderer>();
+    }
 
     private void Update()
     {
