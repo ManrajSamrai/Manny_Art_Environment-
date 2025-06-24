@@ -1,3 +1,26 @@
+// -----------------------------------------------------------------------------
+// File: WarHornLogic
+// Author: ???
+// Contributors: Veronica, Joshua Byrne, Scott Tinsley
+//
+//
+// Created: ???
+//
+// Description: This is our warhorn script that makes enemies run away when triggured this ensures that if the player is j
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//
+//  02/06/2025
+//  16/06/2025
+//  24/06/2025
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott
+
 using UnityEngine;
 using LostRealms.Level;
 using LostRealms.Player;
