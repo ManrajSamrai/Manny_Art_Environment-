@@ -12,7 +12,7 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -24,7 +24,6 @@ namespace LostRealms.Level {
         private void OnTriggerEnter(Collider other) {
             //Weight present increase
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
-            Debug.Log("Updated weight!");
             _weightPresent++;
             UpdateWeight();
         }
