@@ -15,11 +15,65 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638862806526556234
+  lastModified: 638863804204078871
   FileSizes:
   - Name: Desktop
-    Value: 754
+    Value: 982
   Exists: 1
+--- !u!114 &-6953485094103502621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/DoorSnapping
+  m_EditorClassIdentifier: 
+  Path: event:/DoorSnapping
+  Guid:
+    Data1: 649093463
+    Data2: 1077853137
+    Data3: -2082348874
+    Data4: 1491313787
+  Banks:
+  - {fileID: 6144004879991665580}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 597
+--- !u!114 &-6178677211739348608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/LeverDoor
+  m_EditorClassIdentifier: 
+  Path: event:/LeverDoor
+  Guid:
+    Data1: -1926352471
+    Data2: 1246619312
+    Data3: 1174136495
+    Data4: 1686382178
+  Banks:
+  - {fileID: 6144004879991665580}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 400
 --- !u!114 &-3929167187103571704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47,6 +101,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 41965
+--- !u!114 &-251830796052740123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/OpenCollectionDoor
+  m_EditorClassIdentifier: 
+  Path: event:/OpenCollectionDoor
+  Guid:
+    Data1: 366138937
+    Data2: 1258314219
+    Data3: 116452788
+    Data4: -611412274
+  Banks:
+  - {fileID: 6144004879991665580}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 207
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,13 +145,45 @@ MonoBehaviour:
   - {fileID: 6144004879991665580}
   EditorEvents:
   - {fileID: -3929167187103571704}
+  - {fileID: -6178677211739348608}
+  - {fileID: 7740572638533692253}
+  - {fileID: 1124799726562056206}
+  - {fileID: -251830796052740123}
+  - {fileID: -6953485094103502621}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6144004879991665580}
   StringsBanks:
   - {fileID: -7860031046306591452}
-  cacheTime: 638862806526556234
+  cacheTime: 638863804204078871
   cacheVersion: 131625
+--- !u!114 &1124799726562056206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SlidingDoor
+  m_EditorClassIdentifier: 
+  Path: event:/SlidingDoor
+  Guid:
+    Data1: -263602171
+    Data2: 1178853433
+    Data3: -153252681
+    Data4: 896446468
+  Banks:
+  - {fileID: 6144004879991665580}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2602
 --- !u!114 &6144004879991665580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,8 +199,35 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638862806526536109
+  lastModified: 638863804204043711
   FileSizes:
   - Name: Desktop
-    Value: 553568
+    Value: 616992
   Exists: 1
+--- !u!114 &7740572638533692253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PressureDoor
+  m_EditorClassIdentifier: 
+  Path: event:/PressureDoor
+  Guid:
+    Data1: 376394168
+    Data2: 1143899574
+    Data3: 1941370774
+    Data4: -575195323
+  Banks:
+  - {fileID: 6144004879991665580}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 240

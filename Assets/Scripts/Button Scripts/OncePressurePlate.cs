@@ -13,19 +13,24 @@ public class OncePressurePlate : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/06/25]
+    // Date last modified: [24/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField] GameObject _levelBlock;
+    AudioManager audioManager;
 
-
-    private void OnTriggerStay(Collider other)
+    private void Awake()
+    {
+        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+    }
+    private void OnTriggerEnter(Collider other)
     {
         if (other.GetComponent<Collider>())
         {
-            _levelBlock.SetActive(false);
+            audioManager.PressureSound.Play();
+            Destroy(_levelBlock);
         }
     }
 

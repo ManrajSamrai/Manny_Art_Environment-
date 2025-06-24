@@ -21,8 +21,12 @@ public class OnceLever : MonoBehaviour
     [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
     bool playerCol = false;
+    AudioManager audioManager;
 
-
+    void Awake() 
+    {
+     audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+    }
     public void ActivateLever()
     {
         //TO DO: Add lever animation
@@ -30,7 +34,8 @@ public class OnceLever : MonoBehaviour
         //Implementation 1: This simply flips the door's active state
         foreach (GameObject door in doors)
         {
-            door.SetActive(false);
+            audioManager.LeverSound.Play();
+            Destroy(door);
 
         }
 

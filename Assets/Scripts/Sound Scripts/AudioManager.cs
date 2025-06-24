@@ -1,10 +1,28 @@
 using FMODUnity;
 using UnityEngine;
-
+// -----------------------------------------------------------------------------
+// File: [AudioManager]
+// Author: [Alex Costin]
+// Contributors: [Alex Costin]
+// Created: [23/06/25]
+// Description: [this is where sounds are stored and can be referenced in by other scripts
+// (it is also a singleton so there is only one instance across the whole game) ]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [24/06/25]
+// Last modified by: [Alex Costin]
+//
+// -----------------------------------------------------------------------------
 public class AudioManager : MonoBehaviour
 {
     StudioEventEmitter backgroundMusic;
-    public StudioEventEmitter IdleSound;
+    public StudioEventEmitter 
+        IdleSound,
+        PressureSound,
+        LeverSound;
+
     public static AudioManager AudioInstance;
     void Awake() 
     {

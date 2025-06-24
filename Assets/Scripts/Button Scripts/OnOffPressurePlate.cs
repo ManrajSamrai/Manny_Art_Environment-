@@ -23,9 +23,11 @@ public class OnOffPressurePlate : MonoBehaviour
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
     [SerializeField] bool _canSpawnCube;
+    [SerializeField] AudioManager audioManager;
 
     private void Awake()
     {
+        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         if (_canSpawnCube)
         {
             spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
@@ -52,6 +54,10 @@ public class OnOffPressurePlate : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Pass"))
+        {
+            audioManager.PressureSound.Play();
+        }
 
         if (_canSpawnCube)
         {
@@ -65,7 +71,7 @@ public class OnOffPressurePlate : MonoBehaviour
 
             }
         }
-
+        
     }
 
 
