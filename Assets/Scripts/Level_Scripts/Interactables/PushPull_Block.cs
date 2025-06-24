@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/23]
+// Date last modified: [24/06/23]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -41,6 +41,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     [SerializeField, Range(0, 5f)] private float _pushSpeed = 2;
     [SerializeField] private float _pushCd = 3f;
 
+    [Header("Interaction Distance")]
+    [SerializeField] private float _maxDistance = 2.5f;
     //Checks
     private bool _interacting = false;
     private bool _isMoving = false;
@@ -64,13 +66,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _rayStartPoint;
     private float _detectionDistance = 1f;
     private Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
-    float _offset = 0.1f;
+    private float _offset = 0.1f;
     private Vector3 _localPlayerDirection;
     private Vector3 _origin;
     private Vector3 _startPos;
     private Vector3 _localPlayerDir;
-    [Header("Interaction Distance")]
-    [SerializeField] private float _maxDistance = 2.5f;
 
     private void Awake()
     {
@@ -88,6 +88,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     {
         if (_input == null)
         {
+            Debug.Log("AAAAAAAAAAAAAAAAA");
             _input = player.Player.GetActionMap();
             _input.Player.Move.performed += OnMovement;
             _input.Player.Move.canceled += OnMovement;
@@ -221,7 +222,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             Debug.Log(hit.transform);
             if (!grounded && !_isFalling)
             {
-                Debug.Log("WORKING");
                 _isFalling = true;
                 _playerController.transform.SetParent(null);
                 _blockRB.isKinematic = false;
@@ -238,57 +238,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _facingVector = Vector2.zero;
         _onCooldown = false;
     }
-    //private IEnumerator Respawner()
-    //{
-    //    while (true)
-    //    {
-    //        yield return new WaitForSeconds(0.5f);
 
-    //        if (_isFalling)
-    //        {
-    //            float elapsedTime = 0f;
-
-    //            while (elapsedTime < 5f)
-    //            {
-    //                yield return new WaitForSeconds(0.5f);
-    //                elapsedTime += 0.5f;
-
-    //                // Check if the block has landed
-    //                _origin = transform.position + Vector3.down * 0.1f;
-    //                bool hasLanded = Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
-
-    //                if (hasLanded)
-    //                {
-
-    //                    _blockRB.isKinematic = true;
-    //                    _moveVector = Vector3.zero;
-    //                    _facingVector = Vector2.zero;
-    //                    _isFalling = false;
-    //                    grounded = true;
-    //                    break;
-    //                }
-    //            }
-
-    //            // Respawn if still falling after 5 seconds
-    //            if (_isFalling)
-    //            {
-
-    //                _blockRB.transform.position = _startPos;
-    //                _blockRB.isKinematic = true;
-    //                _moveVector = Vector3.zero;
-    //                _facingVector = Vector2.zero;
-    //                _isFalling = false;
-    //                grounded = true;
-
-    //                if (_playerController != null)
-    //                {
-    //                    _playerController.transform.SetParent(null);
-    //                    _playerController.ResumeControls();
-    //                }
-    //            }
-    //        }
-    //    }
-    //}
     private IEnumerator Respawner()
     {
         WaitForSeconds halfSecond = new WaitForSeconds(0.5f);
