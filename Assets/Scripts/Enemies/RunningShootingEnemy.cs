@@ -27,6 +27,7 @@
 // - Scott
 
 using UnityEngine;
+using System.Collections;
 
 public class RunningShootingEnemy : MonoBehaviour
 {
@@ -46,6 +47,9 @@ public class RunningShootingEnemy : MonoBehaviour
     private Transform player; // The Players Transform
     private Rigidbody rb; // This is the Enemy's rigidbody
     [SerializeField] bool chasingPlayer = false;
+    public bool overrideToPatrol = false;
+    private bool isCoolingDown = false;
+    public float WarhornCooldown = 2f; // This is the cooldown for the warhorn ability, which overrides the patrol to chase the player
 
 
     [Header("Shooting Settings")]
@@ -115,6 +119,12 @@ public class RunningShootingEnemy : MonoBehaviour
     void FixedUpdate()
     {
 
+        if (overrideToPatrol)
+        {
+            StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
+            isCoolingDown = true; // Set the cooldown flag to true
+        }
+
         //-----------------------
 
         if (player == null) return; // If theres no player, dont run any code.
@@ -151,6 +161,12 @@ public class RunningShootingEnemy : MonoBehaviour
 
         // We then check if chasingPlayer is true, and if it is we face the player and move towards them.
         // If not, we will patrol the assigned patrol points.
+
+        if (overrideToPatrol) // If overrideToPatrol is true, we will patrol regardless of the player being in range.
+        {
+            chasingPlayer = false; // Set chasingPlayer to false so it doesn't chase the player.
+            Patrol(); // Call the Patrol function.
+        }
 
         if (chasingPlayer)
         {
@@ -288,6 +304,13 @@ public class RunningShootingEnemy : MonoBehaviour
         }
     }
 
+    IEnumerator Cooldown(float cooldownTime)
+    {
+        isCoolingDown = true; // Set the cooldown flag to true
+        yield return new WaitForSeconds(cooldownTime); // Wait for the specified cooldown time
+        isCoolingDown = false; // Reset the cooldown flag after waiting
+        overrideToPatrol = false; // Reset the override to patrol after the cooldown
+    }
 
     void OnDrawGizmosSelected()
     {

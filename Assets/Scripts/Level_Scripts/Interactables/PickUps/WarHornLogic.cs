@@ -37,11 +37,35 @@ namespace LostRealms.Items
                 if (hit.gameObject == this.gameObject || hit.CompareTag("Player"))
                     continue;
 
-                RollingEnemy enemy = hit.GetComponent<RollingEnemy>();
+                RollingEnemy enemy0 = hit.GetComponent<RollingEnemy>();
+                FlyingShootingEnemy enemy1 = hit.GetComponent<FlyingShootingEnemy>();
+                Levitation enemy2 = hit.GetComponent<Levitation>();
+                RunningShootingEnemy enemy3 = hit.GetComponent<RunningShootingEnemy>();
 
-                if (enemy != null)
+                if (enemy0 != null)
                 {
-                    enemy.overrideToPatrol = true;
+                    enemy0.overrideToPatrol = true;
+                    Debug.Log("Called Patrol on: " + hit.name);
+                    break; // Only call on the first found enemy
+                }
+
+                if (enemy1 != null)
+                {
+                    enemy1.overrideToPatrol = true;
+                    Debug.Log("Called Patrol on: " + hit.name);
+                    break; // Only call on the first found enemy
+                }
+
+                if (enemy2 != null)
+                {
+                    enemy2.overrideToPatrol = true;
+                    Debug.Log("Called Patrol on: " + hit.name);
+                    break; // Only call on the first found enemy
+                }
+
+                if (enemy3 != null)
+                {
+                    enemy3.overrideToPatrol = true;
                     Debug.Log("Called Patrol on: " + hit.name);
                     break; // Only call on the first found enemy
                 }

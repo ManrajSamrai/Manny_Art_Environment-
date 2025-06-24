@@ -16,6 +16,7 @@
 //
 //  02/06/2025
 //  16/06/2025
+//  24/06/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -50,6 +51,9 @@ public class Levitation : MonoBehaviour
     public bool chasingPlayer = false;
     public bool isBumped = false; // This is used to check if the enemy has been bumped by the player, and if so it will return to its patrol point at a faster speed
     private float originalSpeed; // This is used to store the original speed of the enemy before it gets bumped
+    public bool overrideToPatrol = false;
+    private bool isCoolingDown = false;
+    public float WarhornCooldown = 2f; // This is the cooldown for the warhorn ability, which overrides the patrol to chase the player
 
 
     [Header("Floating Settings")]
@@ -116,6 +120,12 @@ public class Levitation : MonoBehaviour
     void FixedUpdate()
     {
 
+        if (overrideToPatrol)
+        {
+            StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
+            isCoolingDown = true; // Set the cooldown flag to true
+        }
+
         //-----------------------
 
         if (player == null) return; // If theres no player, dont run any code.
@@ -152,6 +162,12 @@ public class Levitation : MonoBehaviour
 
         // We then check if chasingPlayer is true, and if it is we face the player and move towards them.
         // If not, we will patrol the assigned patrol points.
+
+        if (overrideToPatrol) // If overrideToPatrol is true, we will patrol regardless of the player being in range.
+        {
+            chasingPlayer = false; // Set chasingPlayer to false so it doesn't chase the player.
+            Patrol(); // Call the Patrol function.
+        }
 
         if (chasingPlayer)
         {
@@ -223,11 +239,6 @@ public class Levitation : MonoBehaviour
 
     }
 
-
-
-
-
-
     private void OnTriggerEnter(Collider other)
     {
         //-----------------------
@@ -270,9 +281,6 @@ public class Levitation : MonoBehaviour
         rb.AddForce(direction * force, ForceMode.Impulse); // Applies an impulse force in the direction away from the source position
     }
 
-
-
-
     public void FaceDirection(Vector3 direction)
     {
         //-----------------------
@@ -288,10 +296,15 @@ public class Levitation : MonoBehaviour
         //-----------------------
     }
 
-
+    IEnumerator Cooldown(float cooldownTime)
+    {
+        isCoolingDown = true; // Set the cooldown flag to true
+        yield return new WaitForSeconds(cooldownTime); // Wait for the specified cooldown time
+        isCoolingDown = false; // Reset the cooldown flag after waiting
+        overrideToPatrol = false; // Reset the override to patrol after the cooldown
+    }
 
     // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
-
 
     void OnDrawGizmosSelected()
     {
