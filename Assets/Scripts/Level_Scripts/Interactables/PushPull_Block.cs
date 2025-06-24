@@ -1,4 +1,4 @@
-// -----------------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------------
 // File: [Push_Block]
 // Author: [Veronica]
 // Contributors: [Veronica, Jake Finney]
@@ -37,9 +37,9 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     [SerializeField] private GameObject _block;
     [SerializeField] private Rigidbody _blockRB;
 
-    [Header("Speed & CD")]
-    [SerializeField, Range(0,5f)] private float _pushSpeed = 2;
-    [SerializeField] private float _cd = 3f;
+    [Header("Speed & Push CD")]
+    [SerializeField, Range(0, 5f)] private float _pushSpeed = 2;
+    [SerializeField] private float _pushCd = 3f;
 
     //Checks
     private bool _interacting = false;
@@ -69,6 +69,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _origin;
     private Vector3 _startPos;
     private Vector3 _localPlayerDir;
+    [Header("Interaction Distance")]
+    [SerializeField] private float _maxDistance = 2.5f;
 
     private void Awake()
     {
@@ -109,26 +111,28 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 validDirection = Mathf.Abs(_localPlayerDir.x) > Mathf.Abs(_localPlayerDir.z);
                 break;
             case DirectionSelector.AllDirection:
-                validDirection = true; 
+                validDirection = true;
                 break;
         }
 
-        if (!validDirection){return;}
+        if (!validDirection) { return; }
         _interacting = !_interacting;
         if (_interacting)
         {
             _playerController.FreezeControls();
+            StartCoroutine(CheckPlayerDistance());
         }
         else
         {
             _playerController.ResumeControls();
+            player.transform.SetParent(null);
         }
 
         player.transform.SetParent(_blockRB.transform);
     }
     private void OnMovement(InputAction.CallbackContext context)
     {
-        Vector2 temp = context.ReadValue<Vector2>(); 
+        Vector2 temp = context.ReadValue<Vector2>();
         if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
             return;
         switch (onSelect)
@@ -142,7 +146,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             case DirectionSelector.AllDirection:
                 if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
                 {
-                    temp.y = 0; 
+                    temp.y = 0;
                 }
                 else
                 {
@@ -165,10 +169,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     }
     public void PushPull()
     {
-        if (_blockRB == null || _playerController == null)  return;
+        if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
+        _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         switch (onSelect)
         {
@@ -205,7 +209,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _isMoving = true;
         _blockRB.isKinematic = true;
     }
-    private IEnumerator  FallingCheck()
+    private IEnumerator FallingCheck()
     {
         if (_blockRB == null || _isMoving) yield break;
 
@@ -228,33 +232,128 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private IEnumerator CoolDown()
     {
         _onCooldown = true;
-        yield return new WaitForSeconds(_cd);
-        _isMoving = false; 
+        yield return new WaitForSeconds(_pushCd);
+        _isMoving = false;
         _moveVector = Vector3.zero;
         _facingVector = Vector2.zero;
         _onCooldown = false;
     }
+    //private IEnumerator Respawner()
+    //{
+    //    while (true)
+    //    {
+    //        yield return new WaitForSeconds(0.5f);
+
+    //        if (_isFalling)
+    //        {
+    //            float elapsedTime = 0f;
+
+    //            while (elapsedTime < 5f)
+    //            {
+    //                yield return new WaitForSeconds(0.5f);
+    //                elapsedTime += 0.5f;
+
+    //                // Check if the block has landed
+    //                _origin = transform.position + Vector3.down * 0.1f;
+    //                bool hasLanded = Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+
+    //                if (hasLanded)
+    //                {
+
+    //                    _blockRB.isKinematic = true;
+    //                    _moveVector = Vector3.zero;
+    //                    _facingVector = Vector2.zero;
+    //                    _isFalling = false;
+    //                    grounded = true;
+    //                    break;
+    //                }
+    //            }
+
+    //            // Respawn if still falling after 5 seconds
+    //            if (_isFalling)
+    //            {
+
+    //                _blockRB.transform.position = _startPos;
+    //                _blockRB.isKinematic = true;
+    //                _moveVector = Vector3.zero;
+    //                _facingVector = Vector2.zero;
+    //                _isFalling = false;
+    //                grounded = true;
+
+    //                if (_playerController != null)
+    //                {
+    //                    _playerController.transform.SetParent(null);
+    //                    _playerController.ResumeControls();
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
     private IEnumerator Respawner()
     {
-        while (_blockRB != null)
+        WaitForSeconds halfSecond = new WaitForSeconds(0.5f);
+
+        while (true)
         {
-            yield return new WaitForSeconds(.5f);
-            if (_isFalling && !grounded)
+            yield return halfSecond;
+
+            if (!_isFalling)
+                continue;
+
+            float elapsedTime = 0f;
+
+            while (elapsedTime < 5f)
             {
-                 yield return new WaitForSeconds(5f);
+                yield return halfSecond;
+                elapsedTime += 0.5f;
+
+                _origin = transform.position + Vector3.down * 0.1f;
+                bool hasLanded = Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+
+                if (hasLanded)
+                {
+                    ResetBlock();
+                    break;
+                }
+            }
+
+            if (_isFalling)
+            {
                 _blockRB.transform.position = _startPos;
-                _blockRB.isKinematic = true;
-                grounded = true;
-                _isFalling = false;
-                _interacting = false;
-                _playerController.transform.SetParent(null);
+                ResetBlock();
             }
         }
     }
-    private IEnumerator PlayerTooFar()
-    {
 
-        yield break;
+    private void ResetBlock()
+    {
+        _blockRB.isKinematic = true;
+        _moveVector = Vector3.zero;
+        _facingVector = Vector2.zero;
+        _isFalling = false;
+        grounded = true;
+
+        if (_playerController != null)
+        {
+            _playerController.transform.SetParent(null);
+            _playerController.ResumeControls();
+        }
+    }
+    private IEnumerator CheckPlayerDistance()
+    {
+        while (_interacting)
+        {
+            float distance = Vector3.Distance(_playerController.transform.position, transform.position);
+            if (distance > _maxDistance)
+            {
+                Debug.Log("Player too far, cancelling interaction.");
+                _interacting = false;
+                _playerController.ResumeControls();
+                _playerController.transform.SetParent(null);
+                break;
+            }
+            yield return new WaitForSeconds(0.2f);
+        }
     }
     private void OnDrawGizmos()
     {
