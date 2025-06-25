@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class OncePressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [OnOffPressurePlate]
+    // File: [OncePressurePlate]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin]
     // Created: [07/06/25]
@@ -13,7 +13,7 @@ public class OncePressurePlate : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [24/06/25]
+    // Date last modified: [25/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -29,8 +29,13 @@ public class OncePressurePlate : MonoBehaviour
     {
         if (other.GetComponent<Collider>())
         {
-            audioManager.PressureSound.Play();
+
             Destroy(_levelBlock);
+        }
+
+        if (other.gameObject.CompareTag("Player")) 
+        {
+            audioManager.PressureSound.Play();
         }
     }
 

@@ -21,7 +21,10 @@ public class AudioManager : MonoBehaviour
     public StudioEventEmitter 
         IdleSound,
         PressureSound,
-        LeverSound;
+        LeverSound,
+        CollectionDoorSound,
+        SlidingDoorSound,
+        DoorSnapSound;
 
     public static AudioManager AudioInstance;
     void Awake() 

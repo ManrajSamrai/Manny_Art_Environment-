@@ -10,7 +10,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/06/25]
+// Date last modified: [24/06/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -18,22 +18,29 @@ public class CollectionPlate : MonoBehaviour
 {
     PlateCollectionManager plateCollectionManager;
     Collider plateCollider;
-
+    AudioManager audioManager;
 
     private void Awake()
     {
-
+        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         plateCollider = GetComponent<Collider>();
         plateCollectionManager = GameObject.Find("PlateCollection").GetComponent<PlateCollectionManager>();
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Player")
+        if (other.tag == "Player")
         {
-
-            plateCollectionManager.AmountPressed++;
+            PlatePressed();
             plateCollider.enabled = false;
 
+        }
+    }
+    public void PlatePressed() 
+    {
+        if (plateCollider.enabled)
+        {
+            audioManager.PressureSound.Play();
+            plateCollectionManager.AmountPressed++;
         }
     }
 }

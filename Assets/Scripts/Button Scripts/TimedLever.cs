@@ -23,7 +23,7 @@ public class TimedLever : MonoBehaviour
     [SerializeField] GameObject _timedDoor;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
     bool playerCol = false;
-    int flipflop = 0;
+
     [SerializeField] float _doorTime;
     float leverTimer;
     AudioManager audioManager;

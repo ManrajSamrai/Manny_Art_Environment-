@@ -611,7 +611,6 @@ GameObject:
   - component: {fileID: 968595064}
   - component: {fileID: 968595063}
   - component: {fileID: 968595062}
-  - component: {fileID: 968595066}
   m_Layer: 0
   m_Name: Once_Door
   m_TagString: Untagged
@@ -708,37 +707,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &968595066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 968595061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 376394168
-      Data2: 1143899574
-      Data3: 1941370774
-      Data4: -575195323
-    Path: event:/DoorOpen
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &1398351964
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,10 +867,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5067723454022589837, guid: 5ad084eab38af344caf0a210e6041863, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8619903010505418130, guid: 5ad084eab38af344caf0a210e6041863, type: 3}
       propertyPath: DoorSound
       value: 
-      objectReference: {fileID: 968595066}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
