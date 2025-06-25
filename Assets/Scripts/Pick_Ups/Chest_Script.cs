@@ -1,0 +1,94 @@
+using System.Collections;
+using UnityEngine;
+
+public class Chest_Script : MonoBehaviour
+{
+    // -----------------------------------------------------------------------------
+    // File: [Chest_Script]
+    // Author: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington]
+    // Created: [25/06/25]
+    // Description: [Responsible for the chest that shoots out coins]
+    // 
+    // Unity Version: [6000.0.37f1]
+    // Project: [Lost Realms]
+    // 
+    // Date last modified: [25/06/25]
+    // Last modified by: [Ethan Cherrington]
+    //
+    // -----------------------------------------------------------------------------
+
+    [SerializeField] int numberOfCoins;
+    [SerializeField] GameObject _chestCoin;
+
+    private HingeJoint _hinge;
+
+    private float _coinSpawnDelay = 0.15f;
+    private bool _hasChestOpened;
+
+    //Shaking Parameters
+    private float _shakeDuration = 2f;
+    public AnimationCurve curve;
+    Vector3 _startingPosition;
+    private float _shakeTimer = 0f;
+    private float _shakeStrength = 0f;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        _startingPosition = transform.localPosition;
+
+        _hasChestOpened = false;
+        _hinge = GetComponent<HingeJoint>();
+        _hinge.useLimits = true;
+
+    }
+
+    private void OnTriggerEnter(Collider collision)
+    {
+
+        if(collision.gameObject.CompareTag("Player"))
+        {
+            if (!_hasChestOpened)
+            {
+
+                StartCoroutine(Shaking());
+                _hasChestOpened = true;
+            }
+
+        }
+
+    }
+
+    IEnumerator SpawnCoins(int _coins, float _delay)
+    {
+
+        _hinge.limits = new JointLimits { min = -90, max = -180 };
+
+        for (int i = 0; i < _coins; i++)
+        {
+
+            Instantiate(_chestCoin, transform.position, Quaternion.identity);
+            yield return new WaitForSeconds(_delay);
+
+        }
+
+    }
+
+    private IEnumerator Shaking()
+    {
+        while (_shakeTimer < _shakeDuration)
+        {
+            _shakeTimer += Time.deltaTime;
+            _shakeStrength = curve.Evaluate(_shakeTimer / _shakeDuration);
+            transform.localPosition = _startingPosition + Random.insideUnitSphere * _shakeStrength;
+            yield return null;  
+        } 
+        
+        transform.localPosition = _startingPosition;
+
+        yield return new WaitForSeconds(0.75f);
+        StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+    }
+
+}
