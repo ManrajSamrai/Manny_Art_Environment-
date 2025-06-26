@@ -90,10 +90,14 @@ public class PushPullBlock : MonoBehaviour
         }
     }
 
+    bool doNotPush;
     private void OnTriggerEnter(Collider other)
     {
         if (pushPullBlocks.Contains(other.transform.parent.gameObject) == true && isPushing == false)
         {
+            if (other.layerOverridePriority == 0) doNotPush = true;
+            else doNotPush = false;
+
             moveable = other.transform.parent.gameObject;
             try
             {
@@ -146,7 +150,7 @@ public class PushPullBlock : MonoBehaviour
     {
         if (moveableRB == null) return;
         //if (playerBlockDistance < 3.1f)    //Prevent player from clipping into block
-        if (moveableCol)
+        if (moveableCol && doNotPush == false)
         {
             moveableRB.constraints = RigidbodyConstraints.FreezeAll;
             //moveable.GetComponent<Collider>().enabled = false;
