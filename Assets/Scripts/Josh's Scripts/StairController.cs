@@ -11,6 +11,7 @@ public class StairController : MonoBehaviour
 
     [Header("Page Settings")]
     [SerializeField] private List<GameObject> StepList = new List<GameObject>();
+    [SerializeField] public GameObject SlidePlayer;
 
     void Start()
     {
@@ -30,7 +31,14 @@ public class StairController : MonoBehaviour
                     StepList.Add(grandchild);
                 }
             }
+
+            if (firstLevelChild.CompareTag("SlidePlayer"))
+            {
+                SlidePlayer = firstLevelChild.gameObject;
+            }
         }
+
+   
     }
 
     void FixedUpdate()
@@ -55,6 +63,21 @@ public class StairController : MonoBehaviour
         }
 
         stairsActivated = true;
+
+        PhysicsMaterial slideMaterial = SlidePlayer.GetComponent<Collider>().material;
+
+        slideMaterial.dynamicFriction = 0f; // Disable friction
+        slideMaterial.staticFriction = 0f; // Disable static friction
+        slideMaterial.frictionCombine = PhysicsMaterialCombine.Minimum; // Set friction combine to minimum
+
+        SlidePlayer.AddComponent<StopPlayer>();
+
+        StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
+
+        playerStop.SlideEffect = 250f; // Set the slide effect value
+
+
+
         Debug.Log("Stairs Activated");
     }
 
@@ -71,6 +94,25 @@ public class StairController : MonoBehaviour
         }
 
         Debug.Log("Stairs Re-Activated");
+
+        PhysicsMaterial slideMaterial = SlidePlayer.GetComponent<Collider>().material;
+
+        slideMaterial.dynamicFriction = 0.5f; // Disable friction
+        slideMaterial.staticFriction = 0.5f; // Disable static friction
+        slideMaterial.frictionCombine = PhysicsMaterialCombine.Maximum; // Set friction combine to minimum
+
+
+        SlidePlayer.GetComponent<StopPlayer>().ResetGravity();
+
+
+        StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
+
+        playerStop.SlideEffect = 50f; // Set the slide effect value
+
+        Destroy(SlidePlayer.GetComponent<StopPlayer>());
+
+
+
         TrapTriggered = false;
         stairsActivated = false;
     }

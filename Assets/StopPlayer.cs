@@ -3,64 +3,47 @@ using UnityEngine;
 
 public class StopPlayer : MonoBehaviour
 {
-    public string playerTag = "Player";
-    public float delayBeforeDisable = 2f;
-    public float reenableDelay = 2f; // Delay before re-enabling the player controller
-    public MonoBehaviour playerControllerToDisable;
+    
+    public float SlideEffect = 50f; // Adjust the slide effect value as needed
 
-    private Coroutine disableCoroutine;
 
-    private void OnTriggerEnter(Collider other)
+    private Rigidbody_Player_Controller playerController;
+
+    private float previousGravity;
+
+
+
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag(playerTag))
+        if (collision.gameObject.CompareTag("Player"))
         {
-            if (disableCoroutine == null)
-                disableCoroutine = StartCoroutine(DisableControllerAfterDelay());
+            previousGravity = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>().Gravity;
+            IncreaseGravity();
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private void OnCollisionExit(Collision collision)
     {
-        if (other.CompareTag(playerTag))
+        if (collision.gameObject.CompareTag("Player"))
         {
-            if (disableCoroutine != null)
-            {
-                StopCoroutine(disableCoroutine);
-                disableCoroutine = null;
-                Debug.Log("Player left trigger, timer stopped.");
-            }
+            ResetGravity();
         }
     }
 
-    private IEnumerator DisableControllerAfterDelay()
+
+    public void IncreaseGravity()
     {
-        yield return new WaitForSeconds(delayBeforeDisable);
+        Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
 
-        if (playerControllerToDisable != null)
-        {
-            playerControllerToDisable.enabled = false;
-            Debug.Log("Player controller disabled after delay");
-            StartCoroutine(ReenableMovement());
-        }
-        else
-        {
-            Debug.LogWarning("Player controller to disable not assigned!");
-        }
-
-        disableCoroutine = null;
+        playerController.Gravity = SlideEffect;
     }
 
-    private IEnumerator ReenableMovement()
+    public void ResetGravity()
     {
-        yield return new WaitForSeconds(reenableDelay);
-        if (playerControllerToDisable != null)
-        {
-            playerControllerToDisable.enabled = true;
-            Debug.Log("Player controller re-enabled after delay");
-        }
-        else
-        {
-            Debug.LogWarning("Player controller to re-enable not assigned!");
-        }
+        Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
+
+        playerController.Gravity = previousGravity;
     }
+
+
 }
