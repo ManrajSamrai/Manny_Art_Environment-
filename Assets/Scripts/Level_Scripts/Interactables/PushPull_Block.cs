@@ -21,6 +21,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Windows;
+using static UnityEngine.UI.Image;
 
 public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 {
@@ -36,6 +37,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     [Header("Grabbed Object"), Tooltip("Shows what object you're interacting with, and make sure the object youre interacting with has the tag Moveable")]
     [SerializeField] private GameObject _block;
     [SerializeField] private Rigidbody _blockRB;
+
 
     [Header("Speed & Push CD")]
     [SerializeField, Range(0, 5f)] private float _pushSpeed = 2;
@@ -71,6 +73,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _origin;
     private Vector3 _startPos;
     private Vector3 _localPlayerDir;
+    private Vector3 _wallRay;
 
     private void Awake()
     {
@@ -88,7 +91,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     {
         if (_input == null)
         {
-            Debug.Log("AAAAAAAAAAAAAAAAA");
             _input = player.Player.GetActionMap();
             _input.Player.Move.performed += OnMovement;
             _input.Player.Move.canceled += OnMovement;
@@ -175,6 +177,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Vector3 direction = Vector3.zero;
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
+
         switch (onSelect)
         {
             case DirectionSelector.ForwardBackDirection:
@@ -206,6 +209,28 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             direction = -direction;
         }
+
+        //if (Physics.Raycast(_blockRB.transform.position, direction, out _hit, 1.5f))
+        //{
+        //    Debug.DrawRay(_blockRB.transform.position, direction * 1.5f, Color.red, 1f);
+
+        //    if (!_hit.transform.CompareTag("Player"))
+        //    {
+        //        return;
+        //    }
+        //}
+        RaycastHit[] hitInfo = Physics.RaycastAll(_blockRB.transform.position, direction, 1.7f);
+
+        for (int i = 0; i < hitInfo.Length; i++)
+        {
+            Transform tran = hitInfo[i].transform;
+            GameObject player = GameObject.FindWithTag("Player");
+
+            if (tran == player.transform || !(tran.parent != null && tran.parent.CompareTag("Player"))) { return; }
+
+            return;
+        }
+
         _blockTargetPosition = _blockRB.transform.position + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
@@ -218,15 +243,15 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             yield return new WaitForSeconds(.5f);
             _origin = transform.position + Vector3.down * _offset;
-            //grounded = Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 2f);//Physics.BoxCast(_origin, _boxHalfExtents, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
             grounded = OnGround();
-            
-            
+
+
             if (!grounded && !_isFalling)
             {
                 _isFalling = true;
                 _blockRB.isKinematic = false;
-                if (_playerController != null) {
+                if (_playerController != null)
+                {
                     _playerController.transform.SetParent(null);
                     _playerController.ResumeControls();
                 }
@@ -280,7 +305,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 elapsedTime += 0.5f;
 
                 _origin = transform.position + Vector3.down * 1f;
-                bool hasLanded = OnGround();//Physics.BoxCast(_origin, _boxHalfExtents * 0.9f, Vector3.down, out RaycastHit hit, Quaternion.identity, _detectionDistance);
+                bool hasLanded = OnGround();
 
                 if (hasLanded)
                 {
@@ -330,12 +355,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        //_origin = transform.position - Vector3.up * _offset;
-        //Gizmos.DrawWireCube(_origin, _boxHalfExtents);
-
         Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
         Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
+
+        
     }
 }
