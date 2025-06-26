@@ -121,7 +121,7 @@ namespace LostRealms.Player {
             if (Vector3.Distance(transform.position, toCheck.Renderer.transform.position) > maxRadius) {
                 return false;
             }
-            if (Vector3.Dot(transform.forward, toCheck.Renderer.transform.position - transform.position) < 0.5f) {
+            if (Vector3.Dot(transform.forward, toCheck.Renderer.transform.position - transform.position) < 0.2f) {
                 return false;
             }
             if(Physics.Raycast(transform.position, toCheck.Renderer.transform.position - transform.position, out RaycastHit hit, maxRadius)) {

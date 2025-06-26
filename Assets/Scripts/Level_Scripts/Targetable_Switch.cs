@@ -8,25 +8,25 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/2025]
+// Date last modified: [26/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 
+using UnityEngine;
+
 namespace LostRealms.Level {
     public class Targetable_Switch : Lever_Base, ITargetTriggerable {
-        private bool _toggle = false;
 
         public void Trigger(object item) {
             if (_locked) return;
-
+            _toggled = !_toggled;
             switch (_activationType) {
-                case Lever_Type.Once:
-                    TriggerTargets();
-                    break;
                 case Lever_Type.Toggle:
-                    _toggle = !_toggle;
-                    TriggerTargets(_toggle);
+                    TriggerTargets(_toggled);
+                    break;
+                case Lever_Type.Continuous:
+                    StartCoroutine(DoContinuousTick(_toggled));
                     break;
                 case Lever_Type.Timed:
                     StartCoroutine(HandleTimer());
