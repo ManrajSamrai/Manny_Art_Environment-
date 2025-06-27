@@ -56,7 +56,7 @@ public class Coin_Script : MonoBehaviour
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
         _layerMask = LayerMask.GetMask("Default");
-        SetCoinHeight();
+        AllignCoinsToGrid();
 
         _rb = GetComponent<Rigidbody>();
         _collider = GetComponent<SphereCollider>();
@@ -168,14 +168,14 @@ public class Coin_Script : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    void SetCoinHeight()
+    void AllignCoinsToGrid()
     {
         RaycastHit hit;
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.left), out hit, 7.5f, _layerMask))
         {
 
             _raycastHitTransform = hit.transform;
-            transform.position = new Vector3 (transform.position.x, _raycastHitTransform.position.y + _targetDistanceToGround, transform.position.z);
+            transform.position = new Vector3 (_raycastHitTransform.position.x, _raycastHitTransform.position.y + _targetDistanceToGround, _raycastHitTransform.position.z);
 
         }
         else
