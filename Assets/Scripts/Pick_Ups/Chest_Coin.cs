@@ -31,7 +31,7 @@ public class Chest_Coin : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
         _rb = GetComponent<Rigidbody>();
 
         LaunchCoin();

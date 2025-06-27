@@ -7,18 +7,21 @@ using static UnityEngine.Rendering.DebugUI;
 // File: [Coin_Script]
 // Author: [Ethan Cherrington]
 // Contributors: [Ethan Cherrington]
-// Created: [25/06/25]
+// Created: [27/06/25]
 // Description: [Responsible for coins idling and pick up juice]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/06/25]
+// Date last modified: [27/06/25]
 // Last modified by: [Ethan Cherrington]
 //
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
+
+    // Coin Manager Variables
+    Coin_Manager _coinManager;
 
     // Coin Spinning speed
     private float _rotationSpeed = 100f;
@@ -42,6 +45,10 @@ public class Coin_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
+        _coinManager = coinManager.GetComponent<Coin_Manager>();
+
         _layerMask = LayerMask.GetMask("Default");
         SetCoinHeight();
 
@@ -124,6 +131,7 @@ public class Coin_Script : MonoBehaviour
         _rb.useGravity = true;
         _rotationSpeed = 800f;
         _rb.AddForce(0f, 10f, 0f, ForceMode.Impulse);
+        _coinManager.CoinCollected();
         StartCoroutine(DestroyCoin());
 
     }

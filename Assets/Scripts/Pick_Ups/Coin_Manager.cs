@@ -56,10 +56,11 @@ public class Coin_Manager : MonoBehaviour
 
     }
 
-    void CoinCollected()
+    public void CoinCollected()
     {
 
-        Debug.Log("Collected a coin!");
+        playerCoins += 1;
+        Debug.Log("The player currently has " + playerCoins + " coins.");
 
     }
 

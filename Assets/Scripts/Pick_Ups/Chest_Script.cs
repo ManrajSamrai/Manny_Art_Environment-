@@ -33,10 +33,16 @@ public class Chest_Script : MonoBehaviour
     private float _shakeTimer = 0f;
     private float _shakeStrength = 0f;
 
+    // Coin Manager Variables
+    Coin_Manager _coinManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _startingPosition = transform.localPosition;
+
+        GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
+        _coinManager = coinManager.GetComponent<Coin_Manager>();
 
         _hasChestOpened = false;
         _hinge = GetComponent<HingeJoint>();
@@ -69,6 +75,7 @@ public class Chest_Script : MonoBehaviour
         {
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
+            _coinManager.CoinCollected();
             yield return new WaitForSeconds(_delay);
 
         }
