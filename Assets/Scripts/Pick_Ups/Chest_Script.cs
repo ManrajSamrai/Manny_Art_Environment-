@@ -7,13 +7,13 @@ public class Chest_Script : MonoBehaviour
     // File: [Chest_Script]
     // Author: [Ethan Cherrington]
     // Contributors: [Ethan Cherrington]
-    // Created: [25/06/25]
+    // Created: [27/06/25]
     // Description: [Responsible for the chest that shoots out coins]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/06/25]
+    // Date last modified: [27/06/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
@@ -36,9 +36,18 @@ public class Chest_Script : MonoBehaviour
     // Coin Manager Variables
     Coin_Manager _coinManager;
 
+    // Raycast variables
+    LayerMask _layerMask;
+    Transform _raycastHitTransform;
+    float _targetDistanceToGround = 0.3f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        _layerMask = LayerMask.GetMask("Default");
+        SetChestHeight();
+
         _startingPosition = transform.localPosition;
 
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
@@ -96,6 +105,28 @@ public class Chest_Script : MonoBehaviour
 
         yield return new WaitForSeconds(0.75f);
         StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+    }
+
+    void SetChestHeight()
+    {
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.down), out hit, 7.5f, _layerMask))
+        {
+
+            _raycastHitTransform = hit.transform;
+            transform.position = new Vector3(transform.position.x, _raycastHitTransform.position.y + _targetDistanceToGround, transform.position.z);
+
+        }
+        else
+        {
+
+        }
+
+    }
+
+    private void Update()
+    {
+        Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
     }
 
 }
