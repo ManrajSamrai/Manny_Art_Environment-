@@ -1,16 +1,66 @@
+using TMPro;
 using UnityEngine;
 
 public class Coin_Manager : MonoBehaviour
 {
+    // -----------------------------------------------------------------------------
+    // File: [Chest_Coin]
+    // Author: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington]
+    // Created: [27/06/25]
+    // Description: [Manager for coins. Counts how many coins are in a level (including in chests) and tracks how many the player has]
+    // 
+    // Unity Version: [6000.0.37f1]
+    // Project: [Lost Realms]
+    // 
+    // Date last modified: [27/06/25]
+    // Last modified by: [Ethan Cherrington]
+    //
+    // -----------------------------------------------------------------------------
+
+    // Variables
+    [HideInInspector] public int coinsInLevel;
+    [HideInInspector] public int playerCoins;
+    GameObject[] _chestsInLevel;
+
+    GameObject _coinChests;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
+        GameObject[] _coins = GameObject.FindGameObjectsWithTag("Coin");
+        coinsInLevel = _coins.Length;
+
+
+        GameObject[] _coinChests = GameObject.FindGameObjectsWithTag("Coin Chest");
+        _chestsInLevel = _coinChests;
+        CountChestCoins();
+
+        Debug.Log("This level has " + coinsInLevel + " coin(s) in it, including chests.");
+
     }
 
-    // Update is called once per frame
-    void Update()
+    void CountChestCoins()
     {
-        
+
+        foreach (GameObject _chest in _chestsInLevel)
+        {
+
+            Chest_Script _chestScript = _chest.GetComponent<Chest_Script>();
+            int _chestCoins = _chestScript.numberOfCoins;
+            coinsInLevel += _chestCoins;
+
+        }
+
     }
+
+    void CoinCollected()
+    {
+
+        Debug.Log("Collected a coin!");
+
+    }
+
 }

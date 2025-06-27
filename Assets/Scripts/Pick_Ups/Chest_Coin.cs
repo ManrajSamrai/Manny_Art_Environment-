@@ -55,6 +55,7 @@ public class Chest_Coin : MonoBehaviour
 
     private void LaunchCoin()
     {
+
         _xLaunchPower = Random.Range(-2f, 2f);
         _zLaunchPower = Random.Range(-2f, 2f);
 

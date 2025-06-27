@@ -78,7 +78,7 @@ public class Coin_Script : MonoBehaviour
 
         if (Mathf.Abs(this.transform.position.y - _targetPosition.y) < 0.1f)
         {
-            Debug.Log("Flipping bob offset");
+
             FlipBobbingOffset();
 
         }
@@ -90,12 +90,14 @@ public class Coin_Script : MonoBehaviour
 
         if (_bobDistance > 0.1)
         {
+
             _bobDistance = -0.25f;
             _targetStartPosition = new Vector3(this.transform.position.x, this.transform.position.y + _bobDistance, this.transform.position.z);
 
         }
         else
         {
+
             _bobDistance = 0.25f;
             _targetStartPosition = new Vector3(this.transform.position.x, this.transform.position.y + _bobDistance, this.transform.position.z);
 

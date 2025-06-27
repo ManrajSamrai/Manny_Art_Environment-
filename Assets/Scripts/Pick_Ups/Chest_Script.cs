@@ -18,7 +18,7 @@ public class Chest_Script : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
-    [SerializeField] int numberOfCoins;
+    [SerializeField] public int numberOfCoins;
     [SerializeField] GameObject _chestCoin;
 
     private HingeJoint _hinge;
