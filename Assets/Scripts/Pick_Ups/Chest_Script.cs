@@ -28,7 +28,7 @@ public class Chest_Script : MonoBehaviour
 
     //Shaking Parameters
     private float _shakeDuration = 2f;
-    public AnimationCurve curve;
+    [HideInInspector] public AnimationCurve curve;
     Vector3 _startingPosition;
     private float _shakeTimer = 0f;
     private float _shakeStrength = 0f;

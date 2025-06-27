@@ -22,6 +22,8 @@ public class Coin_Script : MonoBehaviour
 
     // Coin Manager Variables
     Coin_Manager _coinManager;
+    Coin_Holder _coinHolderScript;
+    Transform _coinHolder;
 
     // Coin Spinning speed
     private float _rotationSpeed = 100f;
@@ -46,6 +48,10 @@ public class Coin_Script : MonoBehaviour
     void Start()
     {
 
+        CheckIfChild();
+
+        _coinHolderScript = GetComponentInParent<Coin_Holder>();
+
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
@@ -57,6 +63,7 @@ public class Coin_Script : MonoBehaviour
 
         _bobDistance = 0.25f;
         FlipBobbingOffset();
+
     }
 
     // Update is called once per frame
@@ -66,6 +73,25 @@ public class Coin_Script : MonoBehaviour
         RotateCoin();
         BobCoin();
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.left) * 100f, Color.yellow);
+
+    }
+
+    void CheckIfChild() // This check exists so if a designer forgets to put the coin under the Coin Holder, it's done here.
+    {
+
+        if (transform.parent == null)
+        {
+
+            GameObject coinHolder = GameObject.FindGameObjectWithTag("Coin Holder");
+            _coinHolder = coinHolder.GetComponent<Transform>();
+
+            gameObject.transform.parent = _coinHolder;
+
+        }
+        else
+        {
+
+        }
 
     }
 
@@ -131,7 +157,7 @@ public class Coin_Script : MonoBehaviour
         _rb.useGravity = true;
         _rotationSpeed = 800f;
         _rb.AddForce(0f, 10f, 0f, ForceMode.Impulse);
-        _coinManager.CoinCollected();
+        _coinHolderScript.CoinCollected();
         StartCoroutine(DestroyCoin());
 
     }

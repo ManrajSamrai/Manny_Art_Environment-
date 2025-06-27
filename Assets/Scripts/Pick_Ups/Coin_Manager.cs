@@ -19,7 +19,7 @@ public class Coin_Manager : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     // Variables
-    [HideInInspector] public int coinsInLevel;
+    [HideInInspector] public int totalCoins;
     [HideInInspector] public int playerCoins;
     GameObject[] _chestsInLevel;
 
@@ -30,15 +30,15 @@ public class Coin_Manager : MonoBehaviour
     void Start()
     {
 
-        GameObject[] _coins = GameObject.FindGameObjectsWithTag("Coin");
-        coinsInLevel = _coins.Length;
+        GameObject _coinHolder = GameObject.FindGameObjectWithTag("Coin Holder");
+        Coin_Holder _coinHolderScript = _coinHolder.GetComponent<Coin_Holder>();
+        int _individualCoins = _coinHolderScript.individualCoins;
+        totalCoins += _individualCoins;
 
 
         GameObject[] _coinChests = GameObject.FindGameObjectsWithTag("Coin Chest");
         _chestsInLevel = _coinChests;
         CountChestCoins();
-
-        Debug.Log("This level has " + coinsInLevel + " coin(s) in it, including chests.");
 
     }
 
@@ -50,7 +50,7 @@ public class Coin_Manager : MonoBehaviour
 
             Chest_Script _chestScript = _chest.GetComponent<Chest_Script>();
             int _chestCoins = _chestScript.numberOfCoins;
-            coinsInLevel += _chestCoins;
+            totalCoins += _chestCoins;
 
         }
 
