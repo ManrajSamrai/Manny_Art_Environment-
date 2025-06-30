@@ -13,13 +13,16 @@
 //
 // -----------------------------------------------------------------------------
 
+using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Cannon : MonoBehaviour
 {
     [SerializeField] int force = 10;
     [SerializeField] Vector3 positionOffset;
     [Header("Player Variables")]
+    [SerializeField] [Tooltip("When player is fired, how long to pause their controls for")]int pauseControlsForSeconds;
     GameObject player;
     Rigidbody playerRB;
     Rigidbody_Player_Controller playerScript;
@@ -38,7 +41,6 @@ public class Cannon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Overlap");
         if (other.gameObject.CompareTag("Player"))
         {
             playerCol = true;
@@ -63,8 +65,14 @@ public class Cannon : MonoBehaviour
     }
 
     Quaternion rotationDiff;
+
+    Quaternion GenerateNewRotation(int invert, int YRot)
+    {
+        return new Quaternion(player.transform.rotation.x + (rotationDiff.x * invert), player.transform.rotation.y + (rotationDiff.y * YRot), player.transform.rotation.z + (rotationDiff.z * invert), player.transform.rotation.w + (rotationDiff.w * invert));
+    }
     private void Update()
     {
+        //Thread.Sleep(int.MaxValue);
         if (Input.GetKeyDown(KeyCode.E) && playerCol && launched == false || Input.GetKeyDown(KeyCode.E) && loaded)
         {
             //Load up the cannon on first input
@@ -74,7 +82,7 @@ public class Cannon : MonoBehaviour
                 playerScript.FreezeControls();
                 playerRB.constraints &= ~RigidbodyConstraints.FreezeRotation;
                 rotationDiff = new Quaternion(transform.rotation.x - player.transform.rotation.x, transform.rotation.y - player.transform.rotation.y, transform.rotation.z - player.transform.rotation.z, transform.rotation.w - player.transform.rotation.w);
-                player.transform.rotation = new Quaternion(player.transform.rotation.x + rotationDiff.x, player.transform.rotation.y + rotationDiff.y, player.transform.rotation.z + rotationDiff.z, player.transform.rotation.w + rotationDiff.w);
+                player.transform.rotation = GenerateNewRotation(1, 1);
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
                 player.transform.SetParent(transform);
                 player.transform.localPosition = new Vector3(transform.localPosition.x + positionOffset.x, transform.localPosition.y + positionOffset.y, transform.localPosition.z + positionOffset.z);
@@ -83,22 +91,28 @@ public class Cannon : MonoBehaviour
             }
 
             //Fire the cannon on 2nd input
-            player.transform.SetParent(null);
-            playerRB.constraints = RigidbodyConstraints.FreezeRotation;
-            playerScript.ResumeControls();
+            playerRB.constraints = RigidbodyConstraints.None;
+            StopAllCoroutines();
+            StartCoroutine(PauseControls());
 
-            playerRB.AddForce(transform.up * force, ForceMode.Impulse);
+
+            Vector3 forceVector = transform.up * force;
+
+            playerRB.AddForce(forceVector, ForceMode.Impulse);
+            player.transform.SetParent(null);
+            //player.transform.rotation = GenerateNewRotation(-1, 0);
             
             launched = true;
             loaded = false;
+            //Physics.Raycast(player.transform.position, transform.position, out );
         }
+    }
 
-/*        void RotateBack()
-        {
-            if (rotateBack)
-            {
-                targetDirection = new Vector3(transform.rotation.x + player.transform.rotation.x, transform.rotation.y);
-            }
-        }*/
+    private IEnumerator PauseControls()
+    {
+        yield return new WaitForSeconds(pauseControlsForSeconds);
+        //player.transform.rotation = GenerateNewRotation(-1, 0);
+        playerRB.constraints = RigidbodyConstraints.FreezeRotation;
+        playerScript.ResumeControls();
     }
 }
