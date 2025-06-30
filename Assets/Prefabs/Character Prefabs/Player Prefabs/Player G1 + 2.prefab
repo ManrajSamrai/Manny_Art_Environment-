@@ -125,7 +125,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
-  _litCheckRadius: 1.33
   _lightSources:
   - {fileID: 2966267732586670257}
   - {fileID: 3535250671206389393}
@@ -5230,12 +5229,12 @@ GameObject:
   - component: {fileID: 216508181996646968}
   - component: {fileID: 1221504501497250375}
   - component: {fileID: 5029161564513870015}
-  - component: {fileID: 1667793538793247546}
-  - component: {fileID: 215977563857155787}
   - component: {fileID: 844555929352264234}
   - component: {fileID: 6451851425548185572}
   - component: {fileID: 7182393663615354414}
   - component: {fileID: 4176643437001107782}
+  - component: {fileID: -3383299656780237637}
+  - component: {fileID: 8017210142750360339}
   m_Layer: 0
   m_Name: Player G1 + 2
   m_TagString: Player
@@ -5338,47 +5337,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1667793538793247546
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6984847590252863468}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a93b3eeb4eb2df44a99831ed09bbd630, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _movementSpeed: 5
-  _turnSpeed: 2160
-  accelerationFactor: 7
-  decelerationFactor: 7
---- !u!143 &215977563857155787
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6984847590252863468}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &844555929352264234
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5418,10 +5376,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45cf48c01b573104b8e7cf97cee1568d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MovementSpeed: 10
   StaticDrag: 10
   MovingDrag: 0.1
   Gravity: 50
+  _itemHandler: {fileID: 0}
+  _movementSpeed: 10
   _movementForce: 100
   _rotationSpeed: 10
   _rb: {fileID: 844555929352264234}
@@ -5441,7 +5400,6 @@ MonoBehaviour:
   swingForce: 0.5
   spring: 200
   damper: 20
-  liftForce: 1
 --- !u!120 &4176643437001107782
 LineRenderer:
   serializedVersion: 2
@@ -5549,6 +5507,36 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &-3383299656780237637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984847590252863468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22007f39b12ca74f8cfebce05b9b303, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <State>k__BackingField: 0
+  _heldTorch: {fileID: 417211775157290826}
+  _interactionRadius: 5
+  _throwDetectionRadius: 15
+  _player: {fileID: 6451851425548185572}
+  _highlightMaterial: {fileID: 0}
+--- !u!114 &8017210142750360339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984847590252863468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5517da978c6cb438385afda954ef3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7227526819936756752
 GameObject:
   m_ObjectHideFlags: 0
