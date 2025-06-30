@@ -1,3 +1,23 @@
+// -----------------------------------------------------------------------------
+// File: TempStairButton
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+// Created: 30/05/2025
+//
+// Description: Temporary button trigger that controls the stair trap system. 
+// Pressing the button toggles the slide mechanism on connected stairs.
+//
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: 30/06/2025
+//
+// Last modified by: Josh
+
+
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;

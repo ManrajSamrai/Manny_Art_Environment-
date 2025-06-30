@@ -1,3 +1,23 @@
+// -----------------------------------------------------------------------------
+// File: StairController
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+// Created: 24/06/2025
+//
+// Description: Controls a trap stair mechanism that triggers sliding and movement 
+// when activated. Includes stair animation logic and slide material adjustment.
+//
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: 30/06/2025
+//
+// Last modified by: Josh
+
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +32,7 @@ public class StairController : MonoBehaviour
     [Header("Page Settings")]
     [SerializeField] private List<GameObject> StepList = new List<GameObject>();
     [SerializeField] public GameObject SlidePlayer;
-    [SerializeField] public GameObject AntiCheatSlide;
+    
 
     void Start()
     {
@@ -38,10 +58,7 @@ public class StairController : MonoBehaviour
                 SlidePlayer = firstLevelChild.gameObject;
             }
 
-            if (firstLevelChild.CompareTag("AntiCheatSlide"))
-            {
-                AntiCheatSlide = firstLevelChild.gameObject;
-            }
+            
         }
 
    
@@ -77,14 +94,14 @@ public class StairController : MonoBehaviour
         slideMaterial.frictionCombine = PhysicsMaterialCombine.Minimum; // Set friction combine to minimum
 
         SlidePlayer.AddComponent<StopPlayer>();
-        AntiCheatSlide.AddComponent<StopPlayer>();
+        
 
         StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
-        StopPlayer antiCheat = AntiCheatSlide.GetComponent<StopPlayer>();
+        
 
-        playerStop.SlideEffect = 250f; // Set the slide effect value
+        playerStop.SlideEffect = 650f; // Set the slide effect value
 
-        antiCheat.SlideEffect = 850f; // Set the slide effect value for anti-cheat
+       
 
         Debug.Log("Stairs Activated");
     }
@@ -114,14 +131,14 @@ public class StairController : MonoBehaviour
 
 
         StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
-        StopPlayer antiCheat = AntiCheatSlide.GetComponent<StopPlayer>();
+        
 
-        playerStop.SlideEffect = 250f; // Set the slide effect value
+        playerStop.SlideEffect = 50f; // Set the slide effect value
 
-        antiCheat.SlideEffect = 850f; // Set the slide effect value for anti-cheat
+        
 
         Destroy(SlidePlayer.GetComponent<StopPlayer>());
-        Destroy(AntiCheatSlide.GetComponent<StopPlayer>());
+        
 
 
 

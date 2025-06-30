@@ -1,3 +1,23 @@
+// -----------------------------------------------------------------------------
+// File: StairSteps
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+// Created: 24/05/2025
+//
+// Description: Controls individual stair step rotation for trap stairs, allowing
+// dynamic opening and closing using pivot points.
+//
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: 30/06/2025
+//
+// Last modified by: Josh
+
+
 using UnityEngine;
 
 public class StairSteps : MonoBehaviour

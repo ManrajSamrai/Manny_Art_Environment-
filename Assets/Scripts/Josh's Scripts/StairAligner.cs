@@ -1,3 +1,23 @@
+// -----------------------------------------------------------------------------
+// File: StairAligner
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+// Created: 25/05/2025
+//
+// Description: Automatically aligns stair step objects in local space using a 
+// configurable spacing offset. Filters children by "Steps" tag.
+//
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: 30/06/2025
+//
+// Last modified by: Josh
+
+
 using UnityEngine;
 using System.Collections.Generic;
 
