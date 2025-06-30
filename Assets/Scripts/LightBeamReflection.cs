@@ -14,6 +14,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //
 //  24/06/2025
+//  30/06/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -29,7 +30,7 @@ public class LightBeamReflection : MonoBehaviour
 
     private void Start()
     {
-        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer = GetComponent<LineRenderer>(); //Ensures whater the script is on the linerender is on
     }
 
     private void Update()
