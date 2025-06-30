@@ -41,7 +41,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     [Header("Speed & Push CD")]
     [SerializeField, Range(0, 5f)] private float _pushSpeed = 2;
-    [SerializeField] private float _pushCd = 3f;
+    [SerializeField, Range(1,5F)] private float _pushCd = 3f;
 
     [Header("Interaction Distance")]
     [SerializeField] private float _maxDistance = 2.5f;
@@ -124,6 +124,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             _playerController.FreezeControls();
             StartCoroutine(CheckPlayerDistance());
+            player.transform.SetParent(_blockRB.transform);
         }
         else
         {
@@ -131,39 +132,43 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             player.transform.SetParent(null);
         }
 
-        player.transform.SetParent(_blockRB.transform);
     }
     private void OnMovement(InputAction.CallbackContext context)
     {
         Vector2 temp = context.ReadValue<Vector2>();
         if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
             return;
-        switch (onSelect)
-        {
-            case DirectionSelector.ForwardBackDirection:
-                if (Mathf.Abs(temp.y) <= 0.1f) return;
-                break;
-            case DirectionSelector.SidewaysDirection:
-                if (Mathf.Abs(temp.x) >= 0.1f) return;
-                break;
-            case DirectionSelector.AllDirection:
-                if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
-                {
-                    temp.y = 0;
-                }
-                else
-                {
-                    temp.x = 0;
-                }
-                break;
-        }
+        #region old code ignore
+        //switch (onSelect)
+        //{
+        //    case DirectionSelector.ForwardBackDirection:
+        //        if (Mathf.Abs(temp.y) <= 0.1f) return;
+        //        break;
+        //    case DirectionSelector.SidewaysDirection:
+        //        //if (Mathf.Abs(temp.x) >= 0.1f) return;
+        //        //break;
+        //    case DirectionSelector.AllDirection:
+        //        if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
+        //        {
+        //            temp.y = 0;
+        //        }
+        //        //else
+        //        //{
+        //        //    temp.x = 0;
+        //        //}
+        //        break;
+        //}
+        #endregion
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
+        if (Mathf.Abs(temp.y) <= 0) {
+            Debug.Log($"Not pressing w or s");
+            return;
+        }
         PushPull();
         _isMoving = true;
         StartCoroutine(CoolDown());
     }
-
     private void FixedUpdate()
     {
         if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
@@ -176,6 +181,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
+        float _rayLength = 1f;
 
 
         switch (onSelect)
@@ -208,29 +214,23 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_facingVector.y < 0)
         {
             direction = -direction;
+            _rayLength = 2.5f;
         }
-
-        //if (Physics.Raycast(_blockRB.transform.position, direction, out _hit, 1.5f))
-        //{
-        //    Debug.DrawRay(_blockRB.transform.position, direction * 1.5f, Color.red, 1f);
-
-        //    if (!_hit.transform.CompareTag("Player"))
-        //    {
-        //        return;
-        //    }
-        //}
-        RaycastHit[] hitInfo = Physics.RaycastAll(_blockRB.transform.position, direction, 1.7f);
+        RaycastHit[] hitInfo = Physics.RaycastAll(_blockRB.transform.position, direction, _rayLength);
 
         for (int i = 0; i < hitInfo.Length; i++)
         {
             Transform tran = hitInfo[i].transform;
-            GameObject player = GameObject.FindWithTag("Player");
-
-            if (tran == player.transform || !(tran.parent != null && tran.parent.CompareTag("Player"))) { return; }
-
-            return;
+            
+            if (!tran.CompareTag("Player") || (tran.parent != null && tran.parent.CompareTag("Player")))
+            {
+                Debug.Log("Blocked by: " + tran.name);
+                _blockTargetPosition = _blockRB.transform.position;
+                _isMoving = false;
+                _blockRB.isKinematic = false;
+                return;
+            }
         }
-
         _blockTargetPosition = _blockRB.transform.position + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
