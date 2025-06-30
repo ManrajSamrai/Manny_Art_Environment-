@@ -1,3 +1,17 @@
+// -----------------------------------------------------------------------------
+// File: [Water_Mechanic]
+// Author: [Veronica]
+// Contributors: [Veronica]
+// Created: [24/06/25]
+// Description: [While in shallow water it slows you down but if the water gets high enough instant death]
+// 
+// Unity Version: [6000.0.37f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [30/06/23]
+// Last modified by: [Veronica]
+//
+// -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
 
@@ -9,7 +23,7 @@ public class Water_Mechanic : MonoBehaviour
     private BoxCollider _boxCollider;
     [SerializeField] private float targetSize;
     [SerializeField] private float _increaseRate = 2f;
-    private bool _isIncreasing = true;
+    private bool _isIncreasing = true; //false
     [SerializeField] private float _deathHeight = 50f;
     private void Awake()
     {
@@ -18,7 +32,7 @@ public class Water_Mechanic : MonoBehaviour
     //NEED TRIGGER TO ACTIVATE 
     private void Update()
     {
-        if (_isIncreasing)
+        if (_isIncreasing) //!
         {
             StartCoroutine(IncreaseColliderSize());
             _isIncreasing = true;
@@ -52,7 +66,8 @@ public class Water_Mechanic : MonoBehaviour
         {
             float newYSize = _boxCollider.size.y + (_increaseRate/5 * Time.deltaTime);
             newYSize = Mathf.Min(newYSize, targetSize);
-            _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize, _boxCollider.size.z);
+            _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize , _boxCollider.size.z);
+            _boxCollider.center = Vector3.up * (_boxCollider.size.y / 2);
             yield return null;
         }
     }
