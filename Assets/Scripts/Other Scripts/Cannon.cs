@@ -25,6 +25,8 @@ public class Cannon : MonoBehaviour
     Rigidbody_Player_Controller playerScript;
     bool launched = false, loaded = false, playerCol = false;
 
+    Collider collision;
+
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Overlap");
@@ -47,6 +49,15 @@ public class Cannon : MonoBehaviour
             playerCol = false;
         }
 
+        if(collision == null)
+        {
+            foreach (Collider col in gameObject.GetComponents<Collider>())
+            {
+                if (col.isTrigger == false) collision = col;
+            }
+        }
+
+        collision.enabled = true;
         launched = false;
     }
 
@@ -59,15 +70,21 @@ public class Cannon : MonoBehaviour
             {
                 loaded = true;
                 playerScript.FreezeControls();
+                playerRB.constraints &= ~RigidbodyConstraints.FreezeRotation;
+                Quaternion rotationDiff = new Quaternion(transform.rotation.x - player.transform.rotation.x, transform.rotation.y - player.transform.rotation.y, transform.rotation.z - player.transform.rotation.z, transform.rotation.w - player.transform.rotation.w);
+                player.transform.rotation = new Quaternion(player.transform.rotation.x + rotationDiff.x, player.transform.rotation.y + rotationDiff.y, player.transform.rotation.z + rotationDiff.z, player.transform.rotation.w + rotationDiff.w);
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
-                player.transform.position = new Vector3(transform.position.x + positionOffset.x, transform.position.y + positionOffset.y, transform.position.z + positionOffset.z);
+                player.transform.SetParent(transform);
+                player.transform.localPosition = new Vector3(transform.localPosition.x + positionOffset.x, transform.localPosition.y + positionOffset.y, transform.localPosition.z + positionOffset.z);
+                collision.enabled = false;
                 return;
             }
 
+            player.transform.SetParent(null);
             playerRB.constraints = RigidbodyConstraints.FreezeRotation;
             playerScript.ResumeControls();
 
-            playerRB.AddForce(transform.up * force, ForceMode.Impulse);
+            playerRB.AddRelativeForce(new Vector3(0, force, 0), ForceMode.Impulse);
             launched = true;
             loaded = false;
         }
