@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/2025]
+// Date last modified: [26/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -29,15 +29,16 @@ namespace LostRealms.Level {
 
         private void OnStateUpdated(FlammableType state) {
             if (_locked) return;
+            _toggled = state == FlammableType.Lit;
             switch (_activationType) {
-                case Lever_Type.Once:
-                    TriggerTargets();
-                    break;
                 case Lever_Type.Toggle:
-                    TriggerTargets(state == FlammableType.Lit);
+                    TriggerTargets(_toggled);
+                    break;
+                case Lever_Type.Continuous:
+                    StartCoroutine(DoContinuousTick(_toggled));
                     break;
                 case Lever_Type.Timed:
-                    if (state != FlammableType.Lit) break;
+                    if (!_toggled) break;
                     StartCoroutine(DoTimer());
                     break;
             }

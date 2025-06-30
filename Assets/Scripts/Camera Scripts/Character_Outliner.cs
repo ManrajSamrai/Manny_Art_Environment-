@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/2025]
+// Date last modified: [24/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -24,7 +24,7 @@ namespace LostRealms.Player {
 
         private void LateUpdate() {
             bool isObstruct = Physics.Raycast(transform.position, (_player.position - transform.position), out RaycastHit hit, Vector3.Distance(transform.position, _player.position));
-
+            if (isObstruct && hit.collider.isTrigger) isObstruct = false;
             _outlineEnabled = isObstruct && hit.transform != _player && !hit.transform.IsChildOf(_player);
         }
     }

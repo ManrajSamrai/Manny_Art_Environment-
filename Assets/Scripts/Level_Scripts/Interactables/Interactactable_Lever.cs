@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/06/2025]
+// Date last modified: [26/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -17,11 +17,6 @@ using System.Collections;
 using UnityEngine;
 
 namespace LostRealms.Level {
-    public enum Lever_Type {
-        Once,
-        Toggle,
-        Timed
-    }
 
     [System.Serializable]
     public struct Interactable_Switch_Targets {
@@ -32,7 +27,6 @@ namespace LostRealms.Level {
     public class Interactactable_Lever : Lever_Base, IInteractable {
         [SerializeField] private Transform _leverCrankPivot;
         [SerializeField, Range(0, 30f)] private float _leverAnimateSpeed = 10f;
-        private bool _toggled = false;
         private int _animDir = 1; // 1 - Rotate 45 degrees, 2 - -45 degrees
         private Coroutine _animCoroutine;
         private Vector2 _rotationRanges;
@@ -43,16 +37,14 @@ namespace LostRealms.Level {
         public void Interact(Player_item_Handler player) {
             if (_locked) return;
             _locked = true;
+            _toggled = !_toggled;
             switch (_activationType) {
-                case Lever_Type.Once:
-                    _toggled = true;
-                    int prevDir = _animDir;
-                    _animDir = prevDir == 1 ? 2 : 1;
-                    TriggerTargets();
-                    break;
                 case Lever_Type.Toggle:
-                    _toggled = !_toggled;
                     TriggerTargets(_toggled);
+                    break;
+                case Lever_Type.Continuous:
+                    
+                    StartCoroutine(DoContinuousTick(_toggled));
                     break;
                 case Lever_Type.Timed:
                     StartCoroutine(TimedLever());
@@ -64,10 +56,10 @@ namespace LostRealms.Level {
 
         protected override void TriggerTargets(bool toggleToPass = true) {
             base.TriggerTargets(toggleToPass);
-            _animDir = _animDir == 1 ? 2 : 1;
         }
 
         private IEnumerator AnimateLever() {
+            _animDir = _animDir == 1 ? 2 : 1;
             while (Mathf.Abs((_animDir == 1 ? _rotationRanges.x : _rotationRanges.y) - _leverCrankPivot.rotation.eulerAngles.z) > 0.1f) {
                 float num = _animDir == 1 ? _rotationRanges.x : _rotationRanges.y;
                 _leverCrankPivot.transform.rotation = Quaternion.Slerp(_leverCrankPivot.rotation, Quaternion.Euler(0, 0, _animDir == 1 ? 30 : -30), _leverAnimateSpeed * Time.deltaTime);
@@ -78,14 +70,14 @@ namespace LostRealms.Level {
         }
 
         private IEnumerator TimedLever() {
-            _toggled = true;
             TriggerTargets(_toggled);
             yield return new WaitForSeconds(_timedDelay);
-            _toggled = false;
             _locked = false;
             TriggerTargets(_toggled);
             if(_animCoroutine != null) StopCoroutine(_animCoroutine);
             _animCoroutine = StartCoroutine(AnimateLever());
         }
+
+        
     }
 }
