@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [17/06/2025]
+// Date last modified: [24/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -23,6 +23,7 @@ namespace LostRealms.Player {
     internal struct PreviousEntry {
         public Renderer Renderer;
         public Material PreviousMaterial;
+        public GameObject OutlineObject;
     }
     
     public class Player_item_Handler : MonoBehaviour {
@@ -38,11 +39,18 @@ namespace LostRealms.Player {
         private Pickupable_Item_Base _heldItem;
         private InputSystem_Actions _inputActions;
         private Transform _nearestTarget;
-        private Pickupable_Item_Base _nearestItem;
+        [SerializeField] private Pickupable_Item_Base _nearestItem;
         private IInteractable _nearestInteractable;
         private PreviousEntry _previousTarget;
         private PreviousEntry _previousItem;
         private PreviousEntry _previousInteractable;
+        //Outline highlight stuff
+        private GameObject _itemHighlight;
+        private GameObject _interactableHighlight;
+        private GameObject _targetableHighlight;
+        private MeshFilter _itemHFilter;
+        private MeshFilter _interactableHFilter;
+        private MeshFilter _targetableHFilter;
 
         private void Start() {
             if(_player == null) _player = GetComponent<Rigidbody_Player_Controller>();
@@ -52,7 +60,23 @@ namespace LostRealms.Player {
             _inputActions.Player.Drop.performed += OnDrop;
             _inputActions.Player.Activate.performed += OnUse;
 
+            _itemHighlight = new GameObject();
+            _interactableHighlight = new GameObject();
+            _targetableHighlight = new GameObject();
+            SetupHightlight(_itemHighlight, ref _itemHFilter);
+            SetupHightlight(_interactableHighlight, ref _interactableHFilter);
+            SetupHightlight(_targetableHighlight, ref _targetableHFilter);
+
             StartCoroutine(DoTickCheck());
+        }
+        
+        private void SetupHightlight(GameObject obj, ref MeshFilter filter) {
+            Debug.Log(obj, filter);
+            Renderer rend = obj.AddComponent<MeshRenderer>();
+            filter = obj.AddComponent<MeshFilter>();
+            rend.material = _highlightMaterial;
+            obj.SetActive(false);
+            obj.name = "Outline";
         }
 
         private void OnAttack(InputAction.CallbackContext context) => ThrowItem();
@@ -97,7 +121,7 @@ namespace LostRealms.Player {
             if (Vector3.Distance(transform.position, toCheck.Renderer.transform.position) > maxRadius) {
                 return false;
             }
-            if (Vector3.Dot(transform.forward, toCheck.Renderer.transform.position - transform.position) < 0.5f) {
+            if (Vector3.Dot(transform.forward, toCheck.Renderer.transform.position - transform.position) < 0.2f) {
                 return false;
             }
             if(Physics.Raycast(transform.position, toCheck.Renderer.transform.position - transform.position, out RaycastHit hit, maxRadius)) {
@@ -111,15 +135,17 @@ namespace LostRealms.Player {
             if (_previousInteractable.Renderer != null && !AllowInteractableHighlight(_previousInteractable, _interactionRadius)) {
                 _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 _nearestInteractable = null;
-
+                _interactableHighlight.SetActive(false);
             }
             if (_previousItem.Renderer != null && !AllowInteractableHighlight(_previousItem, _interactionRadius)) {
                 _previousItem.Renderer.material = _previousItem.PreviousMaterial;
+                _itemHighlight.SetActive(false);
                 _nearestItem = null;
             }
             if (_previousTarget.Renderer != null && !AllowInteractableHighlight(_previousTarget, _throwDetectionRadius)) {
                 _previousTarget.Renderer.material = _previousTarget.PreviousMaterial;
                 _nearestTarget = null;
+                _targetableHighlight.SetActive(false);
             }
         }
 
@@ -153,14 +179,21 @@ namespace LostRealms.Player {
                 }
             }
             Renderer renderer = null;
-            if(item != null && _heldItem == null) {
+            if(item != null && _heldItem == null && _nearestItem != item) {
                 _nearestItem = item;
-                renderer = item.GetComponent<Renderer>();
                 if(_previousItem.Renderer != null) {
                     _previousItem.Renderer.material = _previousItem.PreviousMaterial;
+                    if (_previousItem.OutlineObject != null) Destroy(_previousItem.OutlineObject);
                 }
-                _previousItem = new PreviousEntry() {Renderer = renderer, PreviousMaterial = renderer.material};
-                renderer.material = _highlightMaterial;
+
+                renderer = item.transform.GetComponent<Renderer>();
+                _itemHighlight.transform.parent = item.transform;
+                _itemHighlight.transform.localScale = Vector3.one;
+                _itemHighlight.transform.localPosition = Vector3.zero;
+                _itemHighlight.transform.localRotation = Quaternion.Euler(0, 0, 0);
+                _itemHFilter.mesh = item.GetComponent<MeshFilter>().mesh;
+                _itemHighlight.SetActive(true);
+                _previousItem = new PreviousEntry() { Renderer = renderer, PreviousMaterial = renderer.material };
             }
             if (interactable != null) {
                 _nearestInteractable = interactable;
@@ -168,8 +201,14 @@ namespace LostRealms.Player {
                 if (_previousInteractable.Renderer != null) {
                     _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 }
+                _interactableHighlight.transform.parent = intObj.transform;
+                _interactableHighlight.transform.localPosition = Vector3.zero;
+                _interactableHighlight.transform.localScale = Vector3.one;
+                _interactableHighlight.transform.localRotation = Quaternion.Euler(0, 0, 0);
+                _interactableHFilter.mesh = intObj.GetComponent<MeshFilter>().mesh;
+                _interactableHighlight.SetActive(true);
                 _previousInteractable = new PreviousEntry() { Renderer = renderer, PreviousMaterial = renderer.material };
-                renderer.material = _highlightMaterial;
+                //renderer.material = _highlightMaterial;
             }
         }
 
@@ -191,7 +230,13 @@ namespace LostRealms.Player {
             Renderer renderer = target.GetComponent<Renderer>();
             if (renderer != null) {
                 _previousTarget = new PreviousEntry() { Renderer = renderer, PreviousMaterial = renderer.material };
-                renderer.material = _highlightMaterial;
+                _targetableHighlight.transform.parent = target.transform;
+                _targetableHighlight.transform.localPosition = Vector3.zero;
+                _targetableHighlight.transform.localScale = Vector3.one;
+                _targetableHighlight.transform.localRotation = Quaternion.Euler(0, 0, 0);
+                _targetableHFilter.mesh = target.GetComponent<MeshFilter>().mesh;
+                _targetableHighlight.SetActive(true);
+                //renderer.material = _highlightMaterial;
             }
         }
 
