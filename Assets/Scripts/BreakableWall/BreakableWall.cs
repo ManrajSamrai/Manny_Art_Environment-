@@ -5,7 +5,7 @@
 // Created: 01/06/2025
 // Description: Keeps Track of the breakable wall and it's stats
 // 
-// Unity Version: 6000.0.37f1
+// Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
 // Date last modified: 03/06/2025
