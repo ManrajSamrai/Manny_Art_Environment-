@@ -5,10 +5,10 @@
 // Created: [02/06/25]
 // Description: [Pulls player to game object's position and then applies an impulse force on the player using the y axis. Manually activated]
 // 
-// Unity Version: [6000.0.30f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/06/25]
+// Date last modified: [30/06/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -18,10 +18,12 @@ using UnityEngine;
 public class Cannon : MonoBehaviour
 {
     [SerializeField] int force = 10;
-    [SerializeField] float positionOffset = 1.8f;
+    [SerializeField] Vector3 positionOffset;
     [Header("Player Variables")]
     GameObject player;
-    bool playerCol = false;
+    Rigidbody playerRB;
+    Rigidbody_Player_Controller playerScript;
+    bool launched = false, loaded = false, playerCol = false;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,7 +31,12 @@ public class Cannon : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             playerCol = true;
-            if(player == null) player = other.gameObject;
+            if (player == null) 
+            {
+                player = other.gameObject;
+                playerRB = player.GetComponent<Rigidbody>();
+                playerScript = player.GetComponent<Rigidbody_Player_Controller>();
+            }
         }
     }
 
@@ -39,14 +46,30 @@ public class Cannon : MonoBehaviour
         {
             playerCol = false;
         }
+
+        launched = false;
     }
 
-    void OnActivate()
+    private void Update()
     {
-        if (playerCol == true)
+        Debug.Log(transform.up);
+        if (Input.GetKeyDown(KeyCode.E) && playerCol && launched == false || Input.GetKeyDown(KeyCode.E) && loaded)
         {
-            player.transform.position = new Vector3(transform.position.x, transform.position.y + positionOffset, transform.position.z);
-            player.GetComponent<Rigidbody>().AddForce(force * transform.up, ForceMode.Impulse);
+            if (!loaded)
+            {
+                loaded = true;
+                playerScript.FreezeControls();
+                playerRB.constraints = RigidbodyConstraints.FreezeAll;
+                player.transform.position = new Vector3(transform.position.x + positionOffset.x, transform.position.y + positionOffset.y, transform.position.z + positionOffset.z);
+                return;
+            }
+
+            playerRB.constraints = RigidbodyConstraints.FreezeRotation;
+            playerScript.ResumeControls();
+
+            playerRB.AddForce(transform.up * force, ForceMode.Impulse);
+            launched = true;
+            loaded = false;
         }
     }
 }
