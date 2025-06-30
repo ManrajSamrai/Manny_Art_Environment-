@@ -25,12 +25,15 @@ public class PickUp : MonoBehaviour
         if (gameObject.CompareTag("Gem"))
         {
             Player.PickUpGem(1);
-            print("NICE");
         }
         else if (gameObject.CompareTag("Coin"))
         {
-            print("Grabbed a coin");
             Player.PickUpCoin(CoinInfo.value);
+        }
+        else if (gameObject.CompareTag("Kill brick (testing)"))
+        {
+            Player.Lives--;
+            print("lost a life");
         }
     }
 }

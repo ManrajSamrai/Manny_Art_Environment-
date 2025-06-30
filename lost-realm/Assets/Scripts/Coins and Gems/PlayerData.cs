@@ -32,7 +32,7 @@ namespace GameVariables
         public int Coins 
         { 
             get { return coins; }
-            set {
+            set {                                                              // Upon reaching the max number of coins, take away those coins and award the player a life
                 coins = value;
                 if (value >= maxCoins)
                 {
@@ -53,7 +53,7 @@ namespace GameVariables
                 {
                     // Can complete level
                     print("Completed!");
-                    this.transform.localScale *= 2;
+                    this.transform.localScale *= 2; // Means the player has fulfilled the requirements to proceed to the next level
                     // Allows the player to go to the next level.
                 }
             }
@@ -66,6 +66,7 @@ namespace GameVariables
                 lives = value;
                 if (lives <= 0)
                 {
+                    print("Game over");
                     // game over
                 }
             }

@@ -66,6 +66,10 @@ public class animationStateController : MonoBehaviour
             if (other.GetComponent<PickUp>().CoinInfo.respawnTime <=0) { Destroy(other.gameObject); return; } // Destroys if respawntimer is 0
             StartCoroutine(RespawnGem(other.gameObject));
         }
+        else if (other.CompareTag("Kill brick (testing)")) // For testing purposes, feel free to remove later
+        {
+            StartCoroutine(RespawnGem(other.gameObject));
+        } 
     }
 
     IEnumerator RespawnGem(GameObject gem)
