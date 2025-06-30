@@ -5236,7 +5236,7 @@ GameObject:
   - component: {fileID: -3383299656780237637}
   - component: {fileID: 8017210142750360339}
   m_Layer: 0
-  m_Name: Player G1 + 2
+  m_Name: Current Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5379,7 +5379,7 @@ MonoBehaviour:
   StaticDrag: 10
   MovingDrag: 0.1
   Gravity: 50
-  _itemHandler: {fileID: 0}
+  _itemHandler: {fileID: -3383299656780237637}
   _movementSpeed: 10
   _movementForce: 100
   _rotationSpeed: 10
@@ -5537,6 +5537,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b5517da978c6cb438385afda954ef3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _totalHits: 2
 --- !u!1 &7227526819936756752
 GameObject:
   m_ObjectHideFlags: 0
