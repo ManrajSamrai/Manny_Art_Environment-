@@ -12,6 +12,7 @@ public class StairController : MonoBehaviour
     [Header("Page Settings")]
     [SerializeField] private List<GameObject> StepList = new List<GameObject>();
     [SerializeField] public GameObject SlidePlayer;
+    [SerializeField] public GameObject AntiCheatSlide;
 
     void Start()
     {
@@ -35,6 +36,11 @@ public class StairController : MonoBehaviour
             if (firstLevelChild.CompareTag("SlidePlayer"))
             {
                 SlidePlayer = firstLevelChild.gameObject;
+            }
+
+            if (firstLevelChild.CompareTag("AntiCheatSlide"))
+            {
+                AntiCheatSlide = firstLevelChild.gameObject;
             }
         }
 
@@ -71,12 +77,14 @@ public class StairController : MonoBehaviour
         slideMaterial.frictionCombine = PhysicsMaterialCombine.Minimum; // Set friction combine to minimum
 
         SlidePlayer.AddComponent<StopPlayer>();
+        AntiCheatSlide.AddComponent<StopPlayer>();
 
         StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
+        StopPlayer antiCheat = AntiCheatSlide.GetComponent<StopPlayer>();
 
         playerStop.SlideEffect = 250f; // Set the slide effect value
 
-
+        antiCheat.SlideEffect = 850f; // Set the slide effect value for anti-cheat
 
         Debug.Log("Stairs Activated");
     }
@@ -102,14 +110,18 @@ public class StairController : MonoBehaviour
         slideMaterial.frictionCombine = PhysicsMaterialCombine.Maximum; // Set friction combine to minimum
 
 
-        SlidePlayer.GetComponent<StopPlayer>().ResetGravity();
+        //SlidePlayer.GetComponent<StopPlayer>().ResetGravity();
 
 
         StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
+        StopPlayer antiCheat = AntiCheatSlide.GetComponent<StopPlayer>();
 
-        playerStop.SlideEffect = 50f; // Set the slide effect value
+        playerStop.SlideEffect = 250f; // Set the slide effect value
+
+        antiCheat.SlideEffect = 850f; // Set the slide effect value for anti-cheat
 
         Destroy(SlidePlayer.GetComponent<StopPlayer>());
+        Destroy(AntiCheatSlide.GetComponent<StopPlayer>());
 
 
 

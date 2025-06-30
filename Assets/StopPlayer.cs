@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class StopPlayer : MonoBehaviour
@@ -43,6 +44,13 @@ public class StopPlayer : MonoBehaviour
         Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
 
         playerController.Gravity = previousGravity;
+    }
+
+    public void BaseGravitySet()
+    {
+        Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
+
+        playerController.Gravity = 50f;
     }
 
 
