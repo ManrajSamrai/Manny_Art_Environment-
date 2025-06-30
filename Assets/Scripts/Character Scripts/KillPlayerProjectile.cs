@@ -33,7 +33,7 @@ public class KillPlayerProjectile : MonoBehaviour
     }
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.name == "ThirdPersonController_LITE")
+        if (collision.CompareTag("Player"))
         {
             Debug.Log("CharacterHit");
             Destroy(gameObject);
