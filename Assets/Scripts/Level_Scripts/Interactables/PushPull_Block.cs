@@ -214,7 +214,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_facingVector.y < 0)
         {
             direction = -direction;
-            _rayLength = 2.5f;
+            _rayLength = 1.5f;
         }
         RaycastHit[] hitInfo = Physics.RaycastAll(_blockRB.transform.position, direction, _rayLength);
 
