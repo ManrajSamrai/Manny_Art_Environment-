@@ -8,14 +8,14 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/23]
+// Date last modified: [01/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections;
 using UnityEngine;
-
+                                                      //DAMAGE METHOD IS ALL THE WAY AT THE BOTTOM
 namespace LostRealms.Level.Hazards
 {
     public class SpikeFall : MonoBehaviour
@@ -25,7 +25,7 @@ namespace LostRealms.Level.Hazards
         [SerializeField] private float _shakeDuration = 1f;
         [SerializeField] private AnimationCurve _curve;
         [SerializeField, Tooltip("This script can not work unless you drag in the spikeManager script in this slot")] SpikeManager spikeManager;
-
+        [SerializeField, Range(0, 10f)] private float _spikeDamage = 2f; 
         //DETECTION
         private float _detectionDistance = 5f;
         //CHECKS
@@ -80,16 +80,26 @@ namespace LostRealms.Level.Hazards
             }
             transform.localPosition = _startPos;
         }
-        private void OnTriggerEnter(Collider ground)
+        private void OnTriggerEnter(Collider collider)
         {
             if (_spikeOnGround || !_isFalling) { return; }
             _isFalling = false;
-            _spikeOnGround = true;
             _rb.isKinematic = true;
+            if(collider.gameObject.CompareTag("Player"))
+            {
+                //player health - _spikeDamage
+                Debug.Log("LOSE HEALTH");
+            }
+            _spikeOnGround = true;
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
+
+
         }
+
+
+
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.yellow;

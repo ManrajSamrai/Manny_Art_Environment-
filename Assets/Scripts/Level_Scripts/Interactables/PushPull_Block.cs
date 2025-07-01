@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [30/06/23]
+// Date last modified: [01/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -243,7 +243,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             yield return new WaitForSeconds(.5f);
             _origin = transform.position + Vector3.down * _offset;
-            grounded = OnGround();
+            grounded = GroundSlopeCheck();
 
 
             if (!grounded && !_isFalling)
@@ -268,7 +268,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _onCooldown = false;
     }
 
-    private bool OnGround()
+    private bool GroundSlopeCheck()
     {
         for (int x = 0; x < 4; x++)
         {
@@ -276,12 +276,17 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             if (x == 0 || x == 1)
             {
                 rayOffset = x == 1 ? new Vector3(-transform.localScale.x, 0, transform.localScale.z) : new Vector3(-transform.localScale.x, 0, -transform.localScale.z);
+
             }
             else
             {
                 rayOffset = x == 2 ? new Vector3(transform.localScale.x, 0, -transform.localScale.z) : new Vector3(transform.localScale.x, 0, transform.localScale.z);
             }
-            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 2f)) return true;
+            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 2f))
+            {
+                return true;
+            }
+
         }
         return false;
     }
@@ -305,7 +310,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 elapsedTime += 0.5f;
 
                 _origin = transform.position + Vector3.down * 1f;
-                bool hasLanded = OnGround();
+                bool hasLanded = GroundSlopeCheck();
 
                 if (hasLanded)
                 {
@@ -352,6 +357,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             yield return new WaitForSeconds(0.2f);
         }
     }
+    
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;

@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/23]
+// Date last modified: [01/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -18,7 +18,6 @@ namespace LostRealms.Level.Hazards
     public class SnowPileSlow : MonoBehaviour
     {
         Rigidbody_Player_Controller playerMovement;
-        private float _originSpeed;
         [SerializeField, Range(0, 1)] float _speedDecrease;
 
 
@@ -26,7 +25,6 @@ namespace LostRealms.Level.Hazards
         {
             if (!other.gameObject.CompareTag("Player")) { return; }
             playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
-            _originSpeed = playerMovement.MovementSpeed;
             playerMovement.MovementSpeed *= _speedDecrease;
         }
 
@@ -35,7 +33,7 @@ namespace LostRealms.Level.Hazards
             if (!other.gameObject.CompareTag("Player")) { return; }
             playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
            
-            playerMovement.MovementSpeed = _originSpeed;
+           playerMovement.ResetMovementSpeed();
         }
     }
 }
