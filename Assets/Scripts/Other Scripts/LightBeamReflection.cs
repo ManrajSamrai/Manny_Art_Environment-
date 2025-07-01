@@ -15,11 +15,13 @@
 //
 //  24/06/2025
 //  30/06/2025
+//  01/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
 // - Scott
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LightBeamReflection : MonoBehaviour
@@ -37,31 +39,32 @@ public class LightBeamReflection : MonoBehaviour
     {
         DrawReflectedRay(transform.position, transform.forward, maxReflections);
     }
-
-    void DrawReflectedRay (Vector3 startPosition, Vector3 direction, int reflections)
+    void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
         Vector3 currentPosition = startPosition;
-        Vector3 currentDirection = direction; //keeping track of where the ray is aiming
+        Vector3 currentDirection = direction;
 
-        lineRenderer.positionCount = reflections + 1;
-        lineRenderer.SetPosition(0, currentPosition);
+        //Creates a list to store hit points in
+        var points = new List<Vector3> { currentPosition };
 
-        for(int i = 1; i <=reflections; i++)
+        for (int i = 0; i < reflections; i++)
         {
             if (Physics.Raycast(currentPosition, currentDirection, out RaycastHit hit, maxDistance))
             {
                 currentPosition = hit.point;
-                currentDirection = Vector3.Reflect(currentDirection, hit.normal); //Figure out whats the new direction
-
-                lineRenderer.SetPosition(i, currentPosition);
+                points.Add(currentPosition);
+                currentDirection = Vector3.Reflect(currentDirection, hit.normal);
             }
-
             else
             {
-                lineRenderer.SetPosition(i, currentPosition + currentDirection * maxDistance);
+                //If the raycast dosent hit anything then it allows to go max distance which is set by variable
+                points.Add(currentPosition + currentDirection * maxDistance);
                 break;
             }
         }
+
+        lineRenderer.positionCount = points.Count;
+        lineRenderer.SetPositions(points.ToArray());
     }
 
 }
