@@ -352,6 +352,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             yield return new WaitForSeconds(0.2f);
         }
     }
+    private IEnumerator SlideCheck()
+    {
+        while (_interacting) 
+        { 
+
+        }
+        yield return new WaitForSeconds(1f);
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
