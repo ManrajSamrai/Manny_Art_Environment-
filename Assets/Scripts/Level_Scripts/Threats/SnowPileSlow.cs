@@ -13,7 +13,6 @@
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
-//NEED TO CHANGE TO REFRENCE THE RIGIDBODY CHARACTER CONTROLLER 
 namespace LostRealms.Level.Hazards
 {
     public class SnowPileSlow : MonoBehaviour
