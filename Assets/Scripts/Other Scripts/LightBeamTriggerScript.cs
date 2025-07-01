@@ -29,9 +29,14 @@ public class LightBeamTriggerScript : MonoBehaviour
     {
         isHitByLaser = state;
 
-        if(state)
+        if (state)
         {
             Debug.Log("LaserBeam hit");
         }
+    }
+
+    public bool IsHit()
+    {
+        return isHitByLaser;
     }
 }

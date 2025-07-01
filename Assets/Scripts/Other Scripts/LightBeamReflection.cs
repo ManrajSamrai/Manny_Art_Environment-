@@ -37,21 +37,14 @@ public class LightBeamReflection : MonoBehaviour
 
     private void Update()
     {
-        if (useManual)
-        {
-            DrawReflectedRay(manualStartPosition, manualDirection, maxReflections);
-        }
-
-        else
-        {
-            DrawReflectedRay(transform.position, transform.forward, maxReflections);
-        }
+        DrawReflectedRay(transform.position, transform.forward, maxReflections);
     }
     void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
-        foreach(var trig in previouslyHit)
+        // Reset all previously hit triggers
+        foreach (var trig in previouslyHit)
         {
-            if(trig != null)
+            if (trig != null)
             {
                 trig.SetHitState(false);
             }
@@ -62,7 +55,6 @@ public class LightBeamReflection : MonoBehaviour
         Vector3 currentPosition = startPosition;
         Vector3 currentDirection = direction;
 
-        //Makes a list that stores every time the beam hits something
         var points = new List<Vector3> { currentPosition };
 
         for (int i = 0; i < reflections; i++)
@@ -74,24 +66,20 @@ public class LightBeamReflection : MonoBehaviour
 
                 LightBeamTriggerScript trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
 
-                LaserBeamReflectionOnTriggerScript reciver = hit.collider.GetComponent<LaserBeamReflectionOnTriggerScript>();
-
-                if(reciver != null)
-                {
-                    reciver.SetHitState(true);
-                }
-
                 if (trigger != null)
                 {
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
+
+                    //Laser stops when it hits the goal block
+                    break;
                 }
 
                 currentDirection = Vector3.Reflect(currentDirection, hit.normal);
             }
             else
             {
-                //If it dosent hit anything it continues until its set maxed distance
+                //Until the laser reaches the goal block it will carry on until max distance
                 points.Add(currentPosition + currentDirection * maxDistance);
                 break;
             }
@@ -100,16 +88,4 @@ public class LightBeamReflection : MonoBehaviour
         lineRenderer.positionCount = points.Count;
         lineRenderer.SetPositions(points.ToArray());
     }
-
-    private Vector3 manualStartPosition;
-    private Vector3 manualDirection;
-    private bool useManual = false;
-
-    public void SetSource(Vector3 startPos, Vector3 dir)
-    {
-        manualStartPosition = startPos;
-        manualDirection = dir;
-        useManual = true;
-    }
-
 }
