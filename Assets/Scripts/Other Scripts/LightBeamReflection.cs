@@ -20,6 +20,7 @@
 //
 // - Scott
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LightBeamReflection : MonoBehaviour
@@ -27,6 +28,7 @@ public class LightBeamReflection : MonoBehaviour
     [SerializeField] int maxReflections = 5; //How many times the beam will bounce
     [SerializeField] float maxDistance = 100f; //How far the beam can travel before it stops
     public LineRenderer lineRenderer; //Draws the beam
+    private List<LightBeamTriggerScript> previouslyHit = new List<LightBeamTriggerScript> ();
 
     private void Start()
     {
@@ -35,33 +37,79 @@ public class LightBeamReflection : MonoBehaviour
 
     private void Update()
     {
-        DrawReflectedRay(transform.position, transform.forward, maxReflections);
+        if (useManual)
+        {
+            DrawReflectedRay(manualStartPosition, manualDirection, maxReflections);
+        }
+
+        else
+        {
+            DrawReflectedRay(transform.position, transform.forward, maxReflections);
+        }
     }
-
-    void DrawReflectedRay (Vector3 startPosition, Vector3 direction, int reflections)
+    void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
+        foreach(var trig in previouslyHit)
+        {
+            if(trig != null)
+            {
+                trig.SetHitState(false);
+            }
+        }
+
+        previouslyHit.Clear();
+
         Vector3 currentPosition = startPosition;
-        Vector3 currentDirection = direction; //keeping track of where the ray is aiming
+        Vector3 currentDirection = direction;
 
-        lineRenderer.positionCount = reflections + 1;
-        lineRenderer.SetPosition(0, currentPosition);
+        //Makes a list that stores every time the beam hits something
+        var points = new List<Vector3> { currentPosition };
 
-        for(int i = 1; i <=reflections; i++)
+        for (int i = 0; i < reflections; i++)
         {
             if (Physics.Raycast(currentPosition, currentDirection, out RaycastHit hit, maxDistance))
             {
                 currentPosition = hit.point;
-                currentDirection = Vector3.Reflect(currentDirection, hit.normal); //Figure out whats the new direction
+                points.Add(currentPosition);
 
-                lineRenderer.SetPosition(i, currentPosition);
+                LightBeamTriggerScript trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
+
+                LaserBeamReflectionOnTriggerScript reciver = hit.collider.GetComponent<LaserBeamReflectionOnTriggerScript>();
+
+                if(reciver != null)
+                {
+                    reciver.SetHitState(true);
+                }
+
+                if (trigger != null)
+                {
+                    trigger.SetHitState(true);
+                    previouslyHit.Add(trigger);
+                }
+
+                currentDirection = Vector3.Reflect(currentDirection, hit.normal);
             }
-
             else
             {
-                lineRenderer.SetPosition(i, currentPosition + currentDirection * maxDistance);
+                //If it dosent hit anything it continues until its set maxed distance
+                points.Add(currentPosition + currentDirection * maxDistance);
                 break;
             }
         }
+
+        lineRenderer.positionCount = points.Count;
+        lineRenderer.SetPositions(points.ToArray());
+    }
+
+    private Vector3 manualStartPosition;
+    private Vector3 manualDirection;
+    private bool useManual = false;
+
+    public void SetSource(Vector3 startPos, Vector3 dir)
+    {
+        manualStartPosition = startPos;
+        manualDirection = dir;
+        useManual = true;
     }
 
 }
