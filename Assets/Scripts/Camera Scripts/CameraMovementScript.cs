@@ -1,4 +1,9 @@
 using UnityEngine;
+<<<<<<< HEAD
+=======
+using UnityEngine.InputSystem;
+
+>>>>>>> origin/Production
 public class CameraMovementScript : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
@@ -19,7 +24,12 @@ public class CameraMovementScript : MonoBehaviour
     private Transform _target;
     public float _rotSpeed = 200f;
     public float _distance = 5f;
+<<<<<<< HEAD
     private Vector3 _input;
+=======
+
+    private Vector2 _input;
+>>>>>>> origin/Production
     public float _yaw;
     public float _pitch;
     // Limited camera pitch
@@ -27,6 +37,7 @@ public class CameraMovementScript : MonoBehaviour
     private float _minYAngle = -7.5f;
     [SerializeField]
     private float _maxYAngle = 7.5f;
+<<<<<<< HEAD
     //Limited camera zoom
     [SerializeField]
     private float _minCameraDistance = 4f;
@@ -37,6 +48,15 @@ public class CameraMovementScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+=======
+
+    private InputAction _lookAction;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        _lookAction = InputSystem.actions.FindAction("Look");
+>>>>>>> origin/Production
     }
     // Update is called once per frame
     void Update()
@@ -47,7 +67,13 @@ public class CameraMovementScript : MonoBehaviour
     }
     private void GetInputs()
     {
+<<<<<<< HEAD
         _input = new Vector3(Input.GetAxisRaw("RightStickHorizontal"), Input.GetAxisRaw("RightStickVertical"), 0);
+=======
+
+        //_input = new Vector3(Input.GetAxisRaw("RightStickHorizontal"), Input.GetAxisRaw("RightStickVertical"), 0);
+        _input = _lookAction.ReadValue<Vector2>();
+>>>>>>> origin/Production
     }
     private void UpdatePosition()
     {
