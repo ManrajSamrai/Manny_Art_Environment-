@@ -1962,9 +1962,9 @@ GameObject:
   - component: {fileID: 113701616}
   - component: {fileID: 113701615}
   - component: {fileID: 113701614}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Movable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2030,7 +2030,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: ae9ddd0309013454ab4f882f3002b9fb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2068,12 +2068,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 113701613}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4, y: 1.11, z: -1.26}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1279390153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &115662567
 PrefabInstance:
@@ -6704,12 +6704,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 329533479}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.028, y: 0.53, z: -5.13}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.028, y: -0.58000004, z: -3.8700001}
   m_LocalScale: {x: 1, y: 0, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1279390153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &329533485
 MonoBehaviour:
@@ -6720,11 +6720,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 329533479}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb95aa868caabf6418c3993bedcd6287, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f1ce3cdc5e7ab146b01b1c433378668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  doors:
-  - {fileID: 1166725880}
+  _levelBlock: {fileID: 1166725880}
+  _keyObject: {fileID: 329533479}
+  _keySpawnPoint: {fileID: 0}
+  _canSpawnCube: 0
 --- !u!1001 &330461178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22621,7 +22623,7 @@ GameObject:
   - component: {fileID: 1166725882}
   - component: {fileID: 1166725881}
   m_Layer: 0
-  m_Name: On/Off Lever door
+  m_Name: On/Off Lever Door 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22709,12 +22711,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166725880}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.81, y: 1.403, z: -3.42}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.81, y: 0.29299998, z: -2.16}
   m_LocalScale: {x: 1.8077837, y: 1.8738, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1279390153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1179384573 stripped
 Transform:
@@ -26546,6 +26548,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4820914730965816976, guid: 04bc4eeef99550149bdf40e340e7f283, type: 3}
   m_PrefabInstance: {fileID: 1277203761}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1279390152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1279390153}
+  m_Layer: 0
+  m_Name: Door Mechanic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1279390153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279390152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4, y: 1.11, z: -1.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1355081454}
+  - {fileID: 329533484}
+  - {fileID: 1483102963}
+  - {fileID: 1166725884}
+  - {fileID: 113701618}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1283591219 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6921703792121103874, guid: 799ed6fc162839340b61f89579810633, type: 3}
@@ -28108,27 +28146,14 @@ GameObject:
   - component: {fileID: 1355081453}
   - component: {fileID: 1355081452}
   - component: {fileID: 1355081451}
-  - component: {fileID: 1355081450}
+  - component: {fileID: 1355081455}
   m_Layer: 0
-  m_Name: Sphere
+  m_Name: on/off 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1355081450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1355081449}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32558030de5bf1140b676a0e3bedd6b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _levelBlock: {fileID: 1483102959}
 --- !u!135 &1355081451
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -28173,7 +28198,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d31ead9af29b46e4fa80c807d32bddd9, type: 2}
+  - {fileID: 2100000, guid: 52014d3cd300eb84fbc3229571ea6d13, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -28211,13 +28236,29 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1355081449}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.231, y: 0.52, z: -6.76}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.231, y: -0.59000003, z: -5.5}
   m_LocalScale: {x: 1, y: 0, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1279390153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1355081455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355081449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1ce3cdc5e7ab146b01b1c433378668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levelBlock: {fileID: 1483102959}
+  _keyObject: {fileID: 1355081449}
+  _keySpawnPoint: {fileID: 0}
+  _canSpawnCube: 0
 --- !u!1001 &1356845194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30669,7 +30710,7 @@ GameObject:
   - component: {fileID: 1483102961}
   - component: {fileID: 1483102960}
   m_Layer: 0
-  m_Name: Once Lever door
+  m_Name: On/Off Lever Door 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30719,7 +30760,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d31ead9af29b46e4fa80c807d32bddd9, type: 2}
+  - {fileID: 2100000, guid: 52014d3cd300eb84fbc3229571ea6d13, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30757,12 +30798,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1483102959}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.968, y: 1.403, z: -8.121}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.968, y: 0.29299998, z: -6.861}
   m_LocalScale: {x: 1.9938499, y: 1.8738, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1279390153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1485585775
 PrefabInstance:
@@ -46321,8 +46362,4 @@ SceneRoots:
   - {fileID: 1855953027}
   - {fileID: 2007192199}
   - {fileID: 1969516480}
-  - {fileID: 1355081454}
-  - {fileID: 329533484}
-  - {fileID: 1483102963}
-  - {fileID: 1166725884}
-  - {fileID: 113701618}
+  - {fileID: 1279390153}
