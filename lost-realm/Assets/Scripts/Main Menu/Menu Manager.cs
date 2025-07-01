@@ -22,17 +22,15 @@ public class MenuManager : MonoBehaviour
     void Start()
     {
         
+        
     }
+
 
     public void NewGame()
     {
-        SceneManager.LoadScene(""); 
+        // SceneManager.LoadScene("Scene 1"); // Used for debug purposes will change
     }
 
-    public void Continue()
-    {
-
-    }
 
     public void Quit()
     {
@@ -40,7 +38,7 @@ public class MenuManager : MonoBehaviour
     }
 
 
-    // Update is called once per frame
+
     void Update()
     {
         
