@@ -1,19 +1,20 @@
 // -----------------------------------------------------------------------------
 // File: [Rigidbody_Player_Controller]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney]
+// Contributors: [Jake Finney,Alex Costin]
 // Created: [09/06/2025]
 // Description: [Basic rigidbody player controller]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [12/06/2025]
-// Last modified by: [Jake Finney]
+// Date last modified: [01/07/2025]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Player;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -41,24 +42,29 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private bool _inputEnabled = true;
     private bool _respawning = false;
     private Vector3 _externalForce = Vector3.zero;
+    // temporary - Itsa me Mattia
+    private Animator _animator;
+    
+
 
     private void Awake() {
         _inputActions = new InputSystem_Actions();
         _inputActions.Player.Enable();
         _inputActions.Player.Move.performed += OnMovement;
         _inputActions.Player.Move.canceled += OnMovement;
-
         BaseSpeed = MovementSpeed;
+        _animator = GetComponent<Animator>();
     }
 
     private void Start() {
-        if(_rb == null) _rb = GetComponent<Rigidbody>();
+        if (_rb == null) _rb = GetComponent<Rigidbody>();
         if (_mainCam == null) _mainCam = Camera.main;
     }
 
     private void OnMovement(InputAction.CallbackContext context) {
         Vector2 temp = context.ReadValue<Vector2>();
         _moveVector = new Vector3(temp.x, 0, temp.y);
+
     }
 
     public void FreezeControls() => _inputEnabled = false;
@@ -96,6 +102,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
             return;
         }
         _movementSpeed = speed;
+
     }
 
     public void ResetMovementSpeed() {
@@ -125,7 +132,15 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
         if (totalSpeed >= MovementSpeed) {
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(camVector.x * MovementSpeed, 0, camVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
-            
         }
+
+        // TO DO: add an animation for Koa walking.
+        _animator.SetFloat("speed", _rb.linearVelocity.magnitude);
+
     }
+
+
+
+
+
 }

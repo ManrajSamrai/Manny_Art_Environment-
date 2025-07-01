@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 // -----------------------------------------------------------------------------
@@ -10,7 +11,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/06/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -18,11 +19,11 @@ public class CollectionPlate : MonoBehaviour
 {
     PlateCollectionManager plateCollectionManager;
     Collider plateCollider;
-    AudioManager audioManager;
+    [SerializeField] StudioEventEmitter _pressureSoundEmitter;
 
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+
         plateCollider = GetComponent<Collider>();
         plateCollectionManager = GameObject.Find("PlateCollection").GetComponent<PlateCollectionManager>();
     }
@@ -39,7 +40,7 @@ public class CollectionPlate : MonoBehaviour
     {
         if (plateCollider.enabled)
         {
-            audioManager.PressureSound.Play();
+            _pressureSoundEmitter.Play();
             plateCollectionManager.AmountPressed++;
         }
     }
