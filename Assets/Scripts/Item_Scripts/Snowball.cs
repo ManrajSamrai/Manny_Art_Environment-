@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [24/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -26,19 +26,16 @@ namespace LostRealms.Items {
         public override void PickUp(Player_item_Handler player) => base.PickUp(player);
 
         public override void Throw(Throw_Path throwPath, Transform target) {
-            Debug.LogWarning("Throw called!");
             LockedInPlace = true;
             StartCoroutine(TrackTrajectory(throwPath, target));
         }
 
-        private IEnumerator TrackTrajectory(Throw_Path path, Transform target) {
+        protected override IEnumerator TrackTrajectory(Throw_Path path, Transform target) {
             while (!_hitTarget) {
                 yield return new WaitForFixedUpdate();
                 if (Vector3.Distance(transform.position, path.Point3) > 0.1f) {
-                    Debug.Log($"Too far from end point! Distance: {Vector3.Distance(transform.position, path.Point3)}");
                     continue;
                 }
-                Debug.Log("Hit target!");
                 _hitTarget = true;
                 Collider[] caught = Physics.OverlapSphere(transform.position, _extinguishRadius);
                 foreach(Collider coll in caught) {
@@ -51,9 +48,11 @@ namespace LostRealms.Items {
                     if (flammable.State != FlammableType.Lit) continue;
                     flammable.UpdateState(FlammableType.Unlit);
                 }
+                ITargetTriggerable trigger = target.GetComponent<ITargetTriggerable>();
+                if (trigger != null) trigger.Trigger(this);
             }
             if(_onHitEffect != null) {
-                Instantiate(_onHitEffect, transform.position, Quaternion.identity);
+                Instantiate(_onHitEffect, transform.position, _onHitEffect.transform.rotation);
             }
             Destroy(gameObject);
         }

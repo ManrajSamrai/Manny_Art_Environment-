@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [24/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -47,7 +47,7 @@ namespace LostRealms.Level {
             _currentCount--;
             float perc = (float)_currentCount / (float)_maxSnowballAmount;
             transform.localScale = _originalScale -  (_originalScale * (1 - perc));
-            
+            if (_currentCount <= 0) gameObject.SetActive(false);//Destroy(gameObject);
         }
     }
 }

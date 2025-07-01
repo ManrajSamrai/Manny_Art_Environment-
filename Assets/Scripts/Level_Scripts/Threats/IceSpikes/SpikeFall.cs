@@ -18,16 +18,12 @@ using UnityEngine;
 
 namespace LostRealms.Level.Hazards
 {
-
     public class SpikeFall : MonoBehaviour
     {
-
         [SerializeField, Range(0, 10f)] private float _fallSpeed = 5f;
-
         [Header("Shake Animation and the shake duartion ")]
         [SerializeField] private float _shakeDuration = 1f;
         [SerializeField] private AnimationCurve _curve;
-
         [SerializeField, Tooltip("This script can not work unless you drag in the spikeManager script in this slot")] SpikeManager spikeManager;
 
         //DETECTION
@@ -39,8 +35,6 @@ namespace LostRealms.Level.Hazards
         public Vector3 _startPos;
         private float _shakeTimer;
         private float _strength;
-
-
         private Rigidbody _rb;
 
         private void Awake()
@@ -75,7 +69,6 @@ namespace LostRealms.Level.Hazards
 
             yield return null;
         }
-
         private IEnumerator Shaking()
         {
             while (_shakeTimer < _shakeDuration)
@@ -87,7 +80,6 @@ namespace LostRealms.Level.Hazards
             }
             transform.localPosition = _startPos;
         }
-
         private void OnTriggerEnter(Collider ground)
         {
             if (_spikeOnGround || !_isFalling) { return; }
@@ -97,14 +89,11 @@ namespace LostRealms.Level.Hazards
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
-          
         }
-
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.yellow;
             Gizmos.DrawRay(transform.position, Vector3.down * _detectionDistance);
         }
     }
-
 }

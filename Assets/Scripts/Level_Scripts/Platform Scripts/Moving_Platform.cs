@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [13/06/2025]
+// Date last modified: [26/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -32,9 +32,9 @@ namespace LostRealms.Level {
         [SerializeField, Tooltip("The list of possible paths that you want this platform to move in. The first entry will be the default.")] private MovePath[] _movePaths;
         [SerializeField, Tooltip("Controls the style the platform will move in.\nLinear = Moves the same speed the entire time.\nSine = Moves slower as it approaches the end target.")] private PlatformEasingStyle _easingStyle = PlatformEasingStyle.Linear;
         [SerializeField] private bool _matchTargetRotation = false;
-        [SerializeField] private float _platformSpeed = 5f;
-        [SerializeField] private float _platformRotationSpeed = 5f;
-        [SerializeField, Tooltip("How many seconds the platform will stay stationary for when reaching their destination.")] private float _stationaryTime = 1f;
+        [SerializeField, Range(0, 30f)] private float _platformSpeed = 5f;
+        [SerializeField, Range(0, 30f)] private float _platformRotationSpeed = 5f;
+        [SerializeField, Tooltip("How many seconds the platform will stay stationary for when reaching their destination."), Range(0f, 5f)] private float _stationaryTime = 1f;
         private Dictionary<uint, Transform[]> _pathDict;
         private Dictionary<uint, MovePath> _movePathDict;
         private int _currentPointIndex = 0;
@@ -64,11 +64,10 @@ namespace LostRealms.Level {
             StartCoroutine(DoSwitchCheck());
         }
 
-        public override void Switch(object switcher, bool enabled = true, int pathIndex = 0) {
+        public override void Switch(object switcher, int pathIndex = 0, bool enabled = true) {
             if (_switchQueued) return;
             _currentStations += enabled ? 1 : -1;
             _currentStations = Mathf.Max(_currentStations, 0);
-            Debug.LogWarning($"Path index: {pathIndex} | Current Stations: {_currentStations}");
             StartCoroutine(DoSwitchCheck(true, enabled, pathIndex));
         }
 

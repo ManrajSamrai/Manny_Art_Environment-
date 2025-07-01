@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [06/06/2025]
+// Date last modified: [20/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -18,10 +18,10 @@ using UnityEngine;
 
 namespace LostRealms.Level {
     public class Falling_Platform : MonoBehaviour {
-        [SerializeField, Tooltip("How long to wait after being stepped on before the platform falls."), Min(0)] private float _fallDelay = 1f;
-        [SerializeField, Tooltip("How fast the platform will fall after the delay."), Min(0)] private float _fallSpeed = 1f;
-        [SerializeField, Tooltip("How fast the platform will wiggle before falling."), Min(0)] private float _wiggleSpeed = 1f;
-        [SerializeField] private float _randomRange = 0.15f;
+        [SerializeField, Tooltip("How long to wait after being stepped on before the platform falls."), Range(0f, 10f)] private float _fallDelay = 1f;
+        [SerializeField, Tooltip("How fast the platform will fall after the delay."), Range(0, 30f)] private float _fallSpeed = 1f;
+        [SerializeField, Tooltip("How fast the platform will wiggle before falling."), Range(0, 5f)] private float _wiggleSpeed = 1f;
+        [SerializeField, Range(0, 1f)] private float _randomRange = 0.15f;
         private bool _isFalling = false;
         private Vector3 _originPos;
 

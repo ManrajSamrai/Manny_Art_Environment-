@@ -19,7 +19,6 @@ using UnityEngine.InputSystem;
 
 namespace LostRealms.Level {
     public class Lit_Flammable_Object : Flammable_Object_Base, IInteractable {
-        [SerializeField, Range(0, 2f)] private float _litCheckRadius = 1f;
         [SerializeField] private GameObject[] _lightSources;
         public Action<FlammableType> OnStateUpdate;
         private InputSystem_Actions _input;
@@ -83,11 +82,6 @@ namespace LostRealms.Level {
                     }
                     break;
             }
-        }
-
-        private void OnDrawGizmosSelected() {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, _litCheckRadius);
         }
 
         private void OnDisable() {

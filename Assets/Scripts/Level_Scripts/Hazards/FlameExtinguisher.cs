@@ -8,25 +8,26 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [19/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 namespace LostRealms.Level.Hazards {
 
     public class FlameExtinguisher : MonoBehaviour {
+        [SerializeField, Tooltip("Toggles the wind behaviour on/off in this zone.")] private bool _isWindZone = false;
         [SerializeField, Tooltip("The forward vector to base the wind direction off.")] private Transform _windDirectionTransform;
-        [SerializeField, Range(0f, 200f)] private float _windStrength = 0f;
+        [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed when moving against the wind's direction. 1 = No change, moves at 100% speed. 0.5 = Moves 50% slower.")] private float _slowedMultiplier = 0.8f;
+        [SerializeField, Range(0f, 2f), Tooltip("The multiplier to apply to the player's speed whewn moving with the wind's direction. 1 = No Change, 1.5 = 50% faster.")] private float _speedUpMultiplier = 1.3f;
         private Dictionary<Transform, Flammable_Object_Base> _caughtFlammables;
-        private Dictionary<Transform, ConstantForce> _caughtConstants;
+        private Rigidbody_Player_Controller _caughtPlayer = null;
+        private bool _appliedExternal = false;
 
         private void Awake() {
             _caughtFlammables = new Dictionary<Transform, Flammable_Object_Base> ();
-            _caughtConstants = new Dictionary<Transform, ConstantForce> ();
         }
 
         private void OnTriggerEnter(Collider other) {
@@ -39,13 +40,13 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 0);
                 return;
             }
-            if (_windDirectionTransform == null) return;
+            if (_windDirectionTransform == null || !_isWindZone) return;
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
-            ConstantForce consf = other.transform.AddComponent<ConstantForce>();
-            _caughtConstants.Add(other.transform, consf);
+            if (other.transform.CompareTag("Player")) {
+                _caughtPlayer = other.transform.GetComponent<Rigidbody_Player_Controller>();
+            }
             if (!WindCheck(other.transform)) return;
-            if (consf == null) return;
-            consf.force = _windDirectionTransform.forward * _windStrength;
+            _caughtPlayer.MovementSpeed = _caughtPlayer.BaseSpeed * (FacingWind(_caughtPlayer.transform.forward) ? _slowedMultiplier : _speedUpMultiplier);
         }
 
         private void OnTriggerStay(Collider other) {
@@ -62,15 +63,17 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 1);
                 return;
             }
+            if (!_isWindZone) return;
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
-            _caughtConstants.TryGetValue(other.transform, out ConstantForce consf);
-            if (consf == null) return;
             if (!WindCheck(other.transform)) {
-                if (consf == null) return;
-                consf.force = Vector3.zero;
+                if(_caughtPlayer != null && other.transform.CompareTag("Player")) {
+                    _caughtPlayer.ResetMovementSpeed();
+                }
                 return;
             }
-            consf.force = _windDirectionTransform.forward * _windStrength;
+            if(other.gameObject.CompareTag("Player") && _caughtPlayer != null && !_appliedExternal) {
+                _caughtPlayer.MovementSpeed = _caughtPlayer.BaseSpeed * (FacingWind(_caughtPlayer.transform.forward) ? _slowedMultiplier : _speedUpMultiplier);
+            }
         }
 
         private void OnTriggerExit(Collider other) {
@@ -83,14 +86,16 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 2);
                 return;
             }
-            if (_caughtConstants.ContainsKey(other.transform)) {
-                _caughtConstants.TryGetValue(other.transform, out ConstantForce consf);
-                Destroy(consf);
-                _caughtConstants.Remove(other.transform);
+            if(other.transform.CompareTag("Player") && _caughtPlayer != null) {
+                _caughtPlayer.AddExternalForce(Vector3.zero, true);
+                _caughtPlayer.ResetMovementSpeed();
+                _appliedExternal = false;
             }
         }
 
         private bool WindCheck(Transform obj) => !Physics.Raycast(obj.position, -_windDirectionTransform.forward, 10f);
+
+        private bool FacingWind(Vector3 forward) => Vector3.Dot(_windDirectionTransform.forward, forward) <= 0.3f;
 
         private void UpdateFlammable(Transform other, int updateType = 0) { //0 = enter, 1 = stay, 2 = exit
             Flammable_Object_Base flamObj;

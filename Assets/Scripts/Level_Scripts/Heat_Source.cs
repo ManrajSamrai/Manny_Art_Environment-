@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [19/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -17,7 +17,7 @@ using UnityEngine;
 
 namespace LostRealms.Level {
     public class Heat_Source : MonoBehaviour {
-        [SerializeField] private int _coldDecreaseAmount = 1;
+        [SerializeField, Range(0, 100)] private int _coldDecreaseAmount = 1;
         [SerializeField, Range(0f, 2f)] private float _decreaseInterval = 0.25f;
         [SerializeField] private Cold_Counter _coldCounter;
         [SerializeField] private Lit_Flammable_Object _flammableState;
