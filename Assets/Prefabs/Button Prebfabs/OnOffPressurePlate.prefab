@@ -121,6 +121,7 @@ GameObject:
   - component: {fileID: 6124995089483466372}
   - component: {fileID: 1602106384830018010}
   - component: {fileID: 2246890186990269311}
+  - component: {fileID: 2689883307914818604}
   m_Layer: 0
   m_Name: OnOffPressurePlate
   m_TagString: Untagged
@@ -231,7 +232,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _levelBlock: {fileID: 0}
-  _spawnNewItem: {fileID: 0}
   _keyObject: {fileID: 1145944992766603974, guid: 77aecf0271904f244acd3705db672ab7, type: 3}
   _keySpawnPoint: {fileID: 8232156737472513654}
-  _canSpawnCube: 0
+  _canSpawnCube: 1
+--- !u!114 &2689883307914818604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8739335798505880880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1689040371
+      Data2: 1123164528
+      Data3: -874417244
+      Data4: -1442415567
+    Path: event:/Plate and Levers/Pressure Plate Sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

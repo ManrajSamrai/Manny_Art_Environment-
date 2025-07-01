@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3288790503877057203}
   - component: {fileID: 8052801857997951117}
   - component: {fileID: 6680539740171801304}
+  - component: {fileID: 4092583672287387799}
   m_Layer: 0
   m_Name: 'OncePressurePlate '
   m_TagString: Untagged
@@ -122,3 +123,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _levelBlock: {fileID: 0}
+--- !u!114 &4092583672287387799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8251206665800331226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1689040371
+      Data2: 1123164528
+      Data3: -874417244
+      Data4: -1442415567
+    Path: event:/Plate and Levers/Pressure Plate Sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

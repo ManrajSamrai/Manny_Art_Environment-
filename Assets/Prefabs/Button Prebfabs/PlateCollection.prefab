@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3854564759784905165}
   - component: {fileID: 1720153812873770208}
   - component: {fileID: 3149191290155299265}
+  - component: {fileID: 6163680748463682823}
   m_Layer: 0
   m_Name: PlateCollection
   m_TagString: Untagged
@@ -36,6 +37,7 @@ Transform:
   - {fileID: 7476587536069243392}
   - {fileID: 5681383950849844311}
   - {fileID: 7355123290808003591}
+  - {fileID: 4369265239306754635}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7768505716175472756
@@ -124,12 +126,107 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a17852386a50dad4199a007b06599c24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _buttonList:
+  _plateList:
   - {fileID: 9039450571871524828}
   - {fileID: 7898669828546024256}
   - {fileID: 5736510442755601330}
   _sequenceDoor: {fileID: 0}
-  ButtonsPressed: 0
+  AmountPressed: 0
+  IsJinglePlaying: 0
+--- !u!114 &6163680748463682823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3782220975229777067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1911047474
+      Data2: 1088328501
+      Data3: 1165428141
+      Data4: 102373573
+    Path: event:/Plate and Levers/OpenCollectionDoor
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &4730008635775088512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4369265239306754635}
+  - component: {fileID: 1584716552974443783}
+  m_Layer: 0
+  m_Name: PlateSoundEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4369265239306754635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730008635775088512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.6, y: 0, z: 6.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810884927323944791}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1584716552974443783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730008635775088512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1689040371
+      Data2: 1123164528
+      Data3: -874417244
+      Data4: -1442415567
+    Path: event:/Plate and Levers/Pressure Plate Sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &5736510442755601330
 GameObject:
   m_ObjectHideFlags: 0
@@ -159,7 +256,7 @@ Transform:
   m_GameObject: {fileID: 5736510442755601330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8, y: -6.84, z: 10.6}
+  m_LocalPosition: {x: -8, y: -6.84, z: -0.15}
   m_LocalScale: {x: 4.5267, y: 0.87360454, z: 4.5267}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -251,6 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pressureSoundEmitter: {fileID: 1584716552974443783}
 --- !u!1 &7898669828546024256
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,7 +378,7 @@ Transform:
   m_GameObject: {fileID: 7898669828546024256}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.9, y: -6.84, z: 10}
+  m_LocalPosition: {x: 4.9, y: -6.84, z: -1.15}
   m_LocalScale: {x: 4.5267, y: 0.87360454, z: 4.5267}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -372,6 +470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pressureSoundEmitter: {fileID: 1584716552974443783}
 --- !u!1 &9039450571871524828
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,3 +592,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3501df988ea6fb4a8120fdd4c7b8871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pressureSoundEmitter: {fileID: 1584716552974443783}
