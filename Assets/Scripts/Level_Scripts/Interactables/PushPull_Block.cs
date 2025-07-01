@@ -20,6 +20,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.Splines;
+using UnityEngine.UIElements;
 using UnityEngine.Windows;
 using static UnityEngine.UI.Image;
 
@@ -74,6 +76,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _startPos;
     private Vector3 _localPlayerDir;
     private Vector3 _wallRay;
+    private Vector3 _savedDirection;
+    private bool _isForBack = false; //Whether the cube is being pushed forward/back or not
 
     private void Awake()
     {
@@ -189,6 +193,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             case DirectionSelector.ForwardBackDirection:
                 if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
                 {
+                    _isForBack = true;
                     direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
                 }
                 break;
@@ -196,6 +201,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             case DirectionSelector.SidewaysDirection:
                 if (Mathf.Abs(_localPlayerDirection.x) > Mathf.Abs(_localPlayerDirection.z))
                 {
+                    _isForBack = false;
                     direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
                 }
                 break;
@@ -203,11 +209,13 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             case DirectionSelector.AllDirection:
                 if (Mathf.Abs(_localPlayerDirection.z) > Mathf.Abs(_localPlayerDirection.x))
                 {
+                    _isForBack = true;
                     direction = (_localPlayerDirection.z > 0) ? Vector3.back : Vector3.forward;
                 }
                 else
                 {
                     direction = (_localPlayerDirection.x > 0) ? Vector3.left : Vector3.right;
+                    _isForBack = false;
                 }
                 break;
         }
@@ -234,6 +242,9 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _blockTargetPosition = _blockRB.transform.position + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
+
+        _savedDirection = direction;
+
     }
     private IEnumerator FallingCheck()
     {
@@ -284,6 +295,28 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             }
             if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 2f))
             {
+                float angle = Vector3.Angle(hit.normal, Vector3.up);
+                Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
+                if (angle !=0)
+                {
+                    
+                    // Debug.Log("SLOP DETECTED"); //Works
+                    //Vector3 slopeDir = Vector3.up - hit.normal * Vector3.Dot(Vector3.up, hit.normal);
+
+                    //TODO: Switch rotation axis based on if block is being pushed forward/back or left/right
+                    //_blockRB.transform.localPosition = new Vector3(0,0.5f,0);
+                    transform.position += transform.rotation * pivotOffset;
+                    transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0) : Quaternion.Euler(0, 0, angle);
+                    _interacting = false;
+                    _playerController.transform.SetParent(null);
+                    _playerController.ResumeControls();
+
+                    //Debug.Log(savedDirection);
+                    //Debug.Log(lookRotation);
+
+                    // Move back
+                    transform.position -= transform.rotation * pivotOffset;
+                }
                 return true;
             }
 
