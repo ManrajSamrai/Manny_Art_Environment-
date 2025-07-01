@@ -85,8 +85,12 @@ namespace LostRealms.CustomEditors {
             
         }
 
-        private void OnGUI() {
+        private void CreateGUI()
+        {
             
+        }
+
+        private void OnGUI() { //Known bug: When going from play mode to editor mode, the SceneDrawer object will duplicate for some reason but will have none of the values the actual drawer has, effectively being a random empty object. Still investigating.
             //Gizmos.DrawWireCube(new Vector3(0, 5, 0), new Vector3(10, 10, 10));
             if (GUILayout.Button((_showHeatSources ? "Hide" : "Show") + " All Heat Source Radius")) {
                 _showHeatSources = !_showHeatSources;
@@ -106,7 +110,13 @@ namespace LostRealms.CustomEditors {
 
             if (_showLevelBounds && _sceneLevelBounds != null) {
                 EditorGUI.indentLevel++;
-                _levelBounds = EditorGUILayout.Vector3Field("Level Bounds", _levelBounds);
+                try
+                {
+                    _levelBounds = EditorGUILayout.Vector3Field("Level Bounds", _levelBounds); //Repaint error message when entering/exiting play mode, need to switch to EditorGui method.
+                }
+                catch { }
+                //_levelBounds = EditorGUI.Vector3Field(position, new GUIContent() { text = "Level Bounds" }, _levelBounds);
+                Debug.Log($"Scene level bounds: {_sceneLevelBounds}");
                 Gizmo_Drawer.GizmoSettings settings = _sceneLevelBounds.GetSettings();
                 _levelOffset = new Vector3(0, _levelBounds.y / 2, 0);
                 settings.Size = _levelBounds;
@@ -114,8 +124,8 @@ namespace LostRealms.CustomEditors {
                 _sceneLevelBounds.SetSettings(settings);
                 EditorGUI.indentLevel--;
             }
-
-            if (_showLevelBounds && _sceneLevelBounds == null) {
+            if (_showLevelBounds && _sceneLevelBounds == null) { // _sceneLevelBounds == null
+                Debug.Log("Creating viewer object!");
                 GameObject obj = new GameObject();
                 obj.transform.position = Vector3.zero;
                 obj.name = "[=== SCENE DRAWER ===]";

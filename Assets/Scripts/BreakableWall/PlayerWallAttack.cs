@@ -23,6 +23,7 @@ public class PlayerWallAttack : MonoBehaviour
     public int damageAmmount;
     [SerializeField, Tooltip("Tag for the breakable wall")]
     public string wallTag = "BreakableWall";
+    public bool playerHasPickaxe;
 
     private Collider _wallInRange;
     private float _attackCooldown;
