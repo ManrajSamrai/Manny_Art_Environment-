@@ -5,10 +5,10 @@
 // Created: [02/06/25]
 // Description: [a general purpose lever]
 // 
-// Unity Version: [6000.0.50f1]
+// Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/06/25]
+// Date last modified: [09/06/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -21,12 +21,8 @@ public class OnOffLever : MonoBehaviour
     [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
     bool playerCol = false;
-    AudioManager audioManager;
+    int flipflop = 0;
 
-    private void Awake()
-    {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
-    }
     public void ActivateLever()
     {
         //TO DO: Add lever animation
@@ -34,7 +30,6 @@ public class OnOffLever : MonoBehaviour
         //Implementation 1: This simply flips the door's active state
         foreach (GameObject door in doors)
         {
-            audioManager.LeverSound.Play();
             if (door.activeSelf == true)
             {
                 door.SetActive(false);

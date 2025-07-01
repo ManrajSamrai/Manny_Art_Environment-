@@ -12,36 +12,23 @@ public class TimedPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [24/06/25]
+    // Date last modified: [09/06/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
     [SerializeField] GameObject _timedDoor;
 
-    AudioManager audioManager;
 
     [SerializeField] float _doorTime;
     float plateTimer;
 
-
-    void Awake() 
-    {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            audioManager.PressureSound.Play();
-        }
-    }
     private void OnTriggerStay(Collider other)
     {
         Debug.Log("Activated");
         if (other.gameObject.CompareTag("Player"))
         {
 
-            
+
             DoorTimer();
 
 
@@ -51,7 +38,6 @@ public class TimedPressurePlate : MonoBehaviour
 
     void DoorTimer() 
     {
-
         plateTimer = Time.time + _doorTime;
         if (plateTimer >= Time.time)
         {
@@ -64,9 +50,6 @@ public class TimedPressurePlate : MonoBehaviour
 
 
     }
-
-
-
 
     private void OnTriggerExit(Collider other)
     {

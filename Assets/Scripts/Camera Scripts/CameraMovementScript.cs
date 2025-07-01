@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CameraMovementScript : MonoBehaviour
 {
@@ -24,7 +23,7 @@ public class CameraMovementScript : MonoBehaviour
     public float _rotSpeed = 200f;
     public float _distance = 5f;
 
-    private Vector2 _input;
+    private Vector3 _input;
     public float _yaw;
     public float _pitch;
 
@@ -34,12 +33,10 @@ public class CameraMovementScript : MonoBehaviour
     [SerializeField]
     private float _maxYAngle = 7.5f;
 
-    private InputAction _lookAction;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _lookAction = InputSystem.actions.FindAction("Look");
+        
     }
 
     // Update is called once per frame
@@ -52,8 +49,8 @@ public class CameraMovementScript : MonoBehaviour
     private void GetInputs()
     {
 
-        //_input = new Vector3(Input.GetAxisRaw("RightStickHorizontal"), Input.GetAxisRaw("RightStickVertical"), 0);
-        _input = _lookAction.ReadValue<Vector2>();
+        _input = new Vector3(Input.GetAxisRaw("RightStickHorizontal"), Input.GetAxisRaw("RightStickVertical"), 0);
+
     }
 
     private void UpdatePosition()

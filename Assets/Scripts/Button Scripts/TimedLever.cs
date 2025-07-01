@@ -5,10 +5,10 @@
 // Created: [09/06/25]
 // Description: [a  lever that actvates a timer]
 // 
-// Unity Version: [6000.0.50f1]
+// Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/06/25]
+// Date last modified: [09/06/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -23,21 +23,16 @@ public class TimedLever : MonoBehaviour
     [SerializeField] GameObject _timedDoor;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
     bool playerCol = false;
-
+    int flipflop = 0;
     [SerializeField] float _doorTime;
     float leverTimer;
-    AudioManager audioManager;
 
-    private void Awake()
-    {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
-    }
 
+         
+    
 
     public void ActivateLever()
     {
-        audioManager.LeverSound.Play();
-        //TO DO: Add lever animation
         leverTimer = Time.time + _doorTime;
 
         if (leverTimer >= Time.time)
