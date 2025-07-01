@@ -32,6 +32,8 @@ public class StopPlayer : MonoBehaviour
 
     private float previousGravity;
 
+    [SerializeField]public bool isPlayerOnStairs = false; // Track if the player is currently on the stairs
+
 
 
     // 
@@ -50,17 +52,38 @@ public class StopPlayer : MonoBehaviour
     private void Start()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-        Collider myCollider = GetComponent<Collider>();
-        Collider playerCollider = player.GetComponent<Collider>();
-
-        if (myCollider.bounds.Intersects(playerCollider.bounds))
+        if (player != null)
         {
-            IncreaseGravity();
             playerController = player.GetComponent<Rigidbody_Player_Controller>();
-            playerController.FreezeControls();
+            if (playerController != null)
+            {
+                previousGravity = playerController.Gravity; // safe now
+
+                Collider myCollider = GetComponent<Collider>();
+                Collider playerCollider = player.GetComponent<Collider>();
+
+                if (myCollider.bounds.Intersects(playerCollider.bounds))
+                {
+                    IncreaseGravity();
+                    playerController.FreezeControls();
+                    isPlayerOnStairs = true; // Set the flag to true when player is on stairs
+                }
+                else
+                {
+                    return; // Exit if the player is not on the stairs
+                }
+            }
+            else
+            {
+                Debug.LogError("PlayerController component not found on Player!");
+            }
+        }
+        else
+        {
+            Debug.LogError("Player object with tag 'Player' not found!");
         }
     }
+
 
     // 
     //                                                               
@@ -78,12 +101,11 @@ public class StopPlayer : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+
+            isPlayerOnStairs = true; // Set the flag to true when player is on stairs
             IncreaseGravity();
 
 
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-            playerController = player.GetComponent<Rigidbody_Player_Controller>();
             playerController.FreezeControls();
         }
 
@@ -105,8 +127,8 @@ public class StopPlayer : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            isPlayerOnStairs = false; // Set the flag to true when player is on stairs
             ResetGravity();
-            playerController = playerController.GetComponent<Rigidbody_Player_Controller>();
             playerController.ResumeControls();
         }
     }
@@ -126,11 +148,8 @@ public class StopPlayer : MonoBehaviour
 
     public void IncreaseGravity()
     {
-        Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
-
         playerController.Gravity = SlideEffect;
     }
-
 
     //
     //
@@ -147,8 +166,6 @@ public class StopPlayer : MonoBehaviour
 
     public void ResetGravity()
     {
-        Rigidbody_Player_Controller playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody_Player_Controller>();
-
         playerController.Gravity = previousGravity;
     }
 

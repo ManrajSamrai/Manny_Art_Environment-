@@ -147,7 +147,10 @@ public class StairController : MonoBehaviour
         slideMaterial.staticFriction = 0f; // Disable static friction
         slideMaterial.frictionCombine = PhysicsMaterialCombine.Minimum; // Set friction combine to minimum
 
-        SlidePlayer.AddComponent<StopPlayer>();
+        if (SlidePlayer.GetComponent<StopPlayer>() == null)
+        {
+            SlidePlayer.AddComponent<StopPlayer>();
+        }
 
         StopPlayer playerStop = SlidePlayer.GetComponent<StopPlayer>();
        
@@ -220,7 +223,6 @@ public class StairController : MonoBehaviour
         TrapTriggered = false;
         stairsActivated = false;
     }
-
 
 
     //
