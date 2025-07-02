@@ -25,6 +25,8 @@ public class Water_Mechanic : MonoBehaviour
     [SerializeField] private float _increaseRate = 2f;
     private bool _isIncreasing = true; //false
     [SerializeField] private float _deathHeight = 50f;
+    [SerializeField] private Transform respawnPoint;
+
     private void Awake()
     {
         _boxCollider = GetComponent<BoxCollider>();
@@ -40,7 +42,9 @@ public class Water_Mechanic : MonoBehaviour
         if (_boxCollider.size.y > _deathHeight)
         {
             //Respawn();
-            //Debug.Log("GG");
+            //playerMovement.Respawn();
+            playerMovement.Respawn(respawnPoint.position, 1f);
+            Debug.Log("GG");
         }
     }
 
@@ -60,14 +64,37 @@ public class Water_Mechanic : MonoBehaviour
         playerMovement.MovementSpeed = _originSpeed;
     }
 
+    //private IEnumerator IncreaseColliderSize()
+    //{
+    //    while (_boxCollider.size.y < targetSize)
+    //    {
+    //        float newYSize = _boxCollider.size.y + (_increaseRate/5 * Time.deltaTime);
+    //        newYSize = Mathf.Min(newYSize, targetSize);
+    //        _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize , _boxCollider.size.z);
+    //        _boxCollider.center = Vector3.up * (_boxCollider.size.y / 2);
+    //        yield return null;
+    //    }
+    //}
+
     private IEnumerator IncreaseColliderSize()
     {
         while (_boxCollider.size.y < targetSize)
         {
-            float newYSize = _boxCollider.size.y + (_increaseRate/5 * Time.deltaTime);
+            float delta = (_increaseRate / 5) * Time.deltaTime;
+            float newYSize = _boxCollider.size.y + delta;
             newYSize = Mathf.Min(newYSize, targetSize);
-            _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize , _boxCollider.size.z);
-            _boxCollider.center = Vector3.up * (_boxCollider.size.y / 2);
+
+            // Update BoxCollider size and center
+            _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize, _boxCollider.size.z);
+            _boxCollider.center = Vector3.up * (newYSize / 2);
+
+            // Update the GameObject's visual scale (localScale)
+            transform.localScale = new Vector3(
+                transform.localScale.x,
+                newYSize, // Match height with collider
+                transform.localScale.z
+            );
+
             yield return null;
         }
     }
