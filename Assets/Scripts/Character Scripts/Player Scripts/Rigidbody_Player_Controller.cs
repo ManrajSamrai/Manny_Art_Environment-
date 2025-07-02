@@ -58,7 +58,9 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         _inputActions.Player.Move.performed += OnMovement;
         _inputActions.Player.Move.canceled += OnMovement;
         _inputActions.Player.Sprint.performed += OnSprint;
-        _sprintDustVFX.Stop();
+        if (_sprintDustVFX != null) {
+            _sprintDustVFX.Stop();
+        }
 
         BaseSpeed = MovementSpeed;
     }
@@ -84,6 +86,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
 
     private void OnSprint(InputAction.CallbackContext context) {
         _sprinting = !_sprinting;
+        if (_sprintDustVFX == null) return;
         if (_sprinting) {
             _sprintDustVFX.Play();
         } else {
