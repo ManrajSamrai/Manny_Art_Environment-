@@ -17,10 +17,16 @@ public class Level_Center_Script : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
-    [SerializeField] GameObject _player;
+    GameObject _player;
 
     Vector3 _levelCentrePosition;
 
+    private void Start()
+    {
+
+        _player = GameObject.FindGameObjectWithTag("Player");
+
+    }
 
     // Update is called once per frame
     void Update()
