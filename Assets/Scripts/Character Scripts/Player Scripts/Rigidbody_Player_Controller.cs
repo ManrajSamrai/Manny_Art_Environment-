@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [12/06/2025]
+// Date last modified: [02/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -16,6 +16,7 @@ using LostRealms.Player;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement speed to always be x value when holding an item of a higher weight type than Light
@@ -36,6 +37,8 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     [SerializeField] private Rigidbody _rb;
     [SerializeField] private AnimationCurve _movementStartCurve;
     [SerializeField] private AnimationCurve _movementEndCurve;
+    [Header("[=== VFX ===]")]
+    [SerializeField] private VisualEffect _sprintDustVFX;
 
     private Vector3 _moveVector;
     private InputSystem_Actions _inputActions;
@@ -55,6 +58,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         _inputActions.Player.Move.performed += OnMovement;
         _inputActions.Player.Move.canceled += OnMovement;
         _inputActions.Player.Sprint.performed += OnSprint;
+        _sprintDustVFX.Stop();
 
         BaseSpeed = MovementSpeed;
     }
@@ -78,7 +82,14 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         _moveVector = vec3;
     }
 
-    private void OnSprint(InputAction.CallbackContext context) => _sprinting = !_sprinting;
+    private void OnSprint(InputAction.CallbackContext context) {
+        _sprinting = !_sprinting;
+        if (_sprinting) {
+            _sprintDustVFX.Play();
+        } else {
+            _sprintDustVFX.Stop(); //Reset it
+        }
+    }
 
     public void FreezeControls() => _inputEnabled = false;
 
