@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [30/06/25]
+// Date last modified: [02/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -83,7 +83,7 @@ public class Cannon : MonoBehaviour
                 rotationDiff = new Quaternion(transform.rotation.x - player.transform.rotation.x, transform.rotation.y - player.transform.rotation.y, transform.rotation.z - player.transform.rotation.z, transform.rotation.w - player.transform.rotation.w);
                 player.transform.rotation = GenerateNewRotation(1, 1);
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
-                player.transform.position = new Vector3(transform.position.x + positionOffset.x, transform.position.y + positionOffset.y, transform.position.z + positionOffset.z);
+                player.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
                 collision.enabled = false;
                 return;
             }
