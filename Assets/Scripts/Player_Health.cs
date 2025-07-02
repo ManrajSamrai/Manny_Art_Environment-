@@ -19,7 +19,10 @@ public class Player_Health : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     [SerializeField]
+    private Vector3 _respawnLocation;
+    [SerializeField]
     private int _totalHits;
+    [SerializeField]
     private int _remainingHits;
 
     private Rigidbody_Player_Controller _playerScript;
@@ -67,6 +70,6 @@ public class Player_Health : MonoBehaviour
     {
         _remainingHits = _totalHits;
         //TODO: Work out how to respawn player
-        _playerScript.Respawn(Vector3.zero);
+        _playerScript.Respawn(_respawnLocation);
     }
 }
