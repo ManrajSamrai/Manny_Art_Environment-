@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 23/06/2025
+// Date last modified: 02/07/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -32,38 +32,58 @@ public class Minecart : MonoBehaviour
 
     private int _currentWaypointIndex = 0;
 
+    [Header("Obstacle Check")]
+    public float raycastHeightOffset = 0.5f;
+    public float raycastRadius = 0.5f;
+    public LayerMask obstacleLayers = Physics.DefaultRaycastLayers;
+
     void Update()
     {
-
         if (!isMoving || hasCompletedRide || waypoints.Length == 0) return;
 
         Transform target = waypoints[_currentWaypointIndex];
+        Vector3 direction = (target.position - transform.position).normalized;
+        float distance = Vector3.Distance(transform.position, target.position);
 
-        Vector3 fullDirection = target.position - transform.position;
+        Vector3 rayOrigin = transform.position + Vector3.up * raycastHeightOffset;
 
-        Vector3 flatDirection = new Vector3(fullDirection.x, 0f, fullDirection.z);
+        if (Physics.SphereCast(rayOrigin, raycastRadius, direction, out RaycastHit hit, distance, obstacleLayers))
+        {
+            Debug.Log("Minecart blocked by: " + hit.collider.name);
+            EndRideEarly();
+            return;
+        }
 
+        Vector3 flatDirection = new Vector3(direction.x, 0f, direction.z);
         if (flatDirection.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(flatDirection.normalized);
+            Quaternion targetRotation = Quaternion.LookRotation(flatDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
         }
 
+
         transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
 
-        // checks to go to next waypoint
+
         if (Vector3.Distance(transform.position, target.position) < 0.1f)
         {
             _currentWaypointIndex++;
             if (_currentWaypointIndex >= waypoints.Length)
             {
-                isMoving = false;
-                hasCompletedRide = true;
-
-                if (triggerCollider != null)
-                    triggerCollider.enabled = false;
+                EndRideEarly();
             }
         }
+    }
+
+    private void EndRideEarly()
+    {
+        isMoving = false;
+        hasCompletedRide = true;
+
+        if (triggerCollider != null)
+            triggerCollider.enabled = false;
+
+        Debug.Log("Minecart ride ended");
     }
 
     public void StartMoving()
@@ -73,6 +93,7 @@ public class Minecart : MonoBehaviour
         isMoving = true;
         _currentWaypointIndex = 0;
     }
+
     public void SwapPath(Transform[] newWaypoints)
     {
         if (newWaypoints == null || newWaypoints.Length == 0) return;
@@ -85,5 +106,4 @@ public class Minecart : MonoBehaviour
         if (triggerCollider != null)
             triggerCollider.enabled = true;
     }
-
 }
