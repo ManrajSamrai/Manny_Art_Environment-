@@ -43,6 +43,7 @@ public class Water_Mechanic : MonoBehaviour
         {
             //Respawn();
             //playerMovement.Respawn();
+            //if (!gameObject.CompareTag("Player")) { return; }
             playerMovement.Respawn(respawnPoint.position, 1f);
             Debug.Log("GG");
         }
@@ -89,13 +90,13 @@ public class Water_Mechanic : MonoBehaviour
             _boxCollider.center = Vector3.up * (newYSize / 2);
 
             // Update the GameObject's visual scale (localScale)
-            transform.localScale = new Vector3(
+                transform.localScale = new Vector3(
                 transform.localScale.x,
                 newYSize, // Match height with collider
                 transform.localScale.z
             );
 
-            yield return null;
+            yield return new WaitForSeconds(2f);
         }
     }
 }
