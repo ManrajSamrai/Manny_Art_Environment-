@@ -15,7 +15,6 @@
 
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class Cannon : MonoBehaviour
 {
@@ -26,7 +25,7 @@ public class Cannon : MonoBehaviour
     GameObject player;
     Rigidbody playerRB;
     Rigidbody_Player_Controller playerScript;
-    bool launched = false, loaded = false, playerCol = false, rotateBack;
+    bool launched = false, loaded = false, playerCol = false;
 
     Collider collision;
 
@@ -84,8 +83,7 @@ public class Cannon : MonoBehaviour
                 rotationDiff = new Quaternion(transform.rotation.x - player.transform.rotation.x, transform.rotation.y - player.transform.rotation.y, transform.rotation.z - player.transform.rotation.z, transform.rotation.w - player.transform.rotation.w);
                 player.transform.rotation = GenerateNewRotation(1, 1);
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
-                player.transform.SetParent(transform);
-                player.transform.localPosition = new Vector3(transform.localPosition.x + positionOffset.x, transform.localPosition.y + positionOffset.y, transform.localPosition.z + positionOffset.z);
+                player.transform.position = new Vector3(transform.position.x + positionOffset.x, transform.position.y + positionOffset.y, transform.position.z + positionOffset.z);
                 collision.enabled = false;
                 return;
             }
@@ -99,7 +97,6 @@ public class Cannon : MonoBehaviour
             Vector3 forceVector = transform.up * force;
 
             playerRB.AddForce(forceVector, ForceMode.Impulse);
-            player.transform.SetParent(null);
             //player.transform.rotation = GenerateNewRotation(-1, 0);
             
             launched = true;
