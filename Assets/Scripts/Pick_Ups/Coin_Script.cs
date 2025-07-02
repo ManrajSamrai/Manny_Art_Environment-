@@ -42,7 +42,7 @@ public class Coin_Script : MonoBehaviour
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
-    float _targetDistanceToGround = 1.75f;
+    float _targetDistanceToGround = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
