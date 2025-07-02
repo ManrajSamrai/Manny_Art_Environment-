@@ -94,7 +94,11 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         }
     }
 
-    public void FreezeControls() => _inputEnabled = false;
+    public void FreezeControls() {
+        //Freeze movement before disabling input;
+        _rb.linearVelocity = new Vector3(0, _rb.linearVelocity.y, 0);
+        _inputEnabled = false;
+    }
 
     public void ResumeControls() => _inputEnabled = true;
 
