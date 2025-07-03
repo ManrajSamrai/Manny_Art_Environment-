@@ -524,6 +524,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5475706518103596076, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6748030725925487140, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7922998225020477499, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_Constraints
       value: 112
@@ -532,6 +540,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a6a3bd000c3c5b04394271c6495a99f7, type: 2}
+    - target: {fileID: 8619840368724970374, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_Name
       value: Player
@@ -543,15 +555,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       insertIndex: -1
       addedObject: {fileID: 831044416}
-    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 831044418}
-    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 831044417}
-    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 831044419}
   m_SourcePrefab: {fileID: 100100000, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
 --- !u!1 &676851692
 GameObject:
@@ -688,65 +691,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &831044417
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 831044408}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -792592487
-      Data2: 1217682617
-      Data3: -824379253
-      Data4: 455652116
-    Path: event:/FootstepEvents/Footsteps
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params:
-  - Name: Material
-    Value: 0
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
---- !u!114 &831044418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 831044408}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a183c681c32a7d40ac6ca0a90dbe685, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &831044419
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 831044408}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nonRigidbodyVelocity: 0
-  attenuationObject: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,6 +1034,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/Plate and Levers/InteractablesSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: 1423171091
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1244035975
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 2107862950
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: -1056656439
+      objectReference: {fileID: 0}
     - target: {fileID: 1810884927323944791, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.63
@@ -1145,6 +1109,26 @@ PrefabInstance:
     - target: {fileID: 4369265239306754635, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_LocalPosition.z
       value: 6.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/Plate and Levers/OpenCollectionDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -1911047474
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1088328501
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 1165428141
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 102373573
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

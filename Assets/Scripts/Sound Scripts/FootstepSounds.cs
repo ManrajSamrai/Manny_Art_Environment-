@@ -36,10 +36,10 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         footstepEvent = GetComponent<StudioEventEmitter>();
     }
 
-    private void Start()
+    /*private void Start()
     {
         currentFootstepMaterial = SurfaceMaterial.Material.Wood;
-    }
+    }*/
 
     private void FixedUpdate()
     {
