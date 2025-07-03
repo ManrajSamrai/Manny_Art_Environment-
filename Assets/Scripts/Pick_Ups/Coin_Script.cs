@@ -14,7 +14,7 @@ using static UnityEngine.Rendering.DebugUI;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [27/06/25]
+// Date last modified: [02/07/25]
 // Last modified by: [Ethan Cherrington]
 //
 // -----------------------------------------------------------------------------
@@ -43,7 +43,7 @@ public class Coin_Script : MonoBehaviour
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
-    float _targetDistanceToGround = 1.75f;
+    float _targetDistanceToGround = 1f;
 
 
 
@@ -131,14 +131,14 @@ public class Coin_Script : MonoBehaviour
         if (_bobDistance > 0.1)
         {
 
-            _bobDistance = -0.25f;
+            _bobDistance = -0.18f;
             _targetStartPosition = new Vector3(this.transform.position.x, this.transform.position.y + _bobDistance, this.transform.position.z);
 
         }
         else
         {
 
-            _bobDistance = 0.25f;
+            _bobDistance = 0.18f;
             _targetStartPosition = new Vector3(this.transform.position.x, this.transform.position.y + _bobDistance, this.transform.position.z);
 
         }
