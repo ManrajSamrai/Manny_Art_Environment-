@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using Unity.Hierarchy;
 using UnityEngine;
@@ -14,7 +15,7 @@ public class SlidingPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/06/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -22,16 +23,15 @@ public class SlidingPressurePlate : MonoBehaviour
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
     [SerializeField] float _slidingSpeed;
     [SerializeField] float _holdAmount;
-    AudioManager audioManager;
+   StudioEventEmitter slidingDoorEmitter, doorSnapEmitter;
 
     float interval = 0;
 
+
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
-    }
-    private void Start()
-    {
+        slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
+        doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
     }
     public IEnumerator SlidingDoor(Transform target, bool opening) 
     {
@@ -63,7 +63,7 @@ public class SlidingPressurePlate : MonoBehaviour
         StartCoroutine(SlidingDoor(_slidingPointOpen, interval < 0.5));
         if (other.gameObject.CompareTag("Player")) 
         {
-            audioManager.SlidingDoorSound.Play();
+            slidingDoorEmitter.Play();
         }
     }
 
@@ -71,8 +71,8 @@ public class SlidingPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player")) 
         {
-            audioManager.DoorSnapSound.Play();
-            audioManager.SlidingDoorSound.Stop();
+            doorSnapEmitter.Play();
+            slidingDoorEmitter.Stop();
         }
 
         StopAllCoroutines();

@@ -1,3 +1,4 @@
+using FMODUnity;
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,7 +12,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/06/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -19,21 +20,23 @@ public class PlateCollectionManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> _plateList;
     [SerializeField] GameObject _sequenceDoor;
+    StudioEventEmitter collectionDoorEmitter;
     [HideInInspector] public int AmountPressed;
-    AudioManager audioManager;
+
     [HideInInspector] public bool IsJinglePlaying = false;
+
 
 
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        collectionDoorEmitter = GetComponent<StudioEventEmitter>();
     }
     private void Update()
     {
         if(AmountPressed >= _plateList.Count) 
         {
-            audioManager.CollectionDoorSound.Play();
-            Destroy(_sequenceDoor);
+            collectionDoorEmitter.Play();
+            _sequenceDoor.SetActive(false);
             AmountPressed = 0;
         }
 

@@ -1,0 +1,76 @@
+﻿// -----------------------------------------------------------------------------
+// File: [FootstepSounds]
+// Author: [Alex Costin]
+// Contributors: [Alex Costin, Mattia Colombo]
+// Created: [30/06/2025]
+// Description: [Plays Koas footsteps]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [01/07/2025]
+// Last modified by: [Alex Costin]
+//
+// -----------------------------------------------------------------------------
+
+using UnityEngine;
+using FMODUnity;
+
+[RequireComponent(typeof(Animator))]
+public class FootstepSounds : MonoBehaviour //Make it set movement speed to always be x value when holding an item of a higher weight type than Light
+{
+
+    // temporary - Itsa me Mattia
+    private Animator _animator;
+    private Rigidbody _rb;
+    private StudioEventEmitter footstepEvent;
+
+    
+
+    private SurfaceMaterial.Material currentFootstepMaterial;
+
+    private void Awake()
+    {
+        _animator = GetComponent<Animator>();
+        _rb = GetComponent<Rigidbody>();
+        footstepEvent = GetComponent<StudioEventEmitter>();
+    }
+
+    /*private void Start()
+    {
+        currentFootstepMaterial = SurfaceMaterial.Material.Wood;
+    }*/
+
+    private void FixedUpdate()
+    {
+
+        // TEMPORARY
+        // This should be handled by animation scripts instead of doing it here!
+        _animator.SetFloat("speed", _rb.linearVelocity.magnitude);
+
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+
+        if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
+        {
+            currentFootstepMaterial = surfaceMaterial.SurfaceType;
+        }
+    }
+
+
+
+    public void PlayFootstepSound()
+    {
+        // Check what surface you're standing on
+        // Maybe raycast down to the floor?
+
+        footstepEvent.Play();
+        footstepEvent.EventInstance.setParameterByNameWithLabel("Material", currentFootstepMaterial.ToString());
+        Debug.Log(currentFootstepMaterial.ToString());
+    }
+
+
+
+}
