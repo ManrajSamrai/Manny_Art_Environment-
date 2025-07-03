@@ -19,27 +19,29 @@ using UnityEngine;
 
 public class Tongue_Grapple : MonoBehaviour
 {
-    [Header("References - Origin is where tongue will appear from")]
-    public Transform tongueOrigin; // This is where the tongue launches from
-    public LineRenderer tongueLine; // Displays the tongue
+    [Header("References")]
+    [SerializeField, Tooltip("Origin is where the tongue will appear from")]
+    public Transform tongueOrigin;
+    [SerializeField, Tooltip("This is the line renderer you created to display the tongue")]
+    public LineRenderer tongueLine;
 
     [Header("Tongue Settings")]
-    public float tongueRange = 20f; // How far the tongue will go
-    public float tongueExtendTime = 0.25f; // How fast the tongue will travel towards the object
-    private bool usePhysicsPull = false; // Toggle between physics and direct
+    [SerializeField, Tooltip("How far will the tongue go")]
+    public float tongueRange = 20f;
+    [SerializeField, Tooltip("How much delay is there until the tongue pulls the object")]
+    public float tongueExtendTime = 0.25f;
 
     [Header("Direct Pull Settings")]
-    public float pullSpeed = 50f; // How fast pulling the object will be
-
-    [Header("Spring Joint Settings (Unsure if works)")]
-    public float springForce = 50f;
-    public float springDamper = 5f;
-    public float springMaxDistance = 2f;
+    [SerializeField, Tooltip("How fast pulling the object will be")]
+    public float pullSpeed = 50f;
 
     [Header("Grapple Prompt Settings")]
-    public float grapplePromptDistance = 20f; // Distance at which prompt appears
-    public KeyCode grappleKey = KeyCode.Space; // The key to press to grapple
-    public GameObject grapplePromptPrefab; // The UI prompt prefab
+    [SerializeField, Tooltip("If the player is within the prompt distance, the prompt will show, if not the prompt will not appear")]
+    public float grapplePromptDistance = 20f;
+    [SerializeField, Tooltip("What key are you pressing to grapple")]
+    public KeyCode grappleKey = KeyCode.Space;
+    [SerializeField, Tooltip("Assign your canvas here that you have created for GrapplePrompt")]
+    public GameObject grapplePromptPrefab;
 
     private List<GameObject> nearbyObjects = new List<GameObject>();
     private int selectedObjectIndex = 0;
@@ -117,24 +119,7 @@ public class Tongue_Grapple : MonoBehaviour
             if (t >= 1f)
             {
                 tongueExtending = false;
-
-                // If physics mode, add SpringJoint
-                if (usePhysicsPull && attachedObject)
-                {
-                    if (!attachedObject.GetComponent<SpringJoint>())
-                    {
-                        var joint = attachedObject.AddComponent<SpringJoint>();
-                        joint.connectedAnchor = tongueOrigin.position;
-                        joint.spring = springForce;
-                        joint.damper = springDamper;
-                        joint.minDistance = 0f;
-                        joint.maxDistance = springMaxDistance;
-                    }
-                }
-                else
-                {
-                    autoPulling = true;
-                }
+                autoPulling = true;
             }
         } 
 
@@ -144,16 +129,7 @@ public class Tongue_Grapple : MonoBehaviour
 
             UpdateTongueLine();
 
-            if (usePhysicsPull)
-            {
-                // Update SpringJoint anchor as frog moves
-                var joint = attachedObject.GetComponent<SpringJoint>();
-                if (joint)
-                {
-                    joint.connectedAnchor = tongueOrigin.position;
-                }
-            }
-            else if(autoPulling && !tongueExtending)
+            if (autoPulling && !tongueExtending)
             {
                 AutoPullObject();
             }
@@ -161,18 +137,12 @@ public class Tongue_Grapple : MonoBehaviour
             // Detach if enemy is close enough
             if (Vector3.Distance(attachedObject.transform.position, tongueOrigin.position) < 1f)
             {
-                if (usePhysicsPull)
-                {
-                    var joint = attachedObject.GetComponent<SpringJoint>();
-                    if (joint) Destroy(joint);
-                }
-
                 attachedObject = null;
                 tongueLine.enabled = false;
                 autoPulling = false;
 
                 // After detach, check if near enemy and show prompt again
-                FindNearbyObjects(); ;
+                FindNearbyObjects();
                 if (nearbyObjects.Count > 0)
                 {
                     selectedObjectIndex = 0;
@@ -215,14 +185,7 @@ public class Tongue_Grapple : MonoBehaviour
     {
         tongueLine.SetPosition(0, tongueOrigin.position);
         tongueLine.SetPosition(1, attachedObject.transform.position);
-    }
-
-    // If the tongue is attached, pull the object towards the player
-    void PullObjectDirectly()
-    {
-        Vector3 direction = (tongueOrigin.position - attachedObject.transform.position).normalized;
-        attachedObject.transform.position += direction * pullSpeed * Time.deltaTime;
-    }
+    }   
 
     void FaceObject()
     {
@@ -285,5 +248,15 @@ public class Tongue_Grapple : MonoBehaviour
     {
         float step = pullSpeed * Time.deltaTime;
         attachedObject.transform.position = Vector3.MoveTowards(attachedObject.transform.position, tongueOrigin.position, step);
+    }
+
+    public void DetachIfAttached(GameObject obj)
+    {
+        if (attachedObject == obj)
+        {
+            attachedObject = null;
+            tongueLine.enabled = false;
+            autoPulling = false;
+        }
     }
 }

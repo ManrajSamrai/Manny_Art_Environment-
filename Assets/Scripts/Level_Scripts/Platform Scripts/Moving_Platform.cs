@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [19/06/2025]
+// Date last modified: [26/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -68,7 +68,6 @@ namespace LostRealms.Level {
             if (_switchQueued) return;
             _currentStations += enabled ? 1 : -1;
             _currentStations = Mathf.Max(_currentStations, 0);
-            Debug.LogWarning($"Path index: {pathIndex} | Current Stations: {_currentStations}");
             StartCoroutine(DoSwitchCheck(true, enabled, pathIndex));
         }
 

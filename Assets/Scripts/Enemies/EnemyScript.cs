@@ -18,9 +18,10 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  31/05/2025 
 //  16/06/2025
+//  24/06/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-// - Scott
+// - Josh
 
 using UnityEngine;
 using System.Collections;
@@ -45,7 +46,7 @@ public class RollingEnemy : MonoBehaviour
     private Rigidbody rb; // This is the Enemy's rigidbody
     public bool chasingPlayer = false;
     public bool overrideToPatrol = false;
-    private bool isCoolingDown = false; 
+    private bool isCoolingDown = false;
 
     void Start()
     {
@@ -88,7 +89,7 @@ public class RollingEnemy : MonoBehaviour
     {
         if (overrideToPatrol)
         {
-            Cooldown(WarhornCooldown); // Start the cooldown coroutine when overrideToPatrol is true
+            StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
             isCoolingDown = true; // Set the cooldown flag to true
         }
 

@@ -73,7 +73,7 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    // --- SET POLE METHODS -------------------------------------------------------------------------------------------
+    // ================ SET POLE METHODS ==============================================================================================
 
     private IEnumerator PerformSetPoleSwing()
     {
@@ -105,7 +105,7 @@ public class PlayerGrabAction : MonoBehaviour
         ReleasePole();
     }
 
-    // --- POLE METHODS -------------------------------------------------------------------------------------------
+    // =========== POLE METHODS ========================================================================================================
 
     private void GrabPole()
     {
@@ -217,7 +217,7 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
-    // --- TRIGGERS -------------------------------------------------------------------------------------------
+    // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
     {

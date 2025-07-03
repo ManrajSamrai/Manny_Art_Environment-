@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using Unity.Hierarchy;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 public class SlidingPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [SliderDoorsTrigger]
+    // File: [SliderPressurePlate]
     // Author: [Alex Costin]
     // Contributors: [Alex Costin, Luis Crichton ]
     // Created: [12/06/25]
@@ -14,7 +15,7 @@ public class SlidingPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [12/06/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -22,10 +23,19 @@ public class SlidingPressurePlate : MonoBehaviour
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
     [SerializeField] float _slidingSpeed;
     [SerializeField] float _holdAmount;
+   StudioEventEmitter slidingDoorEmitter, doorSnapEmitter;
 
     float interval = 0;
-   public IEnumerator SlidingDoor(Transform target, bool opening) 
+
+
+    private void Awake()
     {
+        slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
+        doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
+    }
+    public IEnumerator SlidingDoor(Transform target, bool opening) 
+    {
+
         Vector3 startPos = _slidingPointClosed.position, endPos = _slidingPointOpen.position;
         while (opening ? interval <= 1 : interval >= 0)
         {
@@ -45,23 +55,32 @@ public class SlidingPressurePlate : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-    }
+
 
     private void OnTriggerEnter(Collider other)
     {
         StopAllCoroutines();
         StartCoroutine(SlidingDoor(_slidingPointOpen, interval < 0.5));
+        if (other.gameObject.CompareTag("Player")) 
+        {
+            slidingDoorEmitter.Play();
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
+        if (other.gameObject.CompareTag("Player")) 
+        {
+            doorSnapEmitter.Play();
+            slidingDoorEmitter.Stop();
+        }
+
         StopAllCoroutines();
         if (interval >= 0.5)
         {
             interval = 1;
-        } else
+        } 
+        else
         {
             interval = 0;
         }
