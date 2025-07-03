@@ -8,14 +8,13 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/07/25]
+// Date last modified: [03/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Cannon : MonoBehaviour
@@ -23,8 +22,8 @@ public class Cannon : MonoBehaviour
     [SerializeField][Tooltip("Amount of force to apply to the player")] int force = 10;
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
     [Header("Player Variables")]
-    [SerializeField] bool firePlayer;
-    [SerializeField] [Tooltip("When player is fired, how long to pause their controls for")]int pauseControlsForSeconds;
+    [SerializeField][Tooltip("Decides whether to fire the player or fire cannon balls")] bool firePlayer;
+    [SerializeField][Tooltip("When player is fired, how long to pause their controls for\n\nHas no effect if 'Fire Player' is false")] int pauseControlsForSeconds;
     GameObject player;
     Rigidbody playerRB;
     Rigidbody_Player_Controller playerScript;
@@ -89,6 +88,7 @@ public class Cannon : MonoBehaviour
         {
             collision.enabled = true;
             launched = false;
+            if(!firePlayer) FindNewCannonBall();
         }
     }
 
@@ -98,9 +98,10 @@ public class Cannon : MonoBehaviour
     {
         return new Quaternion(player.transform.rotation.x + (rotationDiff.x * invert), player.transform.rotation.y + (rotationDiff.y * Convert.ToInt32(YRot)), player.transform.rotation.z + (rotationDiff.z * invert), player.transform.rotation.w + (rotationDiff.w * invert));
     }
-    private void Update()
+
+    public void FireCannon()
     {
-        if (Input.GetKeyDown(KeyCode.E) && playerCol && launched == false || Input.GetKeyDown(KeyCode.E) && loaded)
+        if (!launched || loaded)
         {
             //Load up the cannon on first input
             if (!loaded)
@@ -108,16 +109,20 @@ public class Cannon : MonoBehaviour
                 loaded = true;
                 StopAllCoroutines();
                 if (firePlayer) playerScript.FreezeControls();
+                else
+                {
+                    //player.transform.parent = transform;
+                }
                 playerRB.constraints &= ~RigidbodyConstraints.FreezeRotation;
                 rotationDiff = new Quaternion(transform.rotation.x - player.transform.rotation.x, transform.rotation.y - player.transform.rotation.y, transform.rotation.z - player.transform.rotation.z, transform.rotation.w - player.transform.rotation.w);
                 player.transform.rotation = GenerateNewRotation(1, true, rotationDiff);
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
                 player.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
-                collision.enabled = false;
                 return;
             }
 
             //Fire the cannon on 2nd input
+            collision.enabled = false;
             player.transform.parent = null;
             playerRB.constraints = RigidbodyConstraints.None;
 
@@ -128,8 +133,8 @@ public class Cannon : MonoBehaviour
             //player.transform.rotation = GenerateNewRotation(-1, false, rotationDiff);
 
             if (firePlayer) StartCoroutine(PauseControls());
-            else FindNewCannonBall();
 
+            player.GetComponent<CannonBall>().Launched = true;
             launched = true;
             loaded = false;
         }
