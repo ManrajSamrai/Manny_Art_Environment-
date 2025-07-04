@@ -40,6 +40,10 @@ public class StairController : MonoBehaviour
     [SerializeField] public GameObject SlidePlayer;
 
 
+    
+
+
+
 
     //
     //
@@ -219,6 +223,7 @@ public class StairController : MonoBehaviour
 
 
         StartCoroutine(WaitForStairsToClose()); // Start coroutine to wait for stairs to close
+        
 
         TrapTriggered = false;
         stairsActivated = false;
@@ -235,7 +240,11 @@ public class StairController : MonoBehaviour
 
     IEnumerator WaitForStairsToClose()
     {
+        
         yield return new WaitForSeconds(StairResetTimer); // Adjust the wait time as needed
         ActivateStairs();
     }
+
+
+    
 }
