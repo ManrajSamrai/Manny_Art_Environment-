@@ -20,7 +20,7 @@ public class PlateCollectionManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> _plateList;
     [SerializeField] GameObject _sequenceDoor;
-    StudioEventEmitter collectionDoorEmitter;
+    StudioEventEmitter _collectionDoorEmitter;
     [HideInInspector] public int AmountPressed;
 
     [HideInInspector] public bool IsJinglePlaying = false;
@@ -29,13 +29,13 @@ public class PlateCollectionManager : MonoBehaviour
 
     private void Awake()
     {
-        collectionDoorEmitter = GetComponent<StudioEventEmitter>();
+        _collectionDoorEmitter = GetComponent<StudioEventEmitter>();
     }
     private void Update()
     {
         if(AmountPressed >= _plateList.Count) 
         {
-            collectionDoorEmitter.Play();
+            _collectionDoorEmitter.Play();
             _sequenceDoor.SetActive(false);
             AmountPressed = 0;
         }

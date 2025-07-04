@@ -134,8 +134,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(camVector.x * MovementSpeed, 0, camVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
         }
 
-        // TO DO: add an animation for Koa walking.
-        _animator.SetFloat("speed", _rb.linearVelocity.magnitude);
+
 
     }
 
