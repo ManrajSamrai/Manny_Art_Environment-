@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [03/07/25]
+// Date last modified: [04/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -133,8 +133,7 @@ public class Cannon : MonoBehaviour
             //player.transform.rotation = GenerateNewRotation(-1, false, rotationDiff);
 
             if (firePlayer) StartCoroutine(PauseControls());
-
-            player.GetComponent<CannonBall>().Launched = true;
+            else player.GetComponent<CannonBall>().Launched = true;
             launched = true;
             loaded = false;
         }
