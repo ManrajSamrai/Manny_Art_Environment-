@@ -25,7 +25,7 @@ public class CannonInteract : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        overlap = !((cannonScript = other.gameObject.GetComponent<Cannon>()) != null);
+        overlap = (cannonScript = other.gameObject.GetComponent<Cannon>()) != null ? false : overlap;
     }
 
     void OnActivate()
