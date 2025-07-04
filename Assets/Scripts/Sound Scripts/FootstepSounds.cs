@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/2025]
+// Date last modified: [04/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -24,10 +24,11 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     private Animator _animator;
     private Rigidbody _rb;
     private StudioEventEmitter footstepEvent;
+    bool _isOnSurface = false;
 
     
 
-    private SurfaceMaterial.Material currentFootstepMaterial;
+    private SurfaceMaterial.Material _currentFootstepMaterial;
 
     private void Awake()
     {
@@ -55,7 +56,8 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
         if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
         {
-            currentFootstepMaterial = surfaceMaterial.SurfaceType;
+            _currentFootstepMaterial = surfaceMaterial.SurfaceType;
+            _isOnSurface = true;
         }
     }
 
@@ -66,9 +68,13 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         // Check what surface you're standing on
         // Maybe raycast down to the floor?
 
-        footstepEvent.Play();
-        footstepEvent.EventInstance.setParameterByNameWithLabel("Material", currentFootstepMaterial.ToString());
-        Debug.Log(currentFootstepMaterial.ToString());
+        if (_isOnSurface)
+        {
+
+            footstepEvent.Play();
+            footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
+            Debug.Log(_currentFootstepMaterial.ToString());
+        }
     }
 
 

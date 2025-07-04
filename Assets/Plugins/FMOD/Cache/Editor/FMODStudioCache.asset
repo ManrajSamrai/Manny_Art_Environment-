@@ -43,10 +43,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638871553871674770
+  lastModified: 638872475690295434
   FileSizes:
   - Name: Desktop
-    Value: 1560
+    Value: 1548
   Exists: 1
 --- !u!114 &-6924999053302429063
 MonoBehaviour:
@@ -88,33 +88,6 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
---- !u!114 &-5163019319265407511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Plate and Levers/OpenCollectionDoor
-  m_EditorClassIdentifier: 
-  Path: event:/Plate and Levers/OpenCollectionDoor
-  Guid:
-    Data1: -1911047474
-    Data2: 1088328501
-    Data3: 1165428141
-    Data4: 102373573
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-5116323608364436155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,7 +103,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Koa.bank
   Name: Koa
   StudioPath: bank:/Koa
-  lastModified: 638871549517303010
+  lastModified: 638872480783565219
   FileSizes:
   - Name: Desktop
     Value: 705248
@@ -182,7 +155,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 203
---- !u!114 &-3387019783253629453
+--- !u!114 &-1684425330527520687
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -192,23 +165,50 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Plate and Levers/SlidingDoor
+  m_Name: event:/Collectibles/Treasure Chest/Open_Chest
   m_EditorClassIdentifier: 
-  Path: event:/Plate and Levers/SlidingDoor
+  Path: event:/Collectibles/Treasure Chest/Open_Chest
   Guid:
-    Data1: -263602171
-    Data2: 1178853433
-    Data3: -153252681
-    Data4: 896446468
+    Data1: -485106966
+    Data2: 1304872141
+    Data3: -996806782
+    Data4: -1177379070
   Banks:
   - {fileID: 5857168427548058862}
   IsStream: 0
   Is3D: 1
-  IsOneShot: 0
+  IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1050
+  Length: 462
+--- !u!114 &-424444124623611795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Plate and Levers/Collection Door Open
+  m_EditorClassIdentifier: 
+  Path: event:/Plate and Levers/Collection Door Open
+  Guid:
+    Data1: -1481800918
+    Data2: 1266223289
+    Data3: -779408733
+    Data4: -686955078
+  Banks:
+  - {fileID: 5857168427548058862}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 207
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,17 +236,16 @@ MonoBehaviour:
   EditorEvents:
   - {fileID: 2235491671089003742}
   - {fileID: -8116359955283316182}
-  - {fileID: -3387019783253629453}
-  - {fileID: -5163019319265407511}
-  - {fileID: 7196804618001313421}
-  - {fileID: 3128397201068296988}
   - {fileID: -3867652104454171217}
+  - {fileID: -424444124623611795}
+  - {fileID: 5963033222128433100}
+  - {fileID: -1684425330527520687}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6144004879991665580}
   StringsBanks:
   - {fileID: -7860031046306591452}
-  cacheTime: 638871553872079019
+  cacheTime: 638872480783977085
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -295,33 +294,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 41965
---- !u!114 &3128397201068296988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Collectibles/CoinCollect
-  m_EditorClassIdentifier: 
-  Path: event:/Collectibles/CoinCollect
-  Guid:
-    Data1: -278506028
-    Data2: 1321006507
-    Data3: 1116974005
-    Data4: -1129344963
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 117
 --- !u!114 &4402303245413631323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,11 +350,38 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Universal Mechanics.bank
   Name: Universal Mechanics
   StudioPath: bank:/Universal Mechanics
-  lastModified: 638871553872079019
+  lastModified: 638872480783977085
   FileSizes:
   - Name: Desktop
-    Value: 50720
+    Value: 26400
   Exists: 1
+--- !u!114 &5963033222128433100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Collectibles/CoinCollection
+  m_EditorClassIdentifier: 
+  Path: event:/Collectibles/CoinCollection
+  Guid:
+    Data1: -1871542899
+    Data2: 1181797271
+    Data3: -1539072887
+    Data4: -1089709742
+  Banks:
+  - {fileID: 5857168427548058862}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 584
 --- !u!114 &6144004879991665580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,7 +397,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638871553871654208
+  lastModified: 638872475690260090
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -423,33 +422,6 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
---- !u!114 &7196804618001313421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Plate and Levers/DoorSnapping
-  m_EditorClassIdentifier: 
-  Path: event:/Plate and Levers/DoorSnapping
-  Guid:
-    Data1: -663930375
-    Data2: 1302985601
-    Data3: -1445676920
-    Data4: 520181501
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 210
 --- !u!114 &7201782376299361085
 MonoBehaviour:
   m_ObjectHideFlags: 0
