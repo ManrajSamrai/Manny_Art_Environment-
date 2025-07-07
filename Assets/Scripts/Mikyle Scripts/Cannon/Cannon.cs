@@ -3,7 +3,7 @@
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
 // Created: [02/06/25]
-// Description: [Pulls player to game object's position and then applies an impulse force on the player using the y axis. Manually activated]
+// Description: [Shoots cannon balls out the y axis of the gameobject]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
@@ -39,7 +39,7 @@ public class Cannon : MonoBehaviour
     [SerializeField] bool endlessFire;
     [Header("Cannon Ball Physics")]
     [SerializeField] float speed;
-    [SerializeField] float deletionThreshold;
+    [SerializeField] float speedDeletionThreshold, distanceDeletionThreshold;
     [SerializeField] bool easeOut;
     [SerializeField] AnimationCurve easeOutCurve;
 
@@ -125,7 +125,7 @@ public class Cannon : MonoBehaviour
             ball.BallObject.transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, targetSpeed);
             //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
 
-            if (targetSpeed <= deletionThreshold)
+            if (targetSpeed < speedDeletionThreshold || Vector3.Distance(ball.BallObject.transform.position, transform.position) > distanceDeletionThreshold)
             {
                 trackedBalls.Remove(ball);
                 Destroy(ball.BallObject);

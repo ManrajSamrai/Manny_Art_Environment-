@@ -43,7 +43,5 @@ public class CannonBall : MonoBehaviour
             }
         }
         catch { }
-
-        Launched = false;
     }
 }
