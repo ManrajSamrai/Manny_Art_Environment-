@@ -1,5 +1,33 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8116359955283316182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FootstepEvents/Footsteps
+  m_EditorClassIdentifier: 
+  Path: event:/FootstepEvents/Footsteps
+  Guid:
+    Data1: -792592487
+    Data2: 1217682617
+    Data3: -824379253
+    Data4: 455652116
+  Banks:
+  - {fileID: -5116323608364436155}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 7201782376299361085}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-7860031046306591452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,12 +43,12 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638869804816752558
+  lastModified: 638872475690295434
   FileSizes:
   - Name: Desktop
-    Value: 1406
+    Value: 1548
   Exists: 1
---- !u!114 &-6953485094103502621
+--- !u!114 &-6924999053302429063
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -29,25 +57,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/DoorSnapping
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Enemys.bank
   m_EditorClassIdentifier: 
-  Path: event:/DoorSnapping
-  Guid:
-    Data1: 649093463
-    Data2: 1077853137
-    Data3: -2082348874
-    Data4: 1491313787
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 597
---- !u!114 &-6178677211739348608
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Enemys.bank
+  Name: Enemys
+  StudioPath: bank:/Enemys
+  lastModified: 638870679007566856
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &-5724039105567412464
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,24 +77,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/LeverDoor
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ice zone.bank
   m_EditorClassIdentifier: 
-  Path: event:/LeverDoor
-  Guid:
-    Data1: -1926352471
-    Data2: 1246619312
-    Data3: 1174136495
-    Data4: 1686382178
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 400
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Ice zone.bank
+  Name: Ice zone
+  StudioPath: bank:/Ice zone
+  lastModified: 638870679007875856
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
 --- !u!114 &-5116323608364436155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89,12 +103,32 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Koa.bank
   Name: Koa
   StudioPath: bank:/Koa
-  lastModified: 638869804816683868
+  lastModified: 638872480783565219
   FileSizes:
   - Name: Desktop
-    Value: 553056
+    Value: 705248
   Exists: 1
---- !u!114 &-251830796052740123
+--- !u!114 &-4087381874533501255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Castle-Beach zone.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Castle-Beach zone.bank
+  Name: Castle-Beach zone
+  StudioPath: bank:/Castle-Beach zone
+  lastModified: 638870679007243921
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &-3867652104454171217
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -104,14 +138,68 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/OpenCollectionDoor
+  m_Name: event:/Plate and Levers/InteractablesSound
   m_EditorClassIdentifier: 
-  Path: event:/OpenCollectionDoor
+  Path: event:/Plate and Levers/InteractablesSound
   Guid:
-    Data1: 366138937
-    Data2: 1258314219
-    Data3: 116452788
-    Data4: -611412274
+    Data1: 1423171091
+    Data2: 1244035975
+    Data3: 2107862950
+    Data4: -1056656439
+  Banks:
+  - {fileID: 5857168427548058862}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 203
+--- !u!114 &-1684425330527520687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Collectibles/Treasure Chest/Open_Chest
+  m_EditorClassIdentifier: 
+  Path: event:/Collectibles/Treasure Chest/Open_Chest
+  Guid:
+    Data1: -485106966
+    Data2: 1304872141
+    Data3: -996806782
+    Data4: -1177379070
+  Banks:
+  - {fileID: 5857168427548058862}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 462
+--- !u!114 &-424444124623611795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Plate and Levers/Collection Door Open
+  m_EditorClassIdentifier: 
+  Path: event:/Plate and Levers/Collection Door Open
+  Guid:
+    Data1: -1481800918
+    Data2: 1266223289
+    Data3: -779408733
+    Data4: -686955078
   Banks:
   - {fileID: 5857168427548058862}
   IsStream: 0
@@ -138,21 +226,28 @@ MonoBehaviour:
   - {fileID: 6144004879991665580}
   - {fileID: 5857168427548058862}
   - {fileID: -5116323608364436155}
+  - {fileID: -4087381874533501255}
+  - {fileID: 6549987794715882162}
+  - {fileID: -6924999053302429063}
+  - {fileID: 5439254711323813997}
+  - {fileID: -5724039105567412464}
+  - {fileID: 293715421600876537}
+  - {fileID: 4402303245413631323}
   EditorEvents:
-  - {fileID: -6178677211739348608}
-  - {fileID: 7740572638533692253}
-  - {fileID: 1124799726562056206}
-  - {fileID: -251830796052740123}
-  - {fileID: -6953485094103502621}
   - {fileID: 2235491671089003742}
+  - {fileID: -8116359955283316182}
+  - {fileID: -3867652104454171217}
+  - {fileID: -424444124623611795}
+  - {fileID: 5963033222128433100}
+  - {fileID: -1684425330527520687}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6144004879991665580}
   StringsBanks:
   - {fileID: -7860031046306591452}
-  cacheTime: 638869804816760485
+  cacheTime: 638872480783977085
   cacheVersion: 131625
---- !u!114 &1124799726562056206
+--- !u!114 &293715421600876537
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,24 +256,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SlidingDoor
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Jungle zone.bank
   m_EditorClassIdentifier: 
-  Path: event:/SlidingDoor
-  Guid:
-    Data1: -263602171
-    Data2: 1178853433
-    Data3: -153252681
-    Data4: 896446468
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1050
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Jungle zone.bank
+  Name: Jungle zone
+  StudioPath: bank:/Jungle zone
+  lastModified: 638870679008053334
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
 --- !u!114 &2235491671089003742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,6 +294,47 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 41965
+--- !u!114 &4402303245413631323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/UI.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/UI.bank
+  Name: UI
+  StudioPath: bank:/UI
+  lastModified: 638870679016384678
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &5439254711323813997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Grasslands-Carnival zone.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Grasslands-Carnival
+    zone.bank
+  Name: Grasslands-Carnival zone
+  StudioPath: bank:/Grasslands-Carnival zone
+  lastModified: 638870679007730265
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
 --- !u!114 &5857168427548058862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,11 +350,38 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Universal Mechanics.bank
   Name: Universal Mechanics
   StudioPath: bank:/Universal Mechanics
-  lastModified: 638869804816760485
+  lastModified: 638872480783977085
   FileSizes:
   - Name: Desktop
-    Value: 64256
+    Value: 26400
   Exists: 1
+--- !u!114 &5963033222128433100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Collectibles/CoinCollection
+  m_EditorClassIdentifier: 
+  Path: event:/Collectibles/CoinCollection
+  Guid:
+    Data1: -1871542899
+    Data2: 1181797271
+    Data3: -1539072887
+    Data4: -1089709742
+  Banks:
+  - {fileID: 5857168427548058862}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 584
 --- !u!114 &6144004879991665580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,12 +397,12 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638869804816683868
+  lastModified: 638872475690260090
   FileSizes:
   - Name: Desktop
     Value: 1036
   Exists: 1
---- !u!114 &7740572638533692253
+--- !u!114 &6549987794715882162
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -255,21 +411,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/PressureDoor
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Cave zone.bank
   m_EditorClassIdentifier: 
-  Path: event:/PressureDoor
-  Guid:
-    Data1: 376394168
-    Data2: 1143899574
-    Data3: 1941370774
-    Data4: -575195323
-  Banks:
-  - {fileID: 5857168427548058862}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 240
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Cave zone.bank
+  Name: Cave zone
+  StudioPath: bank:/Cave zone
+  lastModified: 638870679007437364
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &7201782376299361085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Footsteps/Material
+  m_EditorClassIdentifier: 
+  Name: Material
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 1723772791
+    data2: 2657699003
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Wood
+  - Mud
+  - Water
+  - Sand
+  - Grass
+  - Stone
+  Exists: 1
