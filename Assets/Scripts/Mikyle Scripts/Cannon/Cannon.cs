@@ -13,113 +13,93 @@
 //
 // -----------------------------------------------------------------------------
 
-using System;
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+public class TrackedCannonBall
+{
+    public GameObject BallObject;
+    public CannonBall BallScript;
+    public float BallSpeed;
+    public float CurrentTime;
+
+    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed)
+    {
+        this.BallObject = ball;
+        this.BallScript = ballScript;
+        this.BallSpeed = speed;
+    }
+}
 
 public class Cannon : MonoBehaviour
 {
-    [SerializeField][Tooltip("Amount of force to apply to the player")] int force = 10;
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
+    [SerializeField] bool endlessFire;
+    [SerializeField] bool easeOut;
+    [SerializeField] AnimationCurve easeOutCurve;
     [Header("Player Variables")]
-    [SerializeField][Tooltip("Decides whether to fire the player or fire cannon balls")] bool firePlayer;
-    [SerializeField][Tooltip("When player is fired, how long to pause their controls for\n\nHas no effect if 'Fire Player' is false")] int pauseControlsForSeconds;
-    GameObject player;
-    Rigidbody playerRB;
-    Rigidbody_Player_Controller playerScript;
+    
+    GameObject ball;
+    CannonBall ballScript;
+    List<TrackedCannonBall> trackedBalls = new();
     bool launched = false, loaded = false;
-
-    Collider collision;
-
-
-    private void Start()
-    {
-        foreach (Collider col in gameObject.GetComponents<Collider>())
-        {
-            if (col.isTrigger == false) collision = col;
-        }
-    }
 
     void FindNewCannonBall()
     {
+
         try
         {
-            player = transform.GetChild(0).gameObject;
+            ball = transform.GetChild(0).gameObject;
+            ballScript = ball.GetComponent<CannonBall>();
         }
         catch
         {
             Debug.Log("No more ammo left for cannon");
-            player = null;
+            ball = null;
             return;
         }
-
-        playerRB = player.GetComponent<Rigidbody>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            if (player == null) 
+            if (ball == null) 
             {
-                if (firePlayer)
-                {
-                    player = other.gameObject;
-                    playerRB = player.GetComponent<Rigidbody>();
-                    playerScript = player.GetComponent<Rigidbody_Player_Controller>();
-                }
-                else
-                {
-                    FindNewCannonBall();
-                }
+                FindNewCannonBall();
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if(other.gameObject == player)
+        if(other.gameObject == ball)
         {
-            collision.enabled = true;
             launched = false;
-            if(!firePlayer) FindNewCannonBall();
+            FindNewCannonBall();
         }
     }
 
     public bool FireCannon()
     {
-        if (player == null) return false;
+        if (ball == null) return false;
         if (!launched || loaded)
         {
             //Load up the cannon on first input
             if (!loaded)
             {
                 loaded = true;
-                StopAllCoroutines();
-                if (firePlayer) playerScript.FreezeControls();
-                else
-                {
-                    //player.transform.parent = transform;
-                }
-                playerRB.constraints = RigidbodyConstraints.FreezeAll;
-                player.transform.rotation = transform.rotation;
-                player.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
+                ball.transform.rotation = transform.rotation;
+                ball.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
                 return true;
             }
 
             //Fire the cannon on 2nd input
-            collision.enabled = false;
-            player.transform.parent = null;
-            playerRB.constraints = RigidbodyConstraints.None;
+            ball.transform.parent = null;
 
+            ballScript.Launched = true;
 
-            Vector3 forceVector = transform.up * force;
-
-            playerRB.AddForce(forceVector, ForceMode.Impulse);
-            //player.transform.rotation = new Quaternion(0, player.transform.rotation.y, 0, player.transform.rotation.w);
-
-            if (firePlayer) StartCoroutine(PauseControls());
-            else player.GetComponent<CannonBall>().Launched = true;
+            trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed));
             launched = true;
             loaded = false;
             return true;
@@ -127,11 +107,19 @@ public class Cannon : MonoBehaviour
         return false;
     }
 
-    private IEnumerator PauseControls()
+    float currentTime;
+    float speed;
+    private void FixedUpdate()
     {
-        yield return new WaitForSeconds(pauseControlsForSeconds);
-        player.transform.rotation = new Quaternion(0, player.transform.rotation.y, 0, player.transform.rotation.w);   //Makes player stand up upon returning control
-        playerRB.constraints = RigidbodyConstraints.FreezeRotation;
-        playerScript.ResumeControls();
+        foreach (TrackedCannonBall ball in trackedBalls)
+        {
+            ball.CurrentTime += Time.fixedDeltaTime;
+            float eval = easeOutCurve.Evaluate(currentTime);
+            //Vector3 direction = transform.position - CannonTransform.position;
+            Vector3 direction = transform.up * int.MaxValue;
+            transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, speed * eval * Time.fixedDeltaTime);
+            //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
+            ball.
+        }
     }
 }

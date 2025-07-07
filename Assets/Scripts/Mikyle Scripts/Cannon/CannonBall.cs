@@ -2,7 +2,7 @@
 // File: [CannonBall]
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
-// Created: [03/06/25]
+// Created: [03/07/25]
 // Description: [Deal damage to breakable wall]
 // 
 // Unity Version: [6000.0.50f1]
@@ -19,7 +19,10 @@ public class CannonBall : MonoBehaviour
 {
     [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
     [SerializeField] bool _setAblaze;
+    [SerializeField] float speed;
+
     [HideInInspector] public bool Launched;
+    [HideInInspector] public Transform CannonTransform;
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -39,5 +42,10 @@ public class CannonBall : MonoBehaviour
         catch { }
 
         Launched = false;
+    }
+
+    float currentTime;
+    private void FixedUpdate()
+    {
     }
 }
