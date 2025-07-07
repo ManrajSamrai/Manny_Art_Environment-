@@ -85,17 +85,10 @@ public class Water_Mechanic : MonoBehaviour
             float newYSize = _boxCollider.size.y + delta;
             newYSize = Mathf.Min(newYSize, targetSize);
 
-            // Update BoxCollider size and center
             _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize, _boxCollider.size.z);
             _boxCollider.center = Vector3.up * (newYSize / 2);
 
-            // Update the GameObject's visual scale (localScale)
-                transform.localScale = new Vector3(
-                transform.localScale.x,
-                newYSize, // Match height with collider
-                transform.localScale.z
-            );
-
+             transform.localScale = new Vector3(transform.localScale.x,newYSize,transform.localScale.z);
             yield return new WaitForSeconds(2f);
         }
     }

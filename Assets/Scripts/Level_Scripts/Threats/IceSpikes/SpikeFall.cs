@@ -27,7 +27,7 @@ namespace LostRealms.Level.Hazards
         [SerializeField, Tooltip("This script can not work unless you drag in the spikeManager script in this slot")] SpikeManager spikeManager;
         [SerializeField, Range(0, 10f)] private float _spikeDamage = 2f; 
         //DETECTION
-        private float _detectionDistance = 5f;
+        [SerializeField, Range(1,15f)]private float _detectionDistance = 5f;
         //CHECKS
         public bool _spikeOnGround = false;
         public bool _isFalling = false;
