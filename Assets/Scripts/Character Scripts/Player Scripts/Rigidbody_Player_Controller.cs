@@ -2,6 +2,7 @@
 // File: [Rigidbody_Player_Controller]
 // Author: [Jake Finney]
 // Contributors: [Jake Finney]
+//               [Joshua Byrne]
 // Created: [09/06/2025]
 // Description: [Basic rigidbody player controller]
 // 
@@ -9,7 +10,7 @@
 // Project: [Lost Realms]
 // 
 // Date last modified: [12/06/2025]
-// Last modified by: [Jake Finney]
+// Last modified by: [Joshua Byrne]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Player;
@@ -24,6 +25,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     public float StaticDrag = 10f;
     public float MovingDrag = 0.1f;
     public float Gravity = 9.62f;
+    
     public bool ControlsFrozen { get => !_inputEnabled; private set { } }
     public bool Respawning { get => _respawning; private set { } }
     public float BaseSpeed { get; private set; }
@@ -126,6 +128,11 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         if (totalSpeed >= MovementSpeed) {
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(camVector.x * MovementSpeed, 0, camVector.z * MovementSpeed), MovementSpeed) + new Vector3(0, _rb.linearVelocity.y, 0);
             
+        }
+
+        if(Gravity == 0)
+        {
+            Gravity = 50f; // Reset gravity to default if it was set to 0
         }
     }
 }
