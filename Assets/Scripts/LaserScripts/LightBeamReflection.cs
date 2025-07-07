@@ -43,7 +43,6 @@ public class LightBeamReflection : MonoBehaviour
     }
     void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
-        // Reset hit triggers
         foreach (var trig in previouslyHit)
         {
             if (trig != null)
@@ -69,22 +68,22 @@ public class LightBeamReflection : MonoBehaviour
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
 
-                    if (trigger.isgoalblock || trigger.iscontinueblock)
+                    if (trigger.isgoalblock || trigger.iscontinueblock) //If its a control or continue variable the laser will break
                         break;
 
                     if (trigger.ismirror)
                     {
                         currentDirection = Vector3.Reflect(currentDirection, hit.normal);
-                        continue; // Reflect and continue
+                        continue;
                     }
                 }
 
-                // If it's not a mirror, stop reflecting
+                //If its not a mirror stop reflecting
                 break;
             }
             else
             {
-                // No hit — draw to max distance
+                //No hit then carry on to max distance
                 points.Add(currentPosition + currentDirection * maxDistance);
                 break;
             }
