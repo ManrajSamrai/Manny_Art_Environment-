@@ -26,6 +26,7 @@ public class LightBeamTriggerScript : MonoBehaviour
     public bool isHitByLaser = false;
     public bool isgoalblock = false;
     public bool iscontinueblock = false;
+    public bool ismirror = false;
 
     public void SetHitState(bool state)
     {

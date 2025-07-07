@@ -43,7 +43,7 @@ public class Turnoffandonscript : MonoBehaviour
     {
         if (triggerScript == null) return;
 
-        bool isHit = triggerScript.IsHit();
+        bool isHit = triggerScript.IsHit(); //I
 
         if (lineRenderer != null) lineRenderer.enabled = isHit;
 

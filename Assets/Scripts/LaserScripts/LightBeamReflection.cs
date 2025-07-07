@@ -22,6 +22,7 @@
 // - Scott
 
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LightBeamReflection : MonoBehaviour
@@ -42,20 +43,16 @@ public class LightBeamReflection : MonoBehaviour
     }
     void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
-        // Reset all previously hit triggers
+        // Reset hit triggers
         foreach (var trig in previouslyHit)
         {
             if (trig != null)
-            {
                 trig.SetHitState(false);
-            }
         }
-
-        previouslyHit.Clear(); 
+        previouslyHit.Clear();
 
         Vector3 currentPosition = startPosition;
         Vector3 currentDirection = direction;
-
         var points = new List<Vector3> { currentPosition };
 
         for (int i = 0; i < reflections; i++)
@@ -65,29 +62,29 @@ public class LightBeamReflection : MonoBehaviour
                 currentPosition = hit.point;
                 points.Add(currentPosition);
 
-                LightBeamTriggerScript trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
+                var trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
 
                 if (trigger != null)
                 {
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
 
-                    if (trigger.isgoalblock) //If its the goal block stop the laser from reflecting
-                    {
+                    if (trigger.isgoalblock || trigger.iscontinueblock)
                         break;
-                    }
 
-                    if(trigger.iscontinueblock) //If its a continue block also stop the laser from reflecting
+                    if (trigger.ismirror)
                     {
-                        break;
+                        currentDirection = Vector3.Reflect(currentDirection, hit.normal);
+                        continue; // Reflect and continue
                     }
                 }
 
-                currentDirection = Vector3.Reflect(currentDirection, hit.normal);
+                // If it's not a mirror, stop reflecting
+                break;
             }
             else
             {
-                //Until the laser reaches the goal block it will carry on until max distance
+                // No hit — draw to max distance
                 points.Add(currentPosition + currentDirection * maxDistance);
                 break;
             }
