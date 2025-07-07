@@ -88,6 +88,7 @@ public class Water_Mechanic : MonoBehaviour
             _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize, _boxCollider.size.z);
             _boxCollider.center = Vector3.up * (newYSize / 2);
 
+            //Even changing the scale to increase the centre of the collider changes :(
              transform.localScale = new Vector3(transform.localScale.x,newYSize,transform.localScale.z);
             yield return new WaitForSeconds(2f);
         }
