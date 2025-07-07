@@ -8,11 +8,12 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/06/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,17 +27,17 @@ public class TimedLever : MonoBehaviour
 
     [SerializeField] float _doorTime;
     float leverTimer;
-    AudioManager audioManager;
+    StudioEventEmitter leverSoundEmitter;
 
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        leverSoundEmitter = GetComponent<StudioEventEmitter>();
     }
 
 
     public void ActivateLever()
     {
-        audioManager.LeverSound.Play();
+        leverSoundEmitter.Play();
         //TO DO: Add lever animation
         leverTimer = Time.time + _doorTime;
 

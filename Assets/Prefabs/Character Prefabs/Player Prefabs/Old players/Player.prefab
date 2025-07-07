@@ -5318,9 +5318,58 @@ MonoBehaviour:
   Gravity: 50
   _itemHandler: {fileID: 236937863206099121}
   _movementSpeed: 10
+  _sprintSpeedMultiplier: 1.5
   _movementForce: 100
   _rotationSpeed: 10
   _rb: {fileID: 7099919706659750075}
+  _movementStartCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _movementEndCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &236937863206099121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5339,6 +5388,7 @@ MonoBehaviour:
   _throwDetectionRadius: 15
   _player: {fileID: 8808890883870666762}
   _highlightMaterial: {fileID: 0}
+  _nearestItem: {fileID: 0}
 --- !u!1 &8734094970616653838
 GameObject:
   m_ObjectHideFlags: 0
@@ -5585,7 +5635,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
-  _litCheckRadius: 1.33
   _lightSources:
   - {fileID: 8734094970616653838}
   - {fileID: 2367284077927282685}
