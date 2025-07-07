@@ -22,7 +22,6 @@ namespace LostRealms.Level.Hazards
     {
         [SerializeField, Range(0,5f)] private float _respawDuration = 2f;
         private float _respawnTimer;
-
         public void Update()
         {
             _respawnTimer += Time.deltaTime;
@@ -41,6 +40,5 @@ namespace LostRealms.Level.Hazards
             spike._spikeOnGround = false;
             spike.gameObject.SetActive(true);
         }
-
     }
 }
