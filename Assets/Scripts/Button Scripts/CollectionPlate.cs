@@ -17,31 +17,31 @@ using UnityEngine;
 // -----------------------------------------------------------------------------
 public class CollectionPlate : MonoBehaviour
 {
-    PlateCollectionManager plateCollectionManager;
-    Collider plateCollider;
+    PlateCollectionManager _plateCollectionManager;
+    Collider _plateCollider;
     [SerializeField] StudioEventEmitter _pressureSoundEmitter;
 
     private void Awake()
     {
 
-        plateCollider = GetComponent<Collider>();
-        plateCollectionManager = GameObject.Find("PlateCollection").GetComponent<PlateCollectionManager>();
+        _plateCollider = GetComponent<Collider>();
+        _plateCollectionManager = GameObject.Find("PlateCollection").GetComponent<PlateCollectionManager>();
     }
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
         {
             PlatePressed();
-            plateCollider.enabled = false;
+            _plateCollider.enabled = false;
 
         }
     }
     public void PlatePressed() 
     {
-        if (plateCollider.enabled)
+        if (_plateCollider.enabled)
         {
             _pressureSoundEmitter.Play();
-            plateCollectionManager.AmountPressed++;
+            _plateCollectionManager.AmountPressed++;
         }
     }
 }
