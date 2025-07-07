@@ -19,10 +19,13 @@ public class CannonBall : MonoBehaviour
 {
     [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
     [SerializeField] bool _setAblaze;
-    [SerializeField] float speed;
 
+    [Header("Custom Properties")]
+    [Tooltip("Decides whether or not to use custom properties for this cannon ball\n\nDefaults to properties specified on cannon")] public bool UseCustomProperties;
+    public float Speed;
+    [Tooltip("Whether or not to ease out the speed of the ball")] public bool EaseOut;
+    [Tooltip("Has no effect if 'Ease Out' is unticked")] public AnimationCurve EaseOutCurve;
     [HideInInspector] public bool Launched;
-    [HideInInspector] public Transform CannonTransform;
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -42,10 +45,5 @@ public class CannonBall : MonoBehaviour
         catch { }
 
         Launched = false;
-    }
-
-    float currentTime;
-    private void FixedUpdate()
-    {
     }
 }

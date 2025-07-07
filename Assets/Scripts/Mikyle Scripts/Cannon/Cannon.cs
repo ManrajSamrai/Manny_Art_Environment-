@@ -18,11 +18,11 @@ using UnityEngine;
 
 public class TrackedCannonBall
 {
-    public GameObject BallObject;
-    public CannonBall BallScript;
-    public float BallSpeed;
-    public float CurrentTime;
-    public AnimationCurve EaseOutCurve;
+    public GameObject BallObject {  get; private set; }
+    public CannonBall BallScript {  get; private set; }
+    public float BallSpeed {  get; private set; }
+    public AnimationCurve EaseOutCurve { get; private set; }
+    public float CurrentTime { get; set; }
 
     public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed, AnimationCurve easeOutCurve = null)
     {
@@ -37,10 +37,12 @@ public class Cannon : MonoBehaviour
 {
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
     [SerializeField] bool endlessFire;
+    [Header("Cannon Ball Physics")]
+    [SerializeField] float speed;
+    [SerializeField] float deletionThreshold;
     [SerializeField] bool easeOut;
     [SerializeField] AnimationCurve easeOutCurve;
-    [Header("Player Variables")]
-    
+
     GameObject ball;
     CannonBall ballScript;
     List<TrackedCannonBall> trackedBalls = new();
@@ -101,7 +103,8 @@ public class Cannon : MonoBehaviour
 
             ballScript.Launched = true;
 
-            trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, easeOutCurve));
+            if (!ballScript.UseCustomProperties) trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, easeOutCurve));
+            else trackedBalls.Add(new TrackedCannonBall(ball, ballScript, ballScript.Speed, ballScript.EaseOutCurve));
             launched = true;
             loaded = false;
             return true;
@@ -109,17 +112,24 @@ public class Cannon : MonoBehaviour
         return false;
     }
 
-    float speed;
     private void FixedUpdate()
     {
-        foreach (TrackedCannonBall ball in trackedBalls)
+        for (int i = 0; i < trackedBalls.Count; i++)
         {
+            TrackedCannonBall ball = trackedBalls[i];
             ball.CurrentTime += Time.fixedDeltaTime;
-            float eval = ball.EaseOutCurve.Evaluate(ball.CurrentTime);
+            float eval = easeOut ? ball.EaseOutCurve.Evaluate(ball.CurrentTime) : 1;
             //Vector3 direction = transform.position - CannonTransform.position;
             Vector3 direction = transform.up * int.MaxValue;
-            transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, ball.BallSpeed * eval * Time.fixedDeltaTime);
+            float targetSpeed = ball.BallSpeed * eval * Time.fixedDeltaTime;
+            ball.BallObject.transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, targetSpeed);
             //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
+
+            if (targetSpeed <= deletionThreshold)
+            {
+                trackedBalls.Remove(ball);
+                Destroy(ball.BallObject);
+            }
         }
     }
 }
