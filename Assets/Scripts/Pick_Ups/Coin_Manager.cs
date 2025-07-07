@@ -1,3 +1,4 @@
+using FMODUnity;
 using TMPro;
 using UnityEngine;
 
@@ -6,15 +7,15 @@ public class Coin_Manager : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Chest_Coin]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington,Alex Costin]
     // Created: [27/06/25]
     // Description: [Manager for coins. Counts how many coins are in a level (including in chests) and tracks how many the player has]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [27/06/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [03/07/25]
+    // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
@@ -22,14 +23,18 @@ public class Coin_Manager : MonoBehaviour
     [HideInInspector] public int totalCoins;
     [HideInInspector] public int playerCoins;
     GameObject[] _chestsInLevel;
-
+    StudioEventEmitter _collectSoundEmitter;
     GameObject _coinChests;
 
+    private void Awake()
+    {
 
+
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        _collectSoundEmitter = GameObject.Find("Coin_Holder").GetComponent<StudioEventEmitter>();
         GameObject _coinHolder = GameObject.FindGameObjectWithTag("Coin Holder");
         Coin_Holder _coinHolderScript = _coinHolder.GetComponent<Coin_Holder>();
         int _individualCoins = _coinHolderScript.individualCoins;
@@ -60,8 +65,13 @@ public class Coin_Manager : MonoBehaviour
     {
 
         playerCoins += 1;
+        
         Debug.Log("The player currently has " + playerCoins + " coins.");
-
+        _collectSoundEmitter.Play();
     }
+
+
+
+    
 
 }
