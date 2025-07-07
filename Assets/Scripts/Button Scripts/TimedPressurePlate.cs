@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using FMODUnity;
 public class TimedPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
@@ -9,16 +10,16 @@ public class TimedPressurePlate : MonoBehaviour
     // Created: [30/05/25]
     // Description: [the button will open a pathway when triggered and then will closed after a certain amount of time]
     // 
-    // Unity Version: [6000.0.37f1]
+    // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [24/06/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
     [SerializeField] GameObject _timedDoor;
 
-    AudioManager audioManager;
+    StudioEventEmitter plateSoundEmitter;
 
     [SerializeField] float _doorTime;
     float plateTimer;
@@ -26,13 +27,13 @@ public class TimedPressurePlate : MonoBehaviour
 
     void Awake() 
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        plateSoundEmitter = GetComponent<StudioEventEmitter>();
     }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            audioManager.PressureSound.Play();
+            plateSoundEmitter.Play();
         }
     }
     private void OnTriggerStay(Collider other)

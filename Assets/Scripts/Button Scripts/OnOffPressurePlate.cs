@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,7 +14,7 @@ public class OnOffPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/06/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -23,11 +24,11 @@ public class OnOffPressurePlate : MonoBehaviour
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
     [SerializeField] bool _canSpawnCube;
-    AudioManager audioManager;
+    StudioEventEmitter plateSoundEmitter;
 
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        plateSoundEmitter = GetComponent<StudioEventEmitter>();
         if (_canSpawnCube)
         {
             spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
@@ -56,7 +57,7 @@ public class OnOffPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Pass"))
         {
-            audioManager.PressureSound.Play();
+            plateSoundEmitter.Play();
         }
 
         if (_canSpawnCube)
