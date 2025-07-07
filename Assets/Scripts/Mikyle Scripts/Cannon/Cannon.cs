@@ -22,12 +22,14 @@ public class TrackedCannonBall
     public CannonBall BallScript;
     public float BallSpeed;
     public float CurrentTime;
+    public AnimationCurve EaseOutCurve;
 
-    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed)
+    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed, AnimationCurve easeOutCurve = null)
     {
         this.BallObject = ball;
         this.BallScript = ballScript;
         this.BallSpeed = speed;
+        this.EaseOutCurve = easeOutCurve;
     }
 }
 
@@ -99,7 +101,7 @@ public class Cannon : MonoBehaviour
 
             ballScript.Launched = true;
 
-            trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed));
+            trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, easeOutCurve));
             launched = true;
             loaded = false;
             return true;
@@ -107,19 +109,17 @@ public class Cannon : MonoBehaviour
         return false;
     }
 
-    float currentTime;
     float speed;
     private void FixedUpdate()
     {
         foreach (TrackedCannonBall ball in trackedBalls)
         {
             ball.CurrentTime += Time.fixedDeltaTime;
-            float eval = easeOutCurve.Evaluate(currentTime);
+            float eval = ball.EaseOutCurve.Evaluate(ball.CurrentTime);
             //Vector3 direction = transform.position - CannonTransform.position;
             Vector3 direction = transform.up * int.MaxValue;
-            transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, speed * eval * Time.fixedDeltaTime);
+            transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, ball.BallSpeed * eval * Time.fixedDeltaTime);
             //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
-            ball.
         }
     }
 }
