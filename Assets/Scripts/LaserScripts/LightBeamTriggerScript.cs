@@ -24,6 +24,8 @@ using UnityEngine;
 public class LightBeamTriggerScript : MonoBehaviour
 {
     public bool isHitByLaser = false;
+    public bool isgoalblock = false;
+    public bool iscontinueblock = false;
 
     public void SetHitState(bool state)
     {
@@ -32,6 +34,11 @@ public class LightBeamTriggerScript : MonoBehaviour
         if (state)
         {
             Debug.Log("LaserBeam hit");
+        }
+
+        if (isgoalblock && state)
+        {
+            Debug.Log("Hello");
         }
     }
 

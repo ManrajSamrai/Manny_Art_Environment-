@@ -71,8 +71,15 @@ public class LightBeamReflection : MonoBehaviour
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
 
-                    //Laser stops when it hits the goal block
-                    break;
+                    if (trigger.isgoalblock)
+                    {
+                        break;
+                    }
+
+                    if(trigger.iscontinueblock)
+                    {
+                        break;
+                    }
                 }
 
                 currentDirection = Vector3.Reflect(currentDirection, hit.normal);
