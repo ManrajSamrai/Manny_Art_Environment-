@@ -8,10 +8,11 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/06/2025]
+// Date last modified: [23/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using System;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -23,6 +24,7 @@ namespace LostRealms.Level {
     }
     public abstract class Flammable_Object_Base : MonoBehaviour {
         [field: SerializeField] public FlammableType State { get; protected set; }
+        public Action<FlammableType> OnStateUpdated;
 
         public abstract void UpdateState(FlammableType newState);
     }

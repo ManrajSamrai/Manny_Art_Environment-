@@ -51,7 +51,7 @@ public class EnemyBurrowBehaviour : MonoBehaviour
     {
         if (rangedScript == null)
         {
-            Debug.Log("BurrowingEnemy - RangedStaticEnemy is not assigned"); //Lets the developers know if this variable is not assigned
+            Debug.Log("BurrowingEnemy - RangedStaticEnemy script is not assigned"); //Lets the developers know if this variable is not assigned
         }
     }
 

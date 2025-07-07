@@ -8,11 +8,13 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [12/06/2025]
+// Date last modified: [24/06/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Level;
 using LostRealms.Player;
+using System.Collections;
 using UnityEngine;
 
 namespace LostRealms.Items {
@@ -59,6 +61,22 @@ namespace LostRealms.Items {
         /// Provides the calculated curved path to the target. Feed the points into GetPointOnBezier in Maths_Helpers to get current point.
         /// </summary>
         /// <param name="throwPath"></param>
-        public virtual void Throw(Throw_Path throwPath, Transform target) { Debug.Log("Base throw called"); }
+        public virtual void Throw(Throw_Path throwPath, Transform target) {
+            LockedInPlace = true;
+            StartCoroutine(TrackTrajectory(throwPath, target));
+        }
+
+        protected virtual IEnumerator TrackTrajectory(Throw_Path path, Transform target) {
+            bool isHit = false;
+            while (!isHit) {
+                yield return new WaitForFixedUpdate();
+                if (Vector3.Distance(transform.position, path.Point3) > 0.1f) {
+                    continue;
+                }
+                isHit = true;
+                ITargetTriggerable trigger = target.GetComponent<ITargetTriggerable>();
+                trigger?.Trigger(this);
+            }
+        }
     }
 }
