@@ -15,6 +15,7 @@
 //
 //  24/06/2025
 //  30/06/2025
+//  07/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -50,7 +51,7 @@ public class LightBeamReflection : MonoBehaviour
             }
         }
 
-        previouslyHit.Clear();
+        previouslyHit.Clear(); 
 
         Vector3 currentPosition = startPosition;
         Vector3 currentDirection = direction;
@@ -71,12 +72,12 @@ public class LightBeamReflection : MonoBehaviour
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
 
-                    if (trigger.isgoalblock)
+                    if (trigger.isgoalblock) //If its the goal block stop the laser from reflecting
                     {
                         break;
                     }
 
-                    if(trigger.iscontinueblock)
+                    if(trigger.iscontinueblock) //If its a continue block also stop the laser from reflecting
                     {
                         break;
                     }
