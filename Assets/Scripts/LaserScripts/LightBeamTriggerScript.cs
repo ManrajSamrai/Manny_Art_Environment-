@@ -35,7 +35,7 @@ public class LightBeamTriggerScript : MonoBehaviour
 
         if (state)
         {
-            Debug.Log("LaserBeam hit");
+
         }
 
         if (isgoalblock && state)
