@@ -134,13 +134,14 @@ namespace LostRealms.Level {
         }
 
         private void OnTriggerEnter(Collider other) {
-            if (!other.gameObject.CompareTag("Player")) return;
+            if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             if (other.transform.parent == transform) return;
             other.transform.SetParent(transform);
         }
 
         private void OnTriggerExit(Collider other) {
-            if (!other.gameObject.CompareTag("Player")) return;
+            if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
+            //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
             other.transform.SetParent(null);
         }
