@@ -12,27 +12,38 @@
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CannonInteract : MonoBehaviour
 {
     Cannon cannonScript;
-    bool overlap;
+    List<Cannon> overlappedCannons = new();
+
     private void OnTriggerEnter(Collider other)
     {
-        overlap = (cannonScript = other.gameObject.GetComponent<Cannon>()) != null;
+        if (other.gameObject.GetComponent<Cannon>() != null)
+        {
+            overlappedCannons.Add(other.gameObject.GetComponent<Cannon>());
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        overlap = (cannonScript = other.gameObject.GetComponent<Cannon>()) != null ? false : overlap;
+        if (other.gameObject.GetComponent<Cannon>() != null)
+        {
+            overlappedCannons.Remove(other.gameObject.GetComponent<Cannon>());
+        }
     }
 
     void OnActivate()
     {
-        if (overlap)
+        if (overlappedCannons.Count != 0)
         {
-            cannonScript.FireCannon();
+            for (int i = overlappedCannons.Count - 1; i > -1; i--)
+            {
+                if (overlappedCannons[i].FireCannon() == true) return;
+            }
         }
     }
 }

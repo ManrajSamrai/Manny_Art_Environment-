@@ -86,9 +86,9 @@ public class Cannon : MonoBehaviour
         }
     }
 
-    public void FireCannon()
+    public bool FireCannon()
     {
-        if (player == null) return;
+        if (player == null) return false;
         if (!launched || loaded)
         {
             //Load up the cannon on first input
@@ -104,7 +104,7 @@ public class Cannon : MonoBehaviour
                 playerRB.constraints = RigidbodyConstraints.FreezeAll;
                 player.transform.rotation = transform.rotation;
                 player.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
-                return;
+                return true;
             }
 
             //Fire the cannon on 2nd input
@@ -122,7 +122,9 @@ public class Cannon : MonoBehaviour
             else player.GetComponent<CannonBall>().Launched = true;
             launched = true;
             loaded = false;
+            return true;
         }
+        return false;
     }
 
     private IEnumerator PauseControls()
