@@ -12,6 +12,7 @@
 //
 // -----------------------------------------------------------------------------
 
+using LostRealms.Level;
 using System.Collections;
 using UnityEngine;
 
@@ -145,6 +146,36 @@ public class Portal : MonoBehaviour
         foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
         {
             rend.enabled = true;
+        }
+    }
+
+    public static void ActivateMatchingPortals(Core_Colour coreColor)
+    {
+        // This relies on both enums having identical names for their values
+        PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+        // Find all portal objects in the scene
+        Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+        foreach (Portal portal in allPortals)
+        {
+            if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+            {
+                portal.ActivatePortal();
+            }
+        }
+    }
+
+    public static void DeactivateMatchingPortals(Core_Colour coreColor)
+    {
+        PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+        Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+        foreach (Portal portal in allPortals)
+        {
+            if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+            {
+                portal.DeactivatePortal();
+            }
         }
     }
 }

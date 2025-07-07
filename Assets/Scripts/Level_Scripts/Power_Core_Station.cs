@@ -69,7 +69,7 @@ namespace LostRealms.Level {
             _sockettedCore.transform.parent = transform;
             _sockettedCore.transform.position = _socketPosition.position;
 
-            ActivateMatchingPortals(_requiredCoreColour);
+            Portal.ActivateMatchingPortals(_requiredCoreColour);
 
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for(int x = 0; x < _switchTargets.Length; x++) {
@@ -87,43 +87,13 @@ namespace LostRealms.Level {
             _player.PickupItem(_sockettedCore);
             _sockettedCore = null;
 
-            DeactivateMatchingPortals(_requiredCoreColour);
+            Portal.DeactivateMatchingPortals(_requiredCoreColour);
 
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for (int x = 0; x < _switchTargets.Length; x++) {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
-                }
-            }
-        }
-
-        private void ActivateMatchingPortals(Core_Colour coreColor)
-        {
-            // This relies on both enums having identical names for their values
-            PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
-
-            // Find all portal objects in the scene
-            Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
-            foreach (Portal portal in allPortals)
-            {
-                if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
-                {
-                    portal.ActivatePortal();
-                }
-            }
-        }
-
-        private void DeactivateMatchingPortals(Core_Colour coreColor)
-        {
-            PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
-
-            Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
-            foreach (Portal portal in allPortals)
-            {
-                if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
-                {
-                    portal.DeactivatePortal();
                 }
             }
         }
