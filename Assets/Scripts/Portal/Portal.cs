@@ -18,9 +18,10 @@ using UnityEngine;
 public enum PortalColor
 {
     Red,
+    Blue,
     Green,
     Yellow,
-    Blue,
+    Orange,
     Pink,
     Purple,
     // Add more below if needed
@@ -80,9 +81,10 @@ public class Portal : MonoBehaviour
         switch (color)
         {
             case PortalColor.Red: return Color.red;
+            case PortalColor.Blue: return new Color(83f / 255f, 219f / 255f, 255f / 255f);
             case PortalColor.Green: return Color.green;
             case PortalColor.Yellow: return Color.yellow;
-            case PortalColor.Blue: return Color.blue;
+            case PortalColor.Orange: return new Color(1f, 0.647f, 0f);
             case PortalColor.Pink: return new Color(1f, 0.41f, 0.71f);
             case PortalColor.Purple: return new Color(0.5f, 0f, 0.5f);
             default: return Color.white;

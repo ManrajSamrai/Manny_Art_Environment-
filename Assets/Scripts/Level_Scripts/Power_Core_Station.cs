@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [17/06/2025]
-// Last modified by: [Jake Finney]
+// Date last modified: [07/07/2025]
+// Last modified by: [Callum Hadley]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Items;
@@ -69,6 +69,8 @@ namespace LostRealms.Level {
             _sockettedCore.transform.parent = transform;
             _sockettedCore.transform.position = _socketPosition.position;
 
+            ActivateMatchingPortals(_requiredCoreColour);
+
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for(int x = 0; x < _switchTargets.Length; x++) {
                 //_switchTargets[x].Switch(this);
@@ -89,6 +91,22 @@ namespace LostRealms.Level {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
+                }
+            }
+        }
+
+        private void ActivateMatchingPortals(Core_Colour coreColor)
+        {
+            // This relies on both enums having identical names for their values
+            PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+            // Find all portal objects in the scene
+            Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+            foreach (Portal portal in allPortals)
+            {
+                if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+                {
+                    portal.ActivatePortal();
                 }
             }
         }
