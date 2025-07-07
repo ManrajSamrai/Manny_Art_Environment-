@@ -86,6 +86,9 @@ namespace LostRealms.Level {
             _sockettedCore.transform.parent = null;
             _player.PickupItem(_sockettedCore);
             _sockettedCore = null;
+
+            DeactivateMatchingPortals(_requiredCoreColour);
+
             if (_switchTargets == null || _switchTargets.Length == 0) return;
             for (int x = 0; x < _switchTargets.Length; x++) {
                 //_switchTargets[x].Switch(this);
@@ -107,6 +110,20 @@ namespace LostRealms.Level {
                 if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
                 {
                     portal.ActivatePortal();
+                }
+            }
+        }
+
+        private void DeactivateMatchingPortals(Core_Colour coreColor)
+        {
+            PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+            Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+            foreach (Portal portal in allPortals)
+            {
+                if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+                {
+                    portal.DeactivatePortal();
                 }
             }
         }

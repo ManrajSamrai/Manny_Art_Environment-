@@ -76,6 +76,15 @@ public class Portal : MonoBehaviour
         }
     }
 
+    public void DeactivatePortal()
+    {
+        isActive = false;
+        if (portalRenderer != null)
+        {
+            portalRenderer.material.color = inactiveColor;
+        }
+    }
+
     private Color GetColorFromPortalColor(PortalColor color)
     {
         switch (color)
