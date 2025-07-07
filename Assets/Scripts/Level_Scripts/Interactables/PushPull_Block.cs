@@ -166,7 +166,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
         if (Mathf.Abs(temp.y) <= 0) {
-            Debug.Log($"Not pressing w or s");
             return;
         }
         PushPull();
