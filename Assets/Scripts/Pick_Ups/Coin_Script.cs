@@ -164,7 +164,7 @@ public class Coin_Script : MonoBehaviour
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
-        _rb.AddForce(0f, 10f, 0f, ForceMode.Impulse);
+        _rb.AddForce(0f, 7.5f, 0f, ForceMode.Impulse);
         _coinHolderScript.CoinCollected();
 
         StartCoroutine(DestroyCoin());
