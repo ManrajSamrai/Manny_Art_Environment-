@@ -16,6 +16,6 @@ using UnityEngine;
 public class SurfaceMaterial : MonoBehaviour
 {
 
-    public enum Material { Wood, Mud, Water, Sand, Grass, Stone};
+    public enum Material { Empty, Wood, Mud, Water, Sand, Grass, Stone,};
     public Material SurfaceType;
 }
