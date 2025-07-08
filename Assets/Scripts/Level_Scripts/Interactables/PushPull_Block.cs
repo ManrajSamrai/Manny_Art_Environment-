@@ -184,7 +184,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-        _movingBlock.Play();
+        //TODO: FIX .PLAY() BRICKS GAME
+        //_movingBlock.Play();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
