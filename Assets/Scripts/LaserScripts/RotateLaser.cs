@@ -23,8 +23,9 @@ using UnityEngine;
 
 public class RotateLaser : MonoBehaviour
 {
+    [SerializeField] float rotationammount;
     public void RotateTheLaser()
     {
-        transform.Rotate(0f, 60f, 0f);
+        transform.Rotate(0f, rotationammount, 0f);
     }
 }
