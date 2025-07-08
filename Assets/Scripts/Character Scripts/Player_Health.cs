@@ -7,13 +7,13 @@ public class Player_Health : MonoBehaviour
     // File: [Player_Health]
     // Author: [George Barrett]
     // Contributors: [George Barrett]
-    // Created: [25/06/25]
+    // Created: [08/07/25]
     // Description: [Script to detect players lives]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/07/25]
+    // Date last modified: [08/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
@@ -90,6 +90,8 @@ public class Player_Health : MonoBehaviour
         _remainingHits = _totalHits;
         //TODO: Work out how to respawn player
         _playerScript.Respawn(_respawnLocation);
+        _hatScript.CheckHatDespawn();
+        _hatScript.RespawnHat();
     }
 
     private void InvulnerableTimerReset()
