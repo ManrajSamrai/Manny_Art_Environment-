@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/23]
-// Last modified by: [Alex Costin]
+// Date last modified: [08/07/23]
+// Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Level;
@@ -79,6 +79,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _wallRay;
     private Vector3 _savedDirection;
     private bool _isForBack = false; //Whether the cube is being pushed forward/back or not
+    private FixedJoint _fixedJoint;
 
     StudioEventEmitter _movingBlock; 
     private void Awake()
@@ -92,6 +93,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _startPos = transform.position;
         _rayStartPoint = transform.position;
         _playerController = GetComponent<Rigidbody_Player_Controller>();
+        
         StartCoroutine(FallingCheck());
         StartCoroutine(Respawner());
     }
@@ -109,7 +111,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             _playerController = player.Player;
         }
 
-        _localPlayerDir = transform.InverseTransformPoint(_playerController.transform.position);
+        _localPlayerDir = transform.InverseTransformPoint(_playerController.transform.localPosition);
 
         validDirection = false;
 
@@ -132,12 +134,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             _playerController.FreezeControls();
             StartCoroutine(CheckPlayerDistance());
-            player.transform.SetParent(_blockRB.transform);
+            _fixedJoint = transform.AddComponent<FixedJoint>();
+            _fixedJoint.connectedBody = _playerController.GetComponent<Rigidbody>();
         }
         else
         {
             _playerController.ResumeControls();
-            player.transform.SetParent(null);
+            //_fixedJoint.connectedBody = null;
+            Destroy(_fixedJoint);
         }
 
     }
@@ -179,7 +183,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private void FixedUpdate()
     {
         if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
-        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.position, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
     public void PushPull()
@@ -187,7 +191,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-        _movingBlock.Play();
+        //_movingBlock.Play();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
@@ -235,16 +239,16 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             Transform tran = hitInfo[i].transform;
             
-            if (!tran.CompareTag("Player") || (tran.parent != null && tran.parent.CompareTag("Player")))
+            if (!tran.CompareTag("Player") || (tran.parent != null && tran.parent.CompareTag("Player")) || !hitInfo[i].collider.isTrigger)
             {
                 Debug.Log("Blocked by: " + tran.name);
-                _blockTargetPosition = _blockRB.transform.position;
+                _blockTargetPosition = _blockRB.transform.localPosition;
                 _isMoving = false;
                 _blockRB.isKinematic = false;
                 return;
             }
         }
-        _blockTargetPosition = _blockRB.transform.position + direction;
+        _blockTargetPosition = _blockRB.transform.localPosition + direction;
         _isMoving = true;
         _blockRB.isKinematic = true;
 
@@ -268,7 +272,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 _blockRB.isKinematic = false;
                 if (_playerController != null)
                 {
-                    _playerController.transform.SetParent(null);
+                    if (_fixedJoint != null) Destroy(_fixedJoint);
                     _playerController.ResumeControls();
                 }
             }
@@ -286,6 +290,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     private bool GroundSlopeCheck()
     {
+
         for (int x = 0; x < 4; x++)
         {
             Vector3 rayOffset = Vector3.zero;
@@ -298,38 +303,33 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             {
                 rayOffset = x == 2 ? new Vector3(transform.localScale.x, 0, -transform.localScale.z) : new Vector3(transform.localScale.x, 0, transform.localScale.z);
             }
-            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 1f))
+            Vector3 rayStart = transform.position + rayOffset * 0.45f;
+            RaycastHit[] hits = Physics.RaycastAll(rayStart, Vector3.down, 1f);
+
+            foreach (RaycastHit hit in hits)
             {
+                if (hit.collider.isTrigger)
+                    continue;
+
                 float angle = Vector3.Angle(hit.normal, Vector3.up);
-                Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
-                if (angle !=0)
+                if (angle != 0)
                 {
-                    
-                    // Debug.Log("SLOP DETECTED"); //Works
-                    //Vector3 slopeDir = Vector3.up - hit.normal * Vector3.Dot(Vector3.up, hit.normal);
+                    Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
 
-                    //TODO: Switch rotation axis based on if block is being pushed forward/back or left/right
-                    //_blockRB.transform.localPosition = new Vector3(0,0.5f,0);
                     transform.position += transform.rotation * pivotOffset;
-                    transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0) : Quaternion.Euler(0, 0, angle);
+                    transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0)
+                                                    : Quaternion.Euler(0, 0, angle);
                     _interacting = false;
-                    _playerController.transform.SetParent(null);
+                    if (_fixedJoint != null) Destroy(_fixedJoint);//_fixedJoint.connectedBody = null;
                     _playerController.ResumeControls();
-
-                    //Debug.Log(savedDirection);
-                    //Debug.Log(lookRotation);
-
-                    // Move back
                     transform.position -= transform.rotation * pivotOffset;
                 }
-                return true;
+                return true; 
             }
-
         }
         return false;
     }
-
-    private IEnumerator Respawner()
+        private IEnumerator Respawner()
     {
         WaitForSeconds halfSecond = new WaitForSeconds(0.5f);
 
@@ -375,7 +375,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
         if (_playerController != null)
         {
-            _playerController.transform.SetParent(null);
+            //_fixedJoint.connectedBody = null;
+            if (_fixedJoint != null) Destroy(_fixedJoint);
             _playerController.ResumeControls();
         }
     }
@@ -389,7 +390,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 Debug.Log("Player too far, cancelling interaction.");
                 _interacting = false;
                 _playerController.ResumeControls();
-                _playerController.transform.SetParent(null);
+                if(_fixedJoint != null) Destroy(_fixedJoint);
                 break;
             }
             yield return new WaitForSeconds(0.2f);
