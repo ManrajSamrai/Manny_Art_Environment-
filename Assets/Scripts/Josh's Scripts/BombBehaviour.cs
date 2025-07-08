@@ -6,9 +6,11 @@ public class BombBehaviour : MonoBehaviour
 {
 
     [Range(0f, 5f)]public float explosionTimer = 0.1f; // Time before the bomb explodes
+    [Range(0f, 5f)] public float explosionRadius = 1f; 
 
     public ParticleSystem explosionEffect; // Assign an explosion effect in the inspector
-    
+
+    private Player_Health playerHealth;
 
 
 
@@ -36,34 +38,37 @@ public class BombBehaviour : MonoBehaviour
 
         // Optional: destroy the particle system after its duration
         Destroy(explosion.gameObject, explosion.main.duration + explosion.main.startLifetime.constantMax);
+
+        Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
+
+        foreach (Collider hit in hits)
+        {
+            if (hit.CompareTag("Player"))
+            {
+                Debug.Log("Player hit by explosion!");
+
+                playerHealth = hit.GetComponent<Player_Health>();
+
+                playerHealth.PlayerTakeDamage();
+
+
+                // Example: damage the player
+                // hit.GetComponent<PlayerHealth>()?.TakeDamage(50);
+
+                break; // Only need to detect once
+            }
+        }
+
         Destroy(gameObject); // Destroy the bomb after a delay
     }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, explosionRadius);
+    }
 
 
 

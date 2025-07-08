@@ -20,7 +20,7 @@ public class Player_Health : MonoBehaviour
 
     [SerializeField]
     private int _totalHits;
-    private int _remainingHits;
+    public int _remainingHits;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
