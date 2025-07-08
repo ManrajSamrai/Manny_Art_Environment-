@@ -1,0 +1,70 @@
+using UnityEngine;
+using System.Collections.Generic; // Importing for List<T> usage, if needed
+using System.Collections; // Importing for IEnumerator usage, if needed
+
+public class BombBehaviour : MonoBehaviour
+{
+
+    [Range(0f, 5f)]public float explosionTimer = 0.1f; // Time before the bomb explodes
+
+    public ParticleSystem explosionEffect; // Assign an explosion effect in the inspector
+    
+
+
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Explode();
+    }
+
+    void Explode()
+    {
+        StartCoroutine(WaitAndDestroy(explosionTimer)); // Start the coroutine to wait and destroy the bomb after 2 seconds
+    }
+
+
+    IEnumerator WaitAndDestroy(float waitTime)
+    {
+
+        yield return new WaitForSeconds(waitTime);
+
+        Quaternion rotation = Quaternion.Euler(-90f, 0f, 0f);
+
+        // Spawn a detached explosion effect at the current position
+        ParticleSystem explosion = Instantiate(explosionEffect, transform.position, rotation);
+        explosion.Play();
+
+        // Optional: destroy the particle system after its duration
+        Destroy(explosion.gameObject, explosion.main.duration + explosion.main.startLifetime.constantMax);
+        Destroy(gameObject); // Destroy the bomb after a delay
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
