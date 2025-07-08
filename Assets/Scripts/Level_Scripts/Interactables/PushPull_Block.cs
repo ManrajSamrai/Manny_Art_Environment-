@@ -1,15 +1,15 @@
 ﻿// -----------------------------------------------------------------------------
 // File: [Push_Block]
 // Author: [Veronica]
-// Contributors: [Veronica, Jake Finney]
+// Contributors: [Veronica, Jake Finney, Alex Costin]
 // Created: [10/06/25]
 // Description: [Push and pull block ]
 // 
-// Unity Version: [6000.0.37f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
-// Last modified by: [Veronica]
+// Date last modified: [07/07/23]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Level;
@@ -23,6 +23,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Splines;
 using UnityEngine.UIElements;
 using UnityEngine.Windows;
+using FMODUnity;
 using static UnityEngine.UI.Image;
 
 public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
@@ -79,8 +80,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _savedDirection;
     private bool _isForBack = false; //Whether the cube is being pushed forward/back or not
 
+    StudioEventEmitter _movingBlock; 
     private void Awake()
     {
+        _movingBlock = GetComponent<StudioEventEmitter>();
+
         _block = transform.gameObject;
         _blockRB = GetComponent<Rigidbody>();
         _isMoving = false;
@@ -183,7 +187,9 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
+        _movingBlock.Play();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
+
         float _rayLength = 1f;
 
 

@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/06/2025]
+// Date last modified: [08/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -32,8 +32,8 @@ namespace LostRealms.Player {
         public Pickupable_Item_Base HeldItem => _heldItem;
         public Lit_Flammable_Object HeldTorch => _heldTorch;
         [SerializeField] private Lit_Flammable_Object _heldTorch;
-        [SerializeField, Range(0, 10f)] private float _interactionRadius = 5f;
-        [SerializeField, Range(0, 25f)] private float _throwDetectionRadius = 15f;
+        [SerializeField, Range(0, 2f)] private float _interactionRadius = 3f;
+        [SerializeField, Range(0, 8f)] private float _throwDetectionRadius = 8f;
         [SerializeField] private Rigidbody_Player_Controller _player;
         [SerializeField] private Material _highlightMaterial;
         private Pickupable_Item_Base _heldItem;
