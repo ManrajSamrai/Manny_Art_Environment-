@@ -5426,7 +5426,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dfc08c90188302847afb04f628582097, type: 2}
+  - {fileID: 2100000, guid: 7944208e55a9480458836ffa72e96a9f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5672,6 +5672,7 @@ MonoBehaviour:
   _throwDetectionRadius: 15
   _player: {fileID: 939171611}
   _highlightMaterial: {fileID: 0}
+  _nearestItem: {fileID: 0}
 --- !u!114 &939171611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6215,9 +6216,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0, y: 0, z: 0}
 --- !u!65 &970153730
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6358,9 +6356,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0.86859, y: 0, z: 0}
 --- !u!65 &977665195
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18641,6 +18636,10 @@ MonoBehaviour:
   _distance: 5
   _yaw: 0
   _pitch: 0
+  _minYAngle: -7.5
+  _maxYAngle: 7.5
+  _minCameraDistance: 4
+  _maxCameraDistance: 8
 --- !u!4 &1611625737
 Transform:
   m_ObjectHideFlags: 0
@@ -18887,9 +18886,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1689936990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20885,7 +20881,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ItemWeight>k__BackingField: 0
   <Throwable>k__BackingField: 0
-  <UsesOwnThrowLogic>k__BackingField: 0
   LockedInPlace: 0
   searchRadius: 15
 --- !u!1 &1956247870
@@ -21907,9 +21902,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0.86859, y: 0, z: 0}
 --- !u!114 &2060664166
 MonoBehaviour:
   m_ObjectHideFlags: 0
