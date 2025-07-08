@@ -40,7 +40,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private InputSystem_Actions _inputActions;
     private Camera _mainCam;
     private float _cameraRotation = 0;
-    private bool _inputEnabled = true;
+    [SerializeField] public bool _inputEnabled = true;
     private bool _respawning = false;
     private Vector3 _externalForce = Vector3.zero;
 

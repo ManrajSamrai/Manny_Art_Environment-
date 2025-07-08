@@ -29,9 +29,10 @@ public class FailSafe : MonoBehaviour
 
     private void Update()
     {
-        if (playerInside && playerController != null)
+        if (playerInside && playerController != null && !playerController._inputEnabled && playerController.Gravity != 50f)
         {
             playerController.ResumeControls();
+            playerController.Gravity = 50f; // Reset gravity to a safe value
         }
     }
 }
