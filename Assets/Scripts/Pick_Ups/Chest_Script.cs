@@ -14,7 +14,7 @@ public class Chest_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [04/07/25]
+    // Date last modified: [07/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -24,7 +24,7 @@ public class Chest_Script : MonoBehaviour
 
 
     private HingeJoint _hinge;
-    StudioEventEmitter _openSound;
+    StudioEventEmitter _openSound,_collectSoundEmitter;
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -47,7 +47,7 @@ public class Chest_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
         _layerMask = LayerMask.GetMask("Default");
         SetChestHeight();
        // _shakeSound = GetComponent<StudioEventEmitter>();
@@ -90,6 +90,7 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
+            _collectSoundEmitter.Play();
             yield return new WaitForSeconds(_delay);
 
         }
