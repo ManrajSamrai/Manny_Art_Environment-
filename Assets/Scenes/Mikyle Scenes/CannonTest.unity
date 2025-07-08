@@ -163,7 +163,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10920328}
   serializedVersion: 4
-  m_Mass: 3
+  m_Mass: 2.1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -263,13 +263,22 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10920328}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fde331788589894bb5b3afa3fdb5e52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 0
   _setAblaze: 1
+  UseCustomProperties: 0
+  Speed: 0
+  EaseOut: 0
+  EaseOutCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   Launched: 0
 --- !u!1 &337944376
 GameObject:
@@ -5556,7 +5565,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 695435804}
   serializedVersion: 4
-  m_Mass: 3
+  m_Mass: 2.1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -5663,6 +5672,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 2
   _setAblaze: 0
+  UseCustomProperties: 0
+  Speed: 0
+  EaseOut: 0
+  EaseOutCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   Launched: 0
 --- !u!1 &869510076
 GameObject:
@@ -5767,15 +5785,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 869510076}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.23979177, w: 0.97082436}
-  m_LocalPosition: {x: -10.37, y: 1.81, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.71957624, w: 0.6944134}
+  m_LocalPosition: {x: -9.390396, y: 3.3688884, z: 0}
   m_LocalScale: {x: 1.9, y: 1.9, z: 1.9}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 695435805}
   - {fileID: 10920329}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -27.749}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -92.039}
 --- !u!65 &869510082
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5809,10 +5827,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cf747edbbb19f6488f1d2775209e61b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  force: 50
   positionOffset: {x: 0, y: 1.3, z: 0}
-  firePlayer: 0
-  pauseControlsForSeconds: 0
+  endlessFire: 0
+  speed: 50
+  speedDeletionThreshold: 0.2
+  distanceDeletionThreshold: 100
+  easeOut: 1
+  easeOutCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.000004
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &922934806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5872,6 +5916,18 @@ PrefabInstance:
     - target: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808890883870666762, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: _movementSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808890883870666762, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: _movementEndCurve.m_Curve.Array.data[1].time
+      value: 0.016662598
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808890883870666762, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: _movementStartCurve.m_Curve.Array.data[1].time
+      value: 0.037506104
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6377,15 +6433,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1384313564}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.23979177, w: 0.97082436}
-  m_LocalPosition: {x: -10.37, y: 1.81, z: -3.03}
+  m_LocalRotation: {x: -0, y: -0, z: -0.71957624, w: 0.6944134}
+  m_LocalPosition: {x: -9.390396, y: 3.3688884, z: -3.03}
   m_LocalScale: {x: 1.9, y: 1.9, z: 1.9}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1883396991}
   - {fileID: 2144473680}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -27.749}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -92.039}
 --- !u!114 &1384313571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6398,10 +6454,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cf747edbbb19f6488f1d2775209e61b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  force: 50
   positionOffset: {x: 0, y: 1.3, z: 0}
-  firePlayer: 0
-  pauseControlsForSeconds: 0
+  endlessFire: 0
+  speed: 50
+  speedDeletionThreshold: 0.2
+  distanceDeletionThreshold: 100
+  easeOut: 1
+  easeOutCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.000004
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1655676126
 GameObject:
   m_ObjectHideFlags: 0
@@ -6618,7 +6700,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883396990}
   serializedVersion: 4
-  m_Mass: 3
+  m_Mass: 2.1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -6718,13 +6800,22 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883396990}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fde331788589894bb5b3afa3fdb5e52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 0
+  damage: 2
   _setAblaze: 0
+  UseCustomProperties: 0
+  Speed: 0
+  EaseOut: 0
+  EaseOutCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   Launched: 0
 --- !u!1001 &1948663448
 PrefabInstance:
@@ -6935,7 +7026,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2144473679}
   serializedVersion: 4
-  m_Mass: 3
+  m_Mass: 2.1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -7035,13 +7126,22 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2144473679}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fde331788589894bb5b3afa3fdb5e52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 0
   _setAblaze: 0
+  UseCustomProperties: 0
+  Speed: 0
+  EaseOut: 0
+  EaseOutCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   Launched: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

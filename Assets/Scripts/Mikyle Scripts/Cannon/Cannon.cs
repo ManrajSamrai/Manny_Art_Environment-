@@ -3,123 +3,108 @@
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
 // Created: [02/06/25]
-// Description: [Pulls player to game object's position and then applies an impulse force on the player using the y axis. Manually activated]
+// Description: [Shoots cannon balls out the y axis of the gameobject]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/07/25]
+// Date last modified: [07/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
-using System;
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+public class TrackedCannonBall
+{
+    public GameObject BallObject {  get; private set; }
+    public CannonBall BallScript {  get; private set; }
+    public float BallSpeed {  get; private set; }
+    public AnimationCurve EaseOutCurve { get; private set; }
+    public float CurrentTime { get; set; }
+
+    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed, AnimationCurve easeOutCurve = null)
+    {
+        this.BallObject = ball;
+        this.BallScript = ballScript;
+        this.BallSpeed = speed;
+        this.EaseOutCurve = easeOutCurve;
+    }
+}
 
 public class Cannon : MonoBehaviour
 {
-    [SerializeField][Tooltip("Amount of force to apply to the player")] int force = 10;
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
-    [Header("Player Variables")]
-    [SerializeField][Tooltip("Decides whether to fire the player or fire cannon balls")] bool firePlayer;
-    [SerializeField][Tooltip("When player is fired, how long to pause their controls for\n\nHas no effect if 'Fire Player' is false")] int pauseControlsForSeconds;
-    GameObject player;
-    Rigidbody playerRB;
-    Rigidbody_Player_Controller playerScript;
+    [SerializeField] bool endlessFire;
+    [Header("Cannon Ball Physics")]
+    [SerializeField] float speed;
+    [SerializeField] float speedDeletionThreshold, distanceDeletionThreshold;
+    [SerializeField] bool easeOut;
+    [SerializeField] AnimationCurve easeOutCurve;
+
+    GameObject ball;
+    CannonBall ballScript;
+    List<TrackedCannonBall> trackedBalls = new();
     bool launched = false, loaded = false;
-
-    Collider collision;
-
-
-    private void Start()
-    {
-        foreach (Collider col in gameObject.GetComponents<Collider>())
-        {
-            if (col.isTrigger == false) collision = col;
-        }
-    }
 
     void FindNewCannonBall()
     {
+
         try
         {
-            player = transform.GetChild(0).gameObject;
+            ball = transform.GetChild(0).gameObject;
+            ballScript = ball.GetComponent<CannonBall>();
         }
         catch
         {
             Debug.Log("No more ammo left for cannon");
-            player = null;
+            ball = null;
             return;
         }
-
-        playerRB = player.GetComponent<Rigidbody>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            if (player == null) 
+            if (ball == null) 
             {
-                if (firePlayer)
-                {
-                    player = other.gameObject;
-                    playerRB = player.GetComponent<Rigidbody>();
-                    playerScript = player.GetComponent<Rigidbody_Player_Controller>();
-                }
-                else
-                {
-                    FindNewCannonBall();
-                }
+                FindNewCannonBall();
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if(other.gameObject == player)
+        if(other.gameObject == ball)
         {
-            collision.enabled = true;
             launched = false;
-            if(!firePlayer) FindNewCannonBall();
+            FindNewCannonBall();
         }
     }
 
     public bool FireCannon()
     {
-        if (player == null) return false;
+        if (ball == null) return false;
         if (!launched || loaded)
         {
             //Load up the cannon on first input
             if (!loaded)
             {
                 loaded = true;
-                StopAllCoroutines();
-                if (firePlayer) playerScript.FreezeControls();
-                else
-                {
-                    //player.transform.parent = transform;
-                }
-                playerRB.constraints = RigidbodyConstraints.FreezeAll;
-                player.transform.rotation = transform.rotation;
-                player.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
+                ball.transform.rotation = transform.rotation;
+                ball.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
                 return true;
             }
 
             //Fire the cannon on 2nd input
-            collision.enabled = false;
-            player.transform.parent = null;
-            playerRB.constraints = RigidbodyConstraints.None;
+            ball.transform.parent = null;
 
+            ballScript.Launched = true;
 
-            Vector3 forceVector = transform.up * force;
-
-            playerRB.AddForce(forceVector, ForceMode.Impulse);
-            //player.transform.rotation = new Quaternion(0, player.transform.rotation.y, 0, player.transform.rotation.w);
-
-            if (firePlayer) StartCoroutine(PauseControls());
-            else player.GetComponent<CannonBall>().Launched = true;
+            if (!ballScript.UseCustomProperties) trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, easeOutCurve));
+            else trackedBalls.Add(new TrackedCannonBall(ball, ballScript, ballScript.Speed, ballScript.EaseOutCurve));
             launched = true;
             loaded = false;
             return true;
@@ -127,11 +112,24 @@ public class Cannon : MonoBehaviour
         return false;
     }
 
-    private IEnumerator PauseControls()
+    private void FixedUpdate()
     {
-        yield return new WaitForSeconds(pauseControlsForSeconds);
-        player.transform.rotation = new Quaternion(0, player.transform.rotation.y, 0, player.transform.rotation.w);   //Makes player stand up upon returning control
-        playerRB.constraints = RigidbodyConstraints.FreezeRotation;
-        playerScript.ResumeControls();
+        for (int i = 0; i < trackedBalls.Count; i++)
+        {
+            TrackedCannonBall ball = trackedBalls[i];
+            ball.CurrentTime += Time.fixedDeltaTime;
+            float eval = easeOut ? ball.EaseOutCurve.Evaluate(ball.CurrentTime) : 1;
+            //Vector3 direction = transform.position - CannonTransform.position;
+            Vector3 direction = transform.up * int.MaxValue;
+            float targetSpeed = ball.BallSpeed * eval * Time.fixedDeltaTime;
+            ball.BallObject.transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, targetSpeed);
+            //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
+
+            if (targetSpeed < speedDeletionThreshold || Vector3.Distance(ball.BallObject.transform.position, transform.position) > distanceDeletionThreshold)
+            {
+                trackedBalls.Remove(ball);
+                Destroy(ball.BallObject);
+            }
+        }
     }
 }
