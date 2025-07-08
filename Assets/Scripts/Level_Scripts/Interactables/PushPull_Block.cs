@@ -292,7 +292,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             {
                 rayOffset = x == 2 ? new Vector3(transform.localScale.x, 0, -transform.localScale.z) : new Vector3(transform.localScale.x, 0, transform.localScale.z);
             }
-            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 2f))
+            if (Physics.Raycast(transform.position + rayOffset * 0.45f, Vector3.down, out RaycastHit hit, 1f))
             {
                 float angle = Vector3.Angle(hit.normal, Vector3.up);
                 Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
@@ -393,10 +393,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
-        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 2f);
-        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
-        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
+        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 1f);
+        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, transform.localScale.z) * 0.45f, Vector3.down * 1f);
+        Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
+        Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
 
         
     }
