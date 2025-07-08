@@ -29,10 +29,30 @@ public class FailSafe : MonoBehaviour
 
     private void Update()
     {
-        if (playerInside && playerController != null && !playerController._inputEnabled && playerController.Gravity != 50f)
+        if (playerInside)
         {
-            playerController.ResumeControls();
-            playerController.Gravity = 50f; // Reset gravity to a safe value
+            ResumeMoving(); // Ensure the player can move again
+
+            if (!playerController._inputEnabled)
+            {
+                ResumeMoving(); // Ensure the player can move again
+            }
+
+            if (playerController.Gravity != 50f)
+            {
+                ResumeMoving(); // Ensure the player can move again
+            }
+
         }
+
+
+    }
+
+
+
+    public void ResumeMoving()
+    {
+        playerController.ResumeControls(); // Ensure controls are resumed
+        playerController.Gravity = 50f; // Reset gravity to a safe value
     }
 }

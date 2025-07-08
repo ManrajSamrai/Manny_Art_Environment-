@@ -216,6 +216,16 @@ public class StopPlayer : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (isPlayerOnStairs && playerController != null && !playerController.ControlsFrozen)
+        {
+            // If the player is on the stairs and controls are not frozen, freeze them
+            playerController.FreezeControls();
+            Debug.Log("Freeze 3");
+        }
+    }
+
 
 
 
