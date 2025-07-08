@@ -58,7 +58,24 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         {
             _currentFootstepMaterial = surfaceMaterial.SurfaceType;
             _isOnSurface = true;
+            
         }
+
+
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+
+        if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
+        {
+            
+
+            footstepEvent.Stop();
+
+        }
+
+
     }
 
 
