@@ -105,7 +105,7 @@ namespace LostRealms.Level {
         private void FixedUpdate() { // Using FixedUpdate so that it moves the platform in time with the physics engine to prevent awkward jitter for the player.
             PerformSquishCheck();
             float distance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
-            if (distance <= 0.05f && _currentIdleTime <= 0) {
+            if (distance <= 0.001f && _currentIdleTime <= 0) { //distance <= 0.05f
                 transform.position = _moveTargets[_currentPointIndex].position;
                 if(_matchTargetRotation) transform.rotation = _moveTargets[_currentPointIndex].rotation;
                 _currentIdleTime = _stationaryTime;
@@ -155,7 +155,7 @@ namespace LostRealms.Level {
             //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
             other.transform.SetParent(null);
-            _movingSound.Stop();
+            if(_movingSound != null) _movingSound.Stop();
             _isOnPlatform = false;
 
         }
@@ -172,6 +172,7 @@ namespace LostRealms.Level {
 
         void PlayMoveSound() 
         {
+            if (_movingSound == null) return;
             if (_isOnPlatform == true) 
             {
                 _movingSound.Play();
