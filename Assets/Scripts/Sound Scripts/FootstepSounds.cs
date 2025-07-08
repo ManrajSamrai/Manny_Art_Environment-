@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/07/2025]
+// Date last modified: [08/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -88,10 +88,20 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         if (_isOnSurface)
         {
 
-            footstepEvent.Play();
+            FootstepCheck();
             footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
             Debug.Log(_currentFootstepMaterial.ToString());
         }
+    }
+
+    void FootstepCheck() 
+    {
+        if (footstepEvent != null) 
+        {
+            footstepEvent.Play();
+
+        }
+    
     }
 
 

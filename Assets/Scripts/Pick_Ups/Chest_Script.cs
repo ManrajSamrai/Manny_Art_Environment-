@@ -14,7 +14,7 @@ public class Chest_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/07/25]
+    // Date last modified: [08/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -25,6 +25,7 @@ public class Chest_Script : MonoBehaviour
 
     private HingeJoint _hinge;
     StudioEventEmitter _openSound,_collectSoundEmitter;
+    bool _isCoin;
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -90,7 +91,8 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
-            _collectSoundEmitter.Play();
+            _isCoin = true;
+            PlayOpenedSounds();
             yield return new WaitForSeconds(_delay);
 
         }
@@ -113,7 +115,8 @@ public class Chest_Script : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.75f);
-        _openSound.Play();
+        _isCoin = false;
+        PlayOpenedSounds();
         StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
     }
 
@@ -137,6 +140,20 @@ public class Chest_Script : MonoBehaviour
     private void Update()
     {
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
+    }
+
+    void PlayOpenedSounds() 
+    {
+        if (_isCoin == false && _openSound != null) 
+        {
+            _openSound.Play();
+        }
+
+        if (_isCoin == true && _collectSoundEmitter != null)
+        {
+            _collectSoundEmitter.Play();
+        }
+
     }
 
 }

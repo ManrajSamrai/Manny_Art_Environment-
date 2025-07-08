@@ -184,7 +184,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-        _movingBlock.Play();
+        PlayPushPullSound();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
@@ -367,5 +367,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 2f);
 
         
+    }
+
+    private void PlayPushPullSound()
+    {
+        if (_movingBlock != null)
+        {
+            _movingBlock.Play();
+        }
+
     }
 }

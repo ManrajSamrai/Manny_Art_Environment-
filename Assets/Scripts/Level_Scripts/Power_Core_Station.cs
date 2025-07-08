@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/2025]
+// Date last modified: [08/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -69,7 +69,7 @@ namespace LostRealms.Level {
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
                     _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");
-                    _coreSoundState.Play();
+                    PlayCoreSound();
                     break;
             }
             _player.DropItem();
@@ -102,12 +102,21 @@ namespace LostRealms.Level {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
-                    _coreSoundState.Play();
+                    PlayCoreSound();
                     _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject");
 
 
                 }
             }
+        }
+
+        void PlayCoreSound() 
+        {
+            if (_coreSoundState != null)
+            {
+                _coreSoundState.Play();
+            }
+        
         }
     }
 }
