@@ -1,17 +1,18 @@
 // -----------------------------------------------------------------------------
 // File: [Moving_Platform]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney]
+// Contributors: [Jake Finney,Alex Costin]
 // Created: [30/05/2025]
 // Description: [Basic moving platform that moves between the provided points.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/06/2025]
-// Last modified by: [Jake Finney]
+// Date last modified: [07/07/2025]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -45,7 +46,11 @@ namespace LostRealms.Level {
         private int _currentStations = 0;
         private uint _previousSwitchType = 0;
 
+        bool _isOnPlatform;
+        StudioEventEmitter _movingSound;
+
         private void Start() {
+            _movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
             foreach (MovePath path in _movePaths) {
@@ -75,6 +80,7 @@ namespace LostRealms.Level {
             while (_currentPointIndex != 0 || _currentIdleTime > 0) {
                 yield return null;
             }
+
             _currentPointIndex = 0;
             _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[0].position);
             if (stationCall) {
@@ -88,6 +94,7 @@ namespace LostRealms.Level {
                 }
                 _pathDict.TryGetValue((uint)pathIndex, out _moveTargets);
                 _currentSwitchType = (uint)pathIndex;
+
             }
             else {
                 _pathDict.TryGetValue(_currentSwitchType, out _moveTargets);
@@ -117,6 +124,7 @@ namespace LostRealms.Level {
                     }
                 }
                 _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
+                PlayMoveSound();
             }
             if (_currentIdleTime > 0) {
                 _currentIdleTime -= Time.fixedDeltaTime;
@@ -131,18 +139,36 @@ namespace LostRealms.Level {
                 float perc = (distance / _originalTargetDistance) * 100;
                 transform.position = Vector3.Lerp(transform.position, _moveTargets[_currentPointIndex].position, perc > 0.25f ? _platformSpeed * Time.fixedDeltaTime : (_platformSpeed * 0.3f) * Time.fixedDeltaTime);
             }
+
         }
 
         private void OnTriggerEnter(Collider other) {
-            if (!other.gameObject.CompareTag("Player")) return;
+            if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             if (other.transform.parent == transform) return;
             other.transform.SetParent(transform);
+            _isOnPlatform = true;
         }
 
         private void OnTriggerExit(Collider other) {
-            if (!other.gameObject.CompareTag("Player")) return;
+            if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
+            //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
             other.transform.SetParent(null);
+            _movingSound.Stop();
+            _isOnPlatform = false;
+
+        }
+
+        void PlayMoveSound() 
+        {
+            if (_isOnPlatform == true) 
+            {
+                _movingSound.Play();
+                return;
+            }
+            _movingSound.Stop();
+
+
         }
     }
 }
