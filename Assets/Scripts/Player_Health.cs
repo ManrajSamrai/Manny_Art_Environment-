@@ -13,19 +13,33 @@ public class Player_Health : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [30/06/25]
+    // Date last modified: [07/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField]
+    private Vector3 _respawnLocation;
+    [SerializeField]
     private int _totalHits;
     private int _remainingHits;
+
+    [SerializeField]
+    private float _invulnerableTimer;
+    private float _invulnerableTimeRemaining;
+
+    [SerializeField]
+    private Hat_Script _hatScript;
+
+    private Rigidbody_Player_Controller _playerScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _playerScript = GetComponent<Rigidbody_Player_Controller>();
+
         _remainingHits = _totalHits;
+
     }
 
     // Update is called once per frame
@@ -34,13 +48,25 @@ public class Player_Health : MonoBehaviour
         
     }
 
+    private void FixedUpdate()
+    {
+        if(_invulnerableTimeRemaining > 0)
+        {
+            _invulnerableTimeRemaining -= Time.deltaTime;
+        }
+    }
+
     /// <summary>
     /// Public funtion to register when the player takes damage
     /// </summary>
     public void PlayerTakeDamage()
     {
-        _remainingHits--;
-        CheckPlayerHits();
+        if(_invulnerableTimeRemaining <= 0)
+        {
+            _remainingHits--;
+            CheckPlayerHits();
+            InvulnerableTimerReset();
+        }                
     }
 
     private void CheckPlayerHits()
@@ -49,16 +75,25 @@ public class Player_Health : MonoBehaviour
         {
             // TODO: player death
             Debug.Log("Player Died");
+            PlayerRespawn();
         }
         else
         {
             //TODO: Player hat falling off
             Debug.Log("Hat falls off");
+            _hatScript.HatFallOff();
         }
     }
 
     private void PlayerRespawn()
     {
+        _remainingHits = _totalHits;
         //TODO: Work out how to respawn player
+        _playerScript.Respawn(_respawnLocation);
+    }
+
+    private void InvulnerableTimerReset()
+    {
+        _invulnerableTimeRemaining = _invulnerableTimer;
     }
 }

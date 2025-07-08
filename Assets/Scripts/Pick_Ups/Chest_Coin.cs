@@ -59,7 +59,7 @@ public class Chest_Coin : MonoBehaviour
         _xLaunchPower = Random.Range(-2f, 2f);
         _zLaunchPower = Random.Range(-2f, 2f);
 
-        _rb.AddForce(_xLaunchPower, 10f, _zLaunchPower, ForceMode.Impulse);
+        _rb.AddForce(_xLaunchPower, 7.5f, _zLaunchPower, ForceMode.Impulse);
         StartCoroutine(DestroyCoin());
 
     }
