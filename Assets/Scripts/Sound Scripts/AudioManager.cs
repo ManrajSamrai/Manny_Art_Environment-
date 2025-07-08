@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 // -----------------------------------------------------------------------------
@@ -18,13 +19,17 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     StudioEventEmitter backgroundMusic;
-    public StudioEventEmitter 
+
+    public StudioEventEmitter
+        WalkingSound,
         IdleSound,
         PressureSound,
         LeverSound,
         CollectionDoorSound,
         SlidingDoorSound,
         DoorSnapSound;
+
+
 
     public static AudioManager AudioInstance;
     void Awake() 
@@ -43,4 +48,5 @@ public class AudioManager : MonoBehaviour
     {
         
     }
+
 }
