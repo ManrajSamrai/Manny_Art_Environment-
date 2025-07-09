@@ -22,7 +22,7 @@ public class Player_Health : MonoBehaviour
     private Vector3 _respawnLocation;
     [SerializeField]
     private int _totalHits;
-    private int _remainingHits;
+    public int _remainingHits;
 
     [SerializeField]
     private float _invulnerableTimer;
