@@ -8,24 +8,31 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 8/7/2025
+// Date last modified: 9/7/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GameStart()
     {
-        
+        SceneManager.LoadScene("GameScene");
     }
+
+    public void GameQuit()
+    {
+        Application.Quit();
+    }
+
+
 }
