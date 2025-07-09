@@ -13,7 +13,7 @@ public class Player_Health : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [08/07/25]
+    // Date last modified: [09/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
@@ -22,7 +22,7 @@ public class Player_Health : MonoBehaviour
     private Vector3 _respawnLocation;
     [SerializeField]
     private int _totalHits;
-    public int _remainingHits;
+    [HideInInspector]public int _remainingHits;
 
     [SerializeField]
     private float _invulnerableTimer;
@@ -39,6 +39,11 @@ public class Player_Health : MonoBehaviour
         _playerScript = GetComponent<Rigidbody_Player_Controller>();
 
         _remainingHits = _totalHits;
+
+        if(_hatScript == null)
+        {
+            _hatScript = GetComponentInChildren<Hat_Script>();
+        }
 
     }
 
@@ -73,15 +78,14 @@ public class Player_Health : MonoBehaviour
     {
         if (_remainingHits <= 0)
         {
-            // TODO: player death
-            Debug.Log("Player Died");
             PlayerRespawn();
         }
         else
         {
-            //TODO: Player hat falling off
-            Debug.Log("Hat falls off");
-            _hatScript.HatFallOff();
+            if(_hatScript != null)
+            {
+                _hatScript.HatFallOff();
+            }
         }
     }
 
@@ -90,8 +94,11 @@ public class Player_Health : MonoBehaviour
         _remainingHits = _totalHits;
         //TODO: Work out how to respawn player
         _playerScript.Respawn(_respawnLocation);
-        _hatScript.CheckHatDespawn();
-        _hatScript.RespawnHat();
+        if(_hatScript != null)
+        {
+            _hatScript.CheckHatDespawn();
+            _hatScript.RespawnHat();
+        }
     }
 
     private void InvulnerableTimerReset()
