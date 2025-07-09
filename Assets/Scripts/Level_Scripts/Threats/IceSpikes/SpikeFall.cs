@@ -88,16 +88,14 @@ namespace LostRealms.Level.Hazards
             if(collider.gameObject.CompareTag("Player"))
             {
                 //player health - _spikeDamage
+                collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
                 Debug.Log("LOSE HEALTH");
             }
             _spikeOnGround = true;
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
-
-
         }
-
 
 
         private void OnDrawGizmos()
