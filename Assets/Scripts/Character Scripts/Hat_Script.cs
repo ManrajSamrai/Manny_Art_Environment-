@@ -12,20 +12,19 @@ public class Hat_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/07/25]
+    // Date last modified: [09/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField]
     private float _hatDespawnTimer;
-    [SerializeField]
     private float _hatDespawnTime;
 
-    [SerializeField]
-    private float _explosionForce;
-    [SerializeField]
-    private float _explosionRadius;
+    private float _explosionForce = 250;
+    private float _explosionRadius = 5;
+
+    private bool _isHatDespawned;
 
     private Rigidbody rb;
 
@@ -52,6 +51,9 @@ public class Hat_Script : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Hat falls off player when damaged
+    /// </summary>
     public void HatFallOff()
     {
         if(rb == null)
@@ -63,8 +65,38 @@ public class Hat_Script : MonoBehaviour
         _hatDespawnTime = _hatDespawnTimer;
     }
 
+    /// <summary>
+    /// Check if hat has despawned or not
+    /// </summary>
+    public void CheckHatDespawn()
+    {
+        if(!_isHatDespawned) 
+        {
+            DespawnHat();
+        }
+    }
+
     private void DespawnHat()
     {
-        Destroy(gameObject);
+        Destroy(gameObject.GetComponent<Rigidbody>());
+        rb = null;
+        gameObject.SetActive(false);
+        _isHatDespawned = true;
+    }
+
+    /// <summary>
+    /// Respawns the hat ontop of the player
+    /// </summary>
+    public void RespawnHat()
+    {
+        _isHatDespawned = false;
+        gameObject.SetActive(true);
+
+        Vector3 pos = Vector3.zero;
+        pos.y = 1;
+        transform.localPosition = pos;
+
+        Vector3 rot = Vector3.zero;
+        transform.localEulerAngles = rot;
     }
 }
