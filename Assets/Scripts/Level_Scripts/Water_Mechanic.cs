@@ -8,39 +8,70 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [30/06/23]
+// Date last modified: [08/07/23]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
+using System.Drawing;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Water_Mechanic : MonoBehaviour
 {
-    Rigidbody_Player_Controller playerMovement; //Movement slow and respawn 
-    private float _originSpeed;
-    [SerializeField, Range(0, 1)] float _speedDecrease;
-    private BoxCollider _boxCollider;
-    [SerializeField] private float targetSize;
-    [SerializeField] private float _increaseRate = 2f;
-    private bool _isIncreasing = true; //false
-    [SerializeField] private float _deathHeight = 50f;
-    private void Awake()
+    public enum WaterMovementSelector
     {
-        _boxCollider = GetComponent<BoxCollider>();
+        HighLow,
+        LowHigh,
+        HighMidLow,
+        LowMidHigh
     }
+    [SerializeField] public WaterMovementSelector onSelect;
+    [SerializeField, Range(0, 1)] float _speedDecrease;
+    [SerializeField, Range(0, 50)] private float _highTargetSize;
+    [SerializeField, Range(0, 50)] private float _lowTargetSize;
+    [SerializeField, Range(0, 50)] private float _speedRate = 2f;
+    [SerializeField, Range(0, 50)] private float _deathHeight = 50f;
+    [SerializeField, Range(0,50)] private float _midHeight;
+    [SerializeField] private Transform _respawnPoint;
+    [SerializeField, Range(0, 10f)] private float _timer;
+
+    private bool _isIncreasing = true; //false
+    Rigidbody_Player_Controller playerMovement; 
+
     //NEED TRIGGER TO ACTIVATE 
     private void Update()
     {
-        if (_isIncreasing) //!
+        if (_isIncreasing) 
         {
-            StartCoroutine(IncreaseColliderSize());
             _isIncreasing = true;
-        }
-        if (_boxCollider.size.y > _deathHeight)
-        {
-            //Respawn();
-            //Debug.Log("GG");
+            switch (onSelect)
+            {
+                case WaterMovementSelector.HighLow:
+
+
+                    break;
+                case WaterMovementSelector.HighMidLow:
+
+
+                    break;
+                case WaterMovementSelector.LowHigh:
+                        StartCoroutine(IncreaseSize());
+                        
+                    break;
+                case WaterMovementSelector.LowMidHigh:
+
+
+                    break;
+            }
+            if (transform.localScale.y > _deathHeight)
+            {
+                if (!gameObject.CompareTag("Player")) { return; }
+
+                playerMovement.Respawn(_respawnPoint.position, 1f);
+                Debug.Log("GG");
+            }
         }
     }
 
@@ -48,7 +79,7 @@ public class Water_Mechanic : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player")) { return; }
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
-        _originSpeed = playerMovement.MovementSpeed;
+        playerMovement.ResetMovementSpeed();
         playerMovement.MovementSpeed *= _speedDecrease;
     }
 
@@ -57,18 +88,32 @@ public class Water_Mechanic : MonoBehaviour
         if (!other.gameObject.CompareTag("Player")) { return; }
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
 
-        playerMovement.MovementSpeed = _originSpeed;
+        playerMovement.ResetMovementSpeed();
     }
 
-    private IEnumerator IncreaseColliderSize()
+    private IEnumerator IncreaseSize()
     {
-        while (_boxCollider.size.y < targetSize)
+        float initialY = transform.localScale.y;
+        float targetY = _highTargetSize;
+        float elapsed = 0f;
+        float duration = Mathf.Abs(targetY - initialY) / (_speedRate / 5f);
+
+        while (elapsed < duration)
         {
-            float newYSize = _boxCollider.size.y + (_increaseRate/5 * Time.deltaTime);
-            newYSize = Mathf.Min(newYSize, targetSize);
-            _boxCollider.size = new Vector3(_boxCollider.size.x, newYSize , _boxCollider.size.z);
-            _boxCollider.center = Vector3.up * (_boxCollider.size.y / 2);
+            elapsed += Time.deltaTime;
+            float newY = Mathf.Lerp(initialY, targetY, elapsed / duration);
+            Vector3 scale = transform.localScale;
+            scale.y = newY;
+            transform.localScale = scale;
+            transform.position = new Vector3(transform.position.x, transform.localScale.y/2, transform.position.z);
+
             yield return null;
         }
+
+        Vector3 finalScale = transform.localScale;
+        finalScale.y = targetY;
+        transform.localScale = finalScale;
+        
+
     }
 }
