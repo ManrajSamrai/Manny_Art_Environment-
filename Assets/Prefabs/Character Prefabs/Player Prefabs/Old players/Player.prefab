@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 606674502878828183}
   - component: {fileID: 867859752493083515}
   - component: {fileID: 1456076810005938075}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4845,7 +4845,7 @@ GameObject:
   - component: {fileID: 1046137624599149707}
   - component: {fileID: 5050937343013911101}
   - component: {fileID: 3692699526728328490}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Left Eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4953,7 +4953,7 @@ GameObject:
   - component: {fileID: 3433938117989488030}
   - component: {fileID: 5957076882285603324}
   - component: {fileID: 6701654266412261911}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: IceBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5061,7 +5061,7 @@ GameObject:
   - component: {fileID: 6022728637315863389}
   - component: {fileID: 2054663641329773175}
   - component: {fileID: 7911778429600300360}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Right Eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5172,7 +5172,7 @@ GameObject:
   - component: {fileID: 7099919706659750075}
   - component: {fileID: 8808890883870666762}
   - component: {fileID: 236937863206099121}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -5318,9 +5318,59 @@ MonoBehaviour:
   Gravity: 50
   _itemHandler: {fileID: 236937863206099121}
   _movementSpeed: 10
+  _sprintSpeedMultiplier: 1.5
   _movementForce: 100
   _rotationSpeed: 10
   _rb: {fileID: 7099919706659750075}
+  _movementStartCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _movementEndCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _sprintDustVFX: {fileID: 0}
 --- !u!114 &236937863206099121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5339,6 +5389,7 @@ MonoBehaviour:
   _throwDetectionRadius: 15
   _player: {fileID: 8808890883870666762}
   _highlightMaterial: {fileID: 0}
+  _nearestItem: {fileID: 0}
 --- !u!1 &8734094970616653838
 GameObject:
   m_ObjectHideFlags: 0
@@ -5350,7 +5401,7 @@ GameObject:
   - component: {fileID: 8625115784692511447}
   - component: {fileID: 7583935456881752556}
   - component: {fileID: 4158038394407513224}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5474,7 +5525,7 @@ GameObject:
   - component: {fileID: 3756150421998194221}
   - component: {fileID: 969391136032164344}
   - component: {fileID: 1674173741914143561}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Torch
   m_TagString: Flammable
   m_Icon: {fileID: 0}
@@ -5585,7 +5636,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
-  _litCheckRadius: 1.33
   _lightSources:
   - {fileID: 8734094970616653838}
   - {fileID: 2367284077927282685}

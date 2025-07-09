@@ -2078,7 +2078,7 @@ GameObject:
   - component: {fileID: 462794364}
   m_Layer: 0
   m_Name: GrabTrigger
-  m_TagString: Untagged
+  m_TagString: Swing
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3223,7 +3223,7 @@ GameObject:
   - component: {fileID: 818367753}
   m_Layer: 0
   m_Name: GrabTrigger 2
-  m_TagString: Untagged
+  m_TagString: Swing
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3726,6 +3726,7 @@ GameObject:
   - component: {fileID: 962215625}
   - component: {fileID: 962215624}
   - component: {fileID: 962215623}
+  - component: {fileID: 962215627}
   m_Layer: 0
   m_Name: SetSwingPole (2)
   m_TagString: Untagged
@@ -3848,6 +3849,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 962215621}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &962215627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962215621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1617789206
+      Data2: 1132867980
+      Data3: -1479446629
+      Data4: 2086039091
+    Path: event:/Swing
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &973268858
 GameObject:
   m_ObjectHideFlags: 0
@@ -4405,7 +4437,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df2ab970ac2193f41a7b4132cc3a94f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerGO: {fileID: 796831622}
 --- !u!1 &1061110203
 GameObject:
   m_ObjectHideFlags: 0
@@ -5510,6 +5541,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3352935267280819177, guid: 5cc4a8ca175c1384bafe772089cfe1a4, type: 3}
   m_PrefabInstance: {fileID: 5548546011304827534}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1688843149 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8211532253120941071, guid: 5cc4a8ca175c1384bafe772089cfe1a4, type: 3}
+  m_PrefabInstance: {fileID: 5548546011304827534}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1688843154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688843149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1617789206
+      Data2: 1132867980
+      Data3: -1479446629
+      Data4: 2086039091
+    Path: event:/Swing
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1694386446
 GameObject:
   m_ObjectHideFlags: 0
@@ -6378,6 +6445,7 @@ GameObject:
   - component: {fileID: 1962818483}
   - component: {fileID: 1962818482}
   - component: {fileID: 1962818481}
+  - component: {fileID: 1962818485}
   m_Layer: 0
   m_Name: SetSwingPole (1)
   m_TagString: Untagged
@@ -6500,6 +6568,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1962818479}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1962818485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962818479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1617789206
+      Data2: 1132867980
+      Data3: -1479446629
+      Data4: 2086039091
+    Path: event:/Swing
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1964206427
 GameObject:
   m_ObjectHideFlags: 0
@@ -6556,6 +6655,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
   m_PrefabInstance: {fileID: 9185311979451373836}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1966595388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966595357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &1974037605
 GameObject:
   m_ObjectHideFlags: 0
@@ -6776,6 +6889,7 @@ GameObject:
   - component: {fileID: 1987218364}
   - component: {fileID: 1987218363}
   - component: {fileID: 1987218362}
+  - component: {fileID: 1987218365}
   m_Layer: 0
   m_Name: GrabablePole
   m_TagString: Untagged
@@ -6876,6 +6990,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987218360}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1987218365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987218360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1617789206
+      Data2: 1132867980
+      Data3: -1479446629
+      Data4: 2086039091
+    Path: event:/Swing
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1001 &4344679941546457940
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7000,7 +7145,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8211532253120941071, guid: 5cc4a8ca175c1384bafe772089cfe1a4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1688843154}
   m_SourcePrefab: {fileID: 100100000, guid: 5cc4a8ca175c1384bafe772089cfe1a4, type: 3}
 --- !u!1001 &9185311979451373836
 PrefabInstance:
@@ -7023,12 +7171,16 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 7182393663615354414, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
+      propertyPath: _swingSound
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182393663615354414, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: gravityPull
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.970484
+      value: -2.28
       objectReference: {fileID: 0}
     - target: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7036,7 +7188,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 22.605698
+      value: 43.4
       objectReference: {fileID: 0}
     - target: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7073,6 +7225,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6984847590252863468, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       insertIndex: 9
       addedObject: {fileID: 1966595368}
+    - targetCorrespondingSourceObject: {fileID: 6984847590252863468, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966595388}
   m_SourcePrefab: {fileID: 100100000, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
