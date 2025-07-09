@@ -69,7 +69,7 @@ public class Coin_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        _coinSound = GetComponent<StudioEventEmitter>();
+        //_coinSound = GetComponent<StudioEventEmitter>();
 
     }
 
@@ -160,7 +160,7 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
-       // _coinSound.Play();
+        //_coinSound.Play();
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;

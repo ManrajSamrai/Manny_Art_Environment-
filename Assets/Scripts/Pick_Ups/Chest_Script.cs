@@ -14,8 +14,10 @@ public class Chest_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [07/07/25]
+    // Date last modified: [09/07/25]
     // Last modified by: [Alex Costin]
+    // 
+    // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
     //
     // -----------------------------------------------------------------------------
 
@@ -24,7 +26,7 @@ public class Chest_Script : MonoBehaviour
 
 
     private HingeJoint _hinge;
-    StudioEventEmitter _openSound,_collectSoundEmitter;
+    // StudioEventEmitter _openSound,_collectSoundEmitter;
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -42,16 +44,16 @@ public class Chest_Script : MonoBehaviour
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
-    float _targetDistanceToGround = 0.3f;
+    float _targetDistanceToGround = 0.75f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
+        // _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
         _layerMask = LayerMask.GetMask("Default");
         SetChestHeight();
-       // _shakeSound = GetComponent<StudioEventEmitter>();
-        _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
+        // _shakeSound = GetComponent<StudioEventEmitter>();
+        // _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
         _startingPosition = transform.localPosition;
 
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
@@ -90,7 +92,7 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
-            //_collectSoundEmitter.Play();
+            // _collectSoundEmitter.Play();
             yield return new WaitForSeconds(_delay);
 
         }
@@ -113,7 +115,7 @@ public class Chest_Script : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.75f);
-        _openSound.Play();
+        // _openSound.Play();
         StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
     }
 
