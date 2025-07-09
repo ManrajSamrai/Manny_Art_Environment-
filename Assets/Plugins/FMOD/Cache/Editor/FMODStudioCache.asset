@@ -43,10 +43,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638875844795465306
+  lastModified: 638876785059346889
   FileSizes:
   - Name: Desktop
-    Value: 1794
+    Value: 1920
   Exists: 1
 --- !u!114 &-6924999053302429063
 MonoBehaviour:
@@ -63,7 +63,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Enemys.bank
   Name: Enemys
   StudioPath: bank:/Enemys
-  lastModified: 638870679007566856
+  lastModified: 638876774886574013
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -109,7 +109,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Ice zone.bank
   Name: Ice zone
   StudioPath: bank:/Ice zone
-  lastModified: 638870679007875856
+  lastModified: 638876774886888168
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -129,10 +129,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Koa.bank
   Name: Koa
   StudioPath: bank:/Koa
-  lastModified: 638875179749163919
+  lastModified: 638876774895751862
   FileSizes:
   - Name: Desktop
-    Value: 735296
+    Value: 736320
   Exists: 1
 --- !u!114 &-4087381874533501255
 MonoBehaviour:
@@ -149,7 +149,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Castle-Beach zone.bank
   Name: Castle-Beach zone
   StudioPath: bank:/Castle-Beach zone
-  lastModified: 638870679007243921
+  lastModified: 638876774886251321
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -181,6 +181,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 203
+--- !u!114 &-3511395095563901996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Background Music/Music Tracks/PlaceHolderMusic1
+  m_EditorClassIdentifier: 
+  Path: event:/Background Music/Music Tracks/PlaceHolderMusic1
+  Guid:
+    Data1: 688288361
+    Data2: 1110024766
+    Data3: 268824984
+    Data4: -1737584064
+  Banks:
+  - {fileID: 6142783396077682661}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 36466
 --- !u!114 &-2581370505938505410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,6 +313,7 @@ MonoBehaviour:
   - {fileID: -5724039105567412464}
   - {fileID: 293715421600876537}
   - {fileID: 4402303245413631323}
+  - {fileID: 6142783396077682661}
   EditorEvents:
   - {fileID: 2235491671089003742}
   - {fileID: -8116359955283316182}
@@ -297,12 +325,13 @@ MonoBehaviour:
   - {fileID: -2581370505938505410}
   - {fileID: 7480481723562333099}
   - {fileID: 4181680748879339245}
+  - {fileID: -3511395095563901996}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6144004879991665580}
   StringsBanks:
   - {fileID: -7860031046306591452}
-  cacheTime: 638875844797669716
+  cacheTime: 638876785059612592
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -319,7 +348,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Jungle zone.bank
   Name: Jungle zone
   StudioPath: bank:/Jungle zone
-  lastModified: 638870679008053334
+  lastModified: 638876774887046104
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -393,7 +422,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI
-  lastModified: 638870679016384678
+  lastModified: 638876774895968865
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -414,7 +443,7 @@ MonoBehaviour:
     zone.bank
   Name: Grasslands-Carnival zone
   StudioPath: bank:/Grasslands-Carnival zone
-  lastModified: 638870679007730265
+  lastModified: 638876774886737361
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -461,7 +490,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Universal Mechanics.bank
   Name: Universal Mechanics
   StudioPath: bank:/Universal Mechanics
-  lastModified: 638875844797669716
+  lastModified: 638876781648047297
   FileSizes:
   - Name: Desktop
     Value: 83040
@@ -493,6 +522,26 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 584
+--- !u!114 &6142783396077682661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Background music.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Background music.bank
+  Name: Background music
+  StudioPath: bank:/Background music
+  lastModified: 638876785059612592
+  FileSizes:
+  - Name: Desktop
+    Value: 500896
+  Exists: 1
 --- !u!114 &6144004879991665580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508,7 +557,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638875844795428982
+  lastModified: 638876785059317960
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -528,7 +577,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Cave zone.bank
   Name: Cave zone
   StudioPath: bank:/Cave zone
-  lastModified: 638870679007437364
+  lastModified: 638876774886405642
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -548,7 +597,7 @@ MonoBehaviour:
   Name: Material
   StudioPath: 
   Min: 0
-  Max: 6
+  Max: 10
   Default: 1
   ID:
     data1: 1723772791
@@ -563,6 +612,10 @@ MonoBehaviour:
   - Sand
   - Grass
   - Stone
+  - Ice
+  - Snow
+  - Shallow
+  - Deep
   Exists: 1
 --- !u!114 &7480481723562333099
 MonoBehaviour:

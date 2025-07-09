@@ -5551,6 +5551,82 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &6951798293941954358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7561740863885541999}
+  - component: {fileID: 6259315950655256907}
+  - component: {fileID: 8230877317468381213}
+  m_Layer: 7
+  m_Name: LevelMusicEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7561740863885541999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6951798293941954358}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8846903069883546517}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6259315950655256907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6951798293941954358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 688288361
+      Data2: 1110024766
+      Data3: 268824984
+      Data4: -1737584064
+    Path: event:/Background Music/Music Tracks/PlaceHolderMusic1
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &8230877317468381213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6951798293941954358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c278d5e13fdcd5143b502598713000fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6984847590252863468
 GameObject:
   m_ObjectHideFlags: 0
@@ -5599,6 +5675,7 @@ Transform:
   - {fileID: 6209291998762048964}
   - {fileID: 1801913948097321258}
   - {fileID: 3020668817979297495}
+  - {fileID: 7561740863885541999}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &216508181996646968
@@ -5720,7 +5797,7 @@ MonoBehaviour:
   MovingDrag: 0.1
   Gravity: 50
   _itemHandler: {fileID: -3383299656780237637}
-  _movementSpeed: 2
+  _movementSpeed: 1.5
   _sprintSpeedMultiplier: 1.5
   _movementForce: 100
   _rotationSpeed: 10
@@ -5762,17 +5839,17 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -2
-      outSlope: -2
+      time: 0.0033340454
+      value: -0.0066604614
+      inSlope: -2.844749
+      outSlope: -2.844749
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.5
-      value: 0
+      time: 0.005004883
+      value: -0.011413574
       inSlope: 0.04181185
       outSlope: 0.04181185
       tangentMode: 0
@@ -5920,8 +5997,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
   _heldTorch: {fileID: 417211775157290826}
-  _interactionRadius: 5
-  _throwDetectionRadius: 15
+  _interactionRadius: 2
+  _throwDetectionRadius: 8
   _player: {fileID: 6451851425548185572}
   _highlightMaterial: {fileID: 2100000, guid: 09dbbc27f194eb9458318014b31c21ee, type: 2}
   _nearestItem: {fileID: 0}
@@ -5939,7 +6016,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _respawnLocation: {x: 0, y: 0, z: 0}
   _totalHits: 2
-  _remainingHits: 0
+  _invulnerableTimer: 0
+  _hatScript: {fileID: 0}
 --- !u!114 &4199034937469570556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5995,7 +6073,7 @@ Animator:
   m_GameObject: {fileID: 6984847590252863468}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7ca130eab091eed488bfaecc903d1963, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
