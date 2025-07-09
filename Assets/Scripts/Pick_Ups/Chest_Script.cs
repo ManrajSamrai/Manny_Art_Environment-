@@ -90,7 +90,7 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
-            _collectSoundEmitter.Play();
+            //_collectSoundEmitter.Play();
             yield return new WaitForSeconds(_delay);
 
         }

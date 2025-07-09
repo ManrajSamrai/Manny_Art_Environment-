@@ -160,7 +160,7 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
-        _coinSound.Play();
+       // _coinSound.Play();
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
