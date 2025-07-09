@@ -36,23 +36,41 @@ public class TrackedCannonBall
 public class Cannon : MonoBehaviour
 {
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
-    [SerializeField] bool endlessFire;
+
     [Header("Cannon Ball Physics")]
     [SerializeField] float speed;
     [SerializeField] float speedDeletionThreshold, distanceDeletionThreshold;
     [SerializeField] bool easeOut;
     [SerializeField] AnimationCurve easeOutCurve;
 
+    [Header("Endless Fire Options")]
+    [SerializeField] bool endlessFire;
+    [SerializeField] GameObject cannonBall;
+    [SerializeField] float interval;
+    [SerializeField][Tooltip("Set to -1 for infinite ammo")] int ammo;
+
+    float timer;
+
     GameObject ball;
     CannonBall ballScript;
     List<TrackedCannonBall> trackedBalls = new();
     bool launched = false, loaded = false;
 
+    private void Start()
+    {
+        timer = Time.time + interval;
+    }
+
     void FindNewCannonBall()
     {
-
+        if (endlessFire && ammo != 0)
+        {
+            Instantiate(cannonBall).transform.parent = transform;
+            ammo--;
+        }
         try
         {
+
             ball = transform.GetChild(0).gameObject;
             ballScript = ball.GetComponent<CannonBall>();
         }
@@ -66,7 +84,7 @@ public class Cannon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player") && !endlessFire)
         {
             if (ball == null) 
             {
@@ -79,13 +97,19 @@ public class Cannon : MonoBehaviour
     {
         if(other.gameObject == ball)
         {
-            launched = false;
-            FindNewCannonBall();
+            LaunchTasks();
         }
+    }
+
+    void LaunchTasks()
+    {
+        launched = false;
+        FindNewCannonBall();
     }
 
     public bool FireCannon()
     {
+        if (ball == null && endlessFire) throw new System.Exception("ball is null");
         if (ball == null) return false;
         if (!launched || loaded)
         {
@@ -95,7 +119,7 @@ public class Cannon : MonoBehaviour
                 loaded = true;
                 ball.transform.rotation = transform.rotation;
                 ball.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
-                return true;
+                if(!endlessFire) return true;
             }
 
             //Fire the cannon on 2nd input
@@ -110,6 +134,16 @@ public class Cannon : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    private void Update()
+    {
+        if (endlessFire && Time.time > timer && ammo != 0) 
+        {
+            timer = Time.time + interval;
+            LaunchTasks();
+            FireCannon();
+        }
     }
 
     private void FixedUpdate()
