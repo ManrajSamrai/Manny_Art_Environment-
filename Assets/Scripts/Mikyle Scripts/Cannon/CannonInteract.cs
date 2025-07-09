@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/25]
+// Date last modified: [09/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -42,7 +42,7 @@ public class CannonInteract : MonoBehaviour
         {
             for (int i = overlappedCannons.Count - 1; i > -1; i--)
             {
-                if (overlappedCannons[i].FireCannon() == true) return;
+                if (overlappedCannons[i].FireCannon(true) == true) return;
             }
         }
     }

@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/25]
+// Date last modified: [09/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -107,9 +107,9 @@ public class Cannon : MonoBehaviour
         FindNewCannonBall();
     }
 
-    public bool FireCannon()
+    public bool FireCannon(bool interaction = false)
     {
-        if (ball == null && endlessFire) throw new System.Exception("ball is null");
+        if (interaction & endlessFire) return false;
         if (ball == null) return false;
         if (!launched || loaded)
         {
