@@ -35,6 +35,8 @@ public class Levitation : MonoBehaviour
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
     [Range(0f, 50f)]  public float stoppingDistance = 1f; // This is the distance at which the enemy will stop moving towards the player, it will still face the player though
     [Range(0f, 1f)] public float BumpMultiplier = 2f; // This is the multiplier for the speed when the enemy is bumped by the player, it will return to its original speed after 2 seconds
+    
+
 
     public float BumpTimer = 2f;
 

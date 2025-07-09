@@ -33,6 +33,8 @@ public class VenusTrap : MonoBehaviour
     [Range(0f, 5f)] public float detectionRadius;
     public bool CanTrigger = true;
     private bool TrapTriggered = false;
+    private bool PlayerinRange = false;
+    private Coroutine trapCoroutine = null;
 
     [Header("Page Settings")]
     public GameObject leftPage;
@@ -48,7 +50,7 @@ public class VenusTrap : MonoBehaviour
     [Range(0f, 10f)] public int WarningSpeed;
     [Range(0f, 10f)] public int AttackDelay;
     [Range(0f, 10f)] public int PlayerHold;
-    [Range(0f, 10f)] public int ResetTime;
+    [Range(0f, 10f)] public float ResetTime;
 
     private Rigidbody_Player_Controller player;
 
@@ -90,22 +92,69 @@ public class VenusTrap : MonoBehaviour
             if (hit.CompareTag("Player"))
             {
                 playerDetected = true;
-
                 player = hit.gameObject.GetComponent<Rigidbody_Player_Controller>();
-                
-
-
-
                 break;
             }
         }
 
-        if (playerDetected && !TrapTriggered)
+
+        if (playerDetected && !PlayerinRange && !TrapTriggered)
         {
-            TrapTriggered = true;
-            StartCoroutine(TriggerTrap());
+            PlayerinRange = true;
+            
+            if (trapCoroutine == null)
+            {
+                trapCoroutine = StartCoroutine(TriggerTrap());
+            }
+
         }
-    }
+
+        if (!playerDetected && PlayerinRange)
+        {
+            PlayerinRange = false;
+
+            if (trapCoroutine != null)
+            {
+                StopCoroutine(TriggerTrap());
+                trapCoroutine = null;
+
+                // Optional: Reset any ongoing effects
+                if (leftVibrate != null)
+                {
+                    leftVibrate.enabled = false;
+                    leftVibrate.ResetPosition();
+                }
+
+                if (rightVibrate != null)
+                {
+                    rightVibrate.enabled = false;
+                    rightVibrate.ResetPosition();
+                }
+
+                if (leftJaw != null)
+                {
+                    leftJaw.isClosing = false;
+                    leftJaw.isOpening = true;
+                }
+
+                if (rightJaw != null)
+                {
+                    rightJaw.isClosing = false;
+                    rightJaw.isOpening = true;
+                }
+
+                if (player != null)
+                {
+                    player.enabled = true;
+                    Rigidbody rb = player.GetComponent<Rigidbody>();
+                    if (rb != null) rb.isKinematic = false;
+                }
+
+                Debug.Log("Trap stopped early - player left.");
+            }
+        }
+
+        }
 
     IEnumerator TriggerTrap()
     {
@@ -129,19 +178,86 @@ public class VenusTrap : MonoBehaviour
 
         Debug.Log("Is Closing");
 
-        if (leftJaw != null)
+        // Recheck if player is still inside the detection radius
+        bool stillInRange = false;
+        Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
+        foreach (Collider hit in hits)
         {
-            leftJaw.isClosing = true;
-            leftJaw.isOpening = false;
-            player.enabled = false;
-            player.GetComponent<Rigidbody>().isKinematic = true;
+            if (hit.CompareTag("Player"))
+            {
+                stillInRange = true;
+                break;
+            }
         }
 
-        if (rightJaw != null)
+        if (stillInRange)
         {
-            rightJaw.isClosing = true;
-            rightJaw.isOpening = false;
+            Debug.Log("Player still in trap range - activating trap.");
+
+            if (leftJaw != null)
+            {
+                leftJaw.isClosing = true;
+                leftJaw.isOpening = false;
+            }
+
+            if (rightJaw != null)
+            {
+                rightJaw.isClosing = true;
+                rightJaw.isOpening = false;
+            }
+
+            if (player != null)
+            {
+                player.enabled = false;
+                Rigidbody rb = player.GetComponent<Rigidbody>();
+                if (rb != null) rb.isKinematic = true;
+            }
         }
+        else
+        {
+
+            if (leftJaw != null)
+            {
+                leftJaw.isClosing = true;
+                leftJaw.isOpening = false;
+            }
+
+            if (rightJaw != null)
+            {
+                rightJaw.isClosing = true;
+                rightJaw.isOpening = false;
+            }
+
+            yield return new WaitForSeconds(PlayerHold); //PlayerHold
+
+
+            Debug.Log("Is Opening");
+
+            if (leftJaw != null)
+            {
+                leftJaw.isOpening = true;
+                leftJaw.isClosing = false;
+            }
+
+            if (rightJaw != null)
+            {
+                rightJaw.isOpening = true;
+                rightJaw.isClosing = false;
+            }
+
+            yield return new WaitForSeconds(1f);
+
+            if (leftVibrate != null) leftVibrate.ResetPosition();
+            if (rightVibrate != null) rightVibrate.ResetPosition();
+
+            yield return new WaitForSeconds(ResetTime); //ResetTime
+
+            Debug.Log("Player left before trap closed - trap did nothing.");
+            TrapTriggered = false;
+            trapCoroutine = null;
+            yield break; // exit coroutine early
+        }
+
 
 
         yield return new WaitForSeconds(PlayerHold); //PlayerHold
@@ -173,6 +289,8 @@ public class VenusTrap : MonoBehaviour
 
         TrapTriggered = false;
 
+
+        trapCoroutine = null;
         Debug.Log("Shit happened!");
     }
 
