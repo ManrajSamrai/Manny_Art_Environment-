@@ -7,19 +7,21 @@ using static UnityEngine.Rendering.DebugUI;
 // -----------------------------------------------------------------------------
 // File: [Coin_Script]
 // Author: [Ethan Cherrington]
-// Contributors: [Ethan Cherrington, Alex Costin]
+// Contributors: [Ethan Cherrington, Alex Costin, Jaedon D]
 // Created: [27/06/25]
 // Description: [Responsible for coins idling and pick up juice]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [09/07/25]
+// Last modified by: [Jaedon D]
 //
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
+    // Coin Value
+    [SerializeField] private CoinInfo _coinInfo;             // Added by Jaedon for testing purposes
 
     // Coin Manager Variables
     Coin_Manager _coinManager;
@@ -65,6 +67,7 @@ public class Coin_Script : MonoBehaviour
 
         _rb = GetComponent<Rigidbody>();
         _collider = GetComponent<SphereCollider>();
+        _coinInfo = GetComponent<Coin_Script>()._coinInfo;                       // Added by Jaedon for testing purposes
 
         _bobDistance = 0.25f;
         FlipBobbingOffset();

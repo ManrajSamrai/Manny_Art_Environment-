@@ -17,15 +17,16 @@ using UnityEngine;
 using Unity.Mathematics;
 using System.Collections;
 
+
 namespace GameVariables
 {
     public class PlayerData : MonoBehaviour
     {
         [Tooltip("Number of coins needed to get an extra life")]
-        static int maxCoins = 100;      // Amount of coins needed for a life (Default: 100)
+        public static int maxCoins = 100;      // Amount of coins needed for a life (Default: 100)
 
         [Tooltip("Number of Gems required to fully beat the level (Default 3)")]
-        static int maxGems = 3;         // Number of gems needed to end level ? (Default: 3)
+        public static int maxGems = 3;         // Number of gems needed to end level ? (Default: 3)
         enum Status { Beam, Shield } // If they are needed
         [SerializeField] private int coins, gems, lives;
 
@@ -77,14 +78,14 @@ namespace GameVariables
             this.Coins += value ?? 1;
             Debug.Log($"Picked up {value} coins. Current total is at: {this.Coins}");
 
-            StartCoroutine(Respawn(obj));
+            
         }
         public void PickUpGem(int? value, GameObject obj)  // Picks up x amount of gems.
         {
             this.Gems += value ?? 1;
             Debug.Log($"Picked up {value} gem(s). Current total is at: {this.Gems}");
 
-            StartCoroutine(Respawn(obj));
+            
         }
 
         private void Start()
