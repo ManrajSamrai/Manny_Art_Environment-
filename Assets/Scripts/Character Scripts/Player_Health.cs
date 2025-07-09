@@ -46,13 +46,7 @@ public class Player_Health : MonoBehaviour
         }
 
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    
     private void FixedUpdate()
     {
         if(_invulnerableTimeRemaining > 0)
@@ -104,5 +98,24 @@ public class Player_Health : MonoBehaviour
     private void InvulnerableTimerReset()
     {
         _invulnerableTimeRemaining = _invulnerableTimer;
+    }
+
+    /// <summary>
+    /// Checks current state of hat
+    /// </summary>
+    /// <returns> Returns true if collected, false if ignored </returns>
+    public bool CheckHatState() 
+    {
+        if(_remainingHits == 1)
+        {
+            _hatScript.CheckHatDespawn();
+            _hatScript.RespawnHat();
+            _remainingHits = _totalHits;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }
