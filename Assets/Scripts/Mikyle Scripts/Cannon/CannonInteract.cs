@@ -17,7 +17,6 @@ using UnityEngine;
 
 public class CannonInteract : MonoBehaviour
 {
-    Cannon cannonScript;
     List<Cannon> overlappedCannons = new();
 
     private void OnTriggerEnter(Collider other)
@@ -42,7 +41,7 @@ public class CannonInteract : MonoBehaviour
         {
             for (int i = overlappedCannons.Count - 1; i > -1; i--)
             {
-                if (overlappedCannons[i].FireCannon(true) == true) return;
+                if (overlappedCannons[i].FireCannon() == true) return;
             }
         }
     }

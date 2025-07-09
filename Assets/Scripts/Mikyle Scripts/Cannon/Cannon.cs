@@ -107,9 +107,8 @@ public class Cannon : MonoBehaviour
         FindNewCannonBall();
     }
 
-    public bool FireCannon(bool interaction = false)
+    public bool FireCannon()
     {
-        if (interaction & endlessFire) return false;
         if (ball == null) return false;
         if (!launched || loaded)
         {
