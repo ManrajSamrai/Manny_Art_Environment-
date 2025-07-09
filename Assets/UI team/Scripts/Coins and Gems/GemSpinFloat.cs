@@ -12,13 +12,14 @@
 // Last modified by: N/A
 //
 // -----------------------------------------------------------------------------
+using System;
 using UnityEngine;
 
 public class GemSpinFloat : MonoBehaviour
 {
     public float rotationSpeed = 50f;       // Degrees per second
     public float floatSpeed = 1f;           // Speed of the up-down motion
-    public float floatAmplitude = 0.5f;     // Height of floating
+    [SerializeField, Range(0, 1f)] private float floatAmplitude =  0.5f;     // Height of floating
 
     private Vector3 initialPosition;
 
