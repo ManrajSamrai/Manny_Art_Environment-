@@ -5725,7 +5725,6 @@ MonoBehaviour:
   _movementForce: 100
   _rotationSpeed: 10
   _rb: {fileID: 844555929352264234}
-  _inputEnabled: 1
   _movementStartCurve:
     serializedVersion: 2
     m_Curve:
@@ -5784,6 +5783,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _sprintDustVFX: {fileID: 3856658326236812692}
+  _inputEnabled: 1
 --- !u!114 &7182393663615354414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5921,8 +5921,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <State>k__BackingField: 0
   _heldTorch: {fileID: 417211775157290826}
-  _interactionRadius: 5
-  _throwDetectionRadius: 15
+  _interactionRadius: 2
+  _throwDetectionRadius: 8
   _player: {fileID: 6451851425548185572}
   _highlightMaterial: {fileID: 0}
   _nearestItem: {fileID: 0}
@@ -5941,6 +5941,8 @@ MonoBehaviour:
   _respawnLocation: {x: 0, y: 0, z: 0}
   _totalHits: 2
   _remainingHits: 0
+  _invulnerableTimer: 0
+  _hatScript: {fileID: 0}
 --- !u!114 &4199034937469570556
 MonoBehaviour:
   m_ObjectHideFlags: 0
