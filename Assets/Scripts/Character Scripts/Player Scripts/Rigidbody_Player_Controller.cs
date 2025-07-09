@@ -2,6 +2,7 @@
 // File: [Rigidbody_Player_Controller]
 // Author: [Jake Finney]
 // Contributors: [Jake Finney]
+//               [Joshua Byrne]
 // Created: [09/06/2025]
 // Description: [Basic rigidbody player controller]
 // 
@@ -25,6 +26,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     public float StaticDrag = 10f;
     public float MovingDrag = 0.1f;
     public float Gravity = 9.62f;
+    
     public bool ControlsFrozen { get => !_inputEnabled; private set { } }
     public bool Respawning { get => _respawning; private set { } }
     public float BaseSpeed { get; private set; }
@@ -44,7 +46,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private InputSystem_Actions _inputActions;
     private Camera _mainCam;
     private float _cameraRotation = 0;
-    private bool _inputEnabled = true;
+    [SerializeField] public bool _inputEnabled = true;
     private bool _respawning = false;
     private bool _sprinting = false;
     private Vector3 _externalForce = Vector3.zero;
@@ -180,6 +182,11 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
             //Debug.Log($"Current speed: {totalSpeed} | Current force: {currentForce} | Current Eval: {currentEval}");
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_previousCamVector.x * MovementSpeed, 0, _previousCamVector.z * MovementSpeed), 1) * currentSpeed + new Vector3(0, _rb.linearVelocity.y, 0);
 
+        }
+
+        if(Gravity == 0)
+        {
+            Gravity = 50f; // Reset gravity to default if it was set to 0
         }
     }
 }
