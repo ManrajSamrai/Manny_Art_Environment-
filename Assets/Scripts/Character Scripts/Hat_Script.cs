@@ -12,20 +12,17 @@ public class Hat_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [08/07/25]
+    // Date last modified: [09/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField]
     private float _hatDespawnTimer;
-    [SerializeField]
     private float _hatDespawnTime;
 
-    [SerializeField]
-    private float _explosionForce;
-    [SerializeField]
-    private float _explosionRadius;
+    private float _explosionForce = 250;
+    private float _explosionRadius = 5;
 
     private bool _isHatDespawned;
 
@@ -98,6 +95,8 @@ public class Hat_Script : MonoBehaviour
         Vector3 pos = Vector3.zero;
         pos.y = 1;
         transform.localPosition = pos;
-        Debug.Log(pos);
+
+        Vector3 rot = Vector3.zero;
+        transform.localEulerAngles = rot;
     }
 }
