@@ -33,8 +33,9 @@ public class Water_Mechanic : MonoBehaviour
     [SerializeField, Range(0, 50)] private float _lowTargetSize;
     [SerializeField, Range(0, 50)] private float _speedRate = 2f;
     [SerializeField, Range(0, 50)] private float _deathHeight = 50f;
-    [SerializeField, Range(0,50)] private float midHeight;
-    [SerializeField] private Transform respawnPoint;
+    [SerializeField, Range(0,50)] private float _midHeight;
+    [SerializeField] private Transform _respawnPoint;
+    [SerializeField, Range(0, 10f)] private float _timer;
 
     private bool _isIncreasing = true; //false
     Rigidbody_Player_Controller playerMovement; 
@@ -42,7 +43,6 @@ public class Water_Mechanic : MonoBehaviour
     //NEED TRIGGER TO ACTIVATE 
     private void Update()
     {
-
         if (_isIncreasing) 
         {
             _isIncreasing = true;
@@ -59,7 +59,6 @@ public class Water_Mechanic : MonoBehaviour
                 case WaterMovementSelector.LowHigh:
                         StartCoroutine(IncreaseSize());
                         
-
                     break;
                 case WaterMovementSelector.LowMidHigh:
 
@@ -70,7 +69,7 @@ public class Water_Mechanic : MonoBehaviour
             {
                 if (!gameObject.CompareTag("Player")) { return; }
 
-                playerMovement.Respawn(respawnPoint.position, 1f);
+                playerMovement.Respawn(_respawnPoint.position, 1f);
                 Debug.Log("GG");
             }
         }
@@ -91,19 +90,7 @@ public class Water_Mechanic : MonoBehaviour
 
         playerMovement.ResetMovementSpeed();
     }
-    //private IEnumerator IncreaseSize()
-    //{
-    //    while (transform.position.y < _highTargetSize)
-    //    {
-    //        float delta = (_speedRate/5) * Time.deltaTime;
-    //        float rate = transform.position.y + delta;
-    //        float newYSize = 
 
-    //        transform.localScale = new Vector3(transform.localScale.x, newYSize, transform.localScale.z);
-    //        transform.position = new Vector3(transform.position.y /2 , transform.position.z);
-    //        yield return new WaitForSeconds(2f);
-    //    }
-    //}
     private IEnumerator IncreaseSize()
     {
         float initialY = transform.localScale.y;
@@ -129,20 +116,4 @@ public class Water_Mechanic : MonoBehaviour
         
 
     }
-    //private IEnumerator DecreseSize()
-    //{
-    //    while (transform.position.y > _lowTargetSize)
-    //    {
-    //        float delta = (_speedRate / 5) * Time.deltaTime;
-    //        float oldYSize = transform.position.y + delta;
-    //        float newYSize = Mathf.Min(oldYSize, _highTargetSize);
-
-    //        transform.localScale = new Vector3(transform.localScale.x, newYSize, transform.localScale.z);
-    //        transform.position = new Vector3(transform.position.x, oldYSize / 2, transform.position.z);
-    //        transform.position = new Vector3(transform.position.x, newYSize, transform.position.z);
-    //        yield return new WaitForSeconds(2f);
-    //    }
-    //}
-
-
 }

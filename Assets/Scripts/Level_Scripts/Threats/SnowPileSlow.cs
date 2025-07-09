@@ -17,23 +17,23 @@ namespace LostRealms.Level.Hazards
 {
     public class SnowPileSlow : MonoBehaviour
     {
-        Rigidbody_Player_Controller playerMovement;
+        Rigidbody_Player_Controller _playerMovement;
         [SerializeField, Range(0, 1)] float _speedDecrease;
 
 
         private void OnTriggerEnter(Collider other)
         {
             if (!other.gameObject.CompareTag("Player")) { return; }
-            playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
-            playerMovement.MovementSpeed *= _speedDecrease;
+            _playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+            _playerMovement.MovementSpeed *= _speedDecrease;
         }
 
         private void OnTriggerExit(Collider other)
         {
             if (!other.gameObject.CompareTag("Player")) { return; }
-            playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+            _playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
            
-           playerMovement.ResetMovementSpeed();
+           _playerMovement.ResetMovementSpeed();
         }
     }
 }

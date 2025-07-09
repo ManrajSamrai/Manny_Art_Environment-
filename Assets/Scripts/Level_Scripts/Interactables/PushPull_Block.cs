@@ -51,7 +51,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     //Checks
     private bool _interacting = false;
     private bool _isMoving = false;
-    private bool _doneMoving = false;
     private bool _onCooldown = false;
     private bool _isFalling = false;
     private bool validDirection = false;
@@ -64,12 +63,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Rigidbody_Player_Controller _playerController;
     private Vector3 _moveVector;
     private Vector2 _facingVector;
-    private bool grounded;
+    private bool _grounded;
 
     //Rays/falling check
     private RaycastHit _hit;
     private Vector3 _rayStartPoint;
-    private float _detectionDistance = 1f;
     private Vector3 _boxHalfExtents = new Vector3(1f, 1f, 1f);
     private float _offset = .5f;
     private Vector3 _localPlayerDirection;
@@ -78,7 +76,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _localPlayerDir;
     private Vector3 _wallRay;
     private Vector3 _savedDirection;
-    private bool _isForBack = false; //Whether the cube is being pushed forward/back or not
+    private bool _isForBack = false; 
     private FixedJoint _fixedJoint;
 
     StudioEventEmitter _movingBlock; 
@@ -263,10 +261,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         {
             yield return new WaitForSeconds(.5f);
             _origin = transform.position + Vector3.down * _offset;
-            grounded = GroundSlopeCheck();
+            _grounded = GroundSlopeCheck();
 
 
-            if (!grounded && !_isFalling)
+            if (!_grounded && !_isFalling)
             {
                 _isFalling = true;
                 _blockRB.isKinematic = false;
@@ -308,8 +306,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
             foreach (RaycastHit hit in hits)
             {
-                if (hit.collider.isTrigger)
-                    continue;
+                if (hit.collider.isTrigger)continue;
 
                 float angle = Vector3.Angle(hit.normal, Vector3.up);
                 if (angle != 0)
@@ -371,7 +368,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _moveVector = Vector3.zero;
         _facingVector = Vector2.zero;
         _isFalling = false;
-        grounded = true;
+        _grounded = true;
 
         if (_playerController != null)
         {
