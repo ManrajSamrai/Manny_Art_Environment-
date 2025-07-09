@@ -23,7 +23,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     // temporary - Itsa me Mattia
     private Animator _animator;
     private Rigidbody _rb;
-    private StudioEventEmitter footstepEvent;
+    private StudioEventEmitter _footstepEvent;
     bool _isOnSurface = false;
 
     
@@ -34,7 +34,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     {
         _animator = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
-        footstepEvent = GetComponent<StudioEventEmitter>();
+        _footstepEvent = GetComponent<StudioEventEmitter>();
     }
 
     /*private void Start()
@@ -71,7 +71,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         {
             
 
-            footstepEvent.Stop();
+            _footstepEvent.Stop();
 
         }
 
@@ -89,16 +89,16 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         {
 
             FootstepCheck();
-            footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
+            _footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
             Debug.Log(_currentFootstepMaterial.ToString());
         }
     }
 
     void FootstepCheck() 
     {
-        if (footstepEvent != null) 
+        if (_footstepEvent != null) 
         {
-            footstepEvent.Play();
+            _footstepEvent.Play();
 
         }
     

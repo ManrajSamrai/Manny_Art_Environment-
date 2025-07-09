@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
+// Date last modified: [09/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -23,25 +23,25 @@ public class TimedLever : MonoBehaviour
 {
     [SerializeField] GameObject _timedDoor;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
-    bool playerCol = false;
+    bool _playerCol = false;
 
     [SerializeField] float _doorTime;
-    float leverTimer;
-    StudioEventEmitter leverSoundEmitter;
+    float _leverTimer;
+    StudioEventEmitter _leverSoundEmitter;
 
     private void Awake()
     {
-        leverSoundEmitter = GetComponent<StudioEventEmitter>();
+        _leverSoundEmitter = GetComponent<StudioEventEmitter>();
     }
 
 
     public void ActivateLever()
     {
-        leverSoundEmitter.Play();
+        PlayLeverSound();
         //TO DO: Add lever animation
-        leverTimer = Time.time + _doorTime;
+        _leverTimer = Time.time + _doorTime;
 
-        if (leverTimer >= Time.time)
+        if (_leverTimer >= Time.time)
         {
             
             _timedDoor.SetActive(false);
@@ -59,7 +59,7 @@ public class TimedLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            playerCol = true;
+            _playerCol = true;
 
         }
     }
@@ -68,13 +68,13 @@ public class TimedLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            playerCol = false;
+            _playerCol = false;
         }
     }
 
     /*public void OnActivate()
     {
-        if (playerCol)
+        if (_playerCol)
         {
             ActivateLever();
         }
@@ -82,15 +82,26 @@ public class TimedLever : MonoBehaviour
 
   private void Update()
     {
-        if (playerCol && Input.GetKeyDown(KeyCode.L))
+        if (_playerCol && Input.GetKeyDown(KeyCode.L))
         {
             ActivateLever();
         }
 
-        if (leverTimer < Time.time)
+        if (_leverTimer < Time.time)
         {
             _timedDoor.SetActive(true);
             Debug.Log((int)_doorTime);
         }
+    }
+
+    void PlayLeverSound() 
+    {
+        if (_leverSoundEmitter != null)
+        {
+         
+            _leverSoundEmitter.Play();
+
+        }
+
     }
 }
