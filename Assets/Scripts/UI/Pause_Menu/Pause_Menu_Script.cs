@@ -30,15 +30,17 @@ public class Pause_Menu_Script : MonoBehaviour
     private float _currentFocusDistance;
     private float _startingFocusDistance = 5f;
 
-    private Canvas _pauseCanvas;
+    private Canvas _pauseImage;
 
     private bool _paused;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         _paused = false;
+        _pauseImage = GetComponentInChildren<Canvas>();
 
         _vol =GetComponentInChildren<Volume>();
         _volProfile = _vol.profile;
@@ -47,8 +49,6 @@ public class Pause_Menu_Script : MonoBehaviour
 
         _volDOF.focusDistance.Override(_startingFocusDistance);
         _currentFocusDistance = _startingFocusDistance;
-
-        _pauseCanvas = GetComponentInChildren<Canvas>();
 
     }
 
@@ -90,7 +90,7 @@ public class Pause_Menu_Script : MonoBehaviour
         if (!_paused)
         {
 
-            _pauseCanvas.enabled = false;
+            _pauseImage.enabled = false;
 
             _currentFocusDistance += 25f * Time.deltaTime;
             Time.timeScale = 1;
@@ -99,7 +99,7 @@ public class Pause_Menu_Script : MonoBehaviour
         else
         {
 
-            _pauseCanvas.enabled = true;
+            _pauseImage.enabled = true;
 
             _currentFocusDistance -= 50f * Time.deltaTime;
             StartCoroutine(PauseDelay());
@@ -115,6 +115,8 @@ public class Pause_Menu_Script : MonoBehaviour
         Time.timeScale = 0;
 
     }
+
+
 
 }
 
