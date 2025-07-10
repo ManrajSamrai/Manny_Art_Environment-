@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [03/07/25]
+// Date last modified: [10/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -49,8 +49,7 @@ public partial class CannonBall : Pickupable_Item_Base
 
     public override void PickUp(Player_item_Handler player)
     {
-        transform.parent = player.transform;
-        transform.localPosition = transform.up * 2;
+        base.PickUp(player);
     }
 
     public override void Drop(Player_item_Handler player)

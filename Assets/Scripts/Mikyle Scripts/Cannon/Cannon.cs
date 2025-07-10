@@ -8,11 +8,12 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [09/07/25]
+// Date last modified: [10/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
 using LostRealms.Level;
 using LostRealms.Player;
@@ -74,6 +75,7 @@ public class Cannon : MonoBehaviour, IInteractable
     [SerializeField] float speed;
     [SerializeField][Tooltip("Speed at which the ball will be deleted")] float speedDeletionThreshold;
     [SerializeField][Tooltip("Distance from the cannon, the ball can travel before it is deleted")] float distanceDeletionThreshold;
+    [SerializeField] int maxTrackedCannonBalls;
     [SerializeField] bool easeOut;
     [SerializeField] AnimationCurve easeOutCurve;
 
@@ -84,6 +86,7 @@ public class Cannon : MonoBehaviour, IInteractable
     [SerializeField][Tooltip("Set to -1 for infinite ammo")] int ammo;
 
     float timer;
+    [HideInInspector] public bool Fired;
 
     GameObject ball;
     CannonBall ballScript;
@@ -93,6 +96,8 @@ public class Cannon : MonoBehaviour, IInteractable
     private void Start()
     {
         timer = Time.time + interval;
+        if (maxTrackedCannonBalls < 1) throw new Exception("Invalid max tracked cannon balls specified: " + maxTrackedCannonBalls.ToString() + "\nValue must be greater than 0");
+        if (interval <= 0) throw new Exception("Invalid interval specified: " + interval.ToString() + "\nValue must be greater than 0");
     }
 
     void FindNewCannonBall()
@@ -124,6 +129,11 @@ public class Cannon : MonoBehaviour, IInteractable
             player.HeldItem.transform.parent = transform;
             player.DropItem();
             FindNewCannonBall();
+            Fired = FireCannon();
+        }
+        else
+        {
+            Fired = FireCannon();
         }
     }
 
@@ -190,16 +200,24 @@ public class Cannon : MonoBehaviour, IInteractable
         }
     }
 
+    void RemoveTrackedBall(int index)
+    {
+        Destroy(trackedBalls[index].BallObject);
+        trackedBalls.RemoveAt(index);
+    }
+
     private void FixedUpdate()
     {
         for (int i = 0; i < trackedBalls.Count; i++)
         {
             trackedBalls[i].Update();
-            if (trackedBalls[i].MarkedForDeletion == true) 
+
+            if (trackedBalls[i].MarkedForDeletion == true)
             {
-                Destroy(trackedBalls[i].BallObject);
-                trackedBalls.RemoveAt(i);
+                RemoveTrackedBall(i);
             }
+
+            if (trackedBalls.Count > maxTrackedCannonBalls) RemoveTrackedBall(0);
         }
     }
 }
