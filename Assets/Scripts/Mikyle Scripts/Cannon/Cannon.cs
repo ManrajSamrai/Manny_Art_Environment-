@@ -14,37 +14,71 @@
 // -----------------------------------------------------------------------------
 
 using System.Collections.Generic;
+using LostRealms.Level;
+using LostRealms.Player;
 using UnityEngine;
 
-public class TrackedCannonBall
+abstract class TrackedCannonBallConfig
 {
-    public GameObject BallObject {  get; private set; }
-    public CannonBall BallScript {  get; private set; }
-    public float BallSpeed {  get; private set; }
-    public AnimationCurve EaseOutCurve { get; private set; }
-    public float CurrentTime { get; set; }
+    public GameObject BallObject { get; protected set; }
+    public bool MarkedForDeletion { get; protected set; }
 
-    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed, AnimationCurve easeOutCurve = null)
+    protected CannonBall BallScript { get; set; }
+    protected float BallSpeed { get; set; }
+    protected AnimationCurve EaseOutCurve { get; set; }
+    protected Vector3 Direction { get; set; }
+    protected float SpeedDeletion { get; set; }
+    protected float DistanceDeletion { get; set; }
+
+    protected float currentTime;
+    protected Vector3 directionPoint;
+
+    public abstract void Update();
+}
+
+class TrackedCannonBall : TrackedCannonBallConfig
+{
+
+    public TrackedCannonBall(GameObject ball, CannonBall ballScript, float speed, Vector3 direction, float speedDeletion, float distanceDeletion, AnimationCurve easeOutCurve = null)
     {
-        this.BallObject = ball;
-        this.BallScript = ballScript;
-        this.BallSpeed = speed;
-        this.EaseOutCurve = easeOutCurve;
+        BallObject = ball;
+        BallScript = ballScript;
+        BallSpeed = speed;
+        EaseOutCurve = easeOutCurve;
+        Direction = direction;
+        SpeedDeletion = speedDeletion;
+        DistanceDeletion = distanceDeletion;
+        MarkedForDeletion = false;
+        directionPoint = direction * int.MaxValue;
+    }
+
+    public override void Update()
+    {
+        currentTime += Time.fixedDeltaTime;
+        float eval = EaseOutCurve != null ? EaseOutCurve.Evaluate(currentTime) : 1;
+        float targetSpeed = BallSpeed * eval * Time.fixedDeltaTime;
+        BallObject.transform.position = Vector3.MoveTowards(BallObject.transform.position, directionPoint, targetSpeed);
+
+        if (targetSpeed < SpeedDeletion || Vector3.Distance(BallObject.transform.position, Direction) > DistanceDeletion)
+        {
+            MarkedForDeletion = true;
+        }
     }
 }
 
-public class Cannon : MonoBehaviour
+public class Cannon : MonoBehaviour, IInteractable
 {
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
 
     [Header("Cannon Ball Physics")]
     [SerializeField] float speed;
-    [SerializeField] float speedDeletionThreshold, distanceDeletionThreshold;
+    [SerializeField][Tooltip("Speed at which the ball will be deleted")] float speedDeletionThreshold;
+    [SerializeField][Tooltip("Distance from the cannon, the ball can travel before it is deleted")] float distanceDeletionThreshold;
     [SerializeField] bool easeOut;
     [SerializeField] AnimationCurve easeOutCurve;
 
     [Header("Endless Fire Options")]
-    [SerializeField] bool endlessFire;
+    [SerializeField][Tooltip("Set to true for endless fire options to take effect")] bool endlessFire;
     [SerializeField] GameObject cannonBall;
     [SerializeField] float interval;
     [SerializeField][Tooltip("Set to -1 for infinite ammo")] int ammo;
@@ -79,6 +113,17 @@ public class Cannon : MonoBehaviour
             Debug.Log("No more ammo left for cannon");
             ball = null;
             return;
+        }
+    }
+
+    public void Interact(Player_item_Handler player)
+    {
+        Debug.Log("Hello");
+        if(player.HeldItem.gameObject.GetComponent<CannonBall>() != null)
+        {
+            player.HeldItem.transform.parent = transform;
+            player.DropItem();
+            FindNewCannonBall();
         }
     }
 
@@ -126,8 +171,8 @@ public class Cannon : MonoBehaviour
 
             ballScript.Launched = true;
 
-            if (!ballScript.UseCustomProperties) trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, easeOutCurve));
-            else trackedBalls.Add(new TrackedCannonBall(ball, ballScript, ballScript.Speed, ballScript.EaseOutCurve));
+            if (!ballScript.UseCustomProperties) trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, transform.up, speedDeletionThreshold, distanceDeletionThreshold, easeOut ? easeOutCurve : null));
+            else trackedBalls.Add(new TrackedCannonBall(ball, ballScript, ballScript.Speed, transform.up, speedDeletionThreshold, distanceDeletionThreshold, easeOut ? ballScript.EaseOutCurve : null));
             launched = true;
             loaded = false;
             return true;
@@ -149,19 +194,11 @@ public class Cannon : MonoBehaviour
     {
         for (int i = 0; i < trackedBalls.Count; i++)
         {
-            TrackedCannonBall ball = trackedBalls[i];
-            ball.CurrentTime += Time.fixedDeltaTime;
-            float eval = easeOut ? ball.EaseOutCurve.Evaluate(ball.CurrentTime) : 1;
-            //Vector3 direction = transform.position - CannonTransform.position;
-            Vector3 direction = transform.up * int.MaxValue;
-            float targetSpeed = ball.BallSpeed * eval * Time.fixedDeltaTime;
-            ball.BallObject.transform.position = Vector3.MoveTowards(ball.BallObject.transform.position, direction, targetSpeed);
-            //transform.Translate(new Vector3(0, direction.y * 0.01f, 0) * speed * Time.fixedDeltaTime);
-
-            if (targetSpeed < speedDeletionThreshold || Vector3.Distance(ball.BallObject.transform.position, transform.position) > distanceDeletionThreshold)
+            trackedBalls[i].Update();
+            if (trackedBalls[i].MarkedForDeletion == true) 
             {
-                trackedBalls.Remove(ball);
-                Destroy(ball.BallObject);
+                Destroy(trackedBalls[i].BallObject);
+                trackedBalls.RemoveAt(i);
             }
         }
     }

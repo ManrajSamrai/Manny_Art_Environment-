@@ -12,10 +12,12 @@
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Items;
 using LostRealms.Level;
+using LostRealms.Player;
 using UnityEngine;
 
-public class CannonBall : MonoBehaviour
+public partial class CannonBall : Pickupable_Item_Base
 {
     [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
     [SerializeField] bool _setAblaze;
@@ -43,5 +45,16 @@ public class CannonBall : MonoBehaviour
             }
         }
         catch { }
+    }
+
+    public override void PickUp(Player_item_Handler player)
+    {
+        transform.parent = player.transform;
+        transform.localPosition = transform.up * 2;
+    }
+
+    public override void Drop(Player_item_Handler player)
+    {
+        base.Drop(player);
     }
 }
