@@ -124,9 +124,10 @@ public class Cannon : MonoBehaviour, IInteractable
     public void Interact(Player_item_Handler player)
     {
         Debug.Log("Hello");
-        if(player.gameObject.GetComponentInChildren<CannonBall>() != null)
+        CannonBall ball;
+        if((ball = player.gameObject.GetComponentInChildren<CannonBall>()) != null)
         {
-            player.HeldItem.transform.parent = transform;
+            ball.transform.parent = transform;
             player.DropItem();
             FindNewCannonBall();
             Fired = FireCannon();
