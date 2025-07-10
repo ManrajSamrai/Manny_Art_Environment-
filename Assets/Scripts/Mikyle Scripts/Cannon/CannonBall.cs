@@ -2,7 +2,7 @@
 // File: [CannonBall]
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
-// Created: [03/07/25]
+// Created: [03/06/25]
 // Description: [Deal damage to breakable wall]
 // 
 // Unity Version: [6000.0.50f1]
@@ -21,12 +21,6 @@ public partial class CannonBall : Pickupable_Item_Base
 {
     [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
     [SerializeField] bool _setAblaze;
-
-    [Header("Custom Properties")]
-    [Tooltip("Decides whether or not to use custom properties for this cannon ball\n\nDefaults to properties specified on cannon")] public bool UseCustomProperties;
-    public float Speed;
-    [Tooltip("Whether or not to ease out the speed of the ball")] public bool EaseOut;
-    [Tooltip("Has no effect if 'Ease Out' is unticked")] public AnimationCurve EaseOutCurve;
     [HideInInspector] public bool Launched;
 
     private void OnCollisionEnter(Collision collision)
@@ -45,6 +39,8 @@ public partial class CannonBall : Pickupable_Item_Base
             }
         }
         catch { }
+
+        Launched = false;
     }
 
     public override void PickUp(Player_item_Handler player)
