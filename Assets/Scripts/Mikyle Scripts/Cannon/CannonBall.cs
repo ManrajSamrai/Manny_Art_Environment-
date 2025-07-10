@@ -21,6 +21,12 @@ public partial class CannonBall : Pickupable_Item_Base
 {
     [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
     [SerializeField] bool _setAblaze;
+
+    [Header("Custom Properties")]
+    [Tooltip("Tick this to use custom properties on this cannon ball\n\nDefault properties are stored on cannon")]public bool UseCustomProperties;
+    public float Speed;
+    public AnimationCurve EaseOutCurve;
+
     [HideInInspector] public bool Launched;
 
     private void OnCollisionEnter(Collision collision)

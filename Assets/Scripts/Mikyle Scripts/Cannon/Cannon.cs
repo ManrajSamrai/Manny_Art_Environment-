@@ -124,7 +124,7 @@ public class Cannon : MonoBehaviour, IInteractable
     public void Interact(Player_item_Handler player)
     {
         Debug.Log("Hello");
-        if(player.HeldItem.gameObject.GetComponent<CannonBall>() != null)
+        if(player.gameObject.GetComponentInChildren<CannonBall>() != null)
         {
             player.HeldItem.transform.parent = transform;
             player.DropItem();
