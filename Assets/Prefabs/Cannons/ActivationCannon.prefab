@@ -128,7 +128,6 @@ MonoBehaviour:
   _setAblaze: 0
   UseCustomProperties: 0
   Speed: 0
-  EaseOut: 0
   EaseOutCurve:
     serializedVersion: 2
     m_Curve: []
@@ -151,7 +150,7 @@ GameObject:
   - component: {fileID: 268004972544474559}
   - component: {fileID: 6598074651851201915}
   m_Layer: 0
-  m_Name: Cannon
+  m_Name: ActivationCannon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -281,6 +280,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cf747edbbb19f6488f1d2775209e61b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canBeLoaded: 1
   positionOffset: {x: 0, y: 1.3, z: 0}
   speed: 50
   speedDeletionThreshold: 0.2
@@ -315,6 +315,7 @@ MonoBehaviour:
   cannonBall: {fileID: 1408781525537859383, guid: 0cc7d80529baaaa4daaa3a65f2cea783, type: 3}
   interval: 2
   ammo: -1
+  Fired: 0
 --- !u!1 &8413339591758263927
 GameObject:
   m_ObjectHideFlags: 0
@@ -443,7 +444,6 @@ MonoBehaviour:
   _setAblaze: 1
   UseCustomProperties: 0
   Speed: 0
-  EaseOut: 0
   EaseOutCurve:
     serializedVersion: 2
     m_Curve: []

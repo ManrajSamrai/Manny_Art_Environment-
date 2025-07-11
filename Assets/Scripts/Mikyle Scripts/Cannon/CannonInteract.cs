@@ -8,10 +8,11 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [10/07/25]
+// Date last modified: [11/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Items;
 using LostRealms.Player;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,29 +23,28 @@ public class CannonInteract : MonoBehaviour
     static List<Cannon> overlappedCannons = new();
     static List<CannonBall> overlappedCannonBalls = new();
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.GetComponent<Cannon>() != null)
+        Cannon cannon = other.gameObject.GetComponent<Cannon>();
+        CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
+        if (cannon != null && overlappedCannons.Contains(cannon) == false)
         {
-            overlappedCannons.Add(other.gameObject.GetComponent<Cannon>());
+            overlappedCannons.Add(cannon);
         }
 
-        else if (other.gameObject.GetComponent<CannonBall>() != null)
+        if (cannonBall != null && overlappedCannonBalls.Contains(cannonBall) == false)
         {
-            overlappedCannonBalls.Add(other.gameObject.GetComponent<CannonBall>());
+            overlappedCannonBalls.Add(cannonBall);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.GetComponent<Cannon>() != null)
-        {
-            overlappedCannons.Remove(other.gameObject.GetComponent<Cannon>());
-        }
-        else if (other.gameObject.GetComponent<CannonBall>() != null)
-        {
-            overlappedCannonBalls.Remove(other.gameObject.GetComponent<CannonBall>());
-        }
+        Cannon cannon = other.gameObject.GetComponent<Cannon>();
+        CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
+
+        overlappedCannons.Remove(cannon);
+        overlappedCannonBalls.Remove(cannonBall);
     }
 
     bool IterateArray(List<Cannon> cannons = null, List<CannonBall> cannonBalls = null)
@@ -69,6 +69,7 @@ public class CannonInteract : MonoBehaviour
                 {
                     Debug.Log("No held cannon ball");
                     cannonBalls[i].PickUp(itemHandler);
+                    overlappedCannonBalls.RemoveAt(i);
                     return true;
                 }
             }
@@ -81,6 +82,7 @@ public class CannonInteract : MonoBehaviour
         
         if (overlappedCannons.Count != 0)
         {
+            Debug.Log(overlappedCannons);
             if (IterateArray(overlappedCannons)) return;
         }
 

@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [10/07/25]
+// Date last modified: [11/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -69,6 +69,7 @@ class TrackedCannonBall : TrackedCannonBallConfig
 
 public class Cannon : MonoBehaviour, IInteractable
 {
+    [SerializeField] bool canBeLoaded;
     [SerializeField][Tooltip("How much to offset player from cannon, relative to cannon's position")] Vector3 positionOffset;
 
     [Header("Cannon Ball Physics")]
@@ -123,9 +124,15 @@ public class Cannon : MonoBehaviour, IInteractable
 
     public void Interact(Player_item_Handler player)
     {
-        Debug.Log("Hello");
+        if (!canBeLoaded || launched)
+        {
+            Fired = false;
+            Debug.Log("Goodbye");
+            return;
+        }
+
         CannonBall ball;
-        if((ball = player.gameObject.GetComponentInChildren<CannonBall>()) != null)
+        if((ball = player.gameObject.GetComponentInChildren<CannonBall>()) != null && !loaded)
         {
             ball.transform.parent = transform;
             player.DropItem();
@@ -134,6 +141,8 @@ public class Cannon : MonoBehaviour, IInteractable
         }
         else
         {
+            FindNewCannonBall();
+            Debug.Log(ball);
             Fired = FireCannon();
         }
     }
@@ -151,6 +160,7 @@ public class Cannon : MonoBehaviour, IInteractable
 
     private void OnTriggerExit(Collider other)
     {
+        Debug.Log(other.gameObject == ball);
         if(other.gameObject == ball)
         {
             LaunchTasks();
@@ -184,7 +194,7 @@ public class Cannon : MonoBehaviour, IInteractable
 
             if (!ballScript.UseCustomProperties) trackedBalls.Add(new TrackedCannonBall(ball, ballScript, speed, transform.up, speedDeletionThreshold, distanceDeletionThreshold, easeOut ? easeOutCurve : null));
             else trackedBalls.Add(new TrackedCannonBall(ball, ballScript, ballScript.Speed, transform.up, speedDeletionThreshold, distanceDeletionThreshold, easeOut ? ballScript.EaseOutCurve : null));
-            launched = true;
+            //launched = true;
             loaded = false;
             return true;
         }
