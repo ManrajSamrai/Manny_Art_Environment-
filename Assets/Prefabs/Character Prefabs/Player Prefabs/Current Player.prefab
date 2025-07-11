@@ -502,6 +502,69 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1 &2976703426338852982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7644528452891352680}
+  - component: {fileID: 5627109776197268755}
+  m_Layer: 7
+  m_Name: FallingSoundEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7644528452891352680
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2976703426338852982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8846903069883546517}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5627109776197268755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2976703426338852982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 69164056
+      Data2: 1141038167
+      Data3: -1609458783
+      Data4: 1811538702
+    Path: event:/Koa other/Falling
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &3535250671206389393
 GameObject:
   m_ObjectHideFlags: 0
@@ -5599,11 +5662,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 688288361
-      Data2: 1110024766
-      Data3: 268824984
-      Data4: -1737584064
-    Path: event:/Background Music/Music Tracks/PlaceHolderMusic1
+      Data1: 1177804722
+      Data2: 1203008586
+      Data3: -251666263
+      Data4: -1714620304
+    Path: event:/Background Music/Music Tracks/PlaceHolderMusic
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -5676,6 +5739,7 @@ Transform:
   - {fileID: 1801913948097321258}
   - {fileID: 3020668817979297495}
   - {fileID: 7561740863885541999}
+  - {fileID: 7644528452891352680}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &216508181996646968
@@ -6033,10 +6097,10 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -792592487
-      Data2: 1217682617
-      Data3: -824379253
-      Data4: 455652116
+      Data1: -841769886
+      Data2: 1325302442
+      Data3: 810916529
+      Data4: 243670399
     Path: event:/FootstepEvents/Footsteps
   Event: 
   EventPlayTrigger: 0
@@ -6097,6 +6161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a183c681c32a7d40ac6ca0a90dbe685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fallingSound: {fileID: 5627109776197268755}
 --- !u!1 &7227526819936756752
 GameObject:
   m_ObjectHideFlags: 0

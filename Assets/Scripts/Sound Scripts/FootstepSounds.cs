@@ -3,12 +3,12 @@
 // Author: [Alex Costin]
 // Contributors: [Alex Costin, Mattia Colombo]
 // Created: [30/06/2025]
-// Description: [Plays Koas footsteps]
+// Description: [Plays Koas footsteps, and falling sfx]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/2025]
+// Date last modified: [11/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -24,6 +24,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     private Animator _animator;
     private Rigidbody _rb;
     private StudioEventEmitter _footstepEvent;
+    [SerializeField] StudioEventEmitter _fallingSound;
     bool _isOnSurface = false;
 
     
@@ -53,6 +54,16 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
     private void OnCollisionEnter(Collision collision)
     {
+        _fallingSound.Stop();
+
+        if (collision.relativeVelocity.magnitude > 5)
+        {
+
+            PlayFallingSound();
+            _fallingSound.EventInstance.setParameterByNameWithLabel("KoaFalling", "Impact");
+
+
+        }
 
         if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
         {
@@ -66,6 +77,14 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
     private void OnCollisionExit(Collision collision)
     {
+        _fallingSound.Stop();
+        if (collision.relativeVelocity.magnitude > 5)
+        {
+
+            PlayFallingSound();
+            _fallingSound.EventInstance.setParameterByNameWithLabel("KoaFalling", "Falling");
+
+        }
 
         if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
         {
@@ -78,7 +97,15 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
     }
 
+    private void PlayFallingSound()
+    {
 
+        if (_fallingSound != null)
+        {
+
+            _fallingSound.Play();
+        }
+    }
 
     public void PlayFootstepSound()
     {
