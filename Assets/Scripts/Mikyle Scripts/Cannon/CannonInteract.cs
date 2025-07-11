@@ -12,16 +12,27 @@
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
-using LostRealms.Items;
 using LostRealms.Player;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class CannonInteract : MonoBehaviour
 {
+    private InputSystem_Actions _inputActions;
+    Rigidbody_Player_Controller _player;
+
     Player_item_Handler itemHandler;
     static List<Cannon> overlappedCannons = new();
     static List<CannonBall> overlappedCannonBalls = new();
+
+    private void Start()
+    {
+        _player = GetComponent<Rigidbody_Player_Controller>();
+        _inputActions = _player.GetActionMap();
+        _inputActions.Player.Interact.performed += OnActivate;
+    }
 
     private void OnTriggerStay(Collider other)
     {
@@ -76,7 +87,7 @@ public class CannonInteract : MonoBehaviour
         }
         return false;
     }
-    void OnActivate()
+    void OnActivate(InputAction.CallbackContext context)
     {
         if (itemHandler == null) itemHandler = gameObject.GetComponent<Player_item_Handler>();
         
