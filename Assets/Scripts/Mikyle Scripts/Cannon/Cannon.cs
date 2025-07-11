@@ -124,7 +124,7 @@ public class Cannon : MonoBehaviour, IInteractable
 
     public void Interact(Player_item_Handler player)
     {
-        if (!canBeLoaded || launched)
+        if (!canBeLoaded || launched || endlessFire)
         {
             Fired = false;
             Debug.Log("Goodbye");

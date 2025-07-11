@@ -79,6 +79,7 @@ public class CannonInteract : MonoBehaviour
                 else
                 {
                     Debug.Log("No held cannon ball");
+                    if (cannonBalls[i].Launched) continue;
                     cannonBalls[i].PickUp(itemHandler);
                     overlappedCannonBalls.RemoveAt(i);
                     return true;
