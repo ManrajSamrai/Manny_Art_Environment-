@@ -36,6 +36,7 @@ public class Water_Mechanic : MonoBehaviour
     [SerializeField, Range(0,50)] private float _midHeight;
     [SerializeField] private Transform _respawnPoint;
     [SerializeField, Range(0, 10f)] private float _timer;
+    private bool isDecreasing = false;
 
     private bool _isIncreasing = true; //false
     Rigidbody_Player_Controller playerMovement; 
@@ -50,6 +51,11 @@ public class Water_Mechanic : MonoBehaviour
             {
                 case WaterMovementSelector.HighLow:
 
+                    if (!isDecreasing)
+                    {
+                        StartCoroutine(DecreaseSize());
+                        isDecreasing = true;
+                    }
 
                     break;
                 case WaterMovementSelector.HighMidLow:
@@ -62,16 +68,16 @@ public class Water_Mechanic : MonoBehaviour
                     break;
                 case WaterMovementSelector.LowMidHigh:
 
-
+                        
                     break;
             }
-            if (transform.localScale.y > _deathHeight)
-            {
-                if (!gameObject.CompareTag("Player")) { return; }
+        }
+        if (transform.localScale.y > _deathHeight)
+        {
+            if (!gameObject.CompareTag("Player")) { return; }
 
-                playerMovement.Respawn(_respawnPoint.position, 1f);
-                Debug.Log("GG");
-            }
+            playerMovement.Respawn(_respawnPoint.position, 1f);
+            Debug.Log("GG");
         }
     }
 
@@ -115,5 +121,30 @@ public class Water_Mechanic : MonoBehaviour
         transform.localScale = finalScale;
         
 
+    }
+
+    private IEnumerator DecreaseSize()
+    {
+        float initialY = _highTargetSize;
+        float targetY = transform.localScale.y;
+        float elapsed = 0f;
+        float duration = Mathf.Abs(initialY - targetY) / (_speedRate / 5f);
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float newY = Mathf.Lerp(initialY, targetY, elapsed / duration);
+            Vector3 scale = transform.localScale;
+            scale.y = newY;
+            transform.localScale = scale;
+
+            transform.position = new Vector3(transform.position.x, scale.y / 2, transform.position.z);
+            yield return null;
+        }
+        Vector3 finalScale = transform.localScale;
+        finalScale.y = targetY;
+        transform.localScale = finalScale;
+
+        transform.position = new Vector3(transform.position.x, targetY / 2, transform.position.z);
     }
 }
