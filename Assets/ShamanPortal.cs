@@ -1,0 +1,119 @@
+using UnityEngine;
+using System.Collections;
+
+public class ShamanPortal : MonoBehaviour
+{
+    
+    
+        [Header("What colour is the Portal?")]
+        [SerializeField, Tooltip("Displays the colour of the portal")]
+        public PortalColor portalColor;
+
+        [Header("This is where the player will teleport to")]
+        [SerializeField, Tooltip("Drag and drop your empty game object in here that you have created")]
+        public Transform teleportDestination; // Assign in inspector
+
+        [Header("Teleport Delay Settings")]
+        [SerializeField, Tooltip("Time in seconds before the player appears at the destination")]
+        private float teleportDelay = 1f;
+
+        private bool isActive = false;
+        private Renderer portalRenderer;
+        private Color inactiveColor = Color.grey; // Grey when inactive
+        private Color activeColor;
+
+        private Tongue_Grapple tongueGrapple;
+
+        private void Start()
+        {
+            portalRenderer = GetComponent<Renderer>();
+            // Set activeColor based on portalColor
+
+            activeColor = GetColorFromPortalColor(portalColor);
+
+            SetInactiveState();
+
+            tongueGrapple = Object.FindFirstObjectByType<Tongue_Grapple>();
+        }
+
+        private void SetInactiveState()
+        {
+            isActive = false;
+            if (portalRenderer != null)
+            {
+                portalRenderer.material.color = inactiveColor;
+            }
+        }
+
+        public void ActivatePortal()
+        {
+            isActive = true;
+            if (portalRenderer != null)
+            {
+                portalRenderer.material.color = activeColor;
+            }
+        }
+
+        private Color GetColorFromPortalColor(PortalColor color)
+        {
+            switch (color)
+            {
+                case PortalColor.Red: return Color.red;
+                case PortalColor.Green: return Color.green;
+                case PortalColor.Yellow: return Color.yellow;
+                case PortalColor.Blue: return Color.blue;
+                case PortalColor.Pink: return new Color(1f, 0.41f, 0.71f);
+                case PortalColor.Purple: return new Color(0.5f, 0f, 0.5f);
+                default: return Color.white;
+            }
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (!isActive || teleportDestination == null) return;
+
+            // Detach grapple immediately if applicable
+            if (tongueGrapple != null)
+            {
+                tongueGrapple.DetachIfAttached(other.gameObject);
+            }
+
+            if (other.CompareTag("Player"))
+            {
+                StartCoroutine(TeleportWithDelay(other.gameObject));
+            }
+            else if (other.CompareTag("Object"))
+            {
+                other.transform.position = teleportDestination.position;
+            }
+        }
+
+        private IEnumerator TeleportWithDelay(GameObject target)
+        {
+            // Disable Visuals
+            foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
+            {
+                rend.enabled = false;
+            }
+
+            // Disable CharacterController if player
+            CharacterController cc = target.GetComponent<CharacterController>();
+            if (cc != null) cc.enabled = false;
+
+            // Wait delay
+            yield return new WaitForSeconds(teleportDelay);
+
+            // Move to destination
+            target.transform.position = teleportDestination.position;
+
+            // Reactivate CharacterController
+            if (cc != null) cc.enabled = true;
+
+            // Enable visuals
+            foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
+            {
+                rend.enabled = true;
+            }
+        }
+    
+}
