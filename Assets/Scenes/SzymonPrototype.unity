@@ -634,7 +634,7 @@ GameObject:
   - component: {fileID: 96301472}
   - component: {fileID: 96301471}
   - component: {fileID: 96301470}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -900,7 +900,7 @@ GameObject:
   - component: {fileID: 137813567}
   - component: {fileID: 137813566}
   - component: {fileID: 137813565}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -995,6 +995,114 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 137813563}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &146335812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 146335813}
+  - component: {fileID: 146335816}
+  - component: {fileID: 146335815}
+  - component: {fileID: 146335814}
+  m_Layer: 0
+  m_Name: Switch (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &146335813
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146335812}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.95, y: 3.14, z: -66.83}
+  m_LocalScale: {x: 0.60727, y: 10.278189, z: 7.1632237}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 910397708}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &146335814
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146335812}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &146335815
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146335812}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &146335816
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146335812}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &151408350
 GameObject:
@@ -1916,7 +2024,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 395933033}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: ExitPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2445,7 +2553,7 @@ GameObject:
   - component: {fileID: 587300136}
   - component: {fileID: 587300135}
   - component: {fileID: 587300134}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3608,6 +3716,7 @@ Transform:
   - {fileID: 1255656987}
   - {fileID: 17723087}
   - {fileID: 973268859}
+  - {fileID: 146335813}
   m_Father: {fileID: 613047274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &924467469
@@ -4480,7 +4589,7 @@ GameObject:
   - component: {fileID: 1072222978}
   - component: {fileID: 1072222977}
   - component: {fileID: 1072222976}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4759,7 +4868,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1124381383}
   - component: {fileID: 1124381384}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4811,6 +4920,11 @@ MonoBehaviour:
   exitPoint: {fileID: 395933033}
   isMoving: 0
   hasCompletedRide: 0
+  raycastHeightOffset: 0.5
+  raycastRadius: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 2147483763
 --- !u!4 &1150078744 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6130081196841866035, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
@@ -5287,7 +5401,7 @@ GameObject:
   - component: {fileID: 1438503249}
   - component: {fileID: 1438503248}
   - component: {fileID: 1438503247}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6137,7 +6251,7 @@ GameObject:
   - component: {fileID: 1808009931}
   - component: {fileID: 1808009930}
   - component: {fileID: 1808009929}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6242,7 +6356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1816155866}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Seat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
