@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/23]
+// Date last modified: [13/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -148,27 +148,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Vector2 temp = context.ReadValue<Vector2>();
         if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
             return;
-        #region old code ignore
-        //switch (onSelect)
-        //{
-        //    case DirectionSelector.ForwardBackDirection:
-        //        if (Mathf.Abs(temp.y) <= 0.1f) return;
-        //        break;
-        //    case DirectionSelector.SidewaysDirection:
-        //        //if (Mathf.Abs(temp.x) >= 0.1f) return;
-        //        //break;
-        //    case DirectionSelector.AllDirection:
-        //        if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
-        //        {
-        //            temp.y = 0;
-        //        }
-        //        //else
-        //        //{
-        //        //    temp.x = 0;
-        //        //}
-        //        break;
-        //}
-        #endregion
+
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
         if (Mathf.Abs(temp.y) <= 0)
@@ -179,9 +159,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _isMoving = true;
         StartCoroutine(CoolDown());
     }
+    public IEnumerator ButtonDownCheck()
+    {
+
+        yield return null;
+    }
     private void FixedUpdate()
     {
-        if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
+        if (_blockRB == null || !_isMoving || _isFalling) return; 
         _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
