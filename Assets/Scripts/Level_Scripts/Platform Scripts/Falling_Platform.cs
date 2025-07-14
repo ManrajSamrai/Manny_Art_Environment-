@@ -22,6 +22,7 @@ namespace LostRealms.Level {
         [SerializeField, Tooltip("How fast the platform will fall after the delay."), Range(0, 30f)] private float _fallSpeed = 1f;
         [SerializeField, Tooltip("How fast the platform will wiggle before falling."), Range(0, 5f)] private float _wiggleSpeed = 1f;
         [SerializeField, Range(0, 1f)] private float _randomRange = 0.15f;
+        [SerializeField] private bool _canRespawn = true;
         [SerializeField, Range(0, 5f)] private float _respawnDelay = 2f;
         private Renderer _renderer;
         private bool _isFalling = false;
@@ -83,7 +84,8 @@ namespace LostRealms.Level {
 
         private IEnumerator DoFall() {
             float currentTime = 0;
-            StartCoroutine(DoRespawn());
+            if (_canRespawn) StartCoroutine(DoRespawn());
+
             ToggleColliders(false);
             while(currentTime < 1f) {
                 transform.position += Vector3.down * _fallSpeed * Time.deltaTime;
@@ -91,6 +93,7 @@ namespace LostRealms.Level {
                 yield return null;
             }
             _renderer.enabled = false;
+            if (!_canRespawn) Destroy(gameObject);
             //Destroy(gameObject);
         }
 
