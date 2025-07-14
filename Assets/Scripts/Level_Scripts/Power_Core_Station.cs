@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // File: [Power_Core_Station]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney, Alex Costin, George Barrett]
+// Contributors: [Jake Finney, Alex Costin, George Barrett, Callum Hadley]
 // Created: [12/06/2025]
 // Description: [Objects in charge of having power cores socketed into, charging/discharging them.]
 // 
