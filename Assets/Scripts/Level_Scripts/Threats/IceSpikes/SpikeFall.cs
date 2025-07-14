@@ -8,14 +8,13 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [013/07/25]
+// Date last modified: [13/07/25]
 // Last modified by: [George Barrett]
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections;
 using UnityEngine;
-
 namespace LostRealms.Level.Hazards
 {
     public class SpikeFall : MonoBehaviour
@@ -93,6 +92,8 @@ namespace LostRealms.Level.Hazards
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
+
+
         }
 
 
