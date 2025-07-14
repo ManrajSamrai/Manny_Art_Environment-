@@ -8,35 +8,32 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/23]
+// Date last modified: [01/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
-//NEED TO CHANGE TO REFRENCE THE RIGIDBODY CHARACTER CONTROLLER 
 namespace LostRealms.Level.Hazards
 {
     public class SnowPileSlow : MonoBehaviour
     {
-        Rigidbody_Player_Controller playerMovement;
-        private float _originSpeed;
+        Rigidbody_Player_Controller _playerMovement;
         [SerializeField, Range(0, 1)] float _speedDecrease;
 
 
         private void OnTriggerEnter(Collider other)
         {
             if (!other.gameObject.CompareTag("Player")) { return; }
-            playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
-            _originSpeed = playerMovement.MovementSpeed;
-            playerMovement.MovementSpeed *= _speedDecrease;
+            _playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+            _playerMovement.MovementSpeed *= _speedDecrease;
         }
 
         private void OnTriggerExit(Collider other)
         {
             if (!other.gameObject.CompareTag("Player")) { return; }
-            playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+            _playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
            
-            playerMovement.MovementSpeed = _originSpeed;
+           _playerMovement.ResetMovementSpeed();
         }
     }
 }

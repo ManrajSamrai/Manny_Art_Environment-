@@ -59,7 +59,7 @@ public class EggScript : MonoBehaviour
         // Cache VibrateScripts from all child objects tagged as "Egg"
         foreach (Transform child in transform)
         {
-            if (child.CompareTag("Egg"))
+            if (child.gameObject.layer == LayerMask.NameToLayer("Egg"))
             {
                 VibrateScript vibrate = child.GetComponent<VibrateScript>();
                 if (vibrate != null)

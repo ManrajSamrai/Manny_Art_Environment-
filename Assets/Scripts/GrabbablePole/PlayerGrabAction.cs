@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // File: PlayerGrabAction
 // Author: Szymon N
-// Contributors:
+// Contributors: Alex Costin, George Barrett
 // Created: 02/06/2025
 // Description: Allows the player to grab poles and swing on poles, set poles swing the player a set distance
 // while regular poles allow the player to swing on them manually
@@ -9,13 +9,13 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 11/06/2025
-// Last modified by: Szymon N
+// Date last modified: 09/07/2025
+// Last modified by: George Barrett
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
-
+using FMODUnity;
 public class PlayerGrabAction : MonoBehaviour
 {
 
@@ -33,8 +33,12 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
+
+    StudioEventEmitter _swingSound;
+
     private void Start()
     {
+        
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -73,10 +77,11 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    // --- SET POLE METHODS -------------------------------------------------------------------------------------------
+    // ================ SET POLE METHODS ==============================================================================================
 
     private IEnumerator PerformSetPoleSwing()
     {
+
         float duration = 1f;
         float timeElapsed = 0f;
 
@@ -105,7 +110,7 @@ public class PlayerGrabAction : MonoBehaviour
         ReleasePole();
     }
 
-    // --- POLE METHODS -------------------------------------------------------------------------------------------
+    // =========== POLE METHODS ========================================================================================================
 
     private void GrabPole()
     {
@@ -119,6 +124,7 @@ public class PlayerGrabAction : MonoBehaviour
         {
             if (!hit.collider.transform.IsChildOf(_currentPole.transform) && hit.collider != _currentPole.grabPoint.GetComponent<Collider>())
             {
+
                 Debug.Log("-GRAB BLOCKED-");
                 return;
             }
@@ -129,6 +135,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
+        //PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -217,11 +224,15 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
-    // --- TRIGGERS -------------------------------------------------------------------------------------------
+    // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
+
+            _swingSound = other.GetComponentInParent<StudioEventEmitter>();
+
+
 
         if (pole != null)
         {
@@ -241,6 +252,7 @@ public class PlayerGrabAction : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
+        _swingSound = null;
 
         if (_currentPole != null && pole == _currentPole &&
             (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))
@@ -251,5 +263,11 @@ public class PlayerGrabAction : MonoBehaviour
                 _currentPole = null;
             }
         }
+    }
+
+    void PlaySwingSound() 
+    {
+        Debug.Log("swinging");
+        //_swingSound.Play();
     }
 }

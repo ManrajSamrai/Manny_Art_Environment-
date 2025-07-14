@@ -8,30 +8,26 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/23]
+// Date last modified: [07/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections;
 using UnityEngine;
-
+                                                      //DAMAGE METHOD IS ALL THE WAY AT THE BOTTOM
 namespace LostRealms.Level.Hazards
 {
-
     public class SpikeFall : MonoBehaviour
     {
-
         [SerializeField, Range(0, 10f)] private float _fallSpeed = 5f;
-
         [Header("Shake Animation and the shake duartion ")]
         [SerializeField] private float _shakeDuration = 1f;
         [SerializeField] private AnimationCurve _curve;
-
         [SerializeField, Tooltip("This script can not work unless you drag in the spikeManager script in this slot")] SpikeManager spikeManager;
-
+        [SerializeField, Range(0, 10f)] private float _spikeDamage = 2f; 
         //DETECTION
-        private float _detectionDistance = 5f;
+        [SerializeField, Range(1,15f)]private float _detectionDistance = 5f;
         //CHECKS
         public bool _spikeOnGround = false;
         public bool _isFalling = false;
@@ -39,8 +35,6 @@ namespace LostRealms.Level.Hazards
         public Vector3 _startPos;
         private float _shakeTimer;
         private float _strength;
-
-
         private Rigidbody _rb;
 
         private void Awake()
@@ -75,7 +69,6 @@ namespace LostRealms.Level.Hazards
 
             yield return null;
         }
-
         private IEnumerator Shaking()
         {
             while (_shakeTimer < _shakeDuration)
@@ -87,18 +80,25 @@ namespace LostRealms.Level.Hazards
             }
             transform.localPosition = _startPos;
         }
-
-        private void OnTriggerEnter(Collider ground)
+        private void OnTriggerEnter(Collider collider)
         {
             if (_spikeOnGround || !_isFalling) { return; }
             _isFalling = false;
-            _spikeOnGround = true;
             _rb.isKinematic = true;
+            if(collider.gameObject.CompareTag("Player"))
+            {
+                //player health - _spikeDamage
+                Debug.Log("LOSE HEALTH");
+            }
+            _spikeOnGround = true;
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
-          
+
+
         }
+
+
 
         private void OnDrawGizmos()
         {
@@ -106,5 +106,4 @@ namespace LostRealms.Level.Hazards
             Gizmos.DrawRay(transform.position, Vector3.down * _detectionDistance);
         }
     }
-
 }

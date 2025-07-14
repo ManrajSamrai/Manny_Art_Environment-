@@ -15,12 +15,13 @@
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  05/06/2025 
+//  23/06/2025
 // 
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Josh
+// - Scott
 
 using UnityEngine;
 
@@ -28,7 +29,6 @@ public class MudScript : MonoBehaviour
 {
     private Rigidbody_Player_Controller playercontroller;
     [Range(15f, 40f)]public int mudthickness; // The factor by which the player's speed is reduced in the mud
-    public string targetObject = "Player"; // The name of the target object to check for collision
     private float previousSpeed; // Variable to store the previous speed of the player
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,18 +37,11 @@ public class MudScript : MonoBehaviour
         GetComponent<Rigidbody_Player_Controller>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            GameObject target = GameObject.Find(targetObject);
+            GameObject target = GameObject.FindWithTag("Player");
 
 
             if (target != null)
@@ -63,7 +56,7 @@ public class MudScript : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("Target object not found: " + targetObject);
+                    Debug.LogWarning("Target object not found: ");
                     return;
                 }
 
@@ -78,7 +71,7 @@ public class MudScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameObject target = GameObject.Find(targetObject);
+            GameObject target = GameObject.FindWithTag("Player");
 
 
             if (target != null)
@@ -95,7 +88,7 @@ public class MudScript : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("Target object not found: " + targetObject);
+                    Debug.LogWarning("Target object not found: ");
                     return;
                 }
 
