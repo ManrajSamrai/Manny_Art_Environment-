@@ -15,7 +15,7 @@ public class SlidingPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
@@ -23,35 +23,35 @@ public class SlidingPressurePlate : MonoBehaviour
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
     [SerializeField] float _slidingSpeed;
     [SerializeField] float _holdAmount;
-   StudioEventEmitter _slidingDoorEmitter, _doorSnapEmitter;
-    bool _hasDoorSnapped;
-    float _interval = 0;
+   StudioEventEmitter slidingDoorEmitter, doorSnapEmitter;
+
+    float interval = 0;
 
 
     private void Awake()
     {
-        _slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
-        _doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
+        slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
+        doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
     }
     public IEnumerator SlidingDoor(Transform target, bool opening) 
     {
 
         Vector3 startPos = _slidingPointClosed.position, endPos = _slidingPointOpen.position;
-        while (opening ? _interval <= 1 : _interval >= 0)
+        while (opening ? interval <= 1 : interval >= 0)
         {
             float invert = opening ? 1 : -1;
-            _interval += ((1/_holdAmount) * invert) * Time.deltaTime;
-            _slidingDoor.transform.position = Vector3.Lerp(startPos, endPos, _interval);
+            interval += ((1/_holdAmount) * invert) * Time.deltaTime;
+            _slidingDoor.transform.position = Vector3.Lerp(startPos, endPos, interval);
             yield return new WaitForEndOfFrame();
         }
 
         if (opening)
         {
-            _interval = 1;
+            interval = 1;
         }
         else
         {
-            _interval = 0;
+            interval = 0;
         }
     }
 
@@ -60,11 +60,10 @@ public class SlidingPressurePlate : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         StopAllCoroutines();
-        StartCoroutine(SlidingDoor(_slidingPointOpen, _interval < 0.5));
+        StartCoroutine(SlidingDoor(_slidingPointOpen, interval < 0.5));
         if (other.gameObject.CompareTag("Player")) 
         {
-            _hasDoorSnapped = false;
-            PlaySlidingSounds();
+            slidingDoorEmitter.Play();
         }
     }
 
@@ -72,21 +71,21 @@ public class SlidingPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player")) 
         {
-            _hasDoorSnapped = true;
-            PlaySlidingSounds();
+            doorSnapEmitter.Play();
+            slidingDoorEmitter.Stop();
         }
 
         StopAllCoroutines();
-        if (_interval >= 0.5)
+        if (interval >= 0.5)
         {
-            _interval = 1;
+            interval = 1;
         } 
         else
         {
-            _interval = 0;
+            interval = 0;
         }
 
-        _slidingDoor.transform.position = Vector3.Lerp(_slidingPointClosed.transform.position, _slidingPointOpen.transform.position, _interval);
+        _slidingDoor.transform.position = Vector3.Lerp(_slidingPointClosed.transform.position, _slidingPointOpen.transform.position, interval);
     }
     // Speed = space / time
 
@@ -94,20 +93,5 @@ public class SlidingPressurePlate : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         timer += Time.deltaTime;
-    }
-
-    void PlaySlidingSounds()
-    {
-        if (_hasDoorSnapped == false && _slidingDoorEmitter != null)
-        {
-            _slidingDoorEmitter.Play();
-        }
-
-        if (_hasDoorSnapped == true && _doorSnapEmitter != null)
-        {
-            _doorSnapEmitter.Play();
-            _slidingDoorEmitter.Stop();
-        }
-
     }
 }
