@@ -62,30 +62,21 @@ namespace LostRealms.Level.Cannons
             col = FindCollider(false);
             Physics.Raycast(transform.position, other.transform.position, out hitInfo, col.bounds.extents.y + 0.05f);
 
-            try
+            if (hitInfo.collider != null && (obj = hitInfo.collider.gameObject).CompareTag("BreakableWall"))
             {
-                if ((obj = hitInfo.collider.gameObject).CompareTag("BreakableWall"))
-                {
-                    obj.GetComponent<BreakableWall>().WallTakeDamage(damage);
-                }
+                obj.GetComponent<BreakableWall>().WallTakeDamage(damage);
             }
-            catch { }
 
             if (obj != null && !obj.CompareTag("Cannon") && _destroyOnCollision)
             {
                 Destroy(gameObject);
             }
 
-            try
+            if (obj != null && obj.TryGetComponent<Burnable_Obejct>(out Burnable_Obejct burnable_Obejct) == true && _setAblaze && burnable_Obejct.State == FlammableType.Doused)
             {
-
-                if (_setAblaze && obj.GetComponent<Burnable_Obejct>().State == FlammableType.Doused)
-                {
-                    obj.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
-                    Debug.Log("Burnt");
-                }
+                obj.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
+                Debug.Log("Burnt");
             }
-            catch { }
 
         }
 

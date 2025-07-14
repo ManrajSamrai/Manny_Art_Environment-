@@ -5904,6 +5904,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1065575757 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4797834583397983506, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
+  m_PrefabInstance: {fileID: 1948663448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &1065575763
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065575757}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 14
+  m_CollisionDetection: 0
 --- !u!1001 &1080319629
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6346,6 +6378,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 986282751323419329, guid: 0cc7d80529baaaa4daaa3a65f2cea783, type: 3}
+      propertyPath: _setAblaze
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1408781525537859383, guid: 0cc7d80529baaaa4daaa3a65f2cea783, type: 3}
       propertyPath: m_Name
       value: CannonBall
@@ -6407,6 +6443,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BreakableWall
       objectReference: {fileID: 0}
+    - target: {fileID: 5348908792225679549, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6130081196841866035, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.32
@@ -6450,7 +6490,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4797834583397983506, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1065575763}
   m_SourcePrefab: {fileID: 100100000, guid: 944ba3e84db4ff6468521710952d3215, type: 3}
 --- !u!1 &2014489732
 GameObject:
