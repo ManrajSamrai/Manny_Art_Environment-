@@ -70,7 +70,6 @@ namespace LostRealms.Level {
                 }
                 yield return null;//new WaitForSeconds(0.1f);
             }
-            Debug.Log($"Perform fall! Current time: {currentTime} | FallDelay: {_fallDelay}");
             StartCoroutine(DoFall());
         }
 
@@ -85,13 +84,13 @@ namespace LostRealms.Level {
         private IEnumerator DoFall() {
             float currentTime = 0;
             StartCoroutine(DoRespawn());
+            ToggleColliders(false);
             while(currentTime < 1f) {
                 transform.position += Vector3.down * _fallSpeed * Time.deltaTime;
                 currentTime += Time.deltaTime;
                 yield return null;
             }
             _renderer.enabled = false;
-            ToggleColliders(false);
             //Destroy(gameObject);
         }
 
