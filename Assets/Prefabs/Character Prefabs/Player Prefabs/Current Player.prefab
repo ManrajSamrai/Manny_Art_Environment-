@@ -502,6 +502,69 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1 &2976703426338852982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7644528452891352680}
+  - component: {fileID: 5627109776197268755}
+  m_Layer: 7
+  m_Name: FallingSoundEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7644528452891352680
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2976703426338852982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8846903069883546517}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5627109776197268755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2976703426338852982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 69164056
+      Data2: 1141038167
+      Data3: -1609458783
+      Data4: 1811538702
+    Path: event:/Koa other/Falling
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &3535250671206389393
 GameObject:
   m_ObjectHideFlags: 0
@@ -5552,6 +5615,7 @@ SphereCollider:
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6583895409116708072
+--- !u!1 &6951798293941954358
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5566,6 +5630,11 @@ GameObject:
   - component: {fileID: 3685186009181039507}
   m_Layer: 7
   m_Name: Hat
+  - component: {fileID: 7561740863885541999}
+  - component: {fileID: 6259315950655256907}
+  - component: {fileID: 8230877317468381213}
+  m_Layer: 7
+  m_Name: LevelMusicEmitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5722,6 +5791,8 @@ Transform:
   - {fileID: 1801913948097321258}
   - {fileID: 3020668817979297495}
   - {fileID: 370595426797518724}
+  - {fileID: 7561740863885541999}
+  - {fileID: 7644528452891352680}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &216508181996646968
@@ -5843,7 +5914,7 @@ MonoBehaviour:
   MovingDrag: 0.1
   Gravity: 50
   _itemHandler: {fileID: -3383299656780237637}
-  _movementSpeed: 2
+  _movementSpeed: 1.5
   _sprintSpeedMultiplier: 1.5
   _movementForce: 100
   _rotationSpeed: 10
@@ -5885,17 +5956,17 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -2
-      outSlope: -2
+      time: 0.0033340454
+      value: -0.0066604614
+      inSlope: -2.844749
+      outSlope: -2.844749
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.5
-      value: 0
+      time: 0.005004883
+      value: -0.011413574
       inSlope: 0.04181185
       outSlope: 0.04181185
       tangentMode: 0
@@ -6081,10 +6152,10 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -792592487
-      Data2: 1217682617
-      Data3: -824379253
-      Data4: 455652116
+      Data1: -841769886
+      Data2: 1325302442
+      Data3: 810916529
+      Data4: 243670399
     Path: event:/FootstepEvents/Footsteps
   Event: 
   EventPlayTrigger: 0
@@ -6121,7 +6192,7 @@ Animator:
   m_GameObject: {fileID: 6984847590252863468}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7ca130eab091eed488bfaecc903d1963, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -6145,6 +6216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a183c681c32a7d40ac6ca0a90dbe685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fallingSound: {fileID: 5627109776197268755}
 --- !u!1 &7227526819936756752
 GameObject:
   m_ObjectHideFlags: 0

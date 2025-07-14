@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
+// Date last modified: [09/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -21,12 +21,12 @@ public class OnOffLever : MonoBehaviour
 {
     [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
-    bool playerCol = false;
-    StudioEventEmitter leverSoundEmitter;
+    bool _playerCol = false;
+    StudioEventEmitter _leverSoundEmitter;
 
     private void Awake()
     {
-        leverSoundEmitter = GetComponent<StudioEventEmitter>();
+        _leverSoundEmitter = GetComponent<StudioEventEmitter>();
     }
     public void ActivateLever()
     {
@@ -35,7 +35,7 @@ public class OnOffLever : MonoBehaviour
         //Implementation 1: This simply flips the door's active state
         foreach (GameObject door in doors)
         {
-            leverSoundEmitter.Play();
+            PlayLeverSound();
             if (door.activeSelf == true)
             {
                 door.SetActive(false);
@@ -78,7 +78,7 @@ public class OnOffLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            playerCol = true;
+            _playerCol = true;
         }
     }
 
@@ -86,23 +86,31 @@ public class OnOffLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            playerCol = false;
+            _playerCol = false;
         }
     }
 
     /*public void OnActivate()
     {
-        if (playerCol)
+        if (_playerCol)
         {
             ActivateLever();
         }
     }*/
 
   private void Update()
-    {
-        if (playerCol && Input.GetKeyDown(KeyCode.L))
+  {
+        if (_playerCol && Input.GetKeyDown(KeyCode.L))
         {
             ActivateLever();
+        }
+  }
+
+    void PlayLeverSound() 
+    {
+        if (_leverSoundEmitter != null) 
+        {
+            _leverSoundEmitter.Play();
         }
     }
 }
