@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 9/7/2025
+// Date last modified: 14/7/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
@@ -17,7 +17,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Audio;
 
-
 public class Settings : MonoBehaviour
 {
 
@@ -25,10 +24,12 @@ public class Settings : MonoBehaviour
     public Slider mastervolumeslider;
     public Slider musicvolumeslider;
     public Slider sfxslider;
+    public Slider camerasensitivity;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         if (PlayerPrefs.HasKey("MasterVolume")) {
             mixer.SetFloat("MasterVolume", PlayerPrefs.GetFloat("MasterVolume"));
             mixer.SetFloat("MusicVolume", PlayerPrefs.GetFloat("MusicVolume"));
