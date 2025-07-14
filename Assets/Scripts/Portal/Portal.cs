@@ -123,11 +123,21 @@ public class Portal : MonoBehaviour
 
     private IEnumerator TeleportWithDelay(GameObject target)
     {
-        // Disable Visuals
-        foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
+        Rigidbody_Player_Controller playerController = target.GetComponent<Rigidbody_Player_Controller>();
+        if (playerController != null)
         {
-            rend.enabled = false;
+            playerController.FreezeControls();
         }
+
+        // Disable renderers
+        Renderer[] renderers = target.GetComponentsInChildren<Renderer>();
+        foreach (Renderer rend in renderers)
+            rend.enabled = false;
+
+        // Disable child game objects
+        Transform torch = target.transform.Find("Torch");
+        if (torch != null)
+            torch.gameObject.SetActive(false);
 
         // Disable CharacterController if player
         CharacterController cc = target.GetComponent<CharacterController>();
@@ -139,14 +149,20 @@ public class Portal : MonoBehaviour
         // Move to destination
         target.transform.position = teleportDestination.position;
 
+        // Re enable player movement after all visuals are restored
+        if (playerController != null)
+            playerController.ResumeControls();
+
+        // Re enable renderers
+        foreach (Renderer rend in renderers)
+            rend.enabled = true;
+
+        // Re enable child game objects
+        if (torch != null)
+            torch.gameObject.SetActive(true);
+
         // Reactivate CharacterController
         if (cc != null) cc.enabled = true;
-
-        // Enable visuals
-        foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
-        {
-            rend.enabled = true;
-        }
     }
 
     public static void ActivateMatchingPortals(Core_Colour coreColor)
