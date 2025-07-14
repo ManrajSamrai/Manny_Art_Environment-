@@ -1,21 +1,21 @@
 // -----------------------------------------------------------------------------
 // File: [SpikeFall]
 // Author: [Veronica]
-// Contributors: [Veronica]
+// Contributors: [Veronica, George Barrett]
 // Created: [29/05/23]
 // Description: [Detects when the player is in range of icespike shakes for an amount of time and falls deals damage]
 // 
-// Unity Version: [6000.0.37f1]
+// Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [07/07/25]
-// Last modified by: [Veronica]
+// Date last modified: [013/07/25]
+// Last modified by: [George Barrett]
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections;
 using UnityEngine;
-                                                      //DAMAGE METHOD IS ALL THE WAY AT THE BOTTOM
+
 namespace LostRealms.Level.Hazards
 {
     public class SpikeFall : MonoBehaviour
@@ -85,19 +85,15 @@ namespace LostRealms.Level.Hazards
             if (_spikeOnGround || !_isFalling) { return; }
             _isFalling = false;
             _rb.isKinematic = true;
-            if(collider.gameObject.CompareTag("Player"))
+            if(collider.CompareTag("Player")|| collider.CompareTag("Hat"))
             {
-                //player health - _spikeDamage
-                Debug.Log("LOSE HEALTH");
+                collider.gameObject.GetComponentInParent<Player_Health>().PlayerTakeDamage();
             }
             _spikeOnGround = true;
             _shakeTimer = 0;
             spikeManager.Respawner(this);
             gameObject.SetActive(false);
-
-
         }
-
 
 
         private void OnDrawGizmos()
