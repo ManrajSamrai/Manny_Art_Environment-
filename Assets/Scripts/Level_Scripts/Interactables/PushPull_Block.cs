@@ -8,7 +8,11 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
+<<<<<<< HEAD
 // Date last modified: [13/07/25]
+=======
+// Date last modified: [08/07/23]
+>>>>>>> parent of 52c9e2e9 (Merge: Alex-Production branch)
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -175,7 +179,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-        PlayPushPullSound();
+        //TODO: FIX .PLAY() BRICKS GAME
+        //_movingBlock.Play();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
@@ -390,14 +395,5 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
 
 
-    }
-
-    void PlayPushPullSound() 
-    {
-        if (_movingBlock != null) 
-        {
-            _movingBlock.Play();
-        
-        }
     }
 }
