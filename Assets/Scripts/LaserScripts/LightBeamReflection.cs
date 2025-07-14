@@ -61,6 +61,11 @@ public class LightBeamReflection : MonoBehaviour
                 currentPosition = hit.point;
                 points.Add(currentPosition);
 
+                if (hit.collider.CompareTag("Player"))
+                {
+                   //DAMAGEPLAYERHERE
+                }
+
                 var trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
 
                 if (trigger != null)
@@ -76,6 +81,7 @@ public class LightBeamReflection : MonoBehaviour
                         currentDirection = Vector3.Reflect(currentDirection, hit.normal);
                         continue;
                     }
+
                 }
 
                 //If its not a mirror stop reflecting
