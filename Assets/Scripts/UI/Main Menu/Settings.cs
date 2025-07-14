@@ -14,20 +14,57 @@
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Audio;
 
 
 public class Settings : MonoBehaviour
 {
 
+    public AudioMixer mixer;
+    public Slider mastervolumeslider;
+    public Slider musicvolumeslider;
+    public Slider sfxslider;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (PlayerPrefs.HasKey("MasterVolume")) {
+            mixer.SetFloat("MasterVolume", PlayerPrefs.GetFloat("MasterVolume"));
+            mixer.SetFloat("MusicVolume", PlayerPrefs.GetFloat("MusicVolume"));
+            mixer.SetFloat("SFXVolume", PlayerPrefs.GetFloat("SFXVolume"));
+            SetSliders(); // Sets the sliders to the values that were saved by the player
+        }
+        else
+        {
+            SetSliders(); // If the player has not set any values, set the sliders to default values
+        }
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetSliders() // Sets the sliders to the values that were saved by the player
     {
-        
+        mastervolumeslider.value = PlayerPrefs.GetFloat("MasterVolume");
+        musicvolumeslider.value = PlayerPrefs.GetFloat("MusicVolume");
+        sfxslider.value = PlayerPrefs.GetFloat("SFXVolume");
     }
+
+    public void UpdateMasterVolume()
+    {
+        mixer.SetFloat("MasterVolume", mastervolumeslider.value);
+        PlayerPrefs.SetFloat("MasterVolume", mastervolumeslider.value);
+    }
+
+    public void UpdateMusicVolume()
+    {
+        mixer.SetFloat("MusicVolume", musicvolumeslider.value);
+        PlayerPrefs.SetFloat("MusicVolume", musicvolumeslider.value);
+    }
+
+    public void UpdateSFXVolume()
+    {
+        mixer.SetFloat("SFXVolume", sfxslider.value);
+        PlayerPrefs.SetFloat("SFXVolume", sfxslider.value);
+    }
+
 }
