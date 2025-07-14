@@ -8,11 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-<<<<<<< HEAD
 // Date last modified: [13/07/25]
-=======
-// Date last modified: [08/07/23]
->>>>>>> parent of 52c9e2e9 (Merge: Alex-Production branch)
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
