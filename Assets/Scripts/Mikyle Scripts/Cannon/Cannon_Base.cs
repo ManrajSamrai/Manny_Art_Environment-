@@ -59,6 +59,12 @@ namespace LostRealms.Level.Cannons
             }
         }
 
+        protected int SpawnNewBall(GameObject cannonball, int ammo = 0)
+        {
+            Instantiate(cannonball).transform.parent = transform;
+            return ammo--;
+        }
+
         protected virtual void FindNewCannonBall()
         {
             try

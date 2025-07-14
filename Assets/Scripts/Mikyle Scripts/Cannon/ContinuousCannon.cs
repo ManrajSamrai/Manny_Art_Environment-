@@ -33,27 +33,6 @@ namespace LostRealms.Level.Cannons
             timer = Time.time + interval;
         }
 
-        protected override void FindNewCannonBall()
-        {
-            if (ammo != 0)
-            {
-                Instantiate(cannonBall).transform.parent = transform;
-                ammo--;
-            }
-            try
-            {
-
-                ball = transform.GetChild(0).gameObject;
-                ballScript = ball.GetComponent<CannonBall>();
-            }
-            catch
-            {
-                Debug.Log("No more ammo left for cannon");
-                ball = null;
-                return;
-            }
-        }
-
         public override void Interact(Player_item_Handler player)
         {
             Fired = false;
@@ -65,6 +44,7 @@ namespace LostRealms.Level.Cannons
             if (Time.time > timer && ammo != 0)
             {
                 timer = Time.time + interval;
+                ammo = SpawnNewBall(cannonBall, ammo);
                 FindNewCannonBall();
                 FireCannon();
                 FireCannon();
