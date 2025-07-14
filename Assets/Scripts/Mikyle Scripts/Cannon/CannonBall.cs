@@ -17,51 +17,55 @@ using LostRealms.Level;
 using LostRealms.Player;
 using UnityEngine;
 
-public partial class CannonBall : Pickupable_Item_Base
+namespace LostRealms.Level.Cannons
 {
-    [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
-    [SerializeField] bool _setAblaze;
-
-    [Header("Custom Properties")]
-    [Tooltip("Tick this to use custom properties on this cannon ball\n\nDefault properties are stored on cannon")]public bool UseCustomProperties;
-    public float Speed;
-    public AnimationCurve EaseOutCurve;
-
-    [HideInInspector] public bool Launched;
-
-    private void OnCollisionEnter(Collision collision)
+    public partial class CannonBall : Pickupable_Item_Base
     {
-        if (collision.gameObject.CompareTag("BreakableWall") && Launched) 
-        {
-            collision.gameObject.GetComponent<BreakableWall>().WallTakeDamage(damage);
-        }
+        [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
+        [SerializeField] bool _setAblaze;
 
-        try
+        [Header("Custom Properties")]
+        [Tooltip("Tick this to use custom properties on this cannon ball\n\nDefault properties are stored on cannon")] public bool UseCustomProperties;
+        public float Speed;
+        public AnimationCurve EaseOutCurve;
+
+        [HideInInspector] public bool Launched;
+
+        private void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.CompareTag("Flammable") && _setAblaze && collision.gameObject.GetComponent<Burnable_Obejct>().State == FlammableType.Doused)
+            if (collision.gameObject.CompareTag("BreakableWall") && Launched)
             {
-                collision.gameObject.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
-                Debug.Log("Burnt");
+                collision.gameObject.GetComponent<BreakableWall>().WallTakeDamage(damage);
             }
+
+            try
+            {
+                if (collision.gameObject.CompareTag("Flammable") && _setAblaze && collision.gameObject.GetComponent<Burnable_Obejct>().State == FlammableType.Doused)
+                {
+                    collision.gameObject.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
+                    Debug.Log("Burnt");
+                }
+            }
+            catch { }
+
+            Launched = false;
         }
-        catch { }
 
-        Launched = false;
-    }
+        public override void PickUp(Player_item_Handler player)
+        {
+            base.PickUp(player);
+        }
 
-    public override void PickUp(Player_item_Handler player)
-    {
-        base.PickUp(player);
-    }
+        public override void Drop(Player_item_Handler player)
+        {
+            base.Drop(player);
+        }
 
-    public override void Drop(Player_item_Handler player)
-    {
-        base.Drop(player);
-    }
-
-    public override void Throw(Throw_Path throwPath, Transform target)
-    {
-        transform.parent = null;
-        base.Throw(throwPath, target);
+        public override void Throw(Throw_Path throwPath, Transform target)
+        {
+            transform.parent = null;
+            base.Throw(throwPath, target);
+        }
     }
 }
+
