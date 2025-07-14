@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [11/07/25]
+// Date last modified: [14/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -65,15 +65,16 @@ namespace LostRealms.Level.Cannons
 
         bool IterateArray(List<Cannon> cannons = null, List<CannonBall> cannonBalls = null)
         {
-            for (int i = cannons != null ? cannons.Count - 1 : cannonBalls.Count - 1; i > -1; i--)
+            bool cannonsNull;
+            for (int i = (cannonsNull = cannons != null) ? cannons.Count - 1 : cannonBalls.Count - 1; i > -1; i--)
             {
-                if (cannons != null)
+                if (cannonsNull)
                 {
                     cannons[i].Interact(itemHandler);
                     if (cannons[i].Fired) return true;
                 }
 
-                else if (cannonBalls != null)
+                else if (cannonBalls != null && itemHandler.State == Player_item_Handler.InventoryState.EmptyHanded)
                 {
                     CannonBall cbScript;
                     if ((cbScript = gameObject.GetComponentInChildren<CannonBall>()) != null)

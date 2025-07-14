@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 7835763242858600381}
   - component: {fileID: 704059202791850250}
   - component: {fileID: 986282751323419329}
+  - component: {fileID: -370090380114204228}
   m_Layer: 0
   m_Name: CannonBall
-  m_TagString: Untagged
+  m_TagString: Pickupable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,7 +108,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &986282751323419329
 MonoBehaviour:
@@ -126,6 +127,7 @@ MonoBehaviour:
   LockedInPlace: 0
   damage: 2
   _setAblaze: 1
+  _destroyOnCollision: 0
   UseCustomProperties: 0
   Speed: 0
   EaseOutCurve:
@@ -135,3 +137,24 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   Launched: 0
+--- !u!135 &-370090380114204228
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408781525537859383}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}

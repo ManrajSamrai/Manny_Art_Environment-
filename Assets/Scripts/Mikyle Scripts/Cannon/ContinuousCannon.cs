@@ -1,3 +1,18 @@
+// -----------------------------------------------------------------------------
+// File: [ContinuousCannon]
+// Author: [Mikyle Yakub]
+// Contributors: [Mikyle Yakub]
+// Created: [13/07/25]
+// Description: [Fire cannon balls continuously]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [14/07/25]
+// Last modified by: [Mikyle Yakub]
+//
+// -----------------------------------------------------------------------------
+
 using LostRealms.Player;
 using System;
 using UnityEngine;
@@ -8,8 +23,8 @@ namespace LostRealms.Level.Cannons
     {
         float timer;
         [Header("Endless Fire Options")]
-        [SerializeField] GameObject cannonBall;
-        [SerializeField] float interval;
+        [SerializeField][Tooltip("Cannonball to shoot")] GameObject cannonBall;
+        [SerializeField][Tooltip("Time between each shot")] float interval;
         [SerializeField][Tooltip("Set to -1 for infinite ammo")] int ammo;
 
         private void Start()
@@ -51,7 +66,7 @@ namespace LostRealms.Level.Cannons
             {
                 timer = Time.time + interval;
                 FindNewCannonBall();
-                Debug.Log(FireCannon());
+                FireCannon();
                 FireCannon();
             }
         }
