@@ -1,0 +1,123 @@
+﻿// -----------------------------------------------------------------------------
+// File: [FootstepSounds]
+// Author: [Alex Costin]
+// Contributors: [Alex Costin]
+// Created: [14/07/2025]
+// Description: [Plays Koas footsteps, and falling sfx]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [14/07/2025]
+// Last modified by: [Alex Costin]
+//
+// -----------------------------------------------------------------------------
+
+using FMODUnity;
+using UnityEditor.Experimental.Rendering;
+using UnityEditor.PackageManager;
+using UnityEngine;
+
+[RequireComponent(typeof(Animator))]
+public class FallingSounds : MonoBehaviour //Make it set movement speed to always be x value when holding an item of a higher weight type than Light
+{
+
+    // temporary - Itsa me Mattia
+    private Animator _animator;
+    private Rigidbody _rb;
+
+    [SerializeField] StudioEventEmitter _fallingSound,_impactSound;
+
+    private SurfaceMaterial.Material _currentImpactMaterial;
+
+    //Fall
+    float initialY;
+    float endY;
+    float fall;
+
+    private void Awake()
+    {
+        _animator = GetComponent<Animator>();
+        _rb = GetComponent<Rigidbody>();
+
+    }
+
+    /*private void Start()
+    {
+        currentFootstepMaterial = SurfaceMaterial.Material.Wood;
+    }*/
+
+    private void FixedUpdate()
+    {
+
+        // TEMPORARY
+        // This should be handled by animation scripts instead of doing it here!
+        _animator.SetFloat("speed", _rb.linearVelocity.magnitude);
+
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        endY = transform.position.y;
+        fall = initialY - endY;
+
+        if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
+        {
+
+            _currentImpactMaterial = surfaceMaterial.SurfaceType;
+
+
+            if (fall > 10)
+            {
+
+                PlayImpactSound();
+                _impactSound.EventInstance.setParameterByNameWithLabel("Impact", _currentImpactMaterial.ToString());
+
+
+
+                fall = 0;
+
+
+            }
+
+
+        }
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        initialY = transform.position.y;
+       //Testing falling
+        Ray fallRay = new Ray(transform.position, Vector3.down);
+        if (!Physics.Raycast(fallRay, out RaycastHit hit, 5))
+        {
+
+            PlayFallingSound();
+
+
+        }
+
+
+    }
+
+    public void PlayFallingSound()
+    {
+
+        if (_fallingSound == null) { return; }
+        _fallingSound.Play();
+    }
+
+    public void PlayImpactSound()
+    {
+        if (_fallingSound == null) { return; }
+        _fallingSound.Stop();
+        if (_impactSound == null) { return; }
+        _impactSound.Play();
+    }
+
+
+
+
+
+
+}
