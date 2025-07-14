@@ -26,6 +26,19 @@ public class StairAligner : MonoBehaviour
     public List<GameObject> stairSteps = new List<GameObject>(); // List of stair step GameObjects
     public Vector3 spacingOffset = new Vector3(0, 0.847f, -1.812f); // Offset between steps
 
+
+    //
+    //
+    //                  Start Function               
+    //
+    //
+    // This function clears the stairSteps list, then loops through all children of the StairAligner object.
+    // It checks if each child has the tag "Steps" and adds it to the stairSteps list.
+    // After populating the list, it calls AlignStairs() to position each step based on the spacing offset.
+    //
+
+
+
     void Start()
     {
         stairSteps.Clear();
@@ -42,6 +55,16 @@ public class StairAligner : MonoBehaviour
 
         AlignStairs();
     }
+
+    //
+    //
+    //                  AlignStairs Control               
+    //
+    //
+    // First we define the first position as 0,0,0 in local space.
+    // Then we loop through each step in the stairSteps list and position it at the startPosition plus
+    // the spacing offset multiplied by the index of the step.
+    //
 
     public void AlignStairs()
     {
