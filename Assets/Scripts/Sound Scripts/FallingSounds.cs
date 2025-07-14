@@ -27,18 +27,18 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
     private Rigidbody _rb;
 
     [SerializeField] StudioEventEmitter _fallingSound,_impactSound;
+    FootstepSounds _footstepSounds;
 
     private SurfaceMaterial.Material _currentImpactMaterial;
 
     //Fall
-    float initialY;
-    float endY;
-    float fall;
+    float initialY, endY, fall;
 
     private void Awake()
     {
         _animator = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
+        _footstepSounds = GetComponent<FootstepSounds>();
 
     }
 
@@ -67,7 +67,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
             _currentImpactMaterial = surfaceMaterial.SurfaceType;
 
 
-            if (fall > 10)
+            if (fall > 5)
             {
 
                 PlayImpactSound();
@@ -91,7 +91,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
         Ray fallRay = new Ray(transform.position, Vector3.down);
         if (!Physics.Raycast(fallRay, out RaycastHit hit, 5))
         {
-
+            _footstepSounds.FootstepEvent.Stop();
             PlayFallingSound();
 
 
