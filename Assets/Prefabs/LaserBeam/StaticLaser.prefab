@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1346464951098723326}
   - component: {fileID: 7049928270598631953}
   - component: {fileID: 1952280196085601241}
+  - component: {fileID: 1489463216980657113}
   - component: {fileID: 8588841845436990890}
   m_Layer: 0
   m_Name: StaticLaser
@@ -217,6 +218,20 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &1489463216980657113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7937228207965538897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 218ae54c14b51de4c85580286d5af9af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  laserScript: {fileID: 8588841845436990890}
+  lineRenderer: {fileID: 1952280196085601241}
 --- !u!114 &8588841845436990890
 MonoBehaviour:
   m_ObjectHideFlags: 0
