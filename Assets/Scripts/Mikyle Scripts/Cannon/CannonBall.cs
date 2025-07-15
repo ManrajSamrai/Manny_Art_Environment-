@@ -35,7 +35,7 @@ namespace LostRealms.Level.Cannons
         Collider FindCollider(bool findTrigger)
         {
             Collider[] colliders;
-            for (int i = 0; i < (colliders = gameObject.GetComponents<Collider>()).Length; i++)
+            for (int i = 0; i < (colliders = GetComponents<Collider>()).Length; i++)
             {
                 if (colliders[i].isTrigger == findTrigger)
                 {
@@ -43,6 +43,14 @@ namespace LostRealms.Level.Cannons
                 }
             }
             return null;
+        }
+
+        public void RemoveOutline()
+        {
+            if (transform.childCount > 0)
+            {
+                transform.GetChild(0).transform.parent = null;
+            }
         }
 
         //private void OnCollisionEnter(Collision collision)
