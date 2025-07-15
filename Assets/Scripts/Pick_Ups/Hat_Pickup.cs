@@ -10,20 +10,18 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [09/07/25]
+// Date last modified: [14/07/25]
 // Last modified by: [George Barrett]
 //
 // -----------------------------------------------------------------------------
 
 public class Hat_Pickup : MonoBehaviour
 {
-
-
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if(collision.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
-            if(collision.gameObject.GetComponent<Player_Health>().CheckHatState())
+            if (other.gameObject.GetComponent<Player_Health>().CheckHatState())
             {
                 gameObject.SetActive(false);
             }
