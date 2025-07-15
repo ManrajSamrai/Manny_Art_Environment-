@@ -154,10 +154,7 @@ MonoBehaviour:
   _socketType: 0
   _requiredCoreColour: 1
   _socketPosition: {fileID: 1819374475}
-  _switchTargets:
-  - SwitchTargets:
-    - {fileID: 0}
-    ValueToPass: 0
+  _switchTargets: []
 --- !u!65 &132589129
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -890,10 +887,7 @@ MonoBehaviour:
   _socketType: 0
   _requiredCoreColour: 2
   _socketPosition: {fileID: 277975177}
-  _switchTargets:
-  - SwitchTargets:
-    - {fileID: 0}
-    ValueToPass: 0
+  _switchTargets: []
 --- !u!65 &689658991
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3995,6 +3989,10 @@ PrefabInstance:
     - target: {fileID: 8338820582798756441, guid: d888decc04c16ce489afd2e4ec1806b2, type: 3}
       propertyPath: m_Name
       value: Core_Station
+      objectReference: {fileID: 0}
+    - target: {fileID: 8560626721938834405, guid: d888decc04c16ce489afd2e4ec1806b2, type: 3}
+      propertyPath: _switchTargets.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

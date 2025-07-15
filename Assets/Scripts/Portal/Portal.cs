@@ -7,7 +7,7 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 14/07/2025
+// Date last modified: 15/07/2025
 // Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
@@ -143,6 +143,11 @@ public class Portal : MonoBehaviour
         CharacterController cc = target.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
+        // Hide Line Renderer
+        LineRenderer line = target.GetComponentInChildren<LineRenderer>();
+        if (line != null)
+            line.positionCount = 0;
+
         // Wait delay
         yield return new WaitForSeconds(teleportDelay);
 
@@ -163,6 +168,9 @@ public class Portal : MonoBehaviour
 
         // Reactivate CharacterController
         if (cc != null) cc.enabled = true;
+
+        if (line != null)
+            line.enabled = true;
     }
 
     public static void ActivateMatchingPortals(Core_Colour coreColor)
