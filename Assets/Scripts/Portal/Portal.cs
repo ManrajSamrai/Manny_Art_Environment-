@@ -1,4 +1,4 @@
-// -----------------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------------
 // File: [Tongue_Grapple]
 // Author: [Callum Hadley]
 // Contributors: [Callum Hadley]
@@ -136,8 +136,21 @@ public class Portal : MonoBehaviour
 
         // Disable child game objects
         Transform torch = target.transform.Find("Torch");
+        Transform fire = torch != null ? torch.Find("Fire") : null;
+        ParticleSystem fireParticles = fire != null ? fire.GetComponent<ParticleSystem>() : null;
+
+        // Check if fire was playing before teleport
+        bool wasFirePlaying = fireParticles != null && fireParticles.isPlaying;
+
+        // Disable visuals
         if (torch != null)
+        {
             torch.gameObject.SetActive(false);
+        }
+
+        Light light = torch != null ? torch.GetComponentInChildren<Light>() : null;
+        bool wasLightEnabled = light != null && light.enabled;
+        if (light != null) light.enabled = false;
 
         // Disable CharacterController if player
         CharacterController cc = target.GetComponent<CharacterController>();
@@ -166,8 +179,22 @@ public class Portal : MonoBehaviour
         if (torch != null)
             torch.gameObject.SetActive(true);
 
+        // Re enable light if it was on
+        if (light != null && wasLightEnabled)
+            light.enabled = true;
+
+        // Re enable fire if it was playing
+        if (fireParticles != null)
+        {
+            if (wasFirePlaying)
+                fireParticles.Play();
+            else
+                fireParticles.Stop();
+        }
+
         // Reactivate CharacterController
-        if (cc != null) cc.enabled = true;
+        if (cc != null)
+            cc.enabled = true;
 
         if (line != null)
             line.enabled = true;
