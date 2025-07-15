@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [09/07/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -16,28 +16,27 @@
 using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class OnceLever : MonoBehaviour
 {
-    [SerializeField] List<GameObject> _doors;
+    [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
-    bool _playerCol = false;
-    StudioEventEmitter _onceLeverEmitter;
+    bool playerCol = false;
+    StudioEventEmitter onceLeverEmitter;
 
     void Awake() 
     {
-        _onceLeverEmitter = gameObject.GetComponent<StudioEventEmitter>();
+        onceLeverEmitter = gameObject.GetComponent<StudioEventEmitter>();
     }
     public void ActivateLever()
     {
         //TO DO: Add lever animation
 
         //Implementation 1: This simply flips the door's active state
-        foreach (GameObject door in _doors)
+        foreach (GameObject door in doors)
         {
-            door.SetActive(false);
-            PlayLeverSound();
+            Destroy(door);
+            onceLeverEmitter.Play();
 
 
         }
@@ -48,7 +47,7 @@ public class OnceLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            _playerCol = true;
+            playerCol = true;
         }
     }
 
@@ -56,7 +55,7 @@ public class OnceLever : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            _playerCol = false;
+            playerCol = false;
         }
     }
 
@@ -69,19 +68,10 @@ public class OnceLever : MonoBehaviour
     }*/
 
   private void Update()
-  {
-        if (_playerCol == true && Input.GetKeyDown(KeyCode.L))
+    {
+        if (playerCol == true && Input.GetKeyDown(KeyCode.L))
         {
             ActivateLever();
         }
-  }
-
-  private void PlayLeverSound() 
-  {
-        if (_onceLeverEmitter != null) 
-        {
-            _onceLeverEmitter.Play();
-        }  
-    
-  }
+    }
 }

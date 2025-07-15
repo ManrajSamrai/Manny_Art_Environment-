@@ -504,7 +504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 4
+  SurfaceType: 3
 --- !u!1001 &577114578
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -513,14 +513,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 236937863206099121, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      propertyPath: _interactionRadius
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 236937863206099121, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
-      propertyPath: _throwDetectionRadius
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3
@@ -707,7 +699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 3
+  SurfaceType: 2
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -878,7 +870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 6
+  SurfaceType: 5
 --- !u!1 &1669208501
 GameObject:
   m_ObjectHideFlags: 0
@@ -1000,7 +992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 1
+  SurfaceType: 0
 --- !u!1 &1802046696
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,7 +1114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 5
+  SurfaceType: 4
 --- !u!1 &1863787006 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
@@ -1143,10 +1135,10 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -841769886
-      Data2: 1325302442
-      Data3: 810916529
-      Data4: 243670399
+      Data1: -792592487
+      Data2: 1217682617
+      Data3: -824379253
+      Data4: 455652116
     Path: event:/FootstepEvents/Footsteps
   Event: 
   EventPlayTrigger: 0
@@ -1328,7 +1320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166f6a38717b1f247b32e2e224bc137c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SurfaceType: 2
+  SurfaceType: 1
 --- !u!1001 &1764123859934989707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1340,10 +1332,6 @@ PrefabInstance:
     - target: {fileID: 475065879074291642, guid: 64ad6db6005ddbb4a8a92b15860d382b, type: 3}
       propertyPath: m_Enabled
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 956937492613168038, guid: 64ad6db6005ddbb4a8a92b15860d382b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.0353
       objectReference: {fileID: 0}
     - target: {fileID: 1710121254831072026, guid: 64ad6db6005ddbb4a8a92b15860d382b, type: 3}
       propertyPath: _respawnPoint
@@ -1412,9 +1400,9 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 2114227272}
   - {fileID: 1669208505}
+  - {fileID: 1079202591}
   - {fileID: 733863867}
   - {fileID: 515222935}
   - {fileID: 1802046700}
-  - {fileID: 1079202591}
   - {fileID: 1764123859934989707}
   - {fileID: 577114578}

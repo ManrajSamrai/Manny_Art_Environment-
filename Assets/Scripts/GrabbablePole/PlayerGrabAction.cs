@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // File: PlayerGrabAction
 // Author: Szymon N
-// Contributors: Alex Costin
+// Contributors: Alex Costin, George Barrett
 // Created: 02/06/2025
 // Description: Allows the player to grab poles and swing on poles, set poles swing the player a set distance
 // while regular poles allow the player to swing on them manually
@@ -9,8 +9,8 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 08/07/2025
-// Last modified by: Alex Costin
+// Date last modified: 09/07/2025
+// Last modified by: George Barrett
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
@@ -135,7 +135,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        PlaySwingSound();
+        //PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -267,10 +267,7 @@ public class PlayerGrabAction : MonoBehaviour
 
     void PlaySwingSound() 
     {
-        if (_swingSound != null) 
-        { 
         Debug.Log("swinging");
-        _swingSound.Play();
-        }
+        //_swingSound.Play();
     }
 }

@@ -11,7 +11,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -40,16 +40,8 @@ public class CollectionPlate : MonoBehaviour
     {
         if (_plateCollider.enabled)
         {
-            PlayPlateSound();
-            _plateCollectionManager.AmountPressed++;
-        }
-    }
-
-    void PlayPlateSound() 
-    {
-        if (_pressureSoundEmitter != null) 
-        {
             _pressureSoundEmitter.Play();
+            _plateCollectionManager.AmountPressed++;
         }
     }
 }

@@ -14,24 +14,24 @@ public class OnOffPressurePlate : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField] GameObject _levelBlock;
-    Respawn _spawnNewItem;
+    Respawn spawnNewItem;
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
     [SerializeField] bool _canSpawnCube;
-    StudioEventEmitter _plateSoundEmitter;
+    StudioEventEmitter plateSoundEmitter;
 
     private void Awake()
     {
-        _plateSoundEmitter = GetComponent<StudioEventEmitter>();
+        plateSoundEmitter = GetComponent<StudioEventEmitter>();
         if (_canSpawnCube)
         {
-            _spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
+            spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
         }
     }
     private void OnTriggerStay(Collider other)
@@ -57,31 +57,23 @@ public class OnOffPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Pass"))
         {
-            PlayPlateSound();
+            plateSoundEmitter.Play();
         }
 
         if (_canSpawnCube)
         {
-            Debug.Log(_spawnNewItem.CubeInScene);
-            if (_spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))
+            Debug.Log(spawnNewItem.CubeInScene);
+            if (spawnNewItem.CubeInScene == false && other.gameObject.CompareTag("Player"))
             {
                 Debug.Log("ahh");
                 Instantiate(_keyObject, _keySpawnPoint.position, _keySpawnPoint.rotation);
 
-                _spawnNewItem.CubeInScene = true;
+                spawnNewItem.CubeInScene = true;
 
             }
         }
         
     }
 
-    void PlayPlateSound()
-    {
-        if (_plateSoundEmitter != null)
-        {
-            _plateSoundEmitter.Play();
 
-        }
-
-    }
 }

@@ -1,15 +1,15 @@
 // -----------------------------------------------------------------------------
 // File: [Power_Core_Station]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney, Alex Costin]
+// Contributors: [Jake Finney, Alex Costin, George Barrett]
 // Created: [12/06/2025]
 // Description: [Objects in charge of having power cores socketed into, charging/discharging them.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/2025]
-// Last modified by: [Alex Costin]
+// Date last modified: [09/07/2025]
+// Last modified by: [George Barrett]
 //
 // -----------------------------------------------------------------------------
 using FMODUnity;
@@ -68,8 +68,8 @@ namespace LostRealms.Level {
                     break;
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");
-                    PlayCoreSound();
+                    //_coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");
+                    //_coreSoundState.Play();
                     break;
             }
             _player.DropItem();
@@ -89,7 +89,7 @@ namespace LostRealms.Level {
 
         void Awake() 
         {
-            _coreSoundState = GetComponent<StudioEventEmitter>();
+            //_coreSoundState = GetComponent<StudioEventEmitter>();
         }
         private void DropSocketted() {
             if (_player.HeldItem != null) return; //Already holding an item, can't pick up the core
@@ -102,21 +102,12 @@ namespace LostRealms.Level {
                 //_switchTargets[x].Switch(this);
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
-                    PlayCoreSound();
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject");
+                    //_coreSoundState.Play();
+                    //_coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject");
 
 
                 }
             }
-        }
-
-        void PlayCoreSound() 
-        {
-            if (_coreSoundState != null)
-            {
-                _coreSoundState.Play();
-            }
-        
         }
     }
 }
