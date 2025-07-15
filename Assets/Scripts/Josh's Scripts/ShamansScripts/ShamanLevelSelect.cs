@@ -43,16 +43,21 @@ public class ShamanLevelSelect : MonoBehaviour
         foreach (string scene in scenesToLoad)
         {
             GameObject buttonObject = Instantiate(levelButtonPrefab, buttonContainer);
+
             Text buttonText = buttonObject.GetComponentInChildren<Text>();
-            buttonText.text = scene;
+            buttonText.text = scene; // Show the scene name on the button
+
+            string sceneName = scene; //  Local copy
 
             buttonObject.GetComponent<Button>().onClick.AddListener(() =>
             {
-                selectedScene = scene;
+                selectedScene = sceneName;
                 Debug.Log("Selected Scene: " + selectedScene);
                 CloseMenu();
             });
         }
+
+
     }
 
     public void OpenMenu()
