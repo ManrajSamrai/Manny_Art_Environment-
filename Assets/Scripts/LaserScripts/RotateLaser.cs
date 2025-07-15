@@ -20,9 +20,10 @@
 //
 // - Scott
 
+using LostRealms.Level;
 using UnityEngine;
 
-public class RotateLaser : MonoBehaviour
+public class RotateLaser : Switchable_Base
 {
     [Header("Rotation settings")]
     [SerializeField] float rotationammount;
@@ -32,7 +33,7 @@ public class RotateLaser : MonoBehaviour
     Transform player;
     private void Start()
     {
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player"); //Assigning playerObj as the gameobject witht the tag player.
 
         if (playerObj != null)
         {
@@ -42,18 +43,23 @@ public class RotateLaser : MonoBehaviour
 
     private void Update()
     {
-        if (rotatewithe && player != null)
+        if (rotatewithe && player != null) //Is rotate with bool ture and can it find a player.
         {
             float distance = Vector3.Distance(transform.position, player.position);
-            if (distance <= interactionrange && Input.GetKeyDown(KeyCode.E))
+            if (distance <= interactionrange && Input.GetKeyDown(KeyCode.E)) //If the player presses E within the interaction range and rotatewithe bool is true.
             {
                 RotateTheLaser();
             }
         }
     }
 
-        public void RotateTheLaser()
-        {
-            transform.Rotate(0f, rotationammount, 0f);
-        }
+    public override void Switch(uint pathIndex = 0) //Usings jakes lever system to move the laser.
+    {
+        RotateTheLaser();
+    }
+
+    public void RotateTheLaser()
+    {
+        transform.Rotate(0f, rotationammount, 0f); //Rotates only one axis but that axis is controled by a variable.
+    }
 }
