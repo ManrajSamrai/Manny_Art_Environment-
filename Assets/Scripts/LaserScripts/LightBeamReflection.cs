@@ -16,6 +16,7 @@
 //  24/06/2025
 //  30/06/2025
 //  07/07/2025
+//  15/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -61,6 +62,11 @@ public class LightBeamReflection : MonoBehaviour
                 currentPosition = hit.point;
                 points.Add(currentPosition);
 
+                if (hit.collider.CompareTag("Player"))
+                {
+                   //DAMAGEPLAYERHERE
+                }
+
                 var trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
 
                 if (trigger != null)
@@ -76,6 +82,7 @@ public class LightBeamReflection : MonoBehaviour
                         currentDirection = Vector3.Reflect(currentDirection, hit.normal);
                         continue;
                     }
+
                 }
 
                 //If its not a mirror stop reflecting

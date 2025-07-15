@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// File: [Cannon]
+// File: [CannonInteract]
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
 // Created: [03/06/25]
@@ -8,42 +8,104 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [03/07/25]
+// Date last modified: [11/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Player;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class CannonInteract : MonoBehaviour
+namespace LostRealms.Level.Cannons
 {
-    Cannon cannonScript;
-    List<Cannon> overlappedCannons = new();
-
-    private void OnTriggerEnter(Collider other)
+    public class CannonInteract : MonoBehaviour
     {
-        if (other.gameObject.GetComponent<Cannon>() != null)
+        private InputSystem_Actions _inputActions;
+        Rigidbody_Player_Controller _player;
+
+        Player_item_Handler itemHandler;
+        static List<Cannon> overlappedCannons = new();
+        static List<CannonBall> overlappedCannonBalls = new();
+
+        private void Start()
         {
-            overlappedCannons.Add(other.gameObject.GetComponent<Cannon>());
+            itemHandler = gameObject.GetComponent<Player_item_Handler>();
+            _player = GetComponent<Rigidbody_Player_Controller>();
+            _inputActions = _player.GetActionMap();
+            _inputActions.Player.Interact.performed += OnActivate;
         }
-    }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.GetComponent<Cannon>() != null)
+        private void OnTriggerStay(Collider other)
         {
-            overlappedCannons.Remove(other.gameObject.GetComponent<Cannon>());
-        }
-    }
-
-    void OnActivate()
-    {
-        if (overlappedCannons.Count != 0)
-        {
-            for (int i = overlappedCannons.Count - 1; i > -1; i--)
+            //Cannon cannon = other.gameObject.GetComponent<Cannon>();
+            CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
+            if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon && !overlappedCannons.Contains(cannon))
             {
-                if (overlappedCannons[i].FireCannon() == true) return;
+                overlappedCannons.Add(cannon);
+            }
+
+            if (cannonBall != null && !overlappedCannonBalls.Contains(cannonBall))
+            {
+                overlappedCannonBalls.Add(cannonBall);
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
+
+            if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon)
+            {
+                overlappedCannons.Remove(cannon);
+            }
+
+            overlappedCannonBalls.Remove(cannonBall);
+        }
+
+        bool IterateArray(List<Cannon> cannons = null, List<CannonBall> cannonBalls = null)
+        {
+            for (int i = cannons != null ? cannons.Count - 1 : cannonBalls.Count - 1; i > -1; i--)
+            {
+                if (cannons != null)
+                {
+                    cannons[i].Interact(itemHandler);
+                    if (cannons[i].Fired) return true;
+                }
+
+                else if (cannonBalls != null)
+                {
+                    CannonBall cbScript;
+                    if ((cbScript = gameObject.GetComponentInChildren<CannonBall>()) != null)
+                    {
+                        cbScript.Drop(itemHandler);
+                        return true;
+                    }
+
+                    else
+                    {
+                        Debug.Log("No held cannon ball");
+                        if (cannonBalls[i].Launched) continue;
+                        cannonBalls[i].PickUp(itemHandler);
+                        overlappedCannonBalls.RemoveAt(i);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        void OnActivate(InputAction.CallbackContext context)
+        {
+            if (overlappedCannons.Count != 0)
+            {
+                if (IterateArray(overlappedCannons)) return;
+            }
+
+            if (overlappedCannonBalls.Count != 0)
+            {
+                IterateArray(null, overlappedCannonBalls);
             }
         }
     }
 }
+
