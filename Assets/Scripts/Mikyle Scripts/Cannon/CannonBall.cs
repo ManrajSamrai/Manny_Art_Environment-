@@ -62,17 +62,20 @@ namespace LostRealms.Level.Cannons
         //}
 
         GameObject obj;
-
+        bool dealtDamage = false;
         private void OnTriggerStay(Collider other)
         {
             if (!Launched) return;
             RaycastHit hitInfo;
             col = FindCollider(false);
-            Physics.Raycast(transform.position, other.transform.position, out hitInfo, col.bounds.extents.y + 0.05f);
+            Vector3 direction = (other.transform.position - transform.position).normalized;
 
-            if (hitInfo.collider != null && (obj = hitInfo.collider.gameObject).CompareTag("BreakableWall"))
+            Physics.Raycast(transform.position, direction, out hitInfo, col.bounds.extents.y + 0.05f);
+
+            if (hitInfo.collider != null && (obj = hitInfo.collider.gameObject).CompareTag("BreakableWall") && !dealtDamage)
             {
                 obj.GetComponent<BreakableWall>().WallTakeDamage(damage);
+                dealtDamage = true;
             }
 
             if (obj != null && !obj.CompareTag("Cannon") && _destroyOnCollision)
@@ -88,12 +91,20 @@ namespace LostRealms.Level.Cannons
 
         }
 
+        private void OnTriggerExit(Collider other)
+        {
+            if (obj != null && obj.CompareTag("BreakableWall"))
+            {
+                Debug.Log("Done");
+                dealtDamage = false;
+            }
+        }
+
         public override void PickUp(Player_item_Handler player)
         {
             col = FindCollider(true);
             col.enabled = false;
 
-            gameObject.layer = 0;
             base.PickUp(player);
         }
 

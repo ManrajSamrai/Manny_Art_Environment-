@@ -87,6 +87,7 @@ namespace LostRealms.Level.Cannons
             if (!loaded)
             {
                 loaded = true;
+                ball.layer = 0;
                 ballScript.RemoveOutline();
                 ball.transform.rotation = transform.rotation;
                 ball.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
