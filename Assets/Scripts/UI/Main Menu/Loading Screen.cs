@@ -14,10 +14,11 @@
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
-using System;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System;
 using System.Collections;
+
 
 public class LoadingScreen : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class LoadingScreen : MonoBehaviour
         AsyncOperation HutLoad = SceneManager.LoadSceneAsync("");
         while (!HutLoad.isDone)
         {
+
 
             yield return null;
         }
