@@ -78,15 +78,18 @@ namespace LostRealms.Level.Cannons
                 dealtDamage = true;
             }
 
-            if (obj != null && !obj.CompareTag("Cannon") && _destroyOnCollision)
+            if (obj != null)
             {
-                Destroy(gameObject);
-            }
+                if (obj.TryGetComponent<Burnable_Obejct>(out Burnable_Obejct burnable_Obejct) == true && _setAblaze && burnable_Obejct.State == FlammableType.Doused)
+                {
+                    obj.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
+                    Debug.Log("Burnt");
+                }
 
-            if (obj != null && obj.TryGetComponent<Burnable_Obejct>(out Burnable_Obejct burnable_Obejct) == true && _setAblaze && burnable_Obejct.State == FlammableType.Doused)
-            {
-                obj.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
-                Debug.Log("Burnt");
+                if (_destroyOnCollision)
+                {
+                    Destroy(gameObject);
+                }
             }
 
         }
