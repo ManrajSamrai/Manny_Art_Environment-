@@ -7,20 +7,22 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 01/07/2025
+// Date last modified: 15/07/2025
 // Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
 
+using LostRealms.Level;
 using System.Collections;
 using UnityEngine;
 
 public enum PortalColor
 {
     Red,
+    Blue,
     Green,
     Yellow,
-    Blue,
+    Orange,
     Pink,
     Purple,
     // Add more below if needed
@@ -75,14 +77,24 @@ public class Portal : MonoBehaviour
         }
     }
 
+    public void DeactivatePortal()
+    {
+        isActive = false;
+        if (portalRenderer != null)
+        {
+            portalRenderer.material.color = inactiveColor;
+        }
+    }
+
     private Color GetColorFromPortalColor(PortalColor color)
     {
         switch (color)
         {
             case PortalColor.Red: return Color.red;
+            case PortalColor.Blue: return new Color(83f / 255f, 219f / 255f, 255f / 255f);
             case PortalColor.Green: return Color.green;
             case PortalColor.Yellow: return Color.yellow;
-            case PortalColor.Blue: return Color.blue;
+            case PortalColor.Orange: return new Color(1f, 0.647f, 0f);
             case PortalColor.Pink: return new Color(1f, 0.41f, 0.71f);
             case PortalColor.Purple: return new Color(0.5f, 0f, 0.5f);
             default: return Color.white;
@@ -111,15 +123,30 @@ public class Portal : MonoBehaviour
 
     private IEnumerator TeleportWithDelay(GameObject target)
     {
-        // Disable Visuals
-        foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
+        Rigidbody_Player_Controller playerController = target.GetComponent<Rigidbody_Player_Controller>();
+        if (playerController != null)
         {
-            rend.enabled = false;
+            playerController.FreezeControls();
         }
+
+        // Disable renderers
+        Renderer[] renderers = target.GetComponentsInChildren<Renderer>();
+        foreach (Renderer rend in renderers)
+            rend.enabled = false;
+
+        // Disable child game objects
+        Transform torch = target.transform.Find("Torch");
+        if (torch != null)
+            torch.gameObject.SetActive(false);
 
         // Disable CharacterController if player
         CharacterController cc = target.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
+
+        // Hide Line Renderer
+        LineRenderer line = target.GetComponentInChildren<LineRenderer>();
+        if (line != null)
+            line.positionCount = 0;
 
         // Wait delay
         yield return new WaitForSeconds(teleportDelay);
@@ -127,13 +154,52 @@ public class Portal : MonoBehaviour
         // Move to destination
         target.transform.position = teleportDestination.position;
 
+        // Re enable player movement after all visuals are restored
+        if (playerController != null)
+            playerController.ResumeControls();
+
+        // Re enable renderers
+        foreach (Renderer rend in renderers)
+            rend.enabled = true;
+
+        // Re enable child game objects
+        if (torch != null)
+            torch.gameObject.SetActive(true);
+
         // Reactivate CharacterController
         if (cc != null) cc.enabled = true;
 
-        // Enable visuals
-        foreach (Renderer rend in target.GetComponentsInChildren<Renderer>())
+        if (line != null)
+            line.enabled = true;
+    }
+
+    public static void ActivateMatchingPortals(Core_Colour coreColor)
+    {
+        // This relies on both enums having identical names for their values
+        PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+        // Find all portal objects in the scene
+        Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+        foreach (Portal portal in allPortals)
         {
-            rend.enabled = true;
+            if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+            {
+                portal.ActivatePortal();
+            }
+        }
+    }
+
+    public static void DeactivateMatchingPortals(Core_Colour coreColor)
+    {
+        PortalColor portalColor = (PortalColor)System.Enum.Parse(typeof(PortalColor), coreColor.ToString());
+
+        Portal[] allPortals = FindObjectsByType<Portal>(FindObjectsSortMode.None);
+        foreach (Portal portal in allPortals)
+        {
+            if (portal.portalColor == portalColor) // If this portal's colour matches the converted core colour, actiavte the portal
+            {
+                portal.DeactivatePortal();
+            }
         }
     }
 }
