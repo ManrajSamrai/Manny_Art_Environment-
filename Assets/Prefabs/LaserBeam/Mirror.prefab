@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6264457749511796286}
   - component: {fileID: 5979736909684194397}
   - component: {fileID: 4096590828740650116}
+  - component: {fileID: 8334732678263028326}
   - component: {fileID: 4693047303856105349}
   m_Layer: 0
   m_Name: Mirror
@@ -109,6 +110,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8334732678263028326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5444652659495784229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56013e35c4f0ff34180409e806664977, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rotationammount: 25
+  rotatewithe: 0
+  interactionrange: 4
 --- !u!114 &4693047303856105349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,3 +141,4 @@ MonoBehaviour:
   isgoalblock: 0
   iscontinueblock: 0
   ismirror: 1
+  _activationTargets: []

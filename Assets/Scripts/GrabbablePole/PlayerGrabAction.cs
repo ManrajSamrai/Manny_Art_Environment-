@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // File: PlayerGrabAction
 // Author: Szymon N
-// Contributors: Alex Costin
+// Contributors: Alex Costin, George Barrett
 // Created: 02/06/2025
 // Description: Allows the player to grab poles and swing on poles, set poles swing the player a set distance
 // while regular poles allow the player to swing on them manually
@@ -9,8 +9,8 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 07/07/2025
-// Last modified by: Alex Costin
+// Date last modified: 14/07/2025
+// Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
@@ -81,13 +81,14 @@ public class PlayerGrabAction : MonoBehaviour
 
     private IEnumerator PerformSetPoleSwing()
     {
-
         float duration = 1f;
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
         Vector3 end = _isReversing ? _currentPole.returnEndLocation.position : _currentPole.setPoleEndLocation.position;
-        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f + Vector3.up * 3f;
+
+        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f;
+        center += (_currentPole.useDownwardArc ? Vector3.down : Vector3.up) * 3f;
 
         while (timeElapsed < duration)
         {
@@ -135,7 +136,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        PlaySwingSound();
+        //PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -268,6 +269,6 @@ public class PlayerGrabAction : MonoBehaviour
     void PlaySwingSound() 
     {
         Debug.Log("swinging");
-        _swingSound.Play();
+        //_swingSound.Play();
     }
 }
