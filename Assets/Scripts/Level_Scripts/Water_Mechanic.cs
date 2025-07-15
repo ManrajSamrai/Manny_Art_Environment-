@@ -22,19 +22,11 @@ using UnityEngine.WSA;
 
 public class Water_Mechanic : Switchable_Base   
 {
-    public enum WaterMovementSelector
-    {
-        Timer,
-        Checkpoint
-    }
-    [SerializeField] public WaterMovementSelector onSelect;
     [SerializeField, Range(0, 1)] float _speedDecrease;
     [SerializeField, Range(0, 50)] private float _highTargetSize;
     [SerializeField, Range(0, 50)] private float _speedRate = 2f;
-    [SerializeField, Range(0, 50)] private float _deathHeight = 50f;
     [SerializeField, Range(0,50)] private float _midHeight;
     [SerializeField] private Transform _respawnPoint;
-    [SerializeField, Range(0, 10f)] private float _timer;
 
     private bool _isDecreasing = false;
     private bool _isIncreasing = false; 
@@ -56,14 +48,6 @@ public class Water_Mechanic : Switchable_Base
         }
 
         _sizeCoroutine = StartCoroutine(SizeControl(enabled));
-    }
-
-    private void Update()
-    {
-        if (_isActivated) 
-        {
-
-        }
     }
 
     private IEnumerator SizeControl(bool increasing)
@@ -88,23 +72,35 @@ public class Water_Mechanic : Switchable_Base
             {   //top to bottom
                 _isIncreasing = false;
                 _isDecreasing = true;
-                float newY = Mathf.Lerp(transform.localScale.y, lowY, elapsed / duration);
+                float newY = Mathf.Lerp(_highTargetSize, lowY, elapsed / duration);
                 scale.y = newY;
                 transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
-            }
+            }//help
 
             transform.position = new Vector3(transform.position.x, transform.localScale.y / 2, transform.position.z);
             yield return null;
         }
-
         
     }
+
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.CompareTag("Player")) { return; }
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
         playerMovement.ResetMovementSpeed();
         playerMovement.MovementSpeed *= _speedDecrease;
+
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        if (!other.gameObject.CompareTag("Player")) { return; }
+        playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+
+        if (Mathf.Abs(playerMovement.transform.position.y - transform.localScale.y) >= 2)
+        {
+            playerMovement.Respawn(_respawnPoint.position, 1f);
+            Debug.Log("GG");
+        }
     }
     private void OnTriggerExit(Collider other)
     {

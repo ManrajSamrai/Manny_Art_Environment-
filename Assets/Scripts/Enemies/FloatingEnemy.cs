@@ -33,9 +33,9 @@ public class Levitation : MonoBehaviour
     public float moveSpeed = 5f; // This is the enemy's movement speed
     public float rotationSpeed = 5f; // This is how fast the enemy rotates towards the player when its in range
     public float detectionRadius = 10f; // This is the radius in which the enemy will start following the player when entered
-    [Range(0f, 50f)]  public float stoppingDistance = 1f; // This is the distance at which the enemy will stop moving towards the player, it will still face the player though
+    [Range(0f, 50f)] public float stoppingDistance = 1f; // This is the distance at which the enemy will stop moving towards the player, it will still face the player though
     [Range(0f, 1f)] public float BumpMultiplier = 2f; // This is the multiplier for the speed when the enemy is bumped by the player, it will return to its original speed after 2 seconds
-    
+
 
 
     public float BumpTimer = 2f;
@@ -63,6 +63,11 @@ public class Levitation : MonoBehaviour
     public float groundCheckDistance = 5f;
     public bool isYFrozen = false; // Whether the enemy's Y position is frozen or not
 
+    [Header("PlayerDamage")]
+    [SerializeField] float laserlength = 1.5f;
+    [SerializeField] float lasercooldown = 5f;
+    private float lastlaserhittime = -999f;
+
     void Start()
     {
 
@@ -79,11 +84,11 @@ public class Levitation : MonoBehaviour
             }
         }
 
-            //-----------------------
+        //-----------------------
 
-            // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
+        // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
 
-            rb = GetComponent<Rigidbody>();
+        rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
@@ -128,8 +133,6 @@ public class Levitation : MonoBehaviour
             isCoolingDown = true; // Set the cooldown flag to true
         }
 
-        //-----------------------
-
         if (player == null) return; // If theres no player, dont run any code.
 
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius); // Overlap sphere from the position of the enemy with the detection radius.
@@ -144,7 +147,7 @@ public class Levitation : MonoBehaviour
         {
             if (hit.CompareTag("Player"))
             {
-                Vector3 enemyEyePosition = transform.position + Vector3.up * 1.5f;
+                Vector3 enemyEyePosition = transform.position + Vector3.up * 0.1f;
 
                 if (!Physics.Linecast(enemyEyePosition, player.position, out RaycastHit hitInfo))
                 {
@@ -173,12 +176,12 @@ public class Levitation : MonoBehaviour
 
         if (chasingPlayer)
         {
-            
+
             MoveTowards(player.position);
+            AttackPlayer();
         }
         else
         {
-            chasingPlayer = false;
             Patrol();
         }
 
@@ -235,7 +238,7 @@ public class Levitation : MonoBehaviour
 
         MoveTowards(patrolTarget.position);
 
-        
+
 
         //-----------------------
 
@@ -257,6 +260,8 @@ public class Levitation : MonoBehaviour
     IEnumerator BumpCoroutine()
     {
         //-----------------------
+
+        Debug.Log("OUW");
 
         originalSpeed = moveSpeed; // Stores the original speed of the enemy
 
@@ -287,7 +292,7 @@ public class Levitation : MonoBehaviour
     {
         //-----------------------
 
-        
+
 
         if (direction != Vector3.zero) // Checks if the direction is not zero to avoid errors when looking at the player
         {
@@ -328,8 +333,22 @@ public class Levitation : MonoBehaviour
         Gizmos.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance);
     }
 
+    void AttackPlayer()
+    {
+        if (Time.time - lastlaserhittime < lasercooldown) return;
 
+        Vector3 origin = transform.position + Vector3.up * 0.1f;
+        Vector3 direction = (player.position - origin).normalized;
 
-
-    //-----------------------
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, laserlength))
+        {
+            if (hit.collider.CompareTag("Player"))
+            {
+                Debug.Log("Player hit by laser!");
+                //DAMAGEPLAYERHERE
+                
+                lastlaserhittime = Time.time;
+            }
+        }
+    }
 }
