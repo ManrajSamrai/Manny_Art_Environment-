@@ -48,6 +48,11 @@ public class RollingEnemy : MonoBehaviour
     public bool overrideToPatrol = false;
     private bool isCoolingDown = false;
 
+    [Header("PlayerDamage")]
+    [SerializeField] float laserlength = 1.5f;
+    [SerializeField] float lasercooldown = 5f;
+    private float lastlaserhittime = -999f;
+
     void Start()
     {
         //-----------------------
@@ -92,6 +97,8 @@ public class RollingEnemy : MonoBehaviour
             StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
             isCoolingDown = true; // Set the cooldown flag to true
         }
+
+        LaserCheck();
 
         //-----------------------
 
@@ -284,5 +291,21 @@ public class RollingEnemy : MonoBehaviour
         }
     }
 
-    //-----------------------
-}
+    void LaserCheck()
+    {
+        if (Time.time - lastlaserhittime < lasercooldown) return;
+
+        Vector3 origin = transform.position + Vector3.up * 0.1f;
+        Vector3 direction = transform.forward;
+
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, laserlength))
+        {
+            if (hit.collider.CompareTag("Player"))
+            {
+                //DAMAGEPLAYERHERE
+
+                    lastlaserhittime = Time.time;
+                }
+            }
+        }
+    }
