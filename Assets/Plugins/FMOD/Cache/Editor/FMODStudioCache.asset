@@ -69,10 +69,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638881935341043976
+  lastModified: 638882007103081484
   FileSizes:
   - Name: Desktop
-    Value: 2128
+    Value: 2122
   Exists: 1
 --- !u!114 &-6924999053302429063
 MonoBehaviour:
@@ -155,10 +155,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Koa.bank
   Name: Koa
   StudioPath: bank:/Koa
-  lastModified: 638881935340911503
+  lastModified: 638882007102903745
   FileSizes:
   - Name: Desktop
-    Value: 796320
+    Value: 260448
   Exists: 1
 --- !u!114 &-4087381874533501255
 MonoBehaviour:
@@ -201,7 +201,7 @@ MonoBehaviour:
   Banks:
   - {fileID: 5857168427548058862}
   IsStream: 0
-  Is3D: 1
+  Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
@@ -308,13 +308,13 @@ MonoBehaviour:
     Data4: -301392017
   Banks:
   - {fileID: -5116323608364436155}
-  IsStream: 1
+  IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 41965
+  Length: 0
 --- !u!114 &-424444124623611795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
   Banks:
   - {fileID: 5857168427548058862}
   IsStream: 0
-  Is3D: 1
+  Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
@@ -378,16 +378,16 @@ MonoBehaviour:
   - {fileID: 7480481723562333099}
   - {fileID: 4181680748879339245}
   - {fileID: 6724686006102692462}
-  - {fileID: 8744256242952338268}
   - {fileID: -756237125252758227}
   - {fileID: 1966601570129849160}
   - {fileID: -1690183593406290512}
+  - {fileID: 3019122588047416463}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6144004879991665580}
   StringsBanks:
   - {fileID: -7860031046306591452}
-  cacheTime: 638881935341043976
+  cacheTime: 638882007103081484
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -438,6 +438,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &3019122588047416463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Koa other/Koa Voice
+  m_EditorClassIdentifier: 
+  Path: event:/Koa other/Koa Voice
+  Guid:
+    Data1: 1887636314
+    Data2: 1080029681
+    Data3: 610237582
+    Data4: -127623791
+  Banks:
+  - {fileID: -5116323608364436155}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5500
 --- !u!114 &4181680748879339245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -579,10 +606,10 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Universal Mechanics.bank
   Name: Universal Mechanics
   StudioPath: bank:/Universal Mechanics
-  lastModified: 638881907989939395
+  lastModified: 638881991883658446
   FileSizes:
   - Name: Desktop
-    Value: 83040
+    Value: 82496
   Exists: 1
 --- !u!114 &5963033222128433100
 MonoBehaviour:
@@ -646,7 +673,7 @@ MonoBehaviour:
   Path: Assets/FMOD Sound files/Lost Realms FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638881935341018843
+  lastModified: 638882007103046182
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -761,30 +788,3 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8744256242952338268
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Koa other/Koa voice test 1
-  m_EditorClassIdentifier: 
-  Path: event:/Koa other/Koa voice test 1
-  Guid:
-    Data1: 1887636314
-    Data2: 1080029681
-    Data3: 610237582
-    Data4: -127623791
-  Banks:
-  - {fileID: -5116323608364436155}
-  IsStream: 1
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 41965
