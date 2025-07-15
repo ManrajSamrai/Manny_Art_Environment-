@@ -25,6 +25,9 @@ public class LoadingScreen : MonoBehaviour
    // public static Singleton instance { get; private set; }
     [SerializeField] private Image _fadeinimage;
 
+    private Text _tipsandtricks;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,7 +36,9 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator LoadGame()
     {
-        yield return null;
+
+
+        yield return new WaitForSecondsRealtime(4);
     }
 
     private IEnumerator LoadShamanHut()
