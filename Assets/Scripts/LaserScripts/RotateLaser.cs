@@ -14,6 +14,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //
 //  08/07/2025
+//  15/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -23,9 +24,36 @@ using UnityEngine;
 
 public class RotateLaser : MonoBehaviour
 {
+    [Header("Rotation settings")]
     [SerializeField] float rotationammount;
-    public void RotateTheLaser()
+    [SerializeField] bool rotatewithe = false;
+    [SerializeField] float interactionrange = 3f;
+
+    Transform player;
+    private void Start()
     {
-        transform.Rotate(0f, rotationammount, 0f);
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+        }
     }
+
+    private void Update()
+    {
+        if (rotatewithe && player != null)
+        {
+            float distance = Vector3.Distance(transform.position, player.position);
+            if (distance <= interactionrange && Input.GetKeyDown(KeyCode.E))
+            {
+                RotateTheLaser();
+            }
+        }
+    }
+
+        public void RotateTheLaser()
+        {
+            transform.Rotate(0f, rotationammount, 0f);
+        }
 }
