@@ -3,7 +3,7 @@
 // Author: [Alex Costin]
 // Contributors: [Alex Costin, Mattia Colombo]
 // Created: [30/06/2025]
-// Description: [Plays Koas footsteps, and falling sfx]
+// Description: [Plays Koas footsteps]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
