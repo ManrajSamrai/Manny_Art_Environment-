@@ -84,7 +84,7 @@ namespace LostRealms.Level.Hazards
             if (_spikeOnGround || !_isFalling) { return; }
             _isFalling = false;
             _rb.isKinematic = true;
-            if(collider.CompareTag("Player")|| collider.CompareTag("Hat"))
+            if(collider.CompareTag("Player") || collider.CompareTag("Hat"))
             {
                 collider.gameObject.GetComponentInParent<Player_Health>().PlayerTakeDamage();
             }
