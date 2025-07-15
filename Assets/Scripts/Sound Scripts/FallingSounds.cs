@@ -1,5 +1,5 @@
 ﻿// -----------------------------------------------------------------------------
-// File: [FootstepSounds]
+// File: [FallingSounds]
 // Author: [Alex Costin]
 // Contributors: [Alex Costin]
 // Created: [14/07/2025]
@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [14/07/2025]
+// Date last modified: [15/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -26,7 +26,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
     private Animator _animator;
     private Rigidbody _rb;
 
-    [SerializeField] StudioEventEmitter _fallingSound,_impactSound;
+    [SerializeField] StudioEventEmitter _fallingSound, _impactSound;
     FootstepSounds _footstepSounds;
 
     private SurfaceMaterial.Material _currentImpactMaterial;
@@ -73,11 +73,6 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
                 PlayImpactSound();
                 _impactSound.EventInstance.setParameterByNameWithLabel("Impact", _currentImpactMaterial.ToString());
 
-
-
-                fall = 0;
-
-
             }
 
 
@@ -87,19 +82,20 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
     private void OnCollisionExit(Collision collision)
     {
         initialY = transform.position.y;
-       //Testing falling
+        //Testing falling
         Ray fallRay = new Ray(transform.position, Vector3.down);
         if (!Physics.Raycast(fallRay, out RaycastHit hit, 5))
         {
-            _footstepSounds.FootstepEvent.Stop();
             PlayFallingSound();
+            _footstepSounds.FootstepEvent.Stop();
+
 
 
         }
 
 
     }
-
+    // two function below perform  null chexhecks to make sure that the mechanics can run if the sounds aren't attached
     public void PlayFallingSound()
     {
 
