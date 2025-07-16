@@ -6,8 +6,8 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
     [SerializeField] private LightBeamReflection laserScript;
     [SerializeField] private LineRenderer lineRenderer;
 
-    private bool isLaserActive = true;
-
+    [SerializeField] private bool isLaserActive;
+    
     private void Awake()
     {
         if (laserScript == null)
@@ -19,6 +19,8 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
         {
             lineRenderer = GetComponent<LineRenderer>();
         }
+
+        lineRenderer.enabled = isLaserActive;
     }
 
     public void SetlaserOnAndOff()
