@@ -167,7 +167,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private void FixedUpdate()
     {
         if (_blockRB == null || !_isMoving || _isFalling) return; 
-        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, transform.InverseTransformDirection(_blockTargetPosition) , _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
     public void PushPull()
