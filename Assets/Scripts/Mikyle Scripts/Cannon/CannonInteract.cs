@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [11/07/25]
+// Date last modified: [14/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -26,7 +26,6 @@ namespace LostRealms.Level.Cannons
 
         Player_item_Handler itemHandler;
         static List<Cannon> overlappedCannons = new();
-        static List<CannonBall> overlappedCannonBalls = new();
 
         private void Start()
         {
@@ -38,59 +37,26 @@ namespace LostRealms.Level.Cannons
 
         private void OnTriggerStay(Collider other)
         {
-            //Cannon cannon = other.gameObject.GetComponent<Cannon>();
-            CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
             if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon && !overlappedCannons.Contains(cannon))
             {
                 overlappedCannons.Add(cannon);
-            }
-
-            if (cannonBall != null && !overlappedCannonBalls.Contains(cannonBall))
-            {
-                overlappedCannonBalls.Add(cannonBall);
             }
         }
 
         private void OnTriggerExit(Collider other)
         {
-            CannonBall cannonBall = other.gameObject.GetComponent<CannonBall>();
-
             if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon)
             {
                 overlappedCannons.Remove(cannon);
             }
-
-            overlappedCannonBalls.Remove(cannonBall);
         }
 
-        bool IterateArray(List<Cannon> cannons = null, List<CannonBall> cannonBalls = null)
+        bool IterateArray(List<Cannon> cannons)
         {
-            for (int i = cannons != null ? cannons.Count - 1 : cannonBalls.Count - 1; i > -1; i--)
+            for (int i = cannons.Count - 1; i > -1; i--)
             {
-                if (cannons != null)
-                {
-                    cannons[i].Interact(itemHandler);
-                    if (cannons[i].Fired) return true;
-                }
-
-                else if (cannonBalls != null)
-                {
-                    CannonBall cbScript;
-                    if ((cbScript = gameObject.GetComponentInChildren<CannonBall>()) != null)
-                    {
-                        cbScript.Drop(itemHandler);
-                        return true;
-                    }
-
-                    else
-                    {
-                        Debug.Log("No held cannon ball");
-                        if (cannonBalls[i].Launched) continue;
-                        cannonBalls[i].PickUp(itemHandler);
-                        overlappedCannonBalls.RemoveAt(i);
-                        return true;
-                    }
-                }
+                cannons[i].Interact(itemHandler);
+                if (cannons[i].Fired) return true;
             }
             return false;
         }
@@ -101,10 +67,10 @@ namespace LostRealms.Level.Cannons
                 if (IterateArray(overlappedCannons)) return;
             }
 
-            if (overlappedCannonBalls.Count != 0)
-            {
-                IterateArray(null, overlappedCannonBalls);
-            }
+            //if (overlappedCannonBalls.Count != 0)
+            //{
+            //    IterateArray(null, overlappedCannonBalls);
+            //}
         }
     }
 }
