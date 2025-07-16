@@ -7,7 +7,7 @@
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 24/06/2025
+// Date last modified: 14/07/2025
 // Last modified by: Callum Hadley
 //
 // -----------------------------------------------------------------------------
@@ -81,7 +81,49 @@ public class GeyserSteam : MonoBehaviour
             isBlocked = true;
             steamParticles.SetActive(false); // Stop steam immediately if it's on
         }
+
+        if (other.CompareTag("Light") || other.CompareTag("Fire"))
+        {
+            DisableLightAndFire(other.gameObject);
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            // Search for torch
+            Transform torch = other.transform.Find("Torch");
+            if (torch != null)
+            {
+                foreach (Transform child in torch)
+                {
+                    if (child.CompareTag("Light") || child.CompareTag("Fire"))
+                    {
+                        DisableLightAndFire(child.gameObject);
+                    }
+                }
+            }
+        }
     }
+
+    private void DisableLightAndFire(GameObject obj)
+    {
+        Light lightComp = obj.GetComponent<Light>();
+        if (lightComp != null)
+        {
+            lightComp.enabled = false;
+        }
+
+        ParticleSystem ps = obj.GetComponent<ParticleSystem>();
+        if (ps != null)
+        {
+            ps.Stop();
+        }
+
+        foreach (Transform child in obj.transform)
+        {
+            DisableLightAndFire(child.gameObject);
+        }
+    }
+
 
     void OnTriggerExit(Collider other)
     {
