@@ -1,3 +1,18 @@
+// -----------------------------------------------------------------------------
+// File: [TrackedCannonBall]
+// Author: [Mikyle Yakub]
+// Contributors: [Mikyle Yakub]
+// Created: [13/07/25]
+// Description: [After a cannonball is fired, it becomes a tracked cannon ball]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [14/07/25]
+// Last modified by: [Mikyle Yakub]
+//
+// -----------------------------------------------------------------------------
+
 using System;
 using UnityEngine;
 
@@ -33,7 +48,15 @@ namespace LostRealms.Level.Cannons
             currentTime += Time.fixedDeltaTime;
             float eval = _config.EaseOutCurve != null ? _config.EaseOutCurve.Evaluate(currentTime) : 1;
             float targetSpeed = _config.BallSpeed * eval * Time.fixedDeltaTime;
-            BallObject.transform.position = Vector3.MoveTowards(BallObject.transform.position, directionPoint, targetSpeed);
+            try
+            {
+                BallObject.transform.position = Vector3.MoveTowards(BallObject.transform.position, directionPoint, targetSpeed);
+            }
+            catch
+            {
+                MarkedForDeletion = true;
+                return;
+            }
             if (targetSpeed < _config.SpeedDeletion || Vector3.Distance(BallObject.transform.position, _config.Direction) > _config.DistanceDeletion)
             {
                 MarkedForDeletion = true;
