@@ -12,7 +12,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/25]
+// Date last modified: [01/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -35,21 +35,11 @@ public class PlateCollectionManager : MonoBehaviour
     {
         if(AmountPressed >= _plateList.Count) 
         {
-            PlayOpenSound();
+            _collectionDoorEmitter.Play();
             _sequenceDoor.SetActive(false);
             AmountPressed = 0;
         }
 
-    }
-
-    private void PlayOpenSound() 
-    {
-        if (_collectionDoorEmitter != null)
-        {
-
-            _collectionDoorEmitter.Play();
-        }
-    
     }
 
 
