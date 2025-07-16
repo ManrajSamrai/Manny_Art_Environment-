@@ -45,6 +45,7 @@ public class CollectionPlate : MonoBehaviour
         }
     }
 
+
     void PlayPlateSound() 
     {
         if(_pressureSoundEmitter != null) 

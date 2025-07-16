@@ -79,7 +79,15 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
 
     }
+    void FootstepCheck()
+    {
+        if (FootstepEvent != null)
+        {
+            FootstepEvent.Play();
 
+        }
+
+    }
 
     public void PlayFootstepSound()
     {
@@ -95,15 +103,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         }
     }
 
-    void FootstepCheck() 
-    {
-        if (FootstepEvent != null) 
-        {
-            FootstepEvent.Play();
 
-        }
-    
-    }
 
 
 

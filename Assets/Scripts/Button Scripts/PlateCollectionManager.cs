@@ -42,6 +42,7 @@ public class PlateCollectionManager : MonoBehaviour
 
     }
 
+
     private void PlayOpenSound() 
     {
         if (_collectionDoorEmitter != null)

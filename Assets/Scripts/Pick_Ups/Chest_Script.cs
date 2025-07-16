@@ -144,6 +144,7 @@ public class Chest_Script : MonoBehaviour
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
     }
 
+
     void PlayOpenedSounds()
     {
         if (_isCoin == false && _openSound != null)

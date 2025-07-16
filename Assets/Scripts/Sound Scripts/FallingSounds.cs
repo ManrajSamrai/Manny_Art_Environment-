@@ -95,6 +95,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
 
 
     }
+
     // two function below perform  null chexhecks to make sure that the mechanics can run if the sounds aren't attached
     public void PlayFallingSound()
     {

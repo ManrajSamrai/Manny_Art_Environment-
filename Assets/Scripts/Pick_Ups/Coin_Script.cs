@@ -196,7 +196,6 @@ public class Coin_Script : MonoBehaviour
 
 
     }
-
     private void PlayCoinSound()
     {
         if (_coinSound != null)
