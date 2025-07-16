@@ -57,7 +57,7 @@ public class Gem_Script : MonoBehaviour
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
         _layerMask = LayerMask.GetMask("Default");
-        AllignCoinsToGrid();
+        AllignGemsToGrid();
 
         _rb = GetComponent<Rigidbody>();
         _collider = GetComponent<SphereCollider>();
@@ -73,13 +73,13 @@ public class Gem_Script : MonoBehaviour
     void Update()
     {
 
-        RotateCoin();
-        BobCoin();
+        RotateGem();
+        BobGem();
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.left) * 100f, Color.yellow);
 
     }
 
-    void CheckIfChild() // This check exists so if a designer forgets to put the coin under the Coin Holder, it's done here.
+    void CheckIfChild() // This check exists so if a designer forgets to put the gem under the Coin Holder, it's done here.
     {
 
         if (transform.parent == null)
@@ -98,14 +98,14 @@ public class Gem_Script : MonoBehaviour
 
     }
 
-    private void RotateCoin()
+    private void RotateGem()
     {
 
         transform.Rotate(Vector3.right * _rotationSpeed * Time.deltaTime);
 
     }
 
-    private void BobCoin()
+    private void BobGem()
     {
 
         Vector3 _targetPosition = _targetStartPosition;
@@ -147,13 +147,13 @@ public class Gem_Script : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
 
-            CoinCollected();
+            GemCollected();
 
         }
 
     }
 
-    private void CoinCollected()
+    private void GemCollected()
     {
 
         //_coinSound.Play(); Needs to be changed to Gem sound.
@@ -163,17 +163,17 @@ public class Gem_Script : MonoBehaviour
         _rb.AddForce(0f, 7.5f, 0f, ForceMode.Impulse);
         _coinHolderScript.CoinCollected();
 
-        StartCoroutine(DestroyCoin());
+        StartCoroutine(DestroyGem());
 
     }
 
-    IEnumerator DestroyCoin()
+    IEnumerator DestroyGem()
     {
         yield return new WaitForSecondsRealtime(0.75f);
         Destroy(this.gameObject);
     }
 
-    void AllignCoinsToGrid()
+    void AllignGemsToGrid()
     {
         RaycastHit hit;
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.left), out hit, 7.5f, _layerMask))

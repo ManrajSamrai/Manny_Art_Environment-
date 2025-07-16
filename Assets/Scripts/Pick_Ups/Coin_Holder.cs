@@ -13,7 +13,7 @@ public class Coin_Holder : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [27/06/25]
+    // Date last modified: [16/07/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
@@ -23,7 +23,10 @@ public class Coin_Holder : MonoBehaviour
 
     //public List<GameObject> coinsInLevel = new List<GameObject>();
     private List<Transform> _coinsInLevel = new List<Transform>();
+    private List<Transform> _gemsInlevel = new List<Transform>();
+
     [HideInInspector] public int individualCoins;
+    [HideInInspector] public int individualGems;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,16 +35,29 @@ public class Coin_Holder : MonoBehaviour
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
-        foreach (Transform coin in transform)
+        foreach (Transform pickuppable in transform)
         {
 
-            _coinsInLevel.Add(coin.transform);
+            if(pickuppable.CompareTag("Coin"))
+            {
+
+                _coinsInLevel.Add(pickuppable);
+
+            }
+            else if(pickuppable.CompareTag("Gem"))
+            {
+
+                _gemsInlevel.Add(pickuppable);
+
+            }
 
         }
 
         individualCoins = _coinsInLevel.Count;
+        individualGems = _gemsInlevel.Count;
 
         Debug.Log("The number of individual coins is " +  individualCoins);
+        Debug.Log("The number of individual gems is " + individualGems);
 
     }
 
