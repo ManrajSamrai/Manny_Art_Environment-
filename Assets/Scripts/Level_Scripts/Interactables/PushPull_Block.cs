@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/23]
+// Date last modified: [13/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     [Header("Speed & Push CD")]
     [SerializeField, Range(0, 5f)] private float _pushSpeed = 2;
-    [SerializeField, Range(1,5F)] private float _pushCd = 3f;
+    [SerializeField, Range(1, 5F)] private float _pushCd = 3f;
 
     [Header("Interaction Distance")]
     [SerializeField] private float _maxDistance = 2.5f;
@@ -76,10 +76,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private Vector3 _localPlayerDir;
     private Vector3 _wallRay;
     private Vector3 _savedDirection;
-    private bool _isForBack = false; 
+    private bool _isForBack = false;
     private FixedJoint _fixedJoint;
 
-    StudioEventEmitter _movingBlock; 
+    StudioEventEmitter _movingBlock;
     private void Awake()
     {
         _movingBlock = GetComponent<StudioEventEmitter>();
@@ -91,7 +91,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _startPos = transform.position;
         _rayStartPoint = transform.position;
         _playerController = GetComponent<Rigidbody_Player_Controller>();
-        
+
         StartCoroutine(FallingCheck());
         StartCoroutine(Respawner());
     }
@@ -148,40 +148,26 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Vector2 temp = context.ReadValue<Vector2>();
         if (temp == Vector2.zero || _isMoving || !_interacting || _block == null || _onCooldown || _isFalling)
             return;
-        #region old code ignore
-        //switch (onSelect)
-        //{
-        //    case DirectionSelector.ForwardBackDirection:
-        //        if (Mathf.Abs(temp.y) <= 0.1f) return;
-        //        break;
-        //    case DirectionSelector.SidewaysDirection:
-        //        //if (Mathf.Abs(temp.x) >= 0.1f) return;
-        //        //break;
-        //    case DirectionSelector.AllDirection:
-        //        if (Mathf.Abs(temp.x) > Mathf.Abs(temp.y))
-        //        {
-        //            temp.y = 0;
-        //        }
-        //        //else
-        //        //{
-        //        //    temp.x = 0;
-        //        //}
-        //        break;
-        //}
-        #endregion
+
         _moveVector = new Vector3(temp.x, 0, temp.y);
         _facingVector = new Vector2(temp.x, temp.y);
-        if (Mathf.Abs(temp.y) <= 0) {
+        if (Mathf.Abs(temp.y) <= 0)
+        {
             return;
         }
         PushPull();
         _isMoving = true;
         StartCoroutine(CoolDown());
     }
+    public IEnumerator ButtonDownCheck()
+    {
+
+        yield return null;
+    }
     private void FixedUpdate()
     {
-        if (_blockRB == null || !_isMoving || _isFalling) return; // || !_isMoving
-        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
+        if (_blockRB == null || !_isMoving || _isFalling) return; 
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, transform.InverseTransformDirection(_blockTargetPosition) , _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
     public void PushPull()
@@ -237,8 +223,9 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         for (int i = 0; i < hitInfo.Length; i++)
         {
             Transform tran = hitInfo[i].transform;
-            
-            if (!tran.CompareTag("Player") || (tran.parent != null && tran.parent.CompareTag("Player")) || !hitInfo[i].collider.isTrigger)
+            Rigidbody hitRB = hitInfo[i].rigidbody;
+            bool isAttachedToPlayer = _fixedJoint != null && hitRB != null && _fixedJoint.connectedBody == hitRB;
+            if (!tran.CompareTag("Player") && !isAttachedToPlayer && !hitInfo[i].collider.isTrigger)
             {
                 Debug.Log("Blocked by: " + tran.name);
                 _blockTargetPosition = _blockRB.transform.localPosition;
@@ -307,7 +294,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
             foreach (RaycastHit hit in hits)
             {
-                if (hit.collider.isTrigger)continue;
+                if (hit.collider.isTrigger) continue;
 
                 float angle = Vector3.Angle(hit.normal, Vector3.up);
                 if (angle != 0)
@@ -322,12 +309,12 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                     _playerController.ResumeControls();
                     transform.position -= transform.rotation * pivotOffset;
                 }
-                return true; 
+                return true;
             }
         }
         return false;
     }
-        private IEnumerator Respawner()
+    private IEnumerator Respawner()
     {
         WaitForSeconds halfSecond = new WaitForSeconds(0.5f);
 
@@ -388,13 +375,13 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 Debug.Log("Player too far, cancelling interaction.");
                 _interacting = false;
                 _playerController.ResumeControls();
-                if(_fixedJoint != null) Destroy(_fixedJoint);
+                if (_fixedJoint != null) Destroy(_fixedJoint);
                 break;
             }
             yield return new WaitForSeconds(0.2f);
         }
     }
-    
+
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
@@ -403,6 +390,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
 
-        
+
     }
 }

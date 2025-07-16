@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5463133685423799756}
   - component: {fileID: 6020173295609176038}
   - component: {fileID: 2276094021186619600}
+  - component: {fileID: 6062457023338752164}
   - component: {fileID: 8368332607108372390}
   - component: {fileID: 1496156196225523426}
   m_Layer: 6
@@ -157,6 +158,20 @@ MonoBehaviour:
   _pushSpeed: 2
   _pushCd: 1
   _maxDistance: 2.5
+--- !u!114 &6062457023338752164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5331567864392325469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 218ae54c14b51de4c85580286d5af9af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  laserScript: {fileID: 8368332607108372390}
+  lineRenderer: {fileID: 1496156196225523426}
 --- !u!114 &8368332607108372390
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,71 +8,142 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/23]
+// Date last modified: [15/07/23]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Level;
 using System.Collections;
 using System.Drawing;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.WSA;
 
-public class Water_Mechanic : MonoBehaviour
+public class Water_Mechanic : Switchable_Base   
 {
-    public enum WaterMovementSelector
+    public enum HighOrLow
     {
-        HighLow,
-        LowHigh,
-        HighMidLow,
-        LowMidHigh
+        LowToHigh,
+        HighToLow
     }
-    [SerializeField] public WaterMovementSelector onSelect;
+    public HighOrLow onSelect;
     [SerializeField, Range(0, 1)] float _speedDecrease;
     [SerializeField, Range(0, 50)] private float _highTargetSize;
-    [SerializeField, Range(0, 50)] private float _lowTargetSize;
+    [SerializeField, Range(0,50)] private float _midTargetSize;
     [SerializeField, Range(0, 50)] private float _speedRate = 2f;
-    [SerializeField, Range(0, 50)] private float _deathHeight = 50f;
-    [SerializeField, Range(0,50)] private float _midHeight;
     [SerializeField] private Transform _respawnPoint;
-    [SerializeField, Range(0, 10f)] private float _timer;
 
-    private bool _isIncreasing = true; //false
-    Rigidbody_Player_Controller playerMovement; 
+    private bool _isDecreasing = false;
+    private bool _isIncreasing = false; 
+    private bool _isActivated = true;    
+    Rigidbody_Player_Controller playerMovement;
+    private Coroutine _sizeCoroutine;
+    private float lowY;
 
-    //NEED TRIGGER TO ACTIVATE 
-    private void Update()
+
+
+    public void Start()
     {
-        if (_isIncreasing) 
+        lowY = transform.localScale.y;
+    }
+    //public override void Switch(object switcher, bool enabled = true)
+    //{
+    //    //base.Switch(switcher, enabled);
+    //    if (_sizeCoroutine != null) 
+    //    {
+    //        StopCoroutine(_sizeCoroutine);
+    //    }
+
+    //    _sizeCoroutine = StartCoroutine(SizeControl(enabled));
+    //}
+
+    public override void Switch(object switcher, int pathIndex = 0, bool enabled = true)
+    {
+        
+        _sizeCoroutine = StartCoroutine(SizeControl(enabled, pathIndex));
+    }
+    private IEnumerator SizeControl(bool increasing, int currentIndex)
+    {
+        float elapsed = 0f;
+        float duration = Mathf.Abs(_highTargetSize - lowY) / (_speedRate / 5f);
+        Vector3 scale = transform.localScale;
+        _isActivated = true;
+
+        while (elapsed < duration)
         {
-            _isIncreasing = true;
-            switch (onSelect)
-            {
-                case WaterMovementSelector.HighLow:
+            elapsed += Time.deltaTime;
 
+            switch (onSelect) {
+                case HighOrLow.LowToHigh:
 
-                    break;
-                case WaterMovementSelector.HighMidLow:
-
-
-                    break;
-                case WaterMovementSelector.LowHigh:
-                        StartCoroutine(IncreaseSize());
+                    if (increasing && currentIndex == 0)
+                    {   //bottom to top
                         
+                        _isIncreasing = true;
+                        _isDecreasing = false;
+                        float newY = Mathf.Lerp(lowY, _midTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+                    else
+                    {
+                        
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_midTargetSize,_highTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+
                     break;
-                case WaterMovementSelector.LowMidHigh:
+
+                case HighOrLow.HighToLow:
+
+                    if (increasing && currentIndex == 0)
+                    {
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_highTargetSize, _midTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+                    else
+                    {
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_midTargetSize, lowY, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
 
 
                     break;
-            }
-            if (transform.localScale.y > _deathHeight)
-            {
-                if (!gameObject.CompareTag("Player")) { return; }
 
-                playerMovement.Respawn(_respawnPoint.position, 1f);
-                Debug.Log("GG");
             }
+
+            transform.position = new Vector3(transform.position.x, transform.localScale.y / 2, transform.position.z);
+            yield return null;
+            //elapsed += Time.deltaTime;
+            //if (increasing)
+            //{   //bottom to top        
+            //    _isIncreasing = true;
+            //    _isDecreasing = false;
+            //    float newY = Mathf.Lerp(lowY, _highTargetSize, elapsed / duration);
+            //    scale.y = newY;
+            //    transform.localScale = Vector3.MoveTowards(transform.localScale, scale,2);
+            //}
+            //else
+            //{   //top to bottom
+            //    _isIncreasing = false;
+            //    _isDecreasing = true;
+            //    float newY = Mathf.Lerp(_highTargetSize, lowY, elapsed / duration);
+            //    scale.y = newY;
+            //    transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+            //}//help
+
         }
+        
     }
 
     private void OnTriggerEnter(Collider other)
@@ -81,8 +152,19 @@ public class Water_Mechanic : MonoBehaviour
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
         playerMovement.ResetMovementSpeed();
         playerMovement.MovementSpeed *= _speedDecrease;
-    }
 
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        if (!other.gameObject.CompareTag("Player")) { return; }
+        playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
+
+        if (Mathf.Abs(playerMovement.transform.position.y - transform.localScale.y) >= 1)
+        {
+            playerMovement.Respawn(_respawnPoint.position, 1f);
+            Debug.Log("GG");
+        }
+    }
     private void OnTriggerExit(Collider other)
     {
         if (!other.gameObject.CompareTag("Player")) { return; }
@@ -91,29 +173,4 @@ public class Water_Mechanic : MonoBehaviour
         playerMovement.ResetMovementSpeed();
     }
 
-    private IEnumerator IncreaseSize()
-    {
-        float initialY = transform.localScale.y;
-        float targetY = _highTargetSize;
-        float elapsed = 0f;
-        float duration = Mathf.Abs(targetY - initialY) / (_speedRate / 5f);
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float newY = Mathf.Lerp(initialY, targetY, elapsed / duration);
-            Vector3 scale = transform.localScale;
-            scale.y = newY;
-            transform.localScale = scale;
-            transform.position = new Vector3(transform.position.x, transform.localScale.y/2, transform.position.z);
-
-            yield return null;
-        }
-
-        Vector3 finalScale = transform.localScale;
-        finalScale.y = targetY;
-        transform.localScale = finalScale;
-        
-
-    }
 }
