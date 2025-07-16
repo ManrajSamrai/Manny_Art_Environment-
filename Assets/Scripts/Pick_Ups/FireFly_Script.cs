@@ -2,14 +2,14 @@ using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
-public class Gem_Script : MonoBehaviour
+public class FireFly_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
-    // File: [Gem_Script]
+    // File: [FireFly_Script]
     // Author: [Ethan Cherrington]
     // Contributors: [Ethan Cherrington]
     // Created: [16/07/25]
-    // Description: [Controls behaviour for the gems floating around and being picked up.]
+    // Description: [Controls behaviour for the Fireflies(apparently) floating around and being picked up.]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
@@ -24,10 +24,10 @@ public class Gem_Script : MonoBehaviour
     Coin_Holder _coinHolderScript;
     Transform _coinHolder;
 
-    // Gem Spinning speed
+    // FireFly Spinning speed
     private float _rotationSpeed = 100f;
 
-    // Gem bobbing speed + positions
+    // FireFly bobbing speed + positions
     private Transform _target;
     private float _bobSpeed;
     private float _bobDistance;
@@ -37,7 +37,7 @@ public class Gem_Script : MonoBehaviour
 
     Rigidbody _rb;
     SphereCollider _collider;
-    // StudioEventEmitter _coinSound; Needs to be changed to Gem sound.
+    // StudioEventEmitter _coinSound; Needs to be changed to FireFly sound.
 
     // Raycast variables
     LayerMask _layerMask;
@@ -57,7 +57,7 @@ public class Gem_Script : MonoBehaviour
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
         _layerMask = LayerMask.GetMask("Default");
-        AllignGemsToGrid();
+        AllignFireFlysToGrid();
 
         _rb = GetComponent<Rigidbody>();
         _collider = GetComponent<SphereCollider>();
@@ -65,7 +65,7 @@ public class Gem_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        //_coinSound = GetComponent<StudioEventEmitter>(); Needs to be changed to Gem sound.
+        //_coinSound = GetComponent<StudioEventEmitter>(); Needs to be changed to FireFly sound.
 
     }
 
@@ -73,13 +73,13 @@ public class Gem_Script : MonoBehaviour
     void Update()
     {
 
-        RotateGem();
-        BobGem();
+        RotateFireFly();
+        BobFireFly();
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.left) * 100f, Color.yellow);
 
     }
 
-    void CheckIfChild() // This check exists so if a designer forgets to put the gem under the Coin Holder, it's done here.
+    void CheckIfChild() // This check exists so if a designer forgets to put the FireFly under the Coin Holder, it's done here.
     {
 
         if (transform.parent == null)
@@ -98,14 +98,14 @@ public class Gem_Script : MonoBehaviour
 
     }
 
-    private void RotateGem()
+    private void RotateFireFly()
     {
 
         transform.Rotate(Vector3.right * _rotationSpeed * Time.deltaTime);
 
     }
 
-    private void BobGem()
+    private void BobFireFly()
     {
 
         Vector3 _targetPosition = _targetStartPosition;
@@ -147,33 +147,33 @@ public class Gem_Script : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
 
-            GemCollected();
+            FireFlyCollected();
 
         }
 
     }
 
-    private void GemCollected()
+    private void FireFlyCollected()
     {
 
-        //_coinSound.Play(); Needs to be changed to Gem sound.
+        //_coinSound.Play(); Needs to be changed to FireFly sound.
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
         _rb.AddForce(0f, 7.5f, 0f, ForceMode.Impulse);
-        _coinHolderScript.CoinCollected();
+        _coinHolderScript.FireFlyCollected();
 
-        StartCoroutine(DestroyGem());
+        StartCoroutine(DestroyFireFly());
 
     }
 
-    IEnumerator DestroyGem()
+    IEnumerator DestroyFireFly()
     {
         yield return new WaitForSecondsRealtime(0.75f);
         Destroy(this.gameObject);
     }
 
-    void AllignGemsToGrid()
+    void AllignFireFlysToGrid()
     {
         RaycastHit hit;
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.left), out hit, 7.5f, _layerMask))

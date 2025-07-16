@@ -24,7 +24,7 @@ public class Coin_Manager : MonoBehaviour
     [HideInInspector] public int playerCoins;
 
     [HideInInspector] public int totalGems;
-    [HideInInspector] public int playerGems;
+    [HideInInspector] public int playerFireFlies;
 
     GameObject[] _chestsInLevel;
 
@@ -36,15 +36,14 @@ public class Coin_Manager : MonoBehaviour
         GameObject _coinHolder = GameObject.FindGameObjectWithTag("Coin Holder");
         Coin_Holder _coinHolderScript = _coinHolder.GetComponent<Coin_Holder>();
         int _individualCoins = _coinHolderScript.individualCoins;
-        int _individualGems = _coinHolderScript.individualGems;
-        totalGems += _individualGems;
+        int _individualFireFlies = _coinHolderScript.individualFireFlies;
+        totalGems += _individualFireFlies;
         totalCoins += _individualCoins;
 
 
         GameObject[] _coinChests = GameObject.FindGameObjectsWithTag("Coin Chest");
         _chestsInLevel = _coinChests;
         CountChestCoins();
-
     }
 
     void CountChestCoins()
@@ -70,17 +69,13 @@ public class Coin_Manager : MonoBehaviour
 
     }
 
-    public void GemCollected()
+    public void FireFlyCollected()
     {
 
-        playerGems += 1;
+        playerFireFlies += 1;
 
-        Debug.Log("The player currently has " + playerGems + " Gems.");
+        Debug.Log("The player currently has " + playerFireFlies + " Fire flies.");
 
     }
-
-
-
-    
 
 }

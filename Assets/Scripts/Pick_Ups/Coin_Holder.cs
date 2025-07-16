@@ -21,12 +21,11 @@ public class Coin_Holder : MonoBehaviour
     // Coin Manager Variables
     Coin_Manager _coinManager;
 
-    //public List<GameObject> coinsInLevel = new List<GameObject>();
     private List<Transform> _coinsInLevel = new List<Transform>();
     private List<Transform> _gemsInlevel = new List<Transform>();
 
     [HideInInspector] public int individualCoins;
-    [HideInInspector] public int individualGems;
+    [HideInInspector] public int individualFireFlies;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,7 +43,7 @@ public class Coin_Holder : MonoBehaviour
                 _coinsInLevel.Add(pickuppable);
 
             }
-            else if(pickuppable.CompareTag("Gem"))
+            else if(pickuppable.CompareTag("FireFly"))
             {
 
                 _gemsInlevel.Add(pickuppable);
@@ -54,10 +53,10 @@ public class Coin_Holder : MonoBehaviour
         }
 
         individualCoins = _coinsInLevel.Count;
-        individualGems = _gemsInlevel.Count;
+        individualFireFlies = _gemsInlevel.Count;
 
         Debug.Log("The number of individual coins is " +  individualCoins);
-        Debug.Log("The number of individual gems is " + individualGems);
+        Debug.Log("The number of individual fireflies is " + individualFireFlies);
 
     }
 
@@ -65,6 +64,12 @@ public class Coin_Holder : MonoBehaviour
     {
 
         _coinManager.CoinCollected();
+
+    }
+    public void FireFlyCollected()
+    {
+
+        _coinManager.FireFlyCollected();
 
     }
 
