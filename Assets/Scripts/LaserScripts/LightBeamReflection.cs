@@ -25,6 +25,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class LightBeamReflection : MonoBehaviour
 {
@@ -32,7 +33,8 @@ public class LightBeamReflection : MonoBehaviour
     [SerializeField] float maxDistance = 100f; //How far the beam can travel before it stops
     public LineRenderer lineRenderer; //Draws the beam
     private List<LightBeamTriggerScript> previouslyHit = new List<LightBeamTriggerScript> ();
-
+    Player_Health _player;
+    BreakableWall _breakableWall;
     private void Start()
     {
         lineRenderer = GetComponent<LineRenderer>(); //Ensures whater the script is on the linerender is on
@@ -64,7 +66,13 @@ public class LightBeamReflection : MonoBehaviour
 
                 if (hit.collider.CompareTag("Player"))
                 {
-                   //DAMAGEPLAYERHERE
+                    _player = hit.transform.GetComponent<Player_Health>();
+                    _player.PlayerTakeDamage();
+                }
+                if (hit.collider.CompareTag("BreakableWall"))
+                {
+                    _breakableWall = hit.transform.GetComponent<BreakableWall>();
+                    _breakableWall.WallTakeDamage(5);
                 }
 
                 var trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
