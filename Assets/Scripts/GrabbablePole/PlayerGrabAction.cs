@@ -9,8 +9,8 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/07/2025
-// Last modified by: Szymon N
+// Date last modified: 15/07/2025
+// Last modified by: Alex Costin
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
@@ -136,7 +136,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        //PlaySwingSound();
+        PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -266,9 +266,12 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    void PlaySwingSound() 
+    void PlaySwingSound()
     {
-        Debug.Log("swinging");
-        //_swingSound.Play();
+        if (_swingSound != null)
+        {
+            Debug.Log("swinging");
+            _swingSound.Play();
+        }
     }
 }

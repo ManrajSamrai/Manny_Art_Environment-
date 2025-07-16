@@ -14,7 +14,7 @@ public class Chest_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [15/07/25]
     // Last modified by: [Alex Costin]
     // 
     // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
@@ -26,7 +26,9 @@ public class Chest_Script : MonoBehaviour
 
 
     private HingeJoint _hinge;
-    // StudioEventEmitter _openSound,_collectSoundEmitter;
+     StudioEventEmitter _openSound,_collectSoundEmitter;
+
+    bool _isCoin;
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -49,11 +51,10 @@ public class Chest_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
+        _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
         _layerMask = LayerMask.GetMask("Default");
         SetChestHeight();
-        // _shakeSound = GetComponent<StudioEventEmitter>();
-        // _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
+        _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
         _startingPosition = transform.localPosition;
 
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
@@ -92,7 +93,8 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
-            // _collectSoundEmitter.Play();
+            _isCoin = true;
+            PlayOpenedSounds();
             yield return new WaitForSeconds(_delay);
 
         }
@@ -115,7 +117,8 @@ public class Chest_Script : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.75f);
-        // _openSound.Play();
+        _isCoin = false;
+        PlayOpenedSounds();
         StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
     }
 
@@ -139,6 +142,20 @@ public class Chest_Script : MonoBehaviour
     private void Update()
     {
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
+    }
+
+    void PlayOpenedSounds()
+    {
+        if (_isCoin == false && _openSound != null)
+        {
+            _openSound.Play();
+        }
+
+        if (_isCoin == true && _collectSoundEmitter != null)
+        {
+            _collectSoundEmitter.Play();
+        }
+
     }
 
 }

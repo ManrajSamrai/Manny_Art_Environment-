@@ -54,7 +54,10 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private bool _moveChange = false;
     private Vector3 _previousCamVector = Vector3.zero;
 
+
+
     private void Awake() {
+
         _inputActions = new InputSystem_Actions();
         _inputActions.Player.Enable();
         _inputActions.Player.Move.performed += OnMovement;
@@ -84,6 +87,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
             _moveChange = true;
         }
         _moveVector = vec3;
+
     }
 
     private void OnSprint(InputAction.CallbackContext context) {
@@ -100,6 +104,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         //Freeze movement before disabling input;
         _rb.linearVelocity = new Vector3(0, _rb.linearVelocity.y, 0);
         _inputEnabled = false;
+
     }
 
     public void ResumeControls() => _inputEnabled = true;
