@@ -6,13 +6,23 @@ public class LevelUnlock : MonoBehaviour
     [Header("Scene Name")]
     public string sceneToLoad;
 
+    [Header("Cost to unlock level")]
+    [Range(0,10)] public int price = 0;
+
     private Button _button;
     private ShamanLevelSelect _shamanLevelSelect;
+    private Coin_Manager _coinManager;
+
+    public Text priceText; // Assign in prefab to show coin price
 
     void Start()
     {
         _button = GetComponent<Button>();
         _shamanLevelSelect = FindObjectOfType<ShamanLevelSelect>();
+        _coinManager = FindObjectOfType<Coin_Manager>();
+
+        if (priceText != null)
+            priceText.text = price.ToString();
 
         if (_button != null)
         {
@@ -22,11 +32,20 @@ public class LevelUnlock : MonoBehaviour
 
     void OnClick()
     {
-        if (_shamanLevelSelect != null)
+        if (_coinManager == null || _shamanLevelSelect == null)
+            return;
+
+        if (_coinManager.playerCoins >= price)
         {
             ShamanLevelSelect.selectedScene = sceneToLoad;
             _shamanLevelSelect.CloseMenu();
             _shamanLevelSelect.OpenAYSMenu();
+            // Here you can later deduct coins when player confirms
+        }
+        else
+        {
+            Debug.Log("Not enough coins to unlock this level!");
+            // TODO: Show UI message "Not enough coins"
         }
     }
 }

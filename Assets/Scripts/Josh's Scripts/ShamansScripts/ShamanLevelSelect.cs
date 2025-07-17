@@ -7,6 +7,9 @@ public class ShamanLevelSelect : MonoBehaviour
     [Header("List of Scenes to Load!")]
     public List<string> scenesToLoad = new List<string>();
 
+    [Header("Prices for each scene")]
+    public List<int> scenePrices = new List<int>();
+
     [Header("UI")]
     public GameObject menuPanel;
     public GameObject levelButtonPrefab;
@@ -42,20 +45,24 @@ public class ShamanLevelSelect : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        // Generate a button for each scene
-        foreach (string scene in scenesToLoad)
+        for (int i = 0; i < scenesToLoad.Count; i++)
         {
             GameObject buttonObject = Instantiate(levelButtonPrefab, buttonContainer);
 
             Text buttonText = buttonObject.GetComponentInChildren<Text>();
-            buttonText.text = scene;
+            buttonText.text = scenesToLoad[i];
 
             LevelUnlock buttonScript = buttonObject.GetComponent<LevelUnlock>();
             if (buttonScript != null)
             {
-                buttonScript.sceneToLoad = scene; // Set the scene name for the button
-            }
+                buttonScript.sceneToLoad = scenesToLoad[i];
 
+                // Safely assign price or default to 0
+                if (scenePrices != null && i < scenePrices.Count)
+                    buttonScript.price = scenePrices[i];
+                else
+                    buttonScript.price = 0;
+            }
         }
     }
 
