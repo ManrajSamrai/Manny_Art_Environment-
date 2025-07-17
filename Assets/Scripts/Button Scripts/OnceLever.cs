@@ -1,23 +1,24 @@
 // -----------------------------------------------------------------------------
 // File: [OnceLever]
 // Author: [Alex Costin]
-// Contributors: [Alex Costin]
+// Contributors: [Alex Costin, Mikyle Yakub]
 // Created: [09/06/25]
 // Description: [a lever that only needs to be activated once]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [17/07/25]
+// Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class OnceLever : MonoBehaviour
+public class OnceLever : CoreInputs
 {
     [SerializeField] List<GameObject> doors;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
@@ -59,17 +60,9 @@ public class OnceLever : MonoBehaviour
         }
     }
 
-    /*public void OnActivate()
+    protected override void OnInteract(InputAction.CallbackContext context)
     {
-        if (playerCol)
-        {
-            ActivateLever();
-        }
-    }*/
-
-  private void Update()
-    {
-        if (playerCol == true && Input.GetKeyDown(KeyCode.L))
+        if (playerCol == true)
         {
             ActivateLever();
         }

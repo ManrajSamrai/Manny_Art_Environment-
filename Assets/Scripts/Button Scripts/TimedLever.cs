@@ -1,25 +1,24 @@
 // -----------------------------------------------------------------------------
 // File: [TimedLever]
 // Author: [Alex Costin]
-// Contributors: [Alex Costin]
+// Contributors: [Alex Costin, Mikyle Y]
 // Created: [09/06/25]
 // Description: [a  lever that actvates a timer]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [17/07/25]
+// Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using FMODUnity;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
-public class TimedLever : MonoBehaviour
+public class TimedLever : CoreInputs
 {
     [SerializeField] GameObject _timedDoor;
     //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
@@ -82,15 +81,19 @@ public class TimedLever : MonoBehaviour
 
   private void Update()
     {
-        if (playerCol && Input.GetKeyDown(KeyCode.L))
-        {
-            ActivateLever();
-        }
 
         if (leverTimer < Time.time)
         {
             _timedDoor.SetActive(true);
             Debug.Log((int)_doorTime);
+        }
+    }
+
+    protected override void OnInteract(InputAction.CallbackContext context)
+    {
+        if (playerCol)
+        {
+            ActivateLever();
         }
     }
 }

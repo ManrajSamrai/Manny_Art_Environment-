@@ -26,17 +26,20 @@ public abstract class CoreInputs : MonoBehaviour
     {
         if (!_initialized)
         {
+
+            //TO DO: It would be better to have everything to do with input actions handled here and then have the player controller inherit from this
+
             _player = GetComponent<Rigidbody_Player_Controller>();
             _inputActions = _player.GetActionMap();
+            _inputActions.Player.Interact.performed += OnInteract;
         }
 
-        _inputActions.Player.Interact.performed += OnInteract;
-
+        _inputActions.Enable();
         EnabledTasks();
     }
     private void OnDisable()
     {
-        _inputActions.Player.Interact.performed -= OnInteract;
+        _inputActions.Disable();
 
         DisabledTasks();
     }
