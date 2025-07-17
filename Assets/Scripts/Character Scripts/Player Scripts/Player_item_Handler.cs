@@ -39,7 +39,7 @@ namespace LostRealms.Player {
         private Pickupable_Item_Base _heldItem;
         private InputSystem_Actions _inputActions;
         private Transform _nearestTarget;
-        [SerializeField] private Pickupable_Item_Base _nearestItem;
+        private Pickupable_Item_Base _nearestItem;
         private IInteractable _nearestInteractable;
         private PreviousEntry _previousTarget;
         private PreviousEntry _previousItem;
@@ -51,6 +51,7 @@ namespace LostRealms.Player {
         private MeshFilter _itemHFilter;
         private MeshFilter _interactableHFilter;
         private MeshFilter _targetableHFilter;
+        private Transform _nearestInteractableTransform;
 
         private void Start() {
             if(_player == null) _player = GetComponent<Rigidbody_Player_Controller>();
@@ -135,6 +136,7 @@ namespace LostRealms.Player {
             if (_previousInteractable.Renderer != null && !AllowInteractableHighlight(_previousInteractable, _interactionRadius)) {
                 _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 _nearestInteractable = null;
+                _nearestInteractableTransform = null;
                 _interactableHighlight.SetActive(false);
             }
             if (_previousItem.Renderer != null && !AllowInteractableHighlight(_previousItem, _interactionRadius)) {
@@ -198,6 +200,7 @@ namespace LostRealms.Player {
             if (interactable != null) {
                 _nearestInteractable = interactable;
                 renderer = intObj.GetComponent<Renderer>();
+                _nearestInteractableTransform = intObj;
                 if (_previousInteractable.Renderer != null) {
                     _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 }
@@ -247,6 +250,10 @@ namespace LostRealms.Player {
             _player.MovementSpeed = _player.MovementSpeed * item.SpeedMultiplier;
             item.PickUp(this);
         }
+
+        public Pickupable_Item_Base GetNearestItem() => _nearestItem;
+        public Transform GetNearestInteractable() => _nearestInteractableTransform;
+        public Transform GetNearestTarget() => _nearestTarget;
 
         //Find target within radius
         //Check if player is facing the target
