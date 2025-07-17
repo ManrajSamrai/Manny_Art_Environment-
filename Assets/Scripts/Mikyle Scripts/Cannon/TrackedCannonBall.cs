@@ -48,15 +48,17 @@ namespace LostRealms.Level.Cannons
             currentTime += Time.fixedDeltaTime;
             float eval = _config.EaseOutCurve != null ? _config.EaseOutCurve.Evaluate(currentTime) : 1;
             float targetSpeed = _config.BallSpeed * eval * Time.fixedDeltaTime;
-            try
+
+            if(BallObject != null)
             {
                 BallObject.transform.position = Vector3.MoveTowards(BallObject.transform.position, directionPoint, targetSpeed);
             }
-            catch
+            else
             {
                 MarkedForDeletion = true;
                 return;
             }
+
             if (targetSpeed < _config.SpeedDeletion || Vector3.Distance(BallObject.transform.position, _config.Direction) > _config.DistanceDeletion)
             {
                 MarkedForDeletion = true;

@@ -72,7 +72,7 @@ namespace LostRealms.Level.Cannons
                 ball = transform.GetChild(0).gameObject;
                 ballScript = ball.GetComponent<CannonBall>();
             }
-            catch
+            catch(UnityException)
             {
                 Debug.Log("No more ammo left for cannon");
                 ball = null;
