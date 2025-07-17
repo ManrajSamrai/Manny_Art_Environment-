@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [14/07/25]
+// Date last modified: [17/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
@@ -19,20 +19,14 @@ using UnityEngine.InputSystem;
 
 namespace LostRealms.Level.Cannons
 {
-    public class CannonInteract : MonoBehaviour
+    public class CannonInteract : CoreInputs
     {
-        private InputSystem_Actions _inputActions;
-        Rigidbody_Player_Controller _player;
-
         Player_item_Handler itemHandler;
         static List<Cannon> overlappedCannons = new();
 
         private void Start()
         {
             itemHandler = gameObject.GetComponent<Player_item_Handler>();
-            _player = GetComponent<Rigidbody_Player_Controller>();
-            _inputActions = _player.GetActionMap();
-            _inputActions.Player.Interact.performed += OnActivate;
         }
 
         private void OnTriggerStay(Collider other)
@@ -60,7 +54,7 @@ namespace LostRealms.Level.Cannons
             }
             return false;
         }
-        void OnActivate(InputAction.CallbackContext context)
+        protected override void OnInteract(InputAction.CallbackContext context)
         {
             if (overlappedCannons.Count != 0)
             {
