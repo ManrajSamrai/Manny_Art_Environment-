@@ -12,11 +12,12 @@ public class ShamanLevelSelect : MonoBehaviour
     public GameObject levelButtonPrefab;
     public Transform buttonContainer;
 
-    public static string selectedScene;
+    public static string selectedScene; // THIS IS THE TELEPORT SCENE NAME / REFERENCE
 
     private LevelSelect_Menu levelSelectMenu;
 
     public bool isMenuOpen = false;
+    public bool isAYSMenuOpen = false;
 
     private void Start()
     {
@@ -35,29 +36,27 @@ public class ShamanLevelSelect : MonoBehaviour
 
     private void GenerateButtons()
     {
+        // Clear existing buttons
         foreach (Transform child in buttonContainer)
         {
             Destroy(child.gameObject);
         }
 
+        // Generate a button for each scene
         foreach (string scene in scenesToLoad)
         {
             GameObject buttonObject = Instantiate(levelButtonPrefab, buttonContainer);
 
             Text buttonText = buttonObject.GetComponentInChildren<Text>();
-            buttonText.text = scene; // Show the scene name on the button
+            buttonText.text = scene;
 
-            string sceneName = scene; //  Local copy
-
-            buttonObject.GetComponent<Button>().onClick.AddListener(() =>
+            LevelUnlock buttonScript = buttonObject.GetComponent<LevelUnlock>();
+            if (buttonScript != null)
             {
-                selectedScene = sceneName;
-                Debug.Log("Selected Scene: " + selectedScene);
-                CloseMenu();
-            });
+                buttonScript.sceneToLoad = scene; // Set the scene name for the button
+            }
+
         }
-
-
     }
 
     public void OpenMenu()
@@ -70,5 +69,17 @@ public class ShamanLevelSelect : MonoBehaviour
     {
         levelSelectMenu.CloseMenu();
         isMenuOpen = false;
+    }
+
+    public void OpenAYSMenu()
+    {
+        levelSelectMenu.OpenLevelSelectMenuAYS();
+        isAYSMenuOpen = true;
+    }
+
+    public void CloseAYSMenu()
+    {
+        levelSelectMenu.CloseMenuAYS();
+        isAYSMenuOpen = false;
     }
 }

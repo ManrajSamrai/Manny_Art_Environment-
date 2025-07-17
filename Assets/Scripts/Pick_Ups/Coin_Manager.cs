@@ -19,12 +19,16 @@ public class Coin_Manager : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
-    // Variables
-    [HideInInspector] public int totalCoins;
-    [HideInInspector] public int playerCoins;
+    // Variables 
+    
+
+
     GameObject[] _chestsInLevel;
 
     GameObject _coinChests;
+
+    public int totalCoins;
+    public int playerCoins;
 
     private void Awake()
     {
