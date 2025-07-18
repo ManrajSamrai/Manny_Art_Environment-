@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [19/06/2025]
+// Date last modified: [18/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -26,6 +26,10 @@ namespace LostRealms.Level {
         private void Start() {
             if(_flammableState == null) _flammableState = GetComponent<Lit_Flammable_Object>();
             _flammableState.OnStateUpdate += OnSourceLit;
+            if (Cold_Counter.Instance == null) {
+                Debug.Log("No cold counter found, disabling heat source component");
+                this.enabled = false;
+            }
         }
 
         private void OnSourceLit(FlammableType type) {
@@ -34,6 +38,7 @@ namespace LostRealms.Level {
         }
 
         private void OnTriggerEnter(Collider other) {
+            if (!this.enabled) return;
             if (_flammableState.State != FlammableType.Lit) return;
             if (!other.gameObject.CompareTag("Player")) return;
             _coldCounter.BeginHeat(_coldDecreaseAmount, _decreaseInterval);
@@ -41,6 +46,7 @@ namespace LostRealms.Level {
         }
 
         private void OnTriggerStay(Collider other) {
+            if (!this.enabled) return;
             if (_flammableState.State != FlammableType.Lit) return;
             if (!other.gameObject.CompareTag("Player")) return;
             if (_coldCounter.IsHeatingUp) return;
@@ -49,6 +55,7 @@ namespace LostRealms.Level {
         }
 
         private void OnTriggerExit(Collider other) {
+            if (!this.enabled) return;
             if (_flammableState.State != FlammableType.Lit) return;
             if (!other.gameObject.CompareTag("Player")) return;
             _coldCounter.EndHeat();
