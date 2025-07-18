@@ -8,12 +8,12 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [20/06/2025]
+// Date last modified: [14/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -22,11 +22,22 @@ namespace LostRealms.Level {
         [SerializeField, Tooltip("How fast the platform will fall after the delay."), Range(0, 30f)] private float _fallSpeed = 1f;
         [SerializeField, Tooltip("How fast the platform will wiggle before falling."), Range(0, 5f)] private float _wiggleSpeed = 1f;
         [SerializeField, Range(0, 1f)] private float _randomRange = 0.15f;
+        [SerializeField] private bool _canRespawn = true;
+        [SerializeField, Range(0, 5f)] private float _respawnDelay = 2f;
+        private Renderer _renderer;
         private bool _isFalling = false;
         private Vector3 _originPos;
+        private List<Collider> _colliders;
 
         private void Start() {
             _originPos = transform.position;
+            _renderer = GetComponent<Renderer>();
+            _colliders = new List<Collider>();
+            foreach (Collider coll in GetComponents<Collider>())
+            {
+                _colliders.Add(coll);
+                break;
+            }
         }
 
         private void OnTriggerEnter(Collider other) {
@@ -60,18 +71,39 @@ namespace LostRealms.Level {
                 }
                 yield return null;//new WaitForSeconds(0.1f);
             }
-            Debug.Log($"Perform fall! Current time: {currentTime} | FallDelay: {_fallDelay}");
             StartCoroutine(DoFall());
+        }
+
+        private void ToggleColliders(bool enable)
+        {
+            foreach(Collider coll in _colliders)
+            {
+                coll.enabled = enable;
+            }
         }
 
         private IEnumerator DoFall() {
             float currentTime = 0;
+            if (_canRespawn) StartCoroutine(DoRespawn());
+
+            ToggleColliders(false);
             while(currentTime < 1f) {
                 transform.position += Vector3.down * _fallSpeed * Time.deltaTime;
                 currentTime += Time.deltaTime;
                 yield return null;
             }
-            Destroy(gameObject);
+            _renderer.enabled = false;
+            if (!_canRespawn) Destroy(gameObject);
+            //Destroy(gameObject);
+        }
+
+        private IEnumerator DoRespawn()
+        {
+            yield return new WaitForSeconds(_respawnDelay);
+            _isFalling = false;
+            transform.position = _originPos;
+            _renderer.enabled = true;
+            ToggleColliders(true);
         }
 
         private Vector3 GetRandomOffset() {

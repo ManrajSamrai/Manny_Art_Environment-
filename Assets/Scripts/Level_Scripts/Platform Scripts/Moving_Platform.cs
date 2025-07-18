@@ -45,6 +45,8 @@ namespace LostRealms.Level {
         private float _originalTargetDistance = 0;
         private int _currentStations = 0;
         private uint _previousSwitchType = 0;
+        private List<Transform> _lateUpdatCollection;
+        private List<Transform> _lateUpdateRemoval;
 
         bool _isOnPlatform;
         StudioEventEmitter _movingSound;
@@ -53,6 +55,8 @@ namespace LostRealms.Level {
             _movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
+            _lateUpdatCollection = new List<Transform>();
+            _lateUpdateRemoval = new List<Transform>();
             foreach (MovePath path in _movePaths) {
                 _pathDict.Add(path.RequiredSwitchID, path.MoveTargets);
                 _movePathDict.Add(path.RequiredSwitchID, path);
@@ -143,10 +147,25 @@ namespace LostRealms.Level {
 
         }
 
+        private void LateUpdate() //Attempt to fix the weird physics interavtion with the push-pull block, doesn't seem to affect it. Seems to be related to the movement logic in the push-pull block where the FixedUpdate position it.
+        {
+            for (int x = 0; x < _lateUpdatCollection.Count; x++)
+            {
+                _lateUpdatCollection[x].SetParent(transform);
+            }
+            _lateUpdatCollection.Clear();
+            for (int x = 0; x < _lateUpdateRemoval.Count; x++)
+            {
+                _lateUpdateRemoval[x].SetParent(null);
+            }
+            _lateUpdateRemoval.Clear();
+        }
+
         private void OnTriggerEnter(Collider other) {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             if (other.transform.parent == transform) return;
-            other.transform.SetParent(transform);
+            //other.transform.SetParent(transform);
+            _lateUpdatCollection.Add(other.transform);
             _isOnPlatform = true;
         }
 
@@ -154,7 +173,8 @@ namespace LostRealms.Level {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
-            other.transform.SetParent(null);
+            //other.transform.SetParent(null);
+            _lateUpdateRemoval.Add(other.transform);
             if(_movingSound != null) _movingSound.Stop();
             _isOnPlatform = false;
 
