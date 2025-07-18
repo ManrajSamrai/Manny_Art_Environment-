@@ -9,7 +9,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 15/07/2025
+// Date last modified: 18/07/2025
 // Last modified by: Alex Costin
 //
 // -----------------------------------------------------------------------------
@@ -34,11 +34,12 @@ public class PlayerGrabAction : MonoBehaviour
     private bool _isReversing = false;
 
 
+    FallingSounds _fallingSounds;
     StudioEventEmitter _swingSound;
 
     private void Start()
     {
-        
+        _fallingSounds = GetComponent<FallingSounds>();
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -108,6 +109,7 @@ public class PlayerGrabAction : MonoBehaviour
 
         transform.position = end;
         ReleasePole();
+        _fallingSounds.IsFalling = true;
     }
 
     // =========== POLE METHODS ========================================================================================================
@@ -135,6 +137,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
+        _fallingSounds.IsFalling = false;
         PlaySwingSound();
 
         if (_currentPole.isSetPole)
@@ -169,9 +172,11 @@ public class PlayerGrabAction : MonoBehaviour
         _isGrabbing = false;
         _lineRenderer.enabled = false;
 
+
         if (_joint != null)
         {
             Destroy(_joint);
+
         }
 
         _rb.useGravity = true;
@@ -223,6 +228,14 @@ public class PlayerGrabAction : MonoBehaviour
 
         _rb.angularVelocity *= 0.98f;
     }
+    void PlaySwingSound()
+    {
+        if (_swingSound != null)
+        {
+            Debug.Log("swinging");
+            _swingSound.Play();
+        }
+    }
 
     // ===================== TRIGGERS ==========================================================================
 
@@ -260,18 +273,12 @@ public class PlayerGrabAction : MonoBehaviour
 
             if (!_isGrabbing)
             {
+
                 _currentPole = null;
             }
         }
     }
 
 
-    void PlaySwingSound()
-    {
-        if (_swingSound != null)
-        {
-            Debug.Log("swinging");
-            _swingSound.Play();
-        }
-    }
+
 }

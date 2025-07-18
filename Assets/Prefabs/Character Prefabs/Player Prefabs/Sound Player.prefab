@@ -148,7 +148,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.91514, y: 16.76, z: -3.01}
-  m_LocalScale: {x: 0.49229974, y: 0.49229974, z: 0.49229974}
+  m_LocalScale: {x: 0.39372998, y: 0.39372998, z: 0.39372998}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 822136836775177445}
@@ -518,11 +518,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -841769886
-      Data2: 1325302442
-      Data3: 810916529
-      Data4: 243670399
-    Path: event:/FootstepEvents/Footsteps
+      Data1: -1451948407
+      Data2: 1334362835
+      Data3: 1837589174
+      Data4: 673205271
+    Path: event:/Player/Footsteps/Footsteps
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -597,6 +597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _fallingSound: {fileID: 8402726573791003369}
   _impactSound: {fileID: 641672931714722134}
+  IsFalling: 1
 --- !u!1 &1254003588593951522
 GameObject:
   m_ObjectHideFlags: 0
@@ -961,7 +962,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3537344076434192742}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
   m_Name: 
@@ -969,11 +970,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 1177804722
-      Data2: 1203008586
-      Data3: -251666263
-      Data4: -1714620304
-    Path: event:/Background Music/Music Tracks/PlaceHolderMusic
+      Data1: 1051402940
+      Data2: 1299581345
+      Data3: 1367251103
+      Data4: 941194194
+    Path: event:/Background_Music/Music_Tracks/Placeholder_Music
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -992,7 +993,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3537344076434192742}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 596d1864ff472024c816307f1b18dc6d, type: 3}
   m_Name: 
@@ -6106,11 +6107,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -1390438481
-      Data2: 1197031346
-      Data3: 665516700
-      Data4: 2119184718
-    Path: event:/Koa other/Falling
+      Data1: -1277200677
+      Data2: 1305714572
+      Data3: -1524066140
+      Data4: 1235492649
+    Path: event:/Player/Misc/Falling
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -6169,11 +6170,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 69164056
-      Data2: 1141038167
-      Data3: -1609458783
-      Data4: 1811538702
-    Path: event:/Koa other/Impact
+      Data1: 1378890490
+      Data2: 1177515500
+      Data3: 883796901
+      Data4: 1988849298
+    Path: event:/Player/Misc/Impact
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0

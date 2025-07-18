@@ -11,7 +11,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/25]
+// Date last modified: [18/07/25]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -36,6 +36,8 @@ public class CollectionPlate : MonoBehaviour
 
         }
     }
+
+    // makes sure that the sfx cannot play when alreay pressed
     public void PlatePressed() 
     {
         if (_plateCollider.enabled)
@@ -45,7 +47,7 @@ public class CollectionPlate : MonoBehaviour
         }
     }
 
-
+    // null check for when the 
     void PlayPlateSound() 
     {
         if(_pressureSoundEmitter != null) 

@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [13/07/25]
+// Date last modified: [18/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -79,6 +79,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isForBack = false;
     private FixedJoint _fixedJoint;
 
+    // sfx
     StudioEventEmitter _movingBlock;
     private void Awake()
     {
@@ -393,7 +394,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     }
 
-
+    
     void PlayPushPullSound()
     {
         if (_movingBlock != null)

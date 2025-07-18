@@ -74,6 +74,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 2122
   Exists: 1
+--- !u!114 &-7582696027581511359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Background_Music/Music_Tracks/Placeholder_Music
+  m_EditorClassIdentifier: 
+  Path: event:/Background_Music/Music_Tracks/Placeholder_Music
+  Guid:
+    Data1: 1051402940
+    Data2: 1299581345
+    Data3: 1367251103
+    Data4: 941194194
+  Banks:
+  - {fileID: 1293420952575619916}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 36466
 --- !u!114 &-7175243418471006590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,7 +147,7 @@ MonoBehaviour:
   Path: Assets/Sound/Desktop/Master.bank
   Name: Desktop/Master
   StudioPath: bank:/Master
-  lastModified: 638883692865411219
+  lastModified: 638884500468369041
   FileSizes: []
   Exists: 1
 --- !u!114 &-6924999053302429063
@@ -353,7 +380,7 @@ MonoBehaviour:
   Path: Assets/Sound/Desktop/Master.strings.bank
   Name: Desktop/Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638883692865426314
+  lastModified: 638884500468384341
   FileSizes:
   - Name: 
     Value: 1750
@@ -512,7 +539,6 @@ MonoBehaviour:
   - {fileID: -6988851389478852108}
   - {fileID: 3677175665960624155}
   EditorEvents:
-  - {fileID: 790747571610504166}
   - {fileID: 4389683525443867334}
   - {fileID: 3303069076861067492}
   - {fileID: 311963803000616078}
@@ -524,12 +550,13 @@ MonoBehaviour:
   - {fileID: -3991373055556920739}
   - {fileID: 1699409677518164442}
   - {fileID: 1319999813390157405}
+  - {fileID: -7582696027581511359}
   EditorParameters: []
   MasterBanks:
   - {fileID: -6988851389478852108}
   StringsBanks:
   - {fileID: -3561017855873838390}
-  cacheTime: 638883692867144571
+  cacheTime: 638886309895896834
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -606,33 +633,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &790747571610504166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Bacckground_Music/Music_Tracks/Placeholder_Music
-  m_EditorClassIdentifier: 
-  Path: event:/Bacckground_Music/Music_Tracks/Placeholder_Music
-  Guid:
-    Data1: 1051402940
-    Data2: 1299581345
-    Data3: 1367251103
-    Data4: 941194194
-  Banks:
-  - {fileID: 1293420952575619916}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 36466
 --- !u!114 &1293420952575619916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -648,7 +648,7 @@ MonoBehaviour:
   Path: Assets/Sound/Desktop/BackgroundMusic.bank
   Name: Desktop/BackgroundMusic
   StudioPath: bank:/BackgroundMusic
-  lastModified: 638883692864471162
+  lastModified: 638884500468267753
   FileSizes: []
   Exists: 1
 --- !u!114 &1319999813390157405
@@ -835,7 +835,7 @@ MonoBehaviour:
   Path: Assets/Sound/Desktop/Player.bank
   Name: Desktop/Player
   StudioPath: bank:/Player
-  lastModified: 638883692867144571
+  lastModified: 638886309895896834
   FileSizes: []
   Exists: 1
 --- !u!114 &4181680748879339245
@@ -1167,7 +1167,7 @@ MonoBehaviour:
   Path: Assets/Sound/Desktop/LevelElements.bank
   Name: Desktop/LevelElements
   StudioPath: bank:/LevelElements
-  lastModified: 638883692865344319
+  lastModified: 638884421262709912
   FileSizes: []
   Exists: 1
 --- !u!114 &7201782376299361085

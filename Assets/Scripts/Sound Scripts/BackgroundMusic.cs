@@ -27,10 +27,11 @@ public class BackgroundMusic : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //TO DO: have multiple music tracks based on the level
         PlayLevelMusic();
     }
 
-
+   // null check for level music
    void PlayLevelMusic() 
     {
         if(_levelMusicEmitter == null) {return;}

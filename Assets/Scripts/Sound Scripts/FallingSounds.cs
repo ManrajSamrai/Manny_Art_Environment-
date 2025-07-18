@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/2025]
+// Date last modified: [18/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -26,13 +26,14 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
     private Animator _animator;
     private Rigidbody _rb;
 
+    // necssary for sfx to play
     [SerializeField] StudioEventEmitter _fallingSound, _impactSound;
     FootstepSounds _footstepSounds;
-
+   [HideInInspector] public bool IsFalling = true;
     private SurfaceMaterial.Material _currentImpactMaterial;
 
     //Fall
-    float initialY, endY, fall;
+    float _initialY, _endY, _fall;
 
     private void Awake()
     {
@@ -58,22 +59,25 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
 
     private void OnCollisionEnter(Collision collision)
     {
-        endY = transform.position.y;
-        fall = initialY - endY;
+        _endY = transform.position.y;
+        _fall = _initialY - _endY;
 
         if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
         {
 
             _currentImpactMaterial = surfaceMaterial.SurfaceType;
 
-
-            if (fall > 5)
+            //  will play the impact sound based on how far the player drops ()
+            if (_fall > 5)
             {
 
                 PlayImpactSound();
                 _impactSound.EventInstance.setParameterByNameWithLabel("Impact", _currentImpactMaterial.ToString());
 
+
             }
+
+
 
 
         }
@@ -81,22 +85,30 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
 
     private void OnCollisionExit(Collision collision)
     {
-        initialY = transform.position.y;
+        _initialY = transform.position.y;
         //Testing falling
         Ray fallRay = new Ray(transform.position, Vector3.down);
+
         if (!Physics.Raycast(fallRay, out RaycastHit hit, 5))
         {
-            PlayFallingSound();
-            _footstepSounds.FootstepEvent.Stop();
-
+            if (IsFalling == true)
+            {
+                PlayFallingSound();
+                _footstepSounds.FootstepEvent.Stop();
+                return;
+            }
+            _fallingSound.Stop();
 
 
         }
+            
+
+
 
 
     }
 
-    // two function below perform  null chexhecks to make sure that the mechanics can run if the sounds aren't attached
+    // the two function below perform  null chexhecks to make sure that the mechanics can run if the sounds aren't attached
     public void PlayFallingSound()
     {
 

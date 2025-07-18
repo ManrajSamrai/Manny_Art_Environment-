@@ -7,7 +7,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/2025]
+// Date last modified: [18/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -204,6 +204,7 @@ namespace LostRealms.Level
         }
 
 
+        // perform null check for the platforms sfx
         void PlayMoveSound()
         {
             if (_movingSound == null) return;
