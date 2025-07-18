@@ -1,4 +1,5 @@
 using FMODUnity;
+using LostRealms.SaveSystem;
 using TMPro;
 using UnityEngine;
 
@@ -14,9 +15,9 @@ public class Coin_Manager : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [16/07/25]
-    // Last modified by: [Ethan Cherrington]
-    //
+    // Date last modified: [17/07/25]
+    // Last modified by: [Jake Finney]
+    // Note: Added support for the save system.
     // -----------------------------------------------------------------------------
 
     // Variables
@@ -64,7 +65,7 @@ public class Coin_Manager : MonoBehaviour
     {
 
         playerCoins += 1;
-        
+        if (SceneSaveData.Instance != null) SceneSaveData.Instance.CoinsCollected(1);
         Debug.Log("The player currently has " + playerCoins + " coins.");
 
     }
@@ -73,7 +74,7 @@ public class Coin_Manager : MonoBehaviour
     {
 
         playerFireFlies += 1;
-
+        if (SceneSaveData.Instance != null) SceneSaveData.Instance.FireflyCollected();
         Debug.Log("The player currently has " + playerFireFlies + " Fire flies.");
 
     }
