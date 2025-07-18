@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [08/07/2025]
+// Date last modified: [18/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -31,15 +31,16 @@ namespace LostRealms.Player {
         public Rigidbody_Player_Controller Player => _player;
         public Pickupable_Item_Base HeldItem => _heldItem;
         public Lit_Flammable_Object HeldTorch => _heldTorch;
-        [SerializeField] private Lit_Flammable_Object _heldTorch;
+        [SerializeField] private Transform _heldTorchPosition;
         [SerializeField, Range(0, 2f)] private float _interactionRadius = 3f;
         [SerializeField, Range(0, 8f)] private float _throwDetectionRadius = 8f;
         [SerializeField] private Rigidbody_Player_Controller _player;
         [SerializeField] private Material _highlightMaterial;
+        private Lit_Flammable_Object _heldTorch;
         private Pickupable_Item_Base _heldItem;
         private InputSystem_Actions _inputActions;
         private Transform _nearestTarget;
-        [SerializeField] private Pickupable_Item_Base _nearestItem;
+        private Pickupable_Item_Base _nearestItem;
         private IInteractable _nearestInteractable;
         private PreviousEntry _previousTarget;
         private PreviousEntry _previousItem;
@@ -51,6 +52,7 @@ namespace LostRealms.Player {
         private MeshFilter _itemHFilter;
         private MeshFilter _interactableHFilter;
         private MeshFilter _targetableHFilter;
+        private Transform _nearestInteractableTransform;
 
         private void Start() {
             if(_player == null) _player = GetComponent<Rigidbody_Player_Controller>();
@@ -135,6 +137,7 @@ namespace LostRealms.Player {
             if (_previousInteractable.Renderer != null && !AllowInteractableHighlight(_previousInteractable, _interactionRadius)) {
                 _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 _nearestInteractable = null;
+                _nearestInteractableTransform = null;
                 _interactableHighlight.SetActive(false);
             }
             if (_previousItem.Renderer != null && !AllowInteractableHighlight(_previousItem, _interactionRadius)) {
@@ -198,6 +201,7 @@ namespace LostRealms.Player {
             if (interactable != null) {
                 _nearestInteractable = interactable;
                 renderer = intObj.GetComponent<Renderer>();
+                _nearestInteractableTransform = intObj;
                 if (_previousInteractable.Renderer != null) {
                     _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 }
@@ -213,7 +217,8 @@ namespace LostRealms.Player {
         }
 
         private void HighlightTarget() {
-            if (_heldItem == null || !_heldItem.Throwable) return;
+            if (_heldTorch == null && _heldItem == null) return;
+            if (_heldTorch == null && !_heldItem.Throwable) return;
             Collider[] caught = Physics.OverlapSphere(transform.position, _throwDetectionRadius);
             float prevDist = float.MaxValue;
             Transform target = null;
@@ -248,18 +253,39 @@ namespace LostRealms.Player {
             item.PickUp(this);
         }
 
+        public Pickupable_Item_Base GetNearestItem() => _nearestItem;
+        public Transform GetNearestInteractable() => _nearestInteractableTransform;
+        public Transform GetNearestTarget() => _nearestTarget;
+
+        public void PickedUpTorch(Lit_Flammable_Object torch) {
+            if (_heldTorch != null) return;
+            _heldTorch = torch;
+            torch.transform.SetParent(transform);
+            torch.transform.localPosition = _heldTorchPosition.localPosition;
+        }
+
         //Find target within radius
         //Check if player is facing the target
         //Calculate path from player to target for the item to follow
         //Fire a Throw() method on the item, for items that have unique logic when thrown
         private void ThrowItem() {
-            if (_heldItem == null || !HeldItem.Throwable) return;
             if (_nearestTarget == null) return;
-            Throw_Path path = new Throw_Path() { Point0 = _heldItem.transform.position, Point1 = _heldItem.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
-            StartCoroutine(DoThrow(path));
-            _heldItem.LockedInPlace = true;
-            _heldItem.Throw(path, _nearestTarget);
-            DropItem();
+            //if (_heldItem == null || !HeldItem.Throwable) return;
+            if (_heldItem == null && _heldTorch == null) return;
+            Throw_Path path;
+            if (_heldItem != null && _heldItem.Throwable) {
+                path = new Throw_Path() { Point0 = _heldItem.transform.position, Point1 = _heldItem.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
+                StartCoroutine(DoThrow(path));
+                _heldItem.LockedInPlace = true;
+                _heldItem.Throw(path, _nearestTarget);
+                DropItem();
+            }else if (_heldTorch != null) {
+                path = new Throw_Path() { Point0 = _heldTorch.transform.position, Point1 = _heldTorch.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
+                StartCoroutine(DoThrow(path, true));
+                _heldTorch.GetComponent<Pickupable_Item_Base>().Throw(path, _nearestTarget);
+                _heldTorch.transform.SetParent(null);
+                _heldTorch = null;
+            }
         }
 
         public void UseItem() {
@@ -276,8 +302,8 @@ namespace LostRealms.Player {
             _heldItem = null;
         }
 
-        private IEnumerator DoThrow(Throw_Path path) {
-            Transform item = _heldItem.transform;
+        private IEnumerator DoThrow(Throw_Path path, bool useTorch = false) {
+            Transform item = useTorch ? _heldTorch.transform : _heldItem.transform;
             Pickupable_Item_Base itemBase = _heldItem;
             float currentTime = 0;
             while (currentTime < 1f && item != null) {
@@ -285,7 +311,7 @@ namespace LostRealms.Player {
                 item.position = Maths_Helpers.GetPointOnBezier(path.Point0, path.Point1, path.Point2, path.Point3, currentTime);
                 yield return new WaitForEndOfFrame();
             }
-            itemBase.LockedInPlace = false;
+            if(!useTorch) itemBase.LockedInPlace = false;
         }
 
         private void OnDrawGizmosSelected() {
