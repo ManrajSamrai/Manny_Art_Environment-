@@ -271,11 +271,6 @@ public class RollingEnemy : MonoBehaviour
 
 
 
-
-
-
-
-
     // This is used to draw the detection radius in the editor, and the patrol points if they are assigned.
 
     void OnDrawGizmosSelected()
