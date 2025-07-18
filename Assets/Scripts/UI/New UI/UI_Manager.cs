@@ -100,4 +100,10 @@ public class UI_Manager : MonoBehaviour
         _eventSystem.firstSelectedGameObject = _firstButton.gameObject;
         EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
     }
+
+    public void LoadLevel(string _levelName)
+    {
+        ChangeMenus();
+        SceneManager.LoadScene(_levelName);
+    }
 }
