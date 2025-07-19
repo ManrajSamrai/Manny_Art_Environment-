@@ -1,3 +1,17 @@
+// -----------------------------------------------------------------------------
+// File: [Visual_Indicators]
+// Author: [Veronica]
+// Contributors: [Veronica]
+// Created: [18/07/25]
+// Description: [When close to an interact/ item pops up a image]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [19/07/25]
+// Last modified by: [Veronica]
+//
+// -----------------------------------------------------------------------------
 using LostRealms.Items;
 using LostRealms.Player;
 using NUnit.Framework;
