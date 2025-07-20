@@ -69,10 +69,10 @@ public class Hat_Script : MonoBehaviour
     {
         if (rb == null)
         {
-            rb = gameObject.AddComponent<Rigidbody>(); Debug.Log("Adding Rigidbody");
+            rb = gameObject.AddComponent<Rigidbody>();
         }
 
-        rb.AddForce(Vector3.up, ForceMode.Impulse); Debug.Log("Adding Force to Hat");
+        rb.AddForce(Vector3.up, ForceMode.Impulse);
 
         _hatDespawnTime = _hatDespawnTimer;
     }
@@ -84,7 +84,7 @@ public class Hat_Script : MonoBehaviour
     {
         if (!_isHatDespawned)
         {
-            DespawnHat(); Debug.Log("Calling Despawn hat method");
+            DespawnHat();
         }
     }
 
@@ -95,7 +95,7 @@ public class Hat_Script : MonoBehaviour
         _isLoweringHat = false;
         _shrinkingHat = false;
 
-        Destroy(gameObject.GetComponent<Rigidbody>()); Debug.Log("Destroying Rigidbody");
+        Destroy(gameObject.GetComponent<Rigidbody>());
         rb = null;
         gameObject.SetActive(false);
         _isHatDespawned = true;
@@ -137,7 +137,7 @@ public class Hat_Script : MonoBehaviour
         if (Vector3.Distance(transform.localPosition, _hatWearingPosition) < 0.1f)
         {
 
-            _isLoweringHat = false; Debug.Log("Stopping lowering hat");
+            _isLoweringHat = false;
 
         }
 
@@ -148,7 +148,7 @@ public class Hat_Script : MonoBehaviour
 
         if (_growingHat)
         {
-            Debug.Log("Growing Hat");
+
             transform.localScale = Vector3.MoveTowards(transform.localScale, _maxScale, 0.5f);
 
         }
@@ -156,7 +156,6 @@ public class Hat_Script : MonoBehaviour
         if (Vector3.Distance(transform.localScale, _maxScale) < 0.1f && _growingHat == true)
         {
 
-            Debug.Log("Starting Lowering Hat Coroutine");
             _growingHat = false;
             StartCoroutine(HatLowerDelay());
 
@@ -186,7 +185,6 @@ public class Hat_Script : MonoBehaviour
     IEnumerator HatLowerDelay()
     {
 
-        Debug.Log("Lowering Hat");
         yield return new WaitForSeconds(0.35f);
         _isLoweringHat = true;
 
