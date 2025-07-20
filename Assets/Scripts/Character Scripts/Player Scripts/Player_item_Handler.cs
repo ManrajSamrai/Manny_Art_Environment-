@@ -273,6 +273,7 @@ namespace LostRealms.Player {
             //if (_heldItem == null || !HeldItem.Throwable) return;
             if (_heldItem == null && _heldTorch == null) return;
             Throw_Path path;
+            _itemHighlight.transform.parent = null;
             if (_heldItem != null && _heldItem.Throwable) {
                 path = new Throw_Path() { Point0 = _heldItem.transform.position, Point1 = _heldItem.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
                 StartCoroutine(DoThrow(path));
@@ -294,12 +295,14 @@ namespace LostRealms.Player {
         }
         public void DropItem() {
             if (HeldItem == null) return;
+            if (Physics.Raycast(transform.position, transform.forward, 0.5f)) return;
             State = InventoryState.EmptyHanded;
             _heldItem.transform.parent = _heldItem.OriginalParent;
-            _heldItem.transform.position = _player.transform.position + (_player.transform.forward * 2);
+            _heldItem.transform.position = _player.transform.position + (_player.transform.forward * 0.5f);
             _player.MovementSpeed = _player.BaseSpeed;
             _heldItem.Drop(this);
             _heldItem = null;
+            _heldTorch = null;
         }
 
         private IEnumerator DoThrow(Throw_Path path, bool useTorch = false) {
