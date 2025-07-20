@@ -22,9 +22,6 @@ public class Hat_Script : MonoBehaviour
     private float _hatDespawnTimer;
     private float _hatDespawnTime;
 
-    private float _explosionForce = 250;
-    private float _explosionRadius = 5;
-
     private bool _isHatDespawned;
 
     private Rigidbody rb;
@@ -37,6 +34,7 @@ public class Hat_Script : MonoBehaviour
     bool _isLoweringHat;
     private Vector3 _hatAppearPosition;
     private Vector3 _hatWearingPosition;
+
 
     private void Start()
     {
@@ -71,9 +69,10 @@ public class Hat_Script : MonoBehaviour
     {
         if (rb == null)
         {
-            rb = gameObject.AddComponent<Rigidbody>();
+            rb = gameObject.AddComponent<Rigidbody>(); Debug.Log("Adding Rigidbody");
         }
-        rb.AddExplosionForce(_explosionForce, transform.position, _explosionRadius);
+
+        rb.AddForce(Vector3.up, ForceMode.Impulse); Debug.Log("Adding Force to Hat");
 
         _hatDespawnTime = _hatDespawnTimer;
     }
@@ -85,16 +84,18 @@ public class Hat_Script : MonoBehaviour
     {
         if (!_isHatDespawned)
         {
-            DespawnHat();
+            DespawnHat(); Debug.Log("Calling Despawn hat method");
         }
     }
 
     private void DespawnHat()
     {
+        Debug.Log("Despawning Hat");
+
         _isLoweringHat = false;
         _shrinkingHat = false;
 
-        Destroy(gameObject.GetComponent<Rigidbody>());
+        Destroy(gameObject.GetComponent<Rigidbody>()); Debug.Log("Destroying Rigidbody");
         rb = null;
         gameObject.SetActive(false);
         _isHatDespawned = true;
@@ -131,14 +132,15 @@ public class Hat_Script : MonoBehaviour
 
             transform.localPosition = Vector3.MoveTowards(transform.localPosition, _hatWearingPosition, 10f * Time.deltaTime);
 
-            if (Vector3.Distance(transform.localScale, _hatWearingPosition) < 0.1f)
-            {
+        }
 
-                _isLoweringHat = false;
+        if (Vector3.Distance(transform.localPosition, _hatWearingPosition) < 0.1f)
+        {
 
-            }
+            _isLoweringHat = false; Debug.Log("Stopping lowering hat");
 
         }
+
     }
 
     void GrowHat()
