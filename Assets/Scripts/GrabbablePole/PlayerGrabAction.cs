@@ -9,8 +9,8 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/07/2025
-// Last modified by: Szymon N
+// Date last modified: 18/07/2025
+// Last modified by: Alex Costin
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
@@ -34,11 +34,12 @@ public class PlayerGrabAction : MonoBehaviour
     private bool _isReversing = false;
 
 
+    FallingSounds _fallingSounds;
     StudioEventEmitter _swingSound;
 
     private void Start()
     {
-        
+        _fallingSounds = GetComponent<FallingSounds>();
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -81,14 +82,13 @@ public class PlayerGrabAction : MonoBehaviour
 
     private IEnumerator PerformSetPoleSwing()
     {
+
         float duration = 1f;
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
         Vector3 end = _isReversing ? _currentPole.returnEndLocation.position : _currentPole.setPoleEndLocation.position;
-
-        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f;
-        center += (_currentPole.useDownwardArc ? Vector3.down : Vector3.up) * 3f;
+        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f + Vector3.up * 3f;
 
         while (timeElapsed < duration)
         {
@@ -109,6 +109,7 @@ public class PlayerGrabAction : MonoBehaviour
 
         transform.position = end;
         ReleasePole();
+        _fallingSounds.IsFalling = true;
     }
 
     // =========== POLE METHODS ========================================================================================================
@@ -136,7 +137,8 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        //PlaySwingSound();
+        _fallingSounds.IsFalling = false;
+        PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -170,9 +172,11 @@ public class PlayerGrabAction : MonoBehaviour
         _isGrabbing = false;
         _lineRenderer.enabled = false;
 
+
         if (_joint != null)
         {
             Destroy(_joint);
+
         }
 
         _rb.useGravity = true;
@@ -224,6 +228,14 @@ public class PlayerGrabAction : MonoBehaviour
 
         _rb.angularVelocity *= 0.98f;
     }
+    void PlaySwingSound()
+    {
+        if (_swingSound != null)
+        {
+            Debug.Log("swinging");
+            _swingSound.Play();
+        }
+    }
 
     // ===================== TRIGGERS ==========================================================================
 
@@ -261,14 +273,12 @@ public class PlayerGrabAction : MonoBehaviour
 
             if (!_isGrabbing)
             {
+
                 _currentPole = null;
             }
         }
     }
 
-    void PlaySwingSound() 
-    {
-        Debug.Log("swinging");
-        //_swingSound.Play();
-    }
+
+
 }

@@ -484,6 +484,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 236937863206099121, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: _interactionRadius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 236937863206099121, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      propertyPath: _throwDetectionRadius
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2234540898062797941, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3
@@ -543,6 +551,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
       insertIndex: -1
       addedObject: {fileID: 831044416}
+    - targetCorrespondingSourceObject: {fileID: 8714919658347441050, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 831044424}
   m_SourcePrefab: {fileID: 100100000, guid: c5952bd219705ee4bbce7680515ea417, type: 3}
 --- !u!1 &676851692
 GameObject:
@@ -679,6 +690,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &831044424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831044408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1022,26 +1047,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Path
-      value: event:/Plate and Levers/InteractablesSound
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data1
-      value: 1423171091
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data2
-      value: 1244035975
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data3
-      value: 2107862950
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584716552974443783, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data4
-      value: -1056656439
-      objectReference: {fileID: 0}
     - target: {fileID: 1810884927323944791, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.63
@@ -1089,34 +1094,6 @@ PrefabInstance:
     - target: {fileID: 3782220975229777067, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_Name
       value: PlateCollection
-      objectReference: {fileID: 0}
-    - target: {fileID: 4369265239306754635, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4369265239306754635, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 6.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Path
-      value: event:/Plate and Levers/Collection Door Open
-      objectReference: {fileID: 0}
-    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data1
-      value: -1481800918
-      objectReference: {fileID: 0}
-    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data2
-      value: 1266223289
-      objectReference: {fileID: 0}
-    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data3
-      value: -779408733
-      objectReference: {fileID: 0}
-    - target: {fileID: 6163680748463682823, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
-      propertyPath: EventReference.Guid.Data4
-      value: -686955078
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
