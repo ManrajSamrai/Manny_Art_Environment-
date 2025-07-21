@@ -7,7 +7,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/2025]
+// Date last modified: [21/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -49,7 +49,9 @@ namespace LostRealms.Level
         private int _currentStations = 0;
         private uint _previousSwitchType = 0;
 
+        //sfx related
         bool _isOnPlatform;
+        bool _platformActivated;
         StudioEventEmitter _movingSound;
 
         private void Start()
@@ -71,12 +73,14 @@ namespace LostRealms.Level
             if (_switchQueued) return;
             _switchQueued = true;
             _currentSwitchType = pathIndex;
+
             //Depending on if the current path is finished, switch path. Otherwise continue until it finishes.
             StartCoroutine(DoSwitchCheck());
         }
 
         public override void Switch(object switcher, int pathIndex = 0, bool enabled = true)
         {
+
             if (_switchQueued) return;
             _currentStations += enabled ? 1 : -1;
             _currentStations = Mathf.Max(_currentStations, 0);
@@ -97,6 +101,7 @@ namespace LostRealms.Level
                 _movePathDict.TryGetValue((uint)pathIndex, out MovePath path);
                 if (!enabled)
                 {
+
                     _pathDict.TryGetValue(_previousSwitchType, out _moveTargets);
                     yield break;
                 }
@@ -104,6 +109,7 @@ namespace LostRealms.Level
                 {
                     yield break;
                 }
+
                 _pathDict.TryGetValue((uint)pathIndex, out _moveTargets);
                 _currentSwitchType = (uint)pathIndex;
 
@@ -135,6 +141,7 @@ namespace LostRealms.Level
                     {
                         _currentPointIndex--;
                     }
+
                 }
                 else
                 {
@@ -145,11 +152,14 @@ namespace LostRealms.Level
                     }
                     else
                     {
+
                         _currentPointIndex++;
                     }
+
                 }
-                _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
                 PlayMoveSound();
+                _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
+
             }
             if (_currentIdleTime > 0)
             {
@@ -158,10 +168,12 @@ namespace LostRealms.Level
             }
             if (_matchTargetRotation)
             {
+
                 transform.rotation = Quaternion.Slerp(transform.rotation, _moveTargets[_currentPointIndex].rotation, _platformRotationSpeed * Time.fixedDeltaTime);
             }
             if (_easingStyle == PlatformEasingStyle.Linear)
             {
+                _platformActivated = true;
                 transform.position = Vector3.MoveTowards(transform.position, _moveTargets[_currentPointIndex].position, _platformSpeed * Time.fixedDeltaTime);
             }
             else
@@ -208,7 +220,7 @@ namespace LostRealms.Level
         void PlayMoveSound()
         {
             if (_movingSound == null) return;
-            if (_isOnPlatform == true)
+            if (_isOnPlatform == true && _platformActivated == true)
             {
                 _movingSound.Play();
                 return;
