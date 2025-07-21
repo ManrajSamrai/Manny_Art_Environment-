@@ -301,13 +301,18 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 {
                     Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
 
-                    transform.position += transform.rotation * pivotOffset;
-                    transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0) : Quaternion.Euler(0, 0, angle);
-                    _interacting = false;
-                    if (_fixedJoint != null) Destroy(_fixedJoint);//_fixedJoint.connectedBody = null;
-                    _playerController.ResumeControls();
-                    transform.position -= transform.rotation * pivotOffset;
+                    //transform.position += transform.rotation * pivotOffset;
+                    //transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0) : Quaternion.Euler(0, 0, angle);
+                    //_interacting = false;
+                    //if (_fixedJoint != null) Destroy(_fixedJoint);//_fixedJoint.connectedBody = null;
+                    //_playerController.ResumeControls();
+                    //transform.position -= transform.rotation * pivotOffset;
+                    //PushPull();
+                    //_blockTargetPosition = _blockRB.transform.localPosition;
+                    //_isMoving = false;
+                    //_blockRB.isKinematic = false;
                 }
+
 
                 return true;
             }
