@@ -18,8 +18,8 @@ using UnityEngine.InputSystem;
 
 public abstract class CoreInputs : MonoBehaviour
 {
-    protected InputSystem_Actions _inputActions { get; private set; }
-    bool _initialized = false;
+    protected static InputSystem_Actions _inputActions { get; private set; }
+    static bool _initialized = false;
 
     private void OnEnable()
     {
