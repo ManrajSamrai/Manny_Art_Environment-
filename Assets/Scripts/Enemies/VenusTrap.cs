@@ -211,6 +211,8 @@ public class VenusTrap : MonoBehaviour
                 player.enabled = false;
                 Rigidbody rb = player.GetComponent<Rigidbody>();
                 if (rb != null) rb.isKinematic = true;
+
+                //DAMAGEPLAYERHERE
             }
         }
         else

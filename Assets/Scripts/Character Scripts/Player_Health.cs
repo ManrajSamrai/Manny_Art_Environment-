@@ -13,12 +13,11 @@ public class Player_Health : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [14/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
-
-    [SerializeField]
+        
     private Vector3 _respawnLocation;
     [SerializeField]
     private int _totalHits;
@@ -36,6 +35,9 @@ public class Player_Health : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Vector3 _startPos = transform.position;
+        _respawnLocation = _startPos;
+
         _playerScript = GetComponent<Rigidbody_Player_Controller>();
 
         _remainingHits = _totalHits;
