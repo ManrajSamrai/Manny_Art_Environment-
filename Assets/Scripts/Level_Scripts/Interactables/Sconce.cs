@@ -12,23 +12,25 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Items;
 using LostRealms.Player;
 using UnityEngine;
 
 namespace LostRealms.Level {
     public class Sconce : MonoBehaviour, IInteractable {
-        [SerializeField] private Lit_Flammable_Object _sconceTorch;
+        [SerializeField] private Pickupable_Item_Base _sconceTorch;
         [SerializeField] private FlammableType _litState = FlammableType.Lit;
         private bool _hasTorch = true;
 
         private void Awake() {
-            _sconceTorch.UpdateState(_litState);
+            _sconceTorch.GetComponent<Lit_Flammable_Object>().UpdateState(_litState);
         }
 
         public void Interact(Player_item_Handler player) {
-            if (!_hasTorch) return;
+            if (!_hasTorch || player.HeldItem != null) return;
             _hasTorch = false;
-            player.PickedUpTorch(_sconceTorch);
+            player.PickupItem(_sconceTorch);
+            //player.PickedUpTorch(_sconceTorch);
         }
     }
 }
