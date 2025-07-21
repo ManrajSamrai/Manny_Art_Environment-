@@ -109,7 +109,6 @@ public class Visual_indicators : MonoBehaviour
             if ((isNearItem || isNearInteract) && (!_isVisible && !_isFading))
             {
                 _isFading = false;
-                Debug.Log("aaaaaaaaaaaaaaaaaaaaaaaaa");
                 yield return StartCoroutine(FadeInImages());
                 _isVisible = true;
                 _isFading = false;
@@ -117,7 +116,6 @@ public class Visual_indicators : MonoBehaviour
             else if ((!isNearItem || isNearInteract) && (isNearItem || !isNearInteract) && (_isVisible && !_isFading))
             {
                 _isFading = true;
-                Debug.Log("bbbbbbbbbbbbbbbbbbbbbbb");
 
                 yield return StartCoroutine(FadeOutImages());
                 _isVisible = false;
