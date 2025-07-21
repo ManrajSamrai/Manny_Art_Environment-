@@ -608,13 +608,13 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: 
-  sourceBankPath: 
+  sourceProjectPath: Assets/FMOD Sound files/Lost Realms FMOD/Lost Realms FMOD.fspro
+  sourceBankPath: Assets/FMOD Sound files/Lost Realms FMOD/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
-  AutomaticEventLoading: 1
-  BankLoadType: 0
+  AutomaticEventLoading: 0
+  BankLoadType: 2
   AutomaticSampleLoading: 0
   EncryptionKey: 
   ImportType: 0
@@ -630,8 +630,18 @@ MonoBehaviour:
   VirtualChannelSettings: []
   RealChannelSettings: []
   Plugins: []
-  MasterBanks: []
-  Banks: []
+  MasterBanks:
+  - Master
+  Banks:
+  - Castle-Beach zone
+  - Cave zone
+  - Enemys
+  - Grasslands-Carnival zone
+  - Ice zone
+  - Jungle zone
+  - Koa
+  - UI
+  - Universal Mechanics
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
