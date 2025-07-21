@@ -9,13 +9,13 @@ public class Chest_Script : MonoBehaviour
     // Author: [Ethan Cherrington]
     // Contributors: [Ethan Cherrington, Alex Costin]
     // Created: [27/06/25]
-    // Description: [Responsible for the chest that shoots out coins]
+    // Description: [Responsible for the chest that shoots out coins, dispenses a hat instead if the player has no hat.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
-    // Last modified by: [Alex Costin]
+    // Date last modified: [18/07/25]
+    // Last modified by: [Ethan Cherrington]
     // 
     // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
     //
@@ -46,6 +46,11 @@ public class Chest_Script : MonoBehaviour
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 0.75f;
 
+    // Giving the player a hat variables
+    [SerializeField] GameObject _hatPrefab;
+    Player_Health _playerHealth;
+    private int _health;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -73,6 +78,15 @@ public class Chest_Script : MonoBehaviour
             if (!_hasChestOpened)
             {
 
+                _playerHealth = collision.GetComponent<Player_Health>();
+
+                if (_playerHealth != null )
+                {
+
+                    _health = _playerHealth._remainingHits;
+
+                }
+
                 StartCoroutine(Shaking());
 
                 _hasChestOpened = true;
@@ -99,6 +113,22 @@ public class Chest_Script : MonoBehaviour
 
     }
 
+    IEnumerator SpawnHat(float _delay)
+    {
+
+        _hinge.limits = new JointLimits { min = -90, max = -180 };
+
+        for (int i = 0; i < 1; i++)
+        {
+
+            Instantiate(_hatPrefab, transform.position, Quaternion.identity);
+            // _collectSoundEmitter.Play(); // This should probably be a hat specific sound?
+            yield return new WaitForSeconds(_delay);
+
+        }
+
+    }
+
     private IEnumerator Shaking()
     {
         while (_shakeTimer < _shakeDuration)
@@ -116,7 +146,19 @@ public class Chest_Script : MonoBehaviour
 
         yield return new WaitForSeconds(0.75f);
         // _openSound.Play();
-        StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+        if (_health == 1)
+        {
+
+            StartCoroutine(SpawnHat(0.1f));
+
+        }
+        else
+        {
+
+            StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+
+        }
+
     }
 
     void SetChestHeight()
