@@ -25,23 +25,25 @@ using UnityEngine;
 
 public class UsingSwitchesToTurnOffLasers : Switchable_Base
 {
-    [SerializeField] private LightBeamReflection laserScript;
-    [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private LightBeamReflection laserScript; //Gets the main laser beam script
+    [SerializeField] private LineRenderer lineRenderer; //Gets the line render
 
-    [SerializeField] private bool isLaserActive;
+    [SerializeField] private bool isLaserActive; //Variable to know if the laser is on or off
 
-    private void Awake()
+    private void Awake() //When the script starts
     {
         if (laserScript == null)
-            laserScript = GetComponent<LightBeamReflection>();
+            laserScript = GetComponent<LightBeamReflection>(); //Forces the game object to the variable
 
         if (lineRenderer == null)
-            lineRenderer = GetComponent<LineRenderer>();
+            lineRenderer = GetComponent<LineRenderer>(); //Forces the game object to the variable
 
         lineRenderer.enabled = isLaserActive;
+        isLaserActive = true;
 
         if (laserScript != null)
             laserScript.SetLaserActive(isLaserActive);
+
     }
 
 
@@ -68,4 +70,5 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
         laserScript.SetLaserActive(isLaserActive);
 
     }
+
 }
