@@ -18,10 +18,11 @@
 //  16/06/2025
 //  24/06/2025
 //  15/07/2025
+//  21/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Scott
+// - George Barrett
 
 using System.Collections;
 using UnityEngine;
@@ -347,7 +348,8 @@ public class Levitation : MonoBehaviour
             {
                 Debug.Log("Player hit by laser!");
                 //DAMAGEPLAYERHERE
-                
+                hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
+
                 lastlaserhittime = Time.time;
             }
         }

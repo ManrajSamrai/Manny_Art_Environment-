@@ -13,6 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Level;
+using LostRealms.Player;
 using System.Collections;
 using UnityEngine;
 
@@ -27,6 +28,11 @@ namespace LostRealms.Items {
             _litObject = GetComponent<Lit_Flammable_Object>();
         }
 
+        public override void PickUp(Player_item_Handler player) {
+            LockedInPlace = false;
+            transform.parent = player.transform;
+            player.PickedUpTorch(_litObject);
+        }
 
         public override void Throw(Throw_Path throwPath, Transform target) {
             LockedInPlace = true;
