@@ -3,12 +3,15 @@ using Unity.Cinemachine;
 
 public class CameraMoving : MonoBehaviour
 {
-    private CinemachineCamera _camera;
+    private Camera _camera;
+    private float _speed = 5.0f;
+    public Transform target;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _camera = GetComponent<CinemachineCamera>();
+        _camera = GetComponent<Camera>();
+        
         
     }
 

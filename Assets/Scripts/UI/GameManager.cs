@@ -3,7 +3,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     private static GameManager _instance;
-    public enum GameStates { StartMenu, LoadingScreen, Playing, Paused, GameOver }
+    public enum CurrentState { StartMenu, LoadingScreen, Playing, Paused, GameOver }
 
     private void Awake()
     {
