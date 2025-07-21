@@ -25,7 +25,8 @@ public class Water_Mechanic : Switchable_Base
     public enum HighOrLow
     {
         LowToHigh,
-        HighToLow
+        HighToLow,
+        Both
     }
     public HighOrLow onSelect;
     [SerializeField, Range(0, 1)] float _speedDecrease;
@@ -39,13 +40,12 @@ public class Water_Mechanic : Switchable_Base
     private bool _isActivated = true;    
     Rigidbody_Player_Controller playerMovement;
     private Coroutine _sizeCoroutine;
-    private float lowY;
+    [SerializeField] private float lowY;
 
 
 
     public void Start()
     {
-        lowY = transform.localScale.y;
     }
     //public override void Switch(object switcher, bool enabled = true)
     //{
@@ -79,7 +79,7 @@ public class Water_Mechanic : Switchable_Base
 
                     if (increasing && currentIndex == 0)
                     {   //bottom to top
-                        
+
                         _isIncreasing = true;
                         _isDecreasing = false;
                         float newY = Mathf.Lerp(lowY, _midTargetSize, elapsed / duration);
@@ -88,10 +88,10 @@ public class Water_Mechanic : Switchable_Base
                     }
                     else
                     {
-                        
+
                         _isIncreasing = false;
                         _isDecreasing = true;
-                        float newY = Mathf.Lerp(_midTargetSize,_highTargetSize, elapsed / duration);
+                        float newY = Mathf.Lerp(_midTargetSize, _highTargetSize, elapsed / duration);
                         scale.y = newY;
                         transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
                     }
@@ -116,9 +116,8 @@ public class Water_Mechanic : Switchable_Base
                         scale.y = newY;
                         transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
                     }
-
-
                     break;
+
 
             }
 

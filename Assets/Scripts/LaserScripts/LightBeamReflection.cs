@@ -17,6 +17,7 @@
 //  30/06/2025
 //  07/07/2025
 //  15/07/2025
+//  18/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -25,6 +26,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class LightBeamReflection : MonoBehaviour
 {
@@ -32,7 +34,35 @@ public class LightBeamReflection : MonoBehaviour
     [SerializeField] float maxDistance = 100f; //How far the beam can travel before it stops
     public LineRenderer lineRenderer; //Draws the beam
     private List<LightBeamTriggerScript> previouslyHit = new List<LightBeamTriggerScript> ();
+    Player_Health _player;
+    BreakableWall _breakableWall;
+    [SerializeField] private bool isLaserActive = true;
 
+    public void SetLaserActive(bool isActive)
+    {
+        this.enabled = isActive;
+        lineRenderer.enabled = isActive;
+
+        if (!isActive )
+        {
+            foreach (var trig in previouslyHit )
+            {
+                if (trig != null)
+                {
+                    trig.SetHitState(false);
+
+                    var childlaser = trig.GetComponent<LightBeamReflection>();
+
+                    if(childlaser != null )
+                    {
+                        childlaser.SetLaserActive(false);
+                    }
+                }
+            }
+            previouslyHit.Clear();
+        }
+
+    }
     private void Start()
     {
         lineRenderer = GetComponent<LineRenderer>(); //Ensures whater the script is on the linerender is on
@@ -40,7 +70,14 @@ public class LightBeamReflection : MonoBehaviour
 
     private void Update()
     {
-        DrawReflectedRay(transform.position, transform.forward, maxReflections);
+        if (isLaserActive)
+        {
+            DrawReflectedRay(transform.position, transform.forward, maxReflections);
+        }
+        else
+        {
+            ClearBeamHits();
+        }
     }
     void DrawReflectedRay(Vector3 startPosition, Vector3 direction, int reflections)
     {
@@ -59,12 +96,24 @@ public class LightBeamReflection : MonoBehaviour
         {
             if (Physics.Raycast(currentPosition, currentDirection, out RaycastHit hit, maxDistance))
             {
+
+                //Debug.Log("Laser is hitting" + hit.collider.name);
+
+                if (hit.collider.gameObject == gameObject) continue;
+
                 currentPosition = hit.point;
                 points.Add(currentPosition);
 
                 if (hit.collider.CompareTag("Player"))
                 {
-                   //DAMAGEPLAYERHERE
+                    _player = hit.transform.GetComponent<Player_Health>();
+                    _player.PlayerTakeDamage();
+                }
+                if (hit.collider.CompareTag("BreakableWall"))
+                {
+                    _breakableWall = hit.transform.GetComponent<BreakableWall>();
+                    _breakableWall.WallTakeDamage(5);
+                    //DAMAGEPLAYERHERE
                 }
 
                 var trigger = hit.collider.GetComponent<LightBeamTriggerScript>();
@@ -75,7 +124,14 @@ public class LightBeamReflection : MonoBehaviour
                     previouslyHit.Add(trigger);
 
                     if (trigger.isgoalblock || trigger.iscontinueblock) //If its a control or continue variable the laser will break
-                        break;
+                    {
+                        var childlaser = trigger.GetComponent<LightBeamReflection>();
+                        if (childlaser != null)
+
+                            childlaser.SetLaserActive(true);
+
+                            break;
+                    }
 
                     if (trigger.ismirror)
                     {
@@ -83,11 +139,13 @@ public class LightBeamReflection : MonoBehaviour
                         continue;
                     }
 
-                }
+                    //If its not a mirror stop reflecting
+                    break;
 
-                //If its not a mirror stop reflecting
+                }
                 break;
-            }
+
+                }
             else
             {
                 //No hit then carry on to max distance
@@ -98,5 +156,28 @@ public class LightBeamReflection : MonoBehaviour
 
         lineRenderer.positionCount = points.Count;
         lineRenderer.SetPositions(points.ToArray());
+
+
     }
+
+    public void ClearBeamHits() //This is called to get rid of the line render and reset the hit state
+    {
+        if (previouslyHit.Count == 0)
+            return;
+
+        foreach (var trig in previouslyHit)
+        {
+            if (trig != null)
+                trig.SetHitState(false);
+        }
+
+        previouslyHit.Clear();
+
+        if (lineRenderer != null)
+        {
+            lineRenderer.positionCount = 0;
+        }
+    }
+
+
 }

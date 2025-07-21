@@ -22,6 +22,7 @@ public class Pause_Menu_Script : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
+    // Blur Variables
     private Volume _vol;
     private VolumeProfile _volProfile;
     private DepthOfField _volDOF;
@@ -30,8 +31,10 @@ public class Pause_Menu_Script : MonoBehaviour
     private float _currentFocusDistance;
     private float _startingFocusDistance = 5f;
 
+    // Pause Image Canvas (Holds the buttons and whatnot)
     private Canvas _pauseImage;
 
+    // Just a bool to check if the game is paused.
     private bool _paused;
 
 
@@ -71,12 +74,14 @@ public class Pause_Menu_Script : MonoBehaviour
 
             if (!_paused)
             {
+                Debug.Log("Game is currently paused.");
                 _paused = true;
                 _currentFocusDistance -= 50f * Time.deltaTime;
 
             }
             else
             {
+                Debug.Log("Game is currently unpaused.");
                 _paused = false;
                 _currentFocusDistance += 50f * Time.deltaTime;
             }
@@ -87,7 +92,7 @@ public class Pause_Menu_Script : MonoBehaviour
     void PauseBehaviour()
     {
 
-        if (!_paused)
+        if (!_paused) // Behaviour when the game is upaused.
         {
 
             _pauseImage.enabled = false;
@@ -96,7 +101,7 @@ public class Pause_Menu_Script : MonoBehaviour
             Time.timeScale = 1;
 
         }
-        else
+        else // Behaviour for when the game is paused.
         {
 
             _pauseImage.enabled = true;
