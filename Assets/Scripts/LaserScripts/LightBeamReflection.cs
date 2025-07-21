@@ -124,7 +124,7 @@ public class LightBeamReflection : MonoBehaviour
                     trigger.SetHitState(true);
                     previouslyHit.Add(trigger);
 
-                    if (trigger.isgoalblock || trigger.iscontinueblock) //If its a control or continue variable the laser will break
+                    if (trigger.ishitgoalblock || trigger.iscontinueblock) //If its a control or continue variable the laser will break
                     {
                         var childlaser = trigger.GetComponent<LightBeamReflection>();
                         if (childlaser != null)

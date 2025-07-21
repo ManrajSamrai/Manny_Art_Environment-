@@ -29,14 +29,17 @@ using UnityEngine;
 public class LightBeamTriggerScript : MonoBehaviour
 {
     public bool isHitByLaser = false;
-    public bool isgoalblock = false;
-    public bool iscontinueblock = false;
-    public bool ismirror = false;
+    public bool ishitgoalblock = false; //What variant of block is it
+    public bool iscontinueblock = false; //What variant of block is it
+    public bool ismirror = false; //What variant of block is it
     [SerializeField, Tooltip("Any target switches you want to trigger when the goal block is hit by a laser. Works the same as the levers/switches/pressure plates.")] private Interactable_Switch_Targets[] _activationTargets;
     public void SetHitState(bool state)
     {
         isHitByLaser = state;
-        if (isgoalblock) TriggerSwitches();
+
+        //Debug.Log("Laser hit" + gameObject.name);
+
+        if (ishitgoalblock) TriggerSwitches();
 
         if (state)
         {
