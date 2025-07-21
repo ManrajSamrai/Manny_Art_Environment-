@@ -18,33 +18,44 @@ using UnityEngine.InputSystem;
 
 public abstract class CoreInputs : MonoBehaviour
 {
-    private InputSystem_Actions _inputActions;
-    Rigidbody_Player_Controller _player;
+    protected InputSystem_Actions _inputActions { get; private set; }
     bool _initialized = false;
 
     private void OnEnable()
     {
         if (!_initialized)
         {
+            _inputActions = new InputSystem_Actions();
 
-            //TO DO: It would be better to have everything to do with input actions handled here and then have the player controller inherit from this
-
-            _player = GetComponent<Rigidbody_Player_Controller>();
-            _inputActions = _player.GetActionMap();
+            _inputActions.Player.Move.performed += OnMovement;
+            _inputActions.Player.Move.canceled += OnMovement;
+            _inputActions.Player.Sprint.performed += OnSprint;
             _inputActions.Player.Interact.performed += OnInteract;
+            _inputActions.Player.Attack.performed += OnAttack;
+            _inputActions.Player.Drop.performed += OnDrop;
+            _inputActions.Player.Activate.performed += OnUse;
+
+            _initialized = true;
         }
 
-        _inputActions.Enable();
+        _inputActions.Player.Enable();
+
         EnabledTasks();
     }
     private void OnDisable()
     {
-        _inputActions.Disable();
+        _inputActions.Player.Disable();
 
         DisabledTasks();
     }
 
     protected virtual void EnabledTasks() { }
     protected virtual void DisabledTasks() { }
+
     protected virtual void OnInteract(InputAction.CallbackContext context) { }
+    protected virtual void OnAttack(InputAction.CallbackContext context) { }
+    protected virtual void OnDrop(InputAction.CallbackContext context) { }
+    protected virtual void OnUse(InputAction.CallbackContext context) { }
+    protected virtual void OnMovement(InputAction.CallbackContext context) { }
+    protected virtual void OnSprint(InputAction.CallbackContext context) { }
 }
