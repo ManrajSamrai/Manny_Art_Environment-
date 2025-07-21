@@ -303,6 +303,7 @@ public class RollingEnemy : MonoBehaviour
         {
             if (hit.collider.CompareTag("Player"))
             {
+                hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
                 //DAMAGEPLAYERHERE
 
                     lastlaserhittime = Time.time;
