@@ -59,7 +59,7 @@ public class Pause_Image_Script : MonoBehaviour
 
         }
 
-        _imageTransform.position = Vector3.Lerp(_imageTransform.position, _targetPosition, 35f * Time.deltaTime);
+        _imageTransform.position = Vector3.Lerp(_imageTransform.position, _targetPosition, 35f * Time.unscaledDeltaTime);
 
     }
 
