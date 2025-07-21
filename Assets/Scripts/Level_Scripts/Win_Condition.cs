@@ -13,6 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Win_Condition : MonoBehaviour
 {
@@ -25,6 +26,9 @@ public class Win_Condition : MonoBehaviour
 
     [SerializeField] Coin_Manager _coin_Manager;
     [SerializeField] Tablet _tablet;
+    SceneManager _sceneManager;
+
+    [SerializeField] string _mainMenuScene;
 
     private void OnTriggerEnter(Collider collision)
     {
@@ -35,6 +39,7 @@ public class Win_Condition : MonoBehaviour
                 case RequiredToGoNext.FireFly:
                     Debug.Log("BONKED");
                     FireFlyCollected();
+                    SceneManager.LoadScene(_mainMenuScene);
                 break;
                 case RequiredToGoNext.TabletFireFly: 
                     TabletCollected();
