@@ -1,6 +1,8 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class Hut_Portal_Script : MonoBehaviour
 {
@@ -20,20 +22,22 @@ public class Hut_Portal_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
 
 
-    [SerializeField] Canvas _levelSelectCanvas;
+    [SerializeField] GameObject _levelSelectCanvas;
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
     bool _isUIActive;
     GameObject _player;
     public PortalSelect _portalSelect;
+    EventSystem _eventSystem;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
         _isUIActive = false;
-        _levelSelectCanvas.enabled = false;
+        _levelSelectCanvas.SetActive(false);
 
     }
 
@@ -52,9 +56,11 @@ public class Hut_Portal_Script : MonoBehaviour
 
             _isUIActive = true;
             Debug.Log("Enabling UI Canvas");
-            _levelSelectCanvas.enabled = true;
-
+            _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
+            _levelSelectCanvas.SetActive(true);
+            SelectButton();
             ChangeZoneText();
+            
 
         }
 
@@ -105,15 +111,22 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
+    private void SelectButton()
+    {
+        Button _firstButton = _levelSelectCanvas.transform.GetComponentInChildren<Button>();
+        EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
+    }
+
     public void CancelButton()
     {
 
         Debug.Log("Cancel button pressed, closing UI.");
 
         _isUIActive = false;
-        _levelSelectCanvas.enabled = false;
+        _levelSelectCanvas.SetActive(false);
 
         _player.transform.position = _resetPoint.transform.position;
+        _player.GetComponent<Rigidbody_Player_Controller>().ResumeControls();
 
     }
 
