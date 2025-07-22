@@ -22,6 +22,7 @@ namespace LostRealms.Level.Hazards {
         [SerializeField, Tooltip("The forward vector to base the wind direction off.")] private Transform _windDirectionTransform;
         [SerializeField, Range(0f, 1f), Tooltip("The multiplier to apply to the player's speed when moving against the wind's direction. 1 = No change, moves at 100% speed. 0.5 = Moves 50% slower.")] private float _slowedMultiplier = 0.8f;
         [SerializeField, Range(0f, 2f), Tooltip("The multiplier to apply to the player's speed whewn moving with the wind's direction. 1 = No Change, 1.5 = 50% faster.")] private float _speedUpMultiplier = 1.3f;
+        [SerializeField] private LayerMask _detectionLayers;
         private Dictionary<Transform, Flammable_Object_Base> _caughtFlammables;
         private Rigidbody_Player_Controller _caughtPlayer = null;
         private bool _appliedExternal = false;
@@ -37,7 +38,8 @@ namespace LostRealms.Level.Hazards {
             }
             Flammable_Object_Base flamObj = other.gameObject.GetComponent<Flammable_Object_Base> ();
             if (flamObj != null) {
-                UpdateFlammable(other.transform, 0);
+                if (WindCheck(other.transform)) UpdateFlammable(other.transform, 0);
+                if (!_caughtFlammables.ContainsKey(other.transform)) _caughtFlammables.Add(other.transform, flamObj);
                 return;
             }
             if (_windDirectionTransform == null || !_isWindZone) return;
@@ -45,7 +47,7 @@ namespace LostRealms.Level.Hazards {
             if (other.transform.CompareTag("Player")) {
                 _caughtPlayer = other.transform.GetComponent<Rigidbody_Player_Controller>();
             }
-            if (!WindCheck(other.transform)) return;
+            if (!WindCheck(other.transform) || _caughtPlayer == null) return;
             _caughtPlayer.MovementSpeed = _caughtPlayer.BaseSpeed * (FacingWind(_caughtPlayer.transform.forward) ? _slowedMultiplier : _speedUpMultiplier);
         }
 
@@ -54,12 +56,13 @@ namespace LostRealms.Level.Hazards {
                 UpdateFlammable(other.transform, 1);
                 return;
             }
-            if (_caughtFlammables.ContainsKey(other.transform)) {
+            if (_caughtFlammables.ContainsKey(other.transform) && WindCheck(other.transform)) {
                 UpdateFlammable(other.transform, 1);
                 return;
             }
             Flammable_Object_Base flamObj = other.gameObject.GetComponent<Flammable_Object_Base>();
-            if(flamObj != null) {
+            if(flamObj != null && WindCheck(other.transform)) {
+                
                 UpdateFlammable(other.transform, 1);
                 return;
             }
@@ -93,9 +96,9 @@ namespace LostRealms.Level.Hazards {
             }
         }
 
-        private bool WindCheck(Transform obj) => !Physics.Raycast(obj.position, -_windDirectionTransform.forward, 10f);
+        private bool WindCheck(Transform obj) => !Physics.Raycast(obj.position, -transform.forward, 3f, _detectionLayers);
 
-        private bool FacingWind(Vector3 forward) => Vector3.Dot(_windDirectionTransform.forward, forward) <= 0.3f;
+        private bool FacingWind(Vector3 forward) => Vector3.Dot(transform.forward, forward) <= 0.3f;
 
         private void UpdateFlammable(Transform other, int updateType = 0) { //0 = enter, 1 = stay, 2 = exit
             Flammable_Object_Base flamObj;

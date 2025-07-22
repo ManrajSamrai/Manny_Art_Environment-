@@ -29,6 +29,8 @@ namespace LostRealms.Level {
             if (Cold_Counter.Instance == null) {
                 Debug.Log("No cold counter found, disabling heat source component");
                 this.enabled = false;
+            } else {
+                _coldCounter = Cold_Counter.Instance;
             }
         }
 
