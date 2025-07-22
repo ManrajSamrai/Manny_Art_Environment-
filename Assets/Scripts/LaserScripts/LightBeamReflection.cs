@@ -38,12 +38,30 @@ public class LightBeamReflection : MonoBehaviour
     BreakableWall _breakableWall;
     [SerializeField] private bool isLaserActive = true;
 
-    public void SetLaserActive(bool state)
+    public void SetLaserActive(bool isActive)
     {
-        isLaserActive = state;
+        this.enabled = isActive;
+        lineRenderer.enabled = isActive;
 
-        if (!state)
-            ClearBeamHits();
+        if (!isActive )
+        {
+            foreach (var trig in previouslyHit )
+            {
+                if (trig != null)
+                {
+                    trig.SetHitState(false);
+
+                    var childlaser = trig.GetComponent<LightBeamReflection>();
+
+                    if(childlaser != null )
+                    {
+                        childlaser.SetLaserActive(false);
+                    }
+                }
+            }
+            previouslyHit.Clear();
+        }
+
     }
     private void Start()
     {
@@ -79,6 +97,8 @@ public class LightBeamReflection : MonoBehaviour
             if (Physics.Raycast(currentPosition, currentDirection, out RaycastHit hit, maxDistance))
             {
 
+                //Debug.Log("Laser is hitting" + hit.collider.name);
+
                 if (hit.collider.gameObject == gameObject) continue;
 
                 currentPosition = hit.point;
@@ -104,7 +124,14 @@ public class LightBeamReflection : MonoBehaviour
                     previouslyHit.Add(trigger);
 
                     if (trigger.isgoalblock || trigger.iscontinueblock) //If its a control or continue variable the laser will break
-                        break;
+                    {
+                        var childlaser = trigger.GetComponent<LightBeamReflection>();
+                        if (childlaser != null)
+
+                            childlaser.SetLaserActive(true);
+
+                            break;
+                    }
 
                     if (trigger.ismirror)
                     {
@@ -112,11 +139,13 @@ public class LightBeamReflection : MonoBehaviour
                         continue;
                     }
 
-                }
+                    //If its not a mirror stop reflecting
+                    break;
 
-                //If its not a mirror stop reflecting
+                }
                 break;
-            }
+
+                }
             else
             {
                 //No hit then carry on to max distance
