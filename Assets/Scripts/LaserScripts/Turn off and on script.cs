@@ -14,6 +14,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //
 //  07/07/2025
+//  18/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -27,7 +28,6 @@ public class Turnoffandonscript : MonoBehaviour
     private LightBeamReflection lightbeamreflection;
     private LightBeamTriggerScript triggerScript;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         lineRenderer = GetComponent<LineRenderer>();
@@ -38,12 +38,11 @@ public class Turnoffandonscript : MonoBehaviour
         if (lightbeamreflection != null) lightbeamreflection.enabled = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (triggerScript == null) return;
 
-        bool isHit = triggerScript.IsHit(); //I
+        bool isHit = triggerScript.IsHit();
 
         if (lineRenderer != null) lineRenderer.enabled = isHit;
 
