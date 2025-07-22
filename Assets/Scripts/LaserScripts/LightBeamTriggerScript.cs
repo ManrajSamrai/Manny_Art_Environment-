@@ -1,0 +1,64 @@
+// -----------------------------------------------------------------------------
+// File: LightBeamTriggerScript
+// Author: Scott Tinsley
+// Contributors: Scott Tinsley
+//
+//
+// Created: 01/07/2025
+//
+// Description: This gose along with the lightbeamreflection script and simply detects when this block is hit by that laser.
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//
+//  01/07/2025
+//  08/07/2025
+//  18/07/2025
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Scott
+// - Jake Finney
+// - Scott
+
+using LostRealms.Level;
+using UnityEngine;
+
+public class LightBeamTriggerScript : MonoBehaviour
+{
+    public bool isHitByLaser = false;
+    public bool isgoalblock = false;
+    public bool iscontinueblock = false;
+    public bool ismirror = false;
+    [SerializeField, Tooltip("Any target switches you want to trigger when the goal block is hit by a laser. Works the same as the levers/switches/pressure plates.")] private Interactable_Switch_Targets[] _activationTargets;
+    public void SetHitState(bool state)
+    {
+        isHitByLaser = state;
+        if (isgoalblock) TriggerSwitches();
+
+        if (state)
+        {
+
+        }
+
+        //if (isgoalblock && state)
+        //{
+        //}
+    }
+
+    private void TriggerSwitches() {
+        for (int x = 0; x < _activationTargets.Length; x++) {
+            for (int y = 0; y < _activationTargets[x].SwitchTargets.Length; y++) {
+                _activationTargets[x].SwitchTargets[y].Switch(this, _activationTargets[x].ValueToPass, isHitByLaser);
+            }
+        }
+    }
+
+    public bool IsHit()
+    {
+        return isHitByLaser;
+    }
+
+}
