@@ -9,7 +9,7 @@ public class Hut_Portal_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Hut_Portal_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created: [09/07/25]
     // Description: [Brings up the level select for each individual portal in the Shaman hut.]
     // 
@@ -17,7 +17,7 @@ public class Hut_Portal_Script : MonoBehaviour
     // Project: [Lost Realms]
     // 
     // Date last modified: [22/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
@@ -28,6 +28,8 @@ public class Hut_Portal_Script : MonoBehaviour
     bool _isUIActive;
     GameObject _player;
     public PortalSelect _portalSelect;
+    [HideInInspector] public GameObject _selectedPortal;
+    public string[] _levelNames;
     EventSystem _eventSystem;
 
 
@@ -58,9 +60,9 @@ public class Hut_Portal_Script : MonoBehaviour
             Debug.Log("Enabling UI Canvas");
             _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
             _levelSelectCanvas.SetActive(true);
+            SelectedPortal();
             SelectButton();
             ChangeZoneText();
-            
 
         }
 
@@ -115,6 +117,12 @@ public class Hut_Portal_Script : MonoBehaviour
     {
         Button _firstButton = _levelSelectCanvas.transform.GetComponentInChildren<Button>();
         EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
+    }
+
+    private void SelectedPortal()
+    {
+        _selectedPortal = this.gameObject;
+        _levelSelectCanvas.GetComponent<Level_Names>()._selectedPortal = _selectedPortal;
     }
 
     public void CancelButton()

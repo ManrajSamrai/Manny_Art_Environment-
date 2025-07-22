@@ -1640,14 +1640,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1816199966}
-        m_TargetAssemblyTypeName: Hut_Portal_Script, Assembly-CSharp
-        m_MethodName: LevelOneButton
-        m_Mode: 1
+      - m_Target: {fileID: 1428469276}
+        m_TargetAssemblyTypeName: Level_Names, Assembly-CSharp
+        m_MethodName: LevelSelect
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -7391,7 +7391,7 @@ GameObject:
   - component: {fileID: 1193942572}
   - component: {fileID: 1193942571}
   m_Layer: 0
-  m_Name: Left Arch
+  m_Name: Snow Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7413,6 +7413,10 @@ MonoBehaviour:
   _resetPoint: {fileID: 1127428902}
   _portalText: {fileID: 41809812}
   _portalSelect: 2
+  _selectedPortal: {fileID: 0}
+  _levelNames:
+  - Snow Level 1
+  - Snow Level 2
 --- !u!65 &1193942572
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9294,14 +9298,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1816199966}
-        m_TargetAssemblyTypeName: Hut_Portal_Script, Assembly-CSharp
-        m_MethodName: LevelTwoButton
-        m_Mode: 1
+      - m_Target: {fileID: 1428469276}
+        m_TargetAssemblyTypeName: Level_Names, Assembly-CSharp
+        m_MethodName: LevelSelect
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -9973,6 +9977,7 @@ GameObject:
   - component: {fileID: 1428469274}
   - component: {fileID: 1428469273}
   - component: {fileID: 1428469272}
+  - component: {fileID: 1428469276}
   m_Layer: 5
   m_Name: Level_Select_Canvas
   m_TagString: Untagged
@@ -10063,6 +10068,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1428469276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428469271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7de6a4ca60dd8294fa751b5d58db1746, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _selectedPortal: {fileID: 0}
 --- !u!1 &1438892114
 GameObject:
   m_ObjectHideFlags: 0
@@ -11995,7 +12013,7 @@ GameObject:
   - component: {fileID: 1816199967}
   - component: {fileID: 1816199966}
   m_Layer: 0
-  m_Name: Centre Arch
+  m_Name: Jungle Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12017,6 +12035,10 @@ MonoBehaviour:
   _resetPoint: {fileID: 1127428902}
   _portalText: {fileID: 41809812}
   _portalSelect: 0
+  _selectedPortal: {fileID: 0}
+  _levelNames:
+  - Jungle Level 1
+  - Jungle Level 2
 --- !u!65 &1816199967
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14011,7 +14033,7 @@ GameObject:
   - component: {fileID: 2114836395}
   - component: {fileID: 2114836394}
   m_Layer: 0
-  m_Name: Right Arch
+  m_Name: Beach Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14033,6 +14055,10 @@ MonoBehaviour:
   _resetPoint: {fileID: 1127428902}
   _portalText: {fileID: 41809812}
   _portalSelect: 1
+  _selectedPortal: {fileID: 0}
+  _levelNames:
+  - Beach Level 1
+  - Beach Level 2
 --- !u!65 &2114836395
 BoxCollider:
   m_ObjectHideFlags: 0
