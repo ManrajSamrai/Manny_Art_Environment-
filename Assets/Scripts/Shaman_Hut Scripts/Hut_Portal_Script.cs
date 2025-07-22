@@ -33,7 +33,7 @@ public class Hut_Portal_Script : MonoBehaviour
     string _levelFour;
     string _levelFive;
 
-
+    // Main Menu > Opening Cutscene  > Tutorial > Level Selector > Game > Level Selector.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
