@@ -29,6 +29,7 @@ public class UI_Manager : MonoBehaviour
 
     private GameObject _mainMenu;
     private GameObject _levelSelect;
+    private GameObject _settings;
 
     private List<GameObject> _menus = new List<GameObject>();
 
@@ -49,15 +50,17 @@ public class UI_Manager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        DontDestroyOnLoad(this.gameObject);
+        //DontDestroyOnLoad(this.gameObject);
 
         _eventSystem = EventSystem.current;
 
         _mainMenu = gameObject.transform.Find("Main Menu").gameObject;
         _levelSelect = gameObject.transform.Find("Select Level").gameObject;
+        _settings = gameObject.transform.Find("Settings Menu").gameObject;
 
         _menus.Add(_mainMenu);
         _menus.Add(_levelSelect);
+        _menus.Add(_settings);
 
         MainMenuSelected();
     }
@@ -82,13 +85,16 @@ public class UI_Manager : MonoBehaviour
         _mainMenu.SetActive(true);
 
         Button _firstButton = _mainMenu.transform.GetComponentInChildren<Button>();
-        _eventSystem.firstSelectedGameObject = _firstButton.gameObject;
         EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
     }
 
     public void SettingsSelected()
     {
+        ChangeMenus();
+        _settings.SetActive(true);
 
+        Button _firstButton = _settings.transform.GetComponentInChildren<Button>();
+        EventSystem.current.SetSelectedGameObject( _firstButton.gameObject);
     }
 
     public void LevelSelected()
@@ -97,7 +103,6 @@ public class UI_Manager : MonoBehaviour
         _levelSelect.SetActive(true);
 
         Button _firstButton = _levelSelect.transform.GetComponentInChildren<Button>();
-        _eventSystem.firstSelectedGameObject = _firstButton.gameObject;
         EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
     }
 
