@@ -9,13 +9,15 @@ public class Chest_Script : MonoBehaviour
     // Author: [Ethan Cherrington]
     // Contributors: [Ethan Cherrington, Alex Costin]
     // Created: [27/06/25]
-    // Description: [Responsible for the chest that shoots out coins]
+    // Description: [Responsible for the chest that shoots out coins, dispenses a hat instead if the player has no hat.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [04/07/25]
-    // Last modified by: [Alex Costin]
+    // Date last modified: [18/07/25]
+    // Last modified by: [Ethan Cherrington]
+    // 
+    // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
     //
     // -----------------------------------------------------------------------------
 
@@ -24,7 +26,7 @@ public class Chest_Script : MonoBehaviour
 
 
     private HingeJoint _hinge;
-    StudioEventEmitter _openSound;
+    // StudioEventEmitter _openSound,_collectSoundEmitter;
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -42,16 +44,21 @@ public class Chest_Script : MonoBehaviour
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
-    float _targetDistanceToGround = 0.3f;
+    float _targetDistanceToGround = 0.75f;
+
+    // Giving the player a hat variables
+    [SerializeField] GameObject _hatPrefab;
+    Player_Health _playerHealth;
+    private int _health;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        // _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
         _layerMask = LayerMask.GetMask("Default");
         SetChestHeight();
-       // _shakeSound = GetComponent<StudioEventEmitter>();
-        _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
+        // _shakeSound = GetComponent<StudioEventEmitter>();
+        // _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
         _startingPosition = transform.localPosition;
 
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
@@ -70,6 +77,15 @@ public class Chest_Script : MonoBehaviour
         {
             if (!_hasChestOpened)
             {
+
+                _playerHealth = collision.GetComponent<Player_Health>();
+
+                if (_playerHealth != null )
+                {
+
+                    _health = _playerHealth._remainingHits;
+
+                }
 
                 StartCoroutine(Shaking());
 
@@ -90,6 +106,23 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
+            // _collectSoundEmitter.Play();
+            yield return new WaitForSeconds(_delay);
+
+        }
+
+    }
+
+    IEnumerator SpawnHat(float _delay)
+    {
+
+        _hinge.limits = new JointLimits { min = -90, max = -180 };
+
+        for (int i = 0; i < 1; i++)
+        {
+
+            Instantiate(_hatPrefab, transform.position, Quaternion.identity);
+            // _collectSoundEmitter.Play(); // This should probably be a hat specific sound?
             yield return new WaitForSeconds(_delay);
 
         }
@@ -112,8 +145,20 @@ public class Chest_Script : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.75f);
-        _openSound.Play();
-        StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+        // _openSound.Play();
+        if (_health == 1)
+        {
+
+            StartCoroutine(SpawnHat(0.1f));
+
+        }
+        else
+        {
+
+            StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
+
+        }
+
     }
 
     void SetChestHeight()

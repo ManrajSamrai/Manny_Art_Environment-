@@ -19,9 +19,11 @@
 //  31/05/2025 
 //  16/06/2025
 //  24/06/2025
+//  15/07/2025
+//  21/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-// - Josh
+// - George Barrett
 
 using UnityEngine;
 using System.Collections;
@@ -47,6 +49,11 @@ public class RollingEnemy : MonoBehaviour
     public bool chasingPlayer = false;
     public bool overrideToPatrol = false;
     private bool isCoolingDown = false;
+
+    [Header("PlayerDamage")]
+    [SerializeField] float laserlength = 1.5f;
+    [SerializeField] float lasercooldown = 5f;
+    private float lastlaserhittime = -999f;
 
     void Start()
     {
@@ -92,6 +99,8 @@ public class RollingEnemy : MonoBehaviour
             StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
             isCoolingDown = true; // Set the cooldown flag to true
         }
+
+        LaserCheck();
 
         //-----------------------
 
@@ -284,5 +293,22 @@ public class RollingEnemy : MonoBehaviour
         }
     }
 
-    //-----------------------
-}
+    void LaserCheck()
+    {
+        if (Time.time - lastlaserhittime < lasercooldown) return;
+
+        Vector3 origin = transform.position + Vector3.up * 0.1f;
+        Vector3 direction = transform.forward;
+
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, laserlength))
+        {
+            if (hit.collider.CompareTag("Player"))
+            {
+                hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
+                //DAMAGEPLAYERHERE
+
+                    lastlaserhittime = Time.time;
+                }
+            }
+        }
+    }
