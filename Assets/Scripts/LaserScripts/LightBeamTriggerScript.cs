@@ -60,4 +60,5 @@ public class LightBeamTriggerScript : MonoBehaviour
     {
         return isHitByLaser;
     }
+
 }
