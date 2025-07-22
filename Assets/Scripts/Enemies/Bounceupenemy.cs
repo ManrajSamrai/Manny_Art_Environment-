@@ -25,13 +25,13 @@ using UnityEngine;
 
 public class BurrowingEnemy : MonoBehaviour
 {
-    public float jumpHeight = 2f;
-    public float jumpSpeed = 5f;
-    public float sinkSpeed = 1f;
-    public float waitTime = 2f;
+    public float jumpHeight = 2f; //How high the enmy jumps
+    public float jumpSpeed = 5f; //How fast it reaches the hight
+    public float sinkSpeed = 1f; //How fast it retracts back down
+    public float waitTime = 2f; //How long before it attacks again
 
-    private Vector3 startPos;
-    private Vector3 jumpPos;
+    private Vector3 startPos; //Original position variable
+    private Vector3 jumpPos; //Targeted position for once it attacks
     private float timer;
     private enum State { Idle, JumpingUp, SinkingDown }
     private State currentState;
@@ -41,14 +41,14 @@ public class BurrowingEnemy : MonoBehaviour
         startPos = transform.position;
         jumpPos = startPos + Vector3.up * jumpHeight;
         timer = waitTime;
-        currentState = State.Idle;
+        currentState = State.Idle; //Waits in idle underground
     }
 
     void Update()
     {
         switch (currentState)
         {
-            case State.Idle:
+            case State.Idle: //Idle state no timer started and no movement
                 timer -= Time.deltaTime;
                 if (timer <= 0)
                 {
@@ -56,17 +56,17 @@ public class BurrowingEnemy : MonoBehaviour
                 }
                 break;
 
-            case State.JumpingUp:
+            case State.JumpingUp: //Jump up towards jump position
                 transform.position = Vector3.MoveTowards(transform.position, jumpPos, jumpSpeed * Time.deltaTime);
-                if (Vector3.Distance(transform.position, jumpPos) < 0.01f)
+                if (Vector3.Distance(transform.position, jumpPos) < 0.01f) //Once it reaches max hight start sinking down state
                 {
                     currentState = State.SinkingDown;
                 }
                 break;
 
-            case State.SinkingDown:
+            case State.SinkingDown: //Gose back to the original position
                 transform.position = Vector3.MoveTowards(transform.position, startPos, sinkSpeed * Time.deltaTime);
-                if (Vector3.Distance(transform.position, startPos) < 0.01f)
+                if (Vector3.Distance(transform.position, startPos) < 0.01f) //When its back to normal position go idle again and reset timer
                 {
                     currentState = State.Idle;
                     timer = waitTime;
