@@ -16,6 +16,7 @@
 //  01/07/2025
 //  08/07/2025
 //  18/07/2025
+//  22/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -39,7 +40,10 @@ public class LightBeamTriggerScript : MonoBehaviour
 
         //Debug.Log("Laser hit" + gameObject.name);
 
-        if (ishitgoalblock) TriggerSwitches();
+        if (ishitgoalblock)
+        {
+            TriggerSwitches(); //Triggers the switches function when ishitgoalblock is true
+        }
 
         if (state)
         {
@@ -51,7 +55,8 @@ public class LightBeamTriggerScript : MonoBehaviour
         //}
     }
 
-    private void TriggerSwitches() {
+    private void TriggerSwitches() //Loops through the activationtargets and tells them laser has hit his block
+    {
         for (int x = 0; x < _activationTargets.Length; x++) {
             for (int y = 0; y < _activationTargets[x].SwitchTargets.Length; y++) {
                 _activationTargets[x].SwitchTargets[y].Switch(this, _activationTargets[x].ValueToPass, isHitByLaser);
@@ -61,7 +66,7 @@ public class LightBeamTriggerScript : MonoBehaviour
 
     public bool IsHit()
     {
-        return isHitByLaser;
+        return isHitByLaser; //Variable that can be called to see if a block has been hit by a laser
     }
 
 }

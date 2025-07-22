@@ -32,17 +32,17 @@ public class EnemyBurrowBehaviour : MonoBehaviour
     [SerializeField] float burrowSpeed = 5f; //How fast the enemy burrows
 
     private Transform player;
-    private Vector3 startPosition;
-    private Vector3 burrowedPosition;
-    private bool isBurrowed = false;
+    private Vector3 startPosition; //Where it starts
+    private Vector3 burrowedPosition; //Where it ends
+    private bool isBurrowed = false; //Variable knowing if the enemy is or isnt burrowed
     private StaticRangedEnemy rangedScript;
 
     void Start()
     {
         startPosition = transform.position;
-        burrowedPosition = startPosition - new Vector3(0, burrowDistance, 0);
+        burrowedPosition = startPosition - new Vector3(0, burrowDistance, 0); //Saving the start and the burrow position to its variable
 
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player"); //Finds the player in the scene and forces it to the variable
         if (playerObj != null)
             player = playerObj.transform;
     }
@@ -57,15 +57,19 @@ public class EnemyBurrowBehaviour : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
+        if (player == null) //If no player is found nothing will happen
+        {
+            return;
+        }
 
         float distance = Vector3.Distance(transform.position, player.position);
 
-        if (distance <= burrowTriggerRadius && !isBurrowed)
+        if (distance <= burrowTriggerRadius && !isBurrowed) //If the player is close burrow
         {
             isBurrowed = true;
+            //Debug.Log("Isburrowed");
         }
-        else if (distance > burrowTriggerRadius && isBurrowed)
+        else if (distance > burrowTriggerRadius && isBurrowed) //If the player moves away unburrow
         {
             isBurrowed = false;
         }
@@ -75,7 +79,7 @@ public class EnemyBurrowBehaviour : MonoBehaviour
 
         if (rangedScript != null)
         {
-            rangedScript.enabled = !isBurrowed; //Enables the rangedshooter if is burroed is not close
+            rangedScript.enabled = !isBurrowed; //Dissables shooting script if the enemy is burrowed
         }
     }
 
