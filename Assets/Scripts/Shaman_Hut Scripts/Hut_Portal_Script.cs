@@ -27,7 +27,13 @@ public class Hut_Portal_Script : MonoBehaviour
     GameObject _player;
     public PortalSelect _portalSelect;
 
+    string _levelOne;
+    string _levelTwo;
+    string _levelThree;
+    string _levelFour;
+    string _levelFive;
 
+    // Main Menu > Opening Cutscene  > Tutorial > Level Selector > Game > Level Selector.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -76,14 +82,32 @@ public class Hut_Portal_Script : MonoBehaviour
 
             case PortalSelect.Jungle_Zone:
                 Debug.Log("Jungle Zone portal.");
+
+                _levelOne = "";
+                _levelTwo = "";
+                _levelThree = "";
+                _levelFour = "";
+
                 _portalText.text = "Travel to Jungle Zone?";
                 break;
             case PortalSelect.Beach_Zone:
                 Debug.Log("Beach Zone portal.");
+
+                _levelOne = "";
+                _levelTwo = "";
+                _levelThree = "";
+                _levelFour = "";
+
                 _portalText.text = "Travel to Beach Zone?";
                 break;
             case PortalSelect.Snow_Zone:
                 Debug.Log("Snow Zone portal.");
+
+                _levelOne = "";
+                _levelTwo = "";
+                _levelThree = "";
+                _levelFour = "";
+
                 _portalText.text = "Travel to Snow Zone?";
                 break;
 
@@ -117,6 +141,8 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
+    // There's methods for extra levels for if we manage to get more levels in.
+
     public void LevelOneButton()
     {
 
@@ -128,6 +154,27 @@ public class Hut_Portal_Script : MonoBehaviour
     {
 
         Debug.Log("Level Two would've been loaded.");
+
+    }
+
+    public void LevelThreeButton()
+    {
+
+        Debug.Log("Level Three would've been loaded.");
+
+    }
+
+    public void LevelFourButton()
+    {
+
+        Debug.Log("Level Two would've been loaded.");
+
+    }
+
+    public void LevelFiveButton()
+    {
+
+        Debug.Log("Level Three would've been loaded.");
 
     }
 
