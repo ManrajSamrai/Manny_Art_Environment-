@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 9/7/2025
+// Date last modified: 21/7/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
@@ -19,6 +19,8 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
 
+    
+
     void Start()
     {
         
@@ -26,7 +28,7 @@ public class MainMenu : MonoBehaviour
 
     public void GameStart()
     {
-        SceneManager.LoadScene("GameScene");
+        
     }
 
     public void GameQuit()

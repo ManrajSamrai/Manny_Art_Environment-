@@ -18,6 +18,8 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using JetBrains.Annotations;
 
 public class LoadingScreen : MonoBehaviour
 {
@@ -25,21 +27,32 @@ public class LoadingScreen : MonoBehaviour
     [SerializeField] private Image _fadeinimage;
     [SerializeField] private Slider _loadingbar;
 
+    private Rigidbody2D _rb;
+    private float speed = 5.0f;
+
     public GameManager gamemanager;
 
     private Text _tipsandtricks;
-
+    private List<string> messages = new(); 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
+        _rb = GetComponent<Rigidbody2D>();
+
+        messages.Add("tip1");
+        messages.Add("tip2");
+
+        string FirstTip = messages[0];
+
+        Debug.Log(FirstTip);
+        
     }
 
     public void Fadein()
     {
         _fadeinimage.CrossFadeAlpha((float)0.5, 5.0f, false);
-
 
     }
 
@@ -52,7 +65,7 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator LoadGame()
     {
-
+        
         yield return new WaitForSecondsRealtime(4);
     }
 
@@ -72,13 +85,20 @@ public class LoadingScreen : MonoBehaviour
             
 
         }
-
-
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if (_fadeinimage.isActiveAndEnabled)
+        {
 
+
+        }
+
+        float Horizonalmovement = Input.GetAxis("Horizontal");
+        Vector2 movement = new Vector2(Horizonalmovement, 0);
+        _rb.AddForce(movement * speed);
+            
     }
 }
