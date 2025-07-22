@@ -1108,7 +1108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b5517da978c6cb438385afda954ef3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _respawnLocation: {x: 0, y: 0, z: 0}
   _totalHits: 2
   _remainingHits: 0
   _invulnerableTimer: 0
@@ -2385,13 +2384,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1960754851821862963}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 5266611303938839287}
+        m_TargetAssemblyTypeName: YesButton, Assembly-CSharp
+        m_MethodName: OnYesPress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2588,6 +2587,7 @@ GameObject:
   - component: {fileID: 11994939773312230}
   - component: {fileID: 5266611303938839286}
   - component: {fileID: 1051485396599086975}
+  - component: {fileID: 5266611303938839287}
   m_Layer: 5
   m_Name: Yes
   m_TagString: Untagged
@@ -2808,6 +2808,18 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Yes
+--- !u!114 &5266611303938839287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960754851821862963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67deae51ccdb9a40bba51858096bddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!223 &5586895269282448285
 Canvas:
   m_ObjectHideFlags: 0

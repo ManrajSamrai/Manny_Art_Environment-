@@ -28,12 +28,27 @@ public class LevelUnlock : MonoBehaviour
         {
             _button.onClick.AddListener(OnClick);
         }
+
+        if (LevelSaveController.IsLevelUnlocked(sceneToLoad) && priceText != null)
+        {
+            priceText.text = "Unlocked";
+        }
+        
     }
 
     void OnClick()
     {
         if (_coinManager == null || _shamanLevelSelect == null)
             return;
+
+        if(LevelSaveController.IsLevelUnlocked(sceneToLoad))
+        {
+            Debug.Log("Level already unlocked, loading scene directly.");
+            ShamanLevelSelect.selectedScene = sceneToLoad;
+            _shamanLevelSelect.CloseMenu();
+            return;
+        }
+
 
         if (_coinManager.playerCoins >= price)
         {
