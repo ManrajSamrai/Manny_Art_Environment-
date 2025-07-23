@@ -125,7 +125,6 @@ namespace LostRealms.Level.Cannons
         {
             GameObject ball;
             if ((ball = trackedBalls[index].BallObject) != null) Destroy(ball);
-            trackedBalls[index].Dispose();
             trackedBalls.RemoveAt(index);
         }
 
