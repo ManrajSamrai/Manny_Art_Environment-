@@ -110,7 +110,7 @@ public class Hut_Portal_Script : MonoBehaviour
                 Debug.Log(_levelOne);
 
                 _levelOne = "Ani Beach 1 v 3";
-                _levelTwo = "CutScenePrototype";
+                _levelTwo = "";
                 _levelThree = "";
                 _levelFour = "";
                 _levelFive = "";
@@ -141,20 +141,6 @@ public class Hut_Portal_Script : MonoBehaviour
                 break;
 
         }
-
-    }
-
-    private void PlayerWalksIntoPortal()
-    {
-
-
-
-    }
-
-    private void FadePlayer()
-    {
-
-
 
     }
 
