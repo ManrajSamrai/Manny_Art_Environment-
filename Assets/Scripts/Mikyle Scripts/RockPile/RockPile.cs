@@ -17,34 +17,35 @@ using LostRealms.Items;
 using LostRealms.Level;
 using LostRealms.Player;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class RockPile : MonoBehaviour, IInteractable
 {
     [SerializeField]GameObject player;
     [SerializeField]GameObject rock;
     [SerializeField] int numberOfRocks;
-    [SerializeField] float[] scales;
+    [SerializeField] Vector3 minimumScale;
+    [SerializeField][Tooltip("After a scale is determined, this value is multiplied into it. \nIt can be used to control the amount that the pile is scaled")]float scalarValue = 0.3f;
 
+    Vector3 scale;
     Player_item_Handler itemHandler;
     Snowball rockInstance;
     private void Start()
     {
-        if (scales.Length < numberOfRocks) Debug.LogError("There are missing scales for some rocks");
+        scale = new Vector3(1f / numberOfRocks, 1f / numberOfRocks, 1f / numberOfRocks) * scalarValue;
         itemHandler = player.GetComponent<Player_item_Handler>();
     }
 
     public void Interact(Player_item_Handler player)
     {
-        bool useDefault = false;
-        bool outsideOfArrayBounds;
         if (itemHandler.HeldItem != null || numberOfRocks == 0) return;
         numberOfRocks--;
-        if ((outsideOfArrayBounds = numberOfRocks > scales.Length - 1) || scales[numberOfRocks] <= 0)
-        {
-            Debug.LogError("Invalid scale specified: " + (outsideOfArrayBounds ? float.NaN : scales[numberOfRocks]).ToString() + "\nDefaulting to 1");
-            useDefault = true;
-        }
-        transform.localScale = transform.localScale * (useDefault ? 1 : scales[numberOfRocks]);
+        transform.localScale = new Vector3(
+            Mathf.Clamp(transform.localScale.x - scale.x, minimumScale.x, float.PositiveInfinity),
+            Mathf.Clamp(transform.localScale.y - scale.y, minimumScale.y, float.PositiveInfinity),
+            Mathf.Clamp(transform.localScale.z - scale.z, minimumScale.z, float.PositiveInfinity)
+        );
+
         itemHandler.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
         rockInstance.PickUp(itemHandler);
 
