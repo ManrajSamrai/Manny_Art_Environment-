@@ -107,7 +107,7 @@ public class Hut_Portal_Script : MonoBehaviour
             case PortalSelect.Beach_Zone:
                 Debug.Log("Beach Zone portal.");
 
-                _levelOne = "Ani Beach 1 v 3";
+                _levelOne = "Ani Beach 1 v3";
                 _levelTwo = "";
                 _levelThree = "";
                 _levelFour = "";
