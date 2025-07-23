@@ -41,6 +41,9 @@ namespace LostRealms.Level {
                     if (!_toggled) break;
                     StartCoroutine(DoTimer());
                     break;
+                case Lever_Type.Once:
+                    TriggerTargets(true);
+                    break;
             }
         }
 
