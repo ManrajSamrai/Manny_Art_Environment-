@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.EventSystems;
 using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Pause_Menu_Script : MonoBehaviour
@@ -124,6 +125,7 @@ public class Pause_Menu_Script : MonoBehaviour
     public void ResumeButton()
     {
 
+        Debug.Log("Resume Button Clicked");
         Debug.Log("Game is currently unpaused.");
         _paused = false;
         _currentFocusDistance += 50f * Time.deltaTime;
