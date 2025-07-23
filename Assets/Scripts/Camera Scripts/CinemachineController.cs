@@ -14,6 +14,8 @@ public class CinemachineController : MonoBehaviour
     public float minZoom = 5;
 
     public float targetZoom;
+
+    public bool invert = false;
     
     private InputAction _toggleCamera;
     private InputAction _zoom;
@@ -43,6 +45,8 @@ public class CinemachineController : MonoBehaviour
     void Zoom()
     {
         var delta = _zoom.ReadValue<Vector2>().y;
+
+        if (invert) delta = -delta;
 
         targetZoom = Mathf.Clamp(targetZoom + delta, minZoom, maxZoom);
         

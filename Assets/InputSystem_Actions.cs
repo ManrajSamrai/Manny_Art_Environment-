@@ -699,7 +699,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""id"": ""35b3c67b-85b5-4082-b2fb-bf941d6a01e7"",
                     ""path"": ""<Gamepad>/rightStick"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""InvertVector2,ScaleVector2(y=0.7)"",
                     ""groups"": "";Gamepad"",
                     ""action"": ""Zoom"",
                     ""isComposite"": false,
