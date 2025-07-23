@@ -16,6 +16,7 @@
 using LostRealms.Items;
 using LostRealms.Level;
 using LostRealms.Player;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -43,6 +44,13 @@ public class RockPile : MonoBehaviour, IInteractable
             Mathf.Clamp(transform.localScale.y - scale.y, minimumScale.y, float.PositiveInfinity),
             Mathf.Clamp(transform.localScale.z - scale.z, minimumScale.z, float.PositiveInfinity)
         );
+        RaycastHit hitInfo;
+        Collider col = GetComponent<Collider>();
+        Physics.Raycast(transform.position, transform.up * -1, out hitInfo, col.bounds.extents.y + 0.05f);
+        if (hitInfo.collider == null)
+        {
+            transform.localPosition = new Vector3(transform.position.x, transform.position.y - scale.y, transform.position.z);
+        }
 
         player.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
         rockInstance.PickUp(player);
