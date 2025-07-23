@@ -19,10 +19,11 @@
 //  15/07/2025
 //  18/07/2025
 //  21/07/2025
+//  23/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Scott
+// - Jake Finney (Note: Just made it set isLaserActive to the value passed in SetLaserActive method)
 
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -43,6 +44,7 @@ public class LightBeamReflection : MonoBehaviour
     {
         this.enabled = isActive;
         lineRenderer.enabled = isActive;
+        isLaserActive = isActive;
 
         if (!isActive )
         {
