@@ -132,9 +132,9 @@ GameObject:
   - component: {fileID: 237792128}
   - component: {fileID: 237792127}
   - component: {fileID: 237792131}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
-  m_TagString: Untagged
+  m_TagString: Pickupable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <ItemWeight>k__BackingField: 0
-  <Throwable>k__BackingField: 0
+  <Throwable>k__BackingField: 1
   LockedInPlace: 0
   _extinguishRadius: 2
   _onHitEffect: {fileID: 0}
@@ -559,7 +559,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: ae9ddd0309013454ab4f882f3002b9fb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -618,6 +618,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 668380160}
   rock: {fileID: 237792126}
+  numberOfRocks: 3
+  scales:
+  - 0.8
+  - 0.9
+  - 0.75
 --- !u!1 &1162965159
 GameObject:
   m_ObjectHideFlags: 0

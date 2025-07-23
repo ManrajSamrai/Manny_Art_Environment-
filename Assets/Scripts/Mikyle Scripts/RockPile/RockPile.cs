@@ -2,29 +2,30 @@ using LostRealms.Items;
 using LostRealms.Level;
 using LostRealms.Player;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class RockPile : CoreInputs, IInteractable
+public class RockPile : MonoBehaviour, IInteractable
 {
     [SerializeField]GameObject player;
     [SerializeField]GameObject rock;
+    [SerializeField] int numberOfRocks;
+    [SerializeField] float[] scales;
 
     Player_item_Handler itemHandler;
-    GameObject rockInstance;
+    Snowball rockInstance;
     private void Start()
     {
+        if (scales.Length < numberOfRocks) throw new System.Exception("There must be a scale for every rock");
         itemHandler = player.GetComponent<Player_item_Handler>();
-    }
-    protected override void OnInteract(InputAction.CallbackContext context)
-    {
-
     }
 
     public void Interact(Player_item_Handler player)
     {
-        if (itemHandler.HeldItem != null) return;
-        itemHandler.PickupItem((rockInstance = Instantiate(rock)).GetComponent<Snowball>());
-        rockInstance.transform.parent = player.transform;
-        rockInstance.transform.position = player.transform.position + transform.up * 2;
+        if (itemHandler.HeldItem != null || numberOfRocks == 0) return;
+        numberOfRocks--;
+        transform.localScale = transform.localScale * scales[numberOfRocks];
+        itemHandler.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
+        rockInstance.PickUp(itemHandler);
+
+        if (numberOfRocks == 0) Destroy(gameObject);
     }
 }

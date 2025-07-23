@@ -19,13 +19,13 @@ using UnityEngine.InputSystem;
 public abstract class CoreInputs : MonoBehaviour
 {
     protected static InputSystem_Actions _inputActions { get; private set; }
-    static bool _initialized = false;
+    bool _initialized = false;
 
     private void OnEnable()
     {
         if (!_initialized)
         {
-            _inputActions = new InputSystem_Actions();
+            _inputActions = _inputActions == null ? new InputSystem_Actions() : _inputActions;
 
             _inputActions.Player.Move.performed += OnMovement;
             _inputActions.Player.Move.canceled += OnMovement;
