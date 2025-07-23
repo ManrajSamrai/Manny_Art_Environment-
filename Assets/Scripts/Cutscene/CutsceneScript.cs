@@ -26,9 +26,11 @@ public class CutsceneScript : MonoBehaviour
 
     private int _pauseIndex = 0;
     private bool _isPlaying = true;
+    public bool _hasCutSceneEnded;
 
     private void Start()
     {
+     _hasCutSceneEnded = false;
      director.Play();
     }
 
@@ -76,7 +78,9 @@ public class CutsceneScript : MonoBehaviour
 
     private void EndCutscene()
     {
+
         Debug.Log("Cutscene finished");
+        _hasCutSceneEnded = true;
 
     }
 }
