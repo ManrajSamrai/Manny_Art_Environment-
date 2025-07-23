@@ -1,3 +1,18 @@
+// -----------------------------------------------------------------------------
+// File: [RockPile]
+// Author: [Mikyle Yakub]
+// Contributors: [Mikyle Yakub]
+// Created: [17/07/25]
+// Description: [A pile of rocks that the player can pick up a limited number of rocks from]
+// 
+// Unity Version: [6000.0.50f1]
+// Project: [Lost Realms]
+// 
+// Date last modified: [23/07/25]
+// Last modified by: [Mikyle Yakub]
+//
+// -----------------------------------------------------------------------------
+
 using LostRealms.Items;
 using LostRealms.Level;
 using LostRealms.Player;

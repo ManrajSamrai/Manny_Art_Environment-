@@ -28,7 +28,7 @@ namespace LostRealms.Level.Cannons
         public float DistanceDeletion;
     }
 
-    public class TrackedCannonBall : IDisposable
+    public class TrackedCannonBall
     {
         public bool MarkedForDeletion { get; private set; }
         public GameObject BallObject { get; private set; }
@@ -63,10 +63,6 @@ namespace LostRealms.Level.Cannons
             {
                 MarkedForDeletion = true;
             }
-        }
-        public void Dispose()
-        {
-
         }
     }
 }

@@ -25,7 +25,7 @@ public abstract class CoreInputs : MonoBehaviour
     {
         if (!_initialized)
         {
-            _inputActions = _inputActions == null ? new InputSystem_Actions() : _inputActions;
+            _inputActions = _inputActions ?? new InputSystem_Actions();
 
             _inputActions.Player.Move.performed += OnMovement;
             _inputActions.Player.Move.canceled += OnMovement;
