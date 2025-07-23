@@ -251,6 +251,7 @@ namespace LostRealms.Player {
             _heldItem = item;
             _player.MovementSpeed = _player.MovementSpeed * item.SpeedMultiplier;
             item.PickUp(this);
+            item.transform.position = _heldTorchPosition.position;
         }
 
         public Pickupable_Item_Base GetNearestItem() => _nearestItem;
