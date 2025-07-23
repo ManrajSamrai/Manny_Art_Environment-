@@ -3,6 +3,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using LostRealms.Managers;
 
 public class Hut_Portal_Script : MonoBehaviour
 {
@@ -21,7 +23,7 @@ public class Hut_Portal_Script : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
-
+    [SerializeField] Scene_Manager _sceneManager; // Part of hacky shit.
     [SerializeField] GameObject _levelSelectCanvas;
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
@@ -29,7 +31,7 @@ public class Hut_Portal_Script : MonoBehaviour
     GameObject _player;
     public PortalSelect _portalSelect;
     [HideInInspector] public GameObject _selectedPortal;
-    public string[] _levelNames;
+//    public string[] _levelNames;
     EventSystem _eventSystem;
 
     string _levelOne;
@@ -38,10 +40,12 @@ public class Hut_Portal_Script : MonoBehaviour
     string _levelFour;
     string _levelFive;
 
+
     // Main Menu > Opening Cutscene  > Tutorial > Level Selector > Game > Level Selector.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
         _isUIActive = false;
@@ -62,13 +66,13 @@ public class Hut_Portal_Script : MonoBehaviour
         if(_isUIActive == false)
         {
 
+            ChangeZoneText();
             _isUIActive = true;
             Debug.Log("Enabling UI Canvas");
             _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
             _levelSelectCanvas.SetActive(true);
             SelectedPortal();
             SelectButton();
-            ChangeZoneText();
 
         }
 
@@ -79,7 +83,8 @@ public class Hut_Portal_Script : MonoBehaviour
     {
         Jungle_Zone,
         Beach_Zone,
-        Snow_Zone
+        Snow_Zone,
+        Cave_Zone
     };
 
     void ChangeZoneText()
@@ -95,16 +100,20 @@ public class Hut_Portal_Script : MonoBehaviour
                 _levelTwo = "";
                 _levelThree = "";
                 _levelFour = "";
+                _levelFive = "";
 
                 _portalText.text = "Travel to Jungle Zone?";
                 break;
             case PortalSelect.Beach_Zone:
                 Debug.Log("Beach Zone portal.");
 
-                _levelOne = "";
-                _levelTwo = "";
+                Debug.Log(_levelOne);
+
+                _levelOne = "Ani Beach 1 v 3";
+                _levelTwo = "CutScenePrototype";
                 _levelThree = "";
                 _levelFour = "";
+                _levelFive = "";
 
                 _portalText.text = "Travel to Beach Zone?";
                 break;
@@ -115,8 +124,20 @@ public class Hut_Portal_Script : MonoBehaviour
                 _levelTwo = "";
                 _levelThree = "";
                 _levelFour = "";
+                _levelFive = "";
 
                 _portalText.text = "Travel to Snow Zone?";
+                break;
+            case PortalSelect.Cave_Zone:
+                Debug.Log("Cave Zone portal.");
+
+                _levelOne = "";
+                _levelTwo = "";
+                _levelThree = "";
+                _levelFour = "";
+                _levelFive = "";
+
+                _portalText.text = "Travel to Cave Zone?";
                 break;
 
         }
@@ -167,14 +188,18 @@ public class Hut_Portal_Script : MonoBehaviour
     public void LevelOneButton()
     {
 
-        Debug.Log("Level One would've been loaded.");
+        _sceneManager.LoadLevel(_levelOne, gameObject); // Part of hacky shit.
+
+        Debug.Log(_levelOne);
 
     }
 
     public void LevelTwoButton()
     {
 
-        Debug.Log("Level Two would've been loaded.");
+        _sceneManager.LoadLevel(_levelTwo, gameObject); // Part of hacky shit.
+
+        Debug.Log(_levelTwo);
 
     }
 
