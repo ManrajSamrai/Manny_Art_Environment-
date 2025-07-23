@@ -17,7 +17,7 @@ public class Pause_Menu_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [23/07/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
@@ -121,7 +121,32 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
+    public void ResumeButton()
+    {
 
+        Debug.Log("Game is currently unpaused.");
+        _paused = false;
+        _currentFocusDistance += 50f * Time.deltaTime;
+
+    }
+
+    public void RestartButton()
+    {
+
+        Debug.Log("Restart Button Pressed");
+        // Link this to Jake's scene manager when ready.
+        // Should reload the currently played scene.
+
+    }
+
+    public void QuitButton()
+    {
+
+        Debug.Log("Quit Button Pressed");
+        // Link this to Jake's scene manager when ready.
+        // Should either go back to main menu or level select scene.
+
+    }
 
 }
 
