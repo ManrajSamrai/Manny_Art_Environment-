@@ -47,6 +47,9 @@ public class RockPile : MonoBehaviour, IInteractable
         player.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
         rockInstance.PickUp(player);
 
-        if (numberOfRocks == 0) Destroy(gameObject);
+        if (numberOfRocks == 0)
+        {
+            gameObject.SetActive(false);
+        }
     }
 }
