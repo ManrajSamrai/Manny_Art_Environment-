@@ -29,15 +29,22 @@ public class RockPile : MonoBehaviour, IInteractable
     Snowball rockInstance;
     private void Start()
     {
-        if (scales.Length < numberOfRocks) throw new System.Exception("There must be a scale for every rock");
+        if (scales.Length < numberOfRocks) Debug.LogError("There are missing scales for some rocks");
         itemHandler = player.GetComponent<Player_item_Handler>();
     }
 
     public void Interact(Player_item_Handler player)
     {
+        bool useDefault = false;
+        bool outsideOfArrayBounds;
         if (itemHandler.HeldItem != null || numberOfRocks == 0) return;
         numberOfRocks--;
-        transform.localScale = transform.localScale * scales[numberOfRocks];
+        if ((outsideOfArrayBounds = numberOfRocks > scales.Length - 1) || scales[numberOfRocks] <= 0)
+        {
+            Debug.LogError("Invalid scale specified: " + (outsideOfArrayBounds ? float.NaN : scales[numberOfRocks]).ToString() + "\nDefaulting to 1");
+            useDefault = true;
+        }
+        transform.localScale = transform.localScale * (useDefault ? 1 : scales[numberOfRocks]);
         itemHandler.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
         rockInstance.PickUp(itemHandler);
 
