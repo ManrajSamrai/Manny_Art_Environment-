@@ -3,7 +3,7 @@ using UnityEngine;
 public class FailSafe : MonoBehaviour
 {
     [SerializeField] private Rigidbody_Player_Controller playerController;
-    private bool playerInside = false;
+    public bool playerInside = false;
 
     private void Start()
     {

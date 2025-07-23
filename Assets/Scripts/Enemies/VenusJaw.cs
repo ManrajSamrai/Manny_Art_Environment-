@@ -51,9 +51,21 @@ public class VenusJaw : MonoBehaviour
 
 
     // Update is called once per frame
+
+    //
+    //
+    //                  Update Function               
+    //
+    // This function is called once per frame, its used to check whether the trap is closing or opening.
+    // If the trap is closing, it will rotate towards the maximum angle at the specified rotation speed.
+    // If the trap is opening it will do the same in reverse!
+    // Once it reaches the maximum angle, it will stop rotating.
+    // 
+    //
+
+
     void Update()
     {
-
 
         if (isClosing && currentAngle < maxAngle)
         {

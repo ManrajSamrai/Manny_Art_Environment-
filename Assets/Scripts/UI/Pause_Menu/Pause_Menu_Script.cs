@@ -45,7 +45,7 @@ public class Pause_Menu_Script : MonoBehaviour
         _paused = false;
         _pauseImage = GetComponentInChildren<Canvas>();
 
-        _vol =GetComponentInChildren<Volume>();
+        _vol = GetComponentInChildren<Volume>();
         _volProfile = _vol.profile;
 
         _volProfile.TryGet<DepthOfField>(out _volDOF);
@@ -149,4 +149,3 @@ public class Pause_Menu_Script : MonoBehaviour
     }
 
 }
-
