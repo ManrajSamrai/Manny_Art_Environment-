@@ -50,7 +50,7 @@ public class Win_Condition : MonoBehaviour
     public void FireFlyCollected()
     {
         if (_coin_Manager == null) { return;}
-        if(_coin_Manager.playerFireFlies >= 1)
+        if(_coin_Manager.playerFireFlies >= 0)
         {
             Debug.Log("ONE OR MORE FIREFLIES COLLECTED GO NEXT LEVEL");
         }
@@ -58,10 +58,13 @@ public class Win_Condition : MonoBehaviour
     public void TabletCollected()
     {
         if (_coin_Manager == null && _tablet == null ) { return;  }
-        if (_coin_Manager.playerFireFlies >=1 && _tablet._tabletCount  >= 1)
+        if (_coin_Manager.playerFireFlies >=0 && _tablet._tabletCount  >= 0)
         {
             Debug.Log("YOUVE GOTTEN BOTH THE TABLET AND ONE OR MORE FIREFLIES");
         }
     }
+
+    // As a super gross and quick simple workaround for this script making it so you need to collect fireflies to progress,
+    // i've just set the requirement to zero. Lol.
 
 }
