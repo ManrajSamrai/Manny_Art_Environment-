@@ -15,7 +15,7 @@ public class Chest_Script : MonoBehaviour
     // Project: [Lost Realms]
     // 
     // Date last modified: [18/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Last modified by: [Ethan Cherrington, Alex Costin]
     // 
     // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
     //
@@ -51,16 +51,18 @@ public class Chest_Script : MonoBehaviour
     Player_Health _playerHealth;
     private int _health;
 
+
+    // sfx
+    ChestSoundsStore _soundStore;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // _collectSoundEmitter = GetComponentInChildren<StudioEventEmitter>();
+
         _layerMask = LayerMask.GetMask("Default");
         SetChestHeight();
-        // _shakeSound = GetComponent<StudioEventEmitter>();
-        // _openSound = GameObject.Find("Chest_Lid").GetComponent<StudioEventEmitter>();
         _startingPosition = transform.localPosition;
-
+        _soundStore = GetComponent<ChestSoundsStore>();
         GameObject coinManager = GameObject.FindGameObjectWithTag("Coin Manager");
         _coinManager = coinManager.GetComponent<Coin_Manager>();
 
@@ -75,6 +77,7 @@ public class Chest_Script : MonoBehaviour
 
         if(collision.gameObject.CompareTag("Player"))
         {
+            _soundStore.PlayShakeSound();
             if (!_hasChestOpened)
             {
 
@@ -106,7 +109,7 @@ public class Chest_Script : MonoBehaviour
 
             Instantiate(_chestCoin, transform.position, Quaternion.identity);
             _coinManager.CoinCollected();
-            // _collectSoundEmitter.Play();
+            _soundStore.PlayCoinSound();
             yield return new WaitForSeconds(_delay);
 
         }
@@ -122,7 +125,7 @@ public class Chest_Script : MonoBehaviour
         {
 
             Instantiate(_hatPrefab, transform.position, Quaternion.identity);
-            // _collectSoundEmitter.Play(); // This should probably be a hat specific sound?
+            _soundStore.PlayHatSound();
             yield return new WaitForSeconds(_delay);
 
         }
@@ -145,7 +148,8 @@ public class Chest_Script : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.75f);
-        // _openSound.Play();
+        _soundStore.ShakeSound.Stop();
+        _soundStore.PlayOpenSound();
         if (_health == 1)
         {
 
@@ -183,4 +187,5 @@ public class Chest_Script : MonoBehaviour
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
     }
 
+  
 }
