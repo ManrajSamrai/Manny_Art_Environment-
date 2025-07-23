@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 22/07/2025
+// Date last modified: 23/07/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -45,12 +45,23 @@ public class CutsceneScript : MonoBehaviour
             _pauseIndex++;
         }
 
-        if (!_isPlaying && Input.GetKeyDown(continueKey))
+        if (!_isPlaying && Input.GetKeyDown(continueKey) && _pauseIndex < pauseTimes.Length)
         {
             ContinueCutscene();
 
         }
 
+        if (!_isPlaying && Input.GetKeyDown(continueKey))
+        {
+            if (_pauseIndex >= pauseTimes.Length)
+            {
+                EndCutscene();
+            }
+            else
+            {
+                ContinueCutscene();
+            }
+        }
     }
 
     private void ContinueCutscene()
@@ -61,5 +72,11 @@ public class CutsceneScript : MonoBehaviour
             _isPlaying = true;
             keyIndicator.SetActive(false);
         }
+    }
+
+    private void EndCutscene()
+    {
+        Debug.Log("Cutscene finished");
+
     }
 }
