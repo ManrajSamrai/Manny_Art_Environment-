@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -6,15 +7,15 @@ using static UnityEngine.Rendering.DebugUI;
 // -----------------------------------------------------------------------------
 // File: [Coin_Script]
 // Author: [Ethan Cherrington]
-// Contributors: [Ethan Cherrington]
+// Contributors: [Ethan Cherrington, Alex Costin]
 // Created: [27/06/25]
 // Description: [Responsible for coins idling and pick up juice]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [02/07/25]
-// Last modified by: [Ethan Cherrington]
+// Date last modified: [07/07/25]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
@@ -38,12 +39,16 @@ public class Coin_Script : MonoBehaviour
 
     Rigidbody _rb;
     SphereCollider _collider;
-
+    StudioEventEmitter _coinSound;
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 1f;
 
+
+
+        
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,6 +68,8 @@ public class Coin_Script : MonoBehaviour
 
         _bobDistance = 0.25f;
         FlipBobbingOffset();
+
+        //_coinSound = GetComponent<StudioEventEmitter>();
 
     }
 
@@ -153,12 +160,15 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
+        //_coinSound.Play();
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
-        _rb.AddForce(0f, 10f, 0f, ForceMode.Impulse);
+        _rb.AddForce(0f, 7.5f, 0f, ForceMode.Impulse);
         _coinHolderScript.CoinCollected();
+
         StartCoroutine(DestroyCoin());
+
 
     }
 
@@ -184,5 +194,7 @@ public class Coin_Script : MonoBehaviour
         }
 
     }
+
+
 
 }

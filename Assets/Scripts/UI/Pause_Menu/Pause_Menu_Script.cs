@@ -1,0 +1,127 @@
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using static UnityEditor.Experimental.GraphView.GraphView;
+
+public class Pause_Menu_Script : MonoBehaviour
+{
+    // -----------------------------------------------------------------------------
+    // File: [Pause_Menu_Script]
+    // Author: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington]
+    // Created: [09/07/25]
+    // Description: [Responsible for background blur + bringing up the pause menu.]
+    // 
+    // Unity Version: [6000.0.50f1]
+    // Project: [Lost Realms]
+    // 
+    // Date last modified: [09/07/25]
+    // Last modified by: [Ethan Cherrington]
+    //
+    // -----------------------------------------------------------------------------
+
+    // Blur Variables
+    private Volume _vol;
+    private VolumeProfile _volProfile;
+    private DepthOfField _volDOF;
+    private float _minFocusDistance = 1.5f;
+    private float _maxFocusDistance = 5f;
+    private float _currentFocusDistance;
+    private float _startingFocusDistance = 5f;
+
+    // Pause Image Canvas (Holds the buttons and whatnot)
+    private Canvas _pauseImage;
+
+    // Just a bool to check if the game is paused.
+    private bool _paused;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+
+        _paused = false;
+        _pauseImage = GetComponentInChildren<Canvas>();
+
+        _vol =GetComponentInChildren<Volume>();
+        _volProfile = _vol.profile;
+
+        _volProfile.TryGet<DepthOfField>(out _volDOF);
+
+        _volDOF.focusDistance.Override(_startingFocusDistance);
+        _currentFocusDistance = _startingFocusDistance;
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        _volDOF.focusDistance.Override(_currentFocusDistance);
+
+        GetInputs();
+        PauseBehaviour();
+
+    }
+
+    void GetInputs()
+    {
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+
+            if (!_paused)
+            {
+                Debug.Log("Game is currently paused.");
+                _paused = true;
+                _currentFocusDistance -= 50f * Time.deltaTime;
+
+            }
+            else
+            {
+                Debug.Log("Game is currently unpaused.");
+                _paused = false;
+                _currentFocusDistance += 50f * Time.deltaTime;
+            }
+        }
+        _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
+    }
+
+    void PauseBehaviour()
+    {
+
+        if (!_paused) // Behaviour when the game is upaused.
+        {
+
+            _pauseImage.enabled = false;
+
+            _currentFocusDistance += 25f * Time.deltaTime;
+            Time.timeScale = 1;
+
+        }
+        else // Behaviour for when the game is paused.
+        {
+
+            _pauseImage.enabled = true;
+
+            _currentFocusDistance -= 50f * Time.deltaTime;
+            StartCoroutine(PauseDelay());
+
+        }
+
+    }
+
+    IEnumerator PauseDelay()
+    {
+
+        yield return new WaitForSecondsRealtime(0.1f);
+        Time.timeScale = 0;
+
+    }
+
+
+
+}
+

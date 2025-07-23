@@ -45,6 +45,7 @@ namespace LostRealms.CustomEditors {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("_windDirectionTransform"));
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("_slowedMultiplier"));
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("_speedUpMultiplier"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("_detectionLayers"));
                 
                 EditorGUI.indentLevel--;
             }

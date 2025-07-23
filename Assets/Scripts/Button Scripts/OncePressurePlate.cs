@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,17 +14,17 @@ public class OncePressurePlate : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/06/25]
+    // Date last modified: [01/07/25]
     // Last modified by: [Alex Costin]
     //
     // -----------------------------------------------------------------------------
 
     [SerializeField] GameObject _levelBlock;
-    AudioManager audioManager;
+    StudioEventEmitter pressureSoundEmitter;
 
     private void Awake()
     {
-        audioManager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        pressureSoundEmitter = gameObject.GetComponent<StudioEventEmitter>();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -35,7 +36,7 @@ public class OncePressurePlate : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player")) 
         {
-            audioManager.PressureSound.Play();
+            pressureSoundEmitter.Play();
         }
     }
 
