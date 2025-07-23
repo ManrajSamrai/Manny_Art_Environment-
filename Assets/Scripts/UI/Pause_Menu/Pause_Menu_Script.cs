@@ -133,6 +133,7 @@ public class Pause_Menu_Script : MonoBehaviour
     public void RestartButton()
     {
 
+        Debug.Log("Restart Button Pressed");
         // Link this to Jake's scene manager when ready.
         // Should reload the currently played scene.
 
@@ -141,6 +142,7 @@ public class Pause_Menu_Script : MonoBehaviour
     public void QuitButton()
     {
 
+        Debug.Log("Quit Button Pressed");
         // Link this to Jake's scene manager when ready.
         // Should either go back to main menu or level select scene.
 
