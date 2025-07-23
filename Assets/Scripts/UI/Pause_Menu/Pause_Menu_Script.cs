@@ -121,7 +121,30 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
+    public void ResumeButton()
+    {
 
+        Debug.Log("Game is currently unpaused.");
+        _paused = false;
+        _currentFocusDistance += 50f * Time.deltaTime;
+
+    }
+
+    public void RestartButton()
+    {
+
+        // Link this to Jake's scene manager when ready.
+        // Should reload the currently played scene.
+
+    }
+
+    public void QuitButton()
+    {
+
+        // Link this to Jake's scene manager when ready.
+        // Should either go back to main menu or level select scene.
+
+    }
 
 }
 
