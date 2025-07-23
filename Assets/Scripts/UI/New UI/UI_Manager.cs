@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LostRealms.Managers;
 using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEditor.SearchService;
@@ -19,16 +20,15 @@ public class UI_Manager : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [18/07/25]
+    // Date last modified: [23/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     private EventSystem _eventSystem;
-    private SceneManager _sceneManager;
+    private Scene_Manager _sceneManager;
 
     private GameObject _mainMenu;
-    private GameObject _levelSelect;
     private GameObject _settings;
 
     private List<GameObject> _menus = new List<GameObject>();
@@ -52,14 +52,15 @@ public class UI_Manager : MonoBehaviour
     {
         //DontDestroyOnLoad(this.gameObject);
 
+        _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
+
+
         _eventSystem = EventSystem.current;
 
         _mainMenu = gameObject.transform.Find("Main Menu").gameObject;
-        _levelSelect = gameObject.transform.Find("Select Level").gameObject;
         _settings = gameObject.transform.Find("Settings Menu").gameObject;
 
         _menus.Add(_mainMenu);
-        _menus.Add(_levelSelect);
         _menus.Add(_settings);
 
         MainMenuSelected();
@@ -97,18 +98,9 @@ public class UI_Manager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject( _firstButton.gameObject);
     }
 
-    public void LevelSelected()
+    public void NewGameSelected()
     {
-        ChangeMenus();
-        _levelSelect.SetActive(true);
-
-        Button _firstButton = _levelSelect.transform.GetComponentInChildren<Button>();
-        EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
-    }
-
-    public void LoadLevel(string _levelName)
-    {
-        ChangeMenus();
-        SceneManager.LoadScene(_levelName);
+        _sceneManager.LoadLevel("CutscenePrototype", gameObject);
+        Debug.Log("PLAYS CUTSCENE");
     }
 }
