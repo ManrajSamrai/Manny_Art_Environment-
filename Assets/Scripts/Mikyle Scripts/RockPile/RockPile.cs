@@ -21,24 +21,22 @@ using UnityEngine.Rendering;
 
 public class RockPile : MonoBehaviour, IInteractable
 {
-    [SerializeField]GameObject player;
     [SerializeField]GameObject rock;
     [SerializeField] int numberOfRocks;
     [SerializeField] Vector3 minimumScale;
-    [SerializeField][Tooltip("After a scale is determined, this value is multiplied into it. \nIt can be used to control the amount that the pile is scaled")]float scalarValue = 0.3f;
+    [SerializeField][Tooltip("After a scale is determined, this value is multiplied into it.\n\nIt can be used to control the amount that the pile is scaled")]float scalarValue = 0.3f;
 
     Vector3 scale;
-    Player_item_Handler itemHandler;
     Snowball rockInstance;
     private void Start()
     {
+        if (numberOfRocks < 1) throw new System.DivideByZeroException("Number of rocks cannot be less than 1");
         scale = new Vector3(1f / numberOfRocks, 1f / numberOfRocks, 1f / numberOfRocks) * scalarValue;
-        itemHandler = player.GetComponent<Player_item_Handler>();
     }
 
     public void Interact(Player_item_Handler player)
     {
-        if (itemHandler.HeldItem != null || numberOfRocks == 0) return;
+        if (player.HeldItem != null || numberOfRocks == 0) return;
         numberOfRocks--;
         transform.localScale = new Vector3(
             Mathf.Clamp(transform.localScale.x - scale.x, minimumScale.x, float.PositiveInfinity),
@@ -46,8 +44,8 @@ public class RockPile : MonoBehaviour, IInteractable
             Mathf.Clamp(transform.localScale.z - scale.z, minimumScale.z, float.PositiveInfinity)
         );
 
-        itemHandler.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
-        rockInstance.PickUp(itemHandler);
+        player.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
+        rockInstance.PickUp(player);
 
         if (numberOfRocks == 0) Destroy(gameObject);
     }
