@@ -8,12 +8,10 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/06/2025]
+// Date last modified: [22/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -24,12 +22,14 @@ namespace LostRealms.Level {
 
         private void OnTriggerEnter(Collider other) {
             //Weight present increase
+            if (other.isTrigger) return;
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             _weightPresent++;
             UpdateWeight();
         }
 
         private void OnTriggerExit(Collider other) {
+            if (other.isTrigger) return;
             //Weight removed decrease
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             _weightPresent--;
@@ -48,6 +48,9 @@ namespace LostRealms.Level {
                     break;
                 case Lever_Type.Timed:
                     if (_toggled) StartCoroutine(HandleTimer());
+                    break;
+                case Lever_Type.Once:
+                    TriggerTargets(true);
                     break;
             }
         }
