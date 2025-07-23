@@ -13,11 +13,12 @@
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  02/06/2025 
+//  21/07/2025
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Scott tinsley
+// - George Barrett
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -35,9 +36,8 @@ public class KillPlayerProjectile : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            Debug.Log("CharacterHit");
+            collision.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
             Destroy(gameObject);
-            //Reload();
         }
         else
         {
