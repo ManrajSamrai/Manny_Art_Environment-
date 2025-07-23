@@ -26,6 +26,8 @@ public class Hat_Script : MonoBehaviour
 
     private Rigidbody rb;
 
+    private CapsuleCollider _collider;
+
     // Hat Appearing variables
     private Vector3 _maxScale;
     private Vector3 _minScale = Vector3.zero;
@@ -39,6 +41,8 @@ public class Hat_Script : MonoBehaviour
     private void Start()
     {
 
+        _collider = GetComponent<CapsuleCollider>();
+        _collider.enabled = false;
         _maxScale = transform.localScale;
         _shrinkingHat = false;
         _growingHat = false;
@@ -72,6 +76,7 @@ public class Hat_Script : MonoBehaviour
             rb = gameObject.AddComponent<Rigidbody>();
         }
 
+        _collider.enabled = true;
         rb.AddForce(Vector3.up * 4f, ForceMode.Impulse);
 
         _hatDespawnTime = _hatDespawnTimer;
@@ -108,6 +113,7 @@ public class Hat_Script : MonoBehaviour
     {
         Debug.Log("Respawning Hat");
 
+        _collider.enabled = false;
         _isHatDespawned = false;
         gameObject.SetActive(true);
         _growingHat = true;

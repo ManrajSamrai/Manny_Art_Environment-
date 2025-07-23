@@ -16,10 +16,10 @@
 //  10/07/2025
 //  18/07/2025
 //  21/07/2025
-//
+//  23/07/2025
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Scott
+// - Jake Finney (Note: Made it not force the laser to be active at the start, was an issue for Anya's level)
 
 using LostRealms.Level;
 using UnityEngine;
@@ -40,7 +40,7 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
             lineRenderer = GetComponent<LineRenderer>(); //Forces the game object to the variable
 
         lineRenderer.enabled = isLaserActive;
-        isLaserActive = true; //Starts the script with the lasers shooting
+        //isLaserActive = true; //Starts the script with the lasers shooting
 
         if (mainlaserScript != null)
             mainlaserScript.SetLaserActive(isLaserActive);
