@@ -1,13 +1,15 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class Hut_Portal_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [Hut_Portal_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created: [09/07/25]
     // Description: [Brings up the level select for each individual portal in the Shaman hut.]
     // 
@@ -15,17 +17,20 @@ public class Hut_Portal_Script : MonoBehaviour
     // Project: [Lost Realms]
     // 
     // Date last modified: [22/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
 
-    [SerializeField] Canvas _levelSelectCanvas;
+    [SerializeField] GameObject _levelSelectCanvas;
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
     bool _isUIActive;
     GameObject _player;
     public PortalSelect _portalSelect;
+    [HideInInspector] public GameObject _selectedPortal;
+    public string[] _levelNames;
+    EventSystem _eventSystem;
 
     string _levelOne;
     string _levelTwo;
@@ -37,9 +42,10 @@ public class Hut_Portal_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
         _isUIActive = false;
-        _levelSelectCanvas.enabled = false;
+        _levelSelectCanvas.SetActive(false);
 
     }
 
@@ -58,8 +64,10 @@ public class Hut_Portal_Script : MonoBehaviour
 
             _isUIActive = true;
             Debug.Log("Enabling UI Canvas");
-            _levelSelectCanvas.enabled = true;
-
+            _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
+            _levelSelectCanvas.SetActive(true);
+            SelectedPortal();
+            SelectButton();
             ChangeZoneText();
 
         }
@@ -129,15 +137,28 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
+    private void SelectButton()
+    {
+        Button _firstButton = _levelSelectCanvas.transform.GetComponentInChildren<Button>();
+        EventSystem.current.SetSelectedGameObject(_firstButton.gameObject);
+    }
+
+    private void SelectedPortal()
+    {
+        _selectedPortal = this.gameObject;
+        _levelSelectCanvas.GetComponent<Level_Names>()._selectedPortal = _selectedPortal;
+    }
+
     public void CancelButton()
     {
 
         Debug.Log("Cancel button pressed, closing UI.");
 
         _isUIActive = false;
-        _levelSelectCanvas.enabled = false;
+        _levelSelectCanvas.SetActive(false);
 
         _player.transform.position = _resetPoint.transform.position;
+        _player.GetComponent<Rigidbody_Player_Controller>().ResumeControls();
 
     }
 
