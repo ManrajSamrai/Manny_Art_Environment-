@@ -28,7 +28,7 @@ public class Win_Condition : MonoBehaviour
     [SerializeField] Tablet _tablet;
     SceneManager _sceneManager;
 
-    [SerializeField] string _mainMenuScene;
+    [SerializeField] string nextScene;
 
     private void OnTriggerEnter(Collider collision)
     {
@@ -39,7 +39,7 @@ public class Win_Condition : MonoBehaviour
                 case RequiredToGoNext.FireFly:
                     Debug.Log("BONKED");
                     FireFlyCollected();
-                    SceneManager.LoadScene(_mainMenuScene);
+                    SceneManager.LoadScene(nextScene);
                 break;
                 case RequiredToGoNext.TabletFireFly: 
                     TabletCollected();
