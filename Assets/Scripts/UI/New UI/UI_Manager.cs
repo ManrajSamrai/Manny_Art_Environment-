@@ -19,7 +19,7 @@ public class UI_Manager : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [18/07/25]
+    // Date last modified: [23/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
