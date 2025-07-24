@@ -20,10 +20,10 @@ using UnityEngine;
 
 public class RockPile : MonoBehaviour, IInteractable
 {
-    [SerializeField]GameObject rock;
-    [SerializeField] int numberOfRocks;
-    [SerializeField] Vector3 minimumScale;
-    [SerializeField][Tooltip("After a scale is determined, this value is multiplied into it.\n\nIt can be used to control the amount that the pile is scaled")]float scalarValue = 0.3f;
+    [SerializeField, Tooltip("Which object is the rock")]GameObject rock;
+    [SerializeField, Tooltip("Number of rocks that this pile contains")] int numberOfRocks;
+    [SerializeField, Tooltip("Minimum scale that this pile can reach before it stops scaling")] Vector3 minimumScale;
+    [SerializeField, Range(0.1f, 1), Tooltip("After a scale is determined, this value is multiplied into it.\n\nIt can be used to control the amount that the pile is scaled")]float scalarValue = 0.3f;
 
     float scale;
     Snowball rockInstance;
