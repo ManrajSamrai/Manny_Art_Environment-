@@ -8,92 +8,43 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [17/07/25]
+// Date last modified: [24/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
-using FMODUnity;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-
-public class TimedLever : CoreInputs
+namespace LostRealms.Level.ButtonsAndLevers
 {
-    [SerializeField] GameObject _timedDoor;
-    //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
-    bool playerCol = false;
-
-    [SerializeField] float _doorTime;
-    float leverTimer;
-    StudioEventEmitter leverSoundEmitter;
-
-    private void Awake()
+    public class TimedLever : OnOffLever
     {
-        leverSoundEmitter = GetComponent<StudioEventEmitter>();
-    }
+        [SerializeField] float _doorTime;
+        float leverTimer;
 
-
-    public void ActivateLever()
-    {
-        leverSoundEmitter.Play();
-        //TO DO: Add lever animation
-        leverTimer = Time.time + _doorTime;
-
-        if (leverTimer >= Time.time)
+        public override void ActivateLever()
         {
-            
-            _timedDoor.SetActive(false);
-            return;
+            leverSoundEmitter.Play();
+
+            //TO DO: Add lever animation
+
+            if (leverTimer >= Time.time)
+            {
+                leverTimer = Time.time + _doorTime;
+                return;
+            }
+
+            leverTimer = Time.time + _doorTime;
+            ActivateDoors();
         }
 
-
-
-
-    }
-
-
-
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
+        private void Update()
         {
-            playerCol = true;
-
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            playerCol = false;
-        }
-    }
-
-    /*public void OnActivate()
-    {
-        if (playerCol)
-        {
-            ActivateLever();
-        }
-    }*/
-
-  private void Update()
-    {
-
-        if (leverTimer < Time.time)
-        {
-            _timedDoor.SetActive(true);
-            Debug.Log((int)_doorTime);
-        }
-    }
-
-    protected override void OnInteract(InputAction.CallbackContext context)
-    {
-        if (playerCol)
-        {
-            ActivateLever();
+            if (leverTimer < Time.time)
+            {
+                ActivateDoors();
+                Debug.Log((int)_doorTime);
+            }
         }
     }
 }
