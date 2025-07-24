@@ -51,7 +51,7 @@ public class RockPile : MonoBehaviour, IInteractable
         }
 
         player.PickupItem(rockInstance = Instantiate(rock).GetComponent<Snowball>());
-        rockInstance.PickUp(player);
+        //rockInstance.PickUp(player);
 
         if (numberOfRocks == 0)
         {
