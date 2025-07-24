@@ -14,6 +14,7 @@
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Player;
+using LostRealms.SaveSystem;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -41,6 +42,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     [SerializeField] private AnimationCurve _movementEndCurve;
     [Header("[=== VFX ===]")]
     [SerializeField] private VisualEffect _sprintDustVFX;
+    [SerializeField] private GameObject _snowFootprintVFX;
 
     private Vector3 _moveVector;
     private InputSystem_Actions _inputActions;
@@ -63,7 +65,9 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         if (_sprintDustVFX != null) {
             _sprintDustVFX.Stop();
         }
-
+        if (SceneSaveData.Instance == null || SceneSaveData.Instance.SceneZoneType != LostRealms.Util.ZoneType.Ice) {
+            _snowFootprintVFX.SetActive(false);
+        }
         BaseSpeed = MovementSpeed;
     }
 

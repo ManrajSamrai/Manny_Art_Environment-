@@ -100,7 +100,7 @@ public class UI_Manager : MonoBehaviour
 
     public void NewGameSelected()
     {
-     //   _sceneManager.LoadLevel("Level_Select_Scene", gameObject);
+        _sceneManager.LoadLevel("CutscenePrototype", gameObject);
         Debug.Log("PLAYS CUTSCENE");
     }
 }
