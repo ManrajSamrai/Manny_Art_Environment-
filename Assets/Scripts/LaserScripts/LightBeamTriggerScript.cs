@@ -15,11 +15,14 @@
 //
 //  01/07/2025
 //  08/07/2025
+//  18/07/2025
+//  22/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
 // - Scott
 // - Jake Finney
+// - Scott
 
 using LostRealms.Level;
 using UnityEngine;
@@ -27,14 +30,20 @@ using UnityEngine;
 public class LightBeamTriggerScript : MonoBehaviour
 {
     public bool isHitByLaser = false;
-    public bool isgoalblock = false;
-    public bool iscontinueblock = false;
-    public bool ismirror = false;
+    public bool ishitgoalblock = false; //What variant of block is it
+    public bool iscontinueblock = false; //What variant of block is it
+    public bool ismirror = false; //What variant of block is it
     [SerializeField, Tooltip("Any target switches you want to trigger when the goal block is hit by a laser. Works the same as the levers/switches/pressure plates.")] private Interactable_Switch_Targets[] _activationTargets;
     public void SetHitState(bool state)
     {
         isHitByLaser = state;
-        if (isgoalblock) TriggerSwitches();
+
+        //Debug.Log("Laser hit" + gameObject.name);
+
+        if (ishitgoalblock)
+        {
+            TriggerSwitches(); //Triggers the switches function when ishitgoalblock is true
+        }
 
         if (state)
         {
@@ -46,7 +55,8 @@ public class LightBeamTriggerScript : MonoBehaviour
         //}
     }
 
-    private void TriggerSwitches() {
+    private void TriggerSwitches() //Loops through the activationtargets and tells them laser has hit his block
+    {
         for (int x = 0; x < _activationTargets.Length; x++) {
             for (int y = 0; y < _activationTargets[x].SwitchTargets.Length; y++) {
                 _activationTargets[x].SwitchTargets[y].Switch(this, _activationTargets[x].ValueToPass, isHitByLaser);
@@ -56,6 +66,7 @@ public class LightBeamTriggerScript : MonoBehaviour
 
     public bool IsHit()
     {
-        return isHitByLaser;
+        return isHitByLaser; //Variable that can be called to see if a block has been hit by a laser
     }
+
 }

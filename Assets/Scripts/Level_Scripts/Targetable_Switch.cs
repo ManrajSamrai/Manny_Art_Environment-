@@ -31,6 +31,9 @@ namespace LostRealms.Level {
                 case Lever_Type.Timed:
                     StartCoroutine(HandleTimer());
                     break;
+                case Lever_Type.Once:
+                    TriggerTargets(true);
+                    break;
             }
         }
     }

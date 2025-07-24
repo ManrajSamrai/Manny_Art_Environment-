@@ -16,6 +16,7 @@
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  05/06/2025 
 //  23/06/2025
+//  22/07/2025
 // 
 //
 //
@@ -50,9 +51,9 @@ public class MudScript : MonoBehaviour
 
                 if (playercontroller != null)
                 {
-                    previousSpeed = playercontroller.MovingDrag; // Store the previous speed before changing it
+                    previousSpeed = playercontroller.MovementSpeed; // Store the previous speed before changing it
 
-                    playercontroller.MovingDrag = mudthickness; // Example: Reduce player speed by half
+                    playercontroller.MovementSpeed = previousSpeed / (mudthickness / 10f); // Example: Reduce player speed by half
                 }
                 else
                 {
@@ -84,7 +85,7 @@ public class MudScript : MonoBehaviour
                     
 
 
-                    playercontroller.MovingDrag = previousSpeed; // Example: Reduce player speed by half
+                    playercontroller.MovementSpeed = previousSpeed; // Example: Reduce player speed by half
                 }
                 else
                 {
