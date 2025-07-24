@@ -4,7 +4,7 @@
 // Contributors: [Everyone who's made modifications to this script]
 //
 // - Josh Byrne
-//
+// - Alex Costin
 //
 // Created: 09/06/2025
 //
@@ -14,16 +14,17 @@
 // Project: [Lost Realms]
 // 
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
-//  09/06/2025 
+//  24/07/2025 
 // 
 //
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Josh
+// - Alex Costin
 
 
 
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
@@ -54,8 +55,13 @@ public class VenusTrap : MonoBehaviour
 
     private Rigidbody_Player_Controller player;
 
+    private StudioEventEmitter _closeSound;
+
+
+    
     void Start()
     {
+        _closeSound = GetComponent<StudioEventEmitter>();
         // Cache references
         if (leftPage != null)
         {
@@ -181,6 +187,7 @@ public class VenusTrap : MonoBehaviour
         // Recheck if player is still inside the detection radius
         bool stillInRange = false;
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
+        PlayTrapSound();
         foreach (Collider hit in hits)
         {
             if (hit.CompareTag("Player"))
@@ -300,5 +307,12 @@ public class VenusTrap : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
+    }
+
+    void PlayTrapSound()
+    {
+
+        if (_closeSound == null) { return; }
+        _closeSound.Play();
     }
 }
