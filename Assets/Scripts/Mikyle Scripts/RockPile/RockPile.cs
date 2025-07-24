@@ -32,7 +32,6 @@ namespace LostRealms.Level
         {
             if (numberOfRocks < 1) throw new System.DivideByZeroException("Number of rocks cannot be less than 1");
             scale = new Vector3((float)(transform.localScale.x / numberOfRocks), (float)(transform.localScale.y / numberOfRocks), (float)(transform.localScale.z / numberOfRocks)) * scalarValue;
-            Debug.Log(scale);
         }
 
         public void Interact(Player_item_Handler player)

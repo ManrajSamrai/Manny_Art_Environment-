@@ -20,16 +20,10 @@ namespace LostRealms.Level.ButtonsAndLevers
     public class OnceLever : OnOffLever
     {
         bool _closed = false;
-        StudioEventEmitter onceLeverEmitter;
-
-        protected override void Awake()
-        {
-            onceLeverEmitter = gameObject.GetComponent<StudioEventEmitter>();
-        }
         public override void ActivateLever()
         {
             if (_closed) return;
-            onceLeverEmitter.Play();
+            leverSoundEmitter.Play();
             ActivateDoors();
             _closed = true;
         }

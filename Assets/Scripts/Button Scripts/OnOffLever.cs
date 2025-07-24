@@ -27,7 +27,7 @@ namespace LostRealms.Level.ButtonsAndLevers
         bool playerCol = false;
         protected StudioEventEmitter leverSoundEmitter;
 
-        protected virtual void Awake()
+        private void Awake()
         {
             leverSoundEmitter = GetComponent<StudioEventEmitter>();
         }
