@@ -1,5 +1,6 @@
+using LostRealms.Managers;
+using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -16,32 +17,28 @@ public class Hut_Portal_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [22/07/25]
+    // Date last modified: [25/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
-
+    [SerializeField] Scene_Manager _sceneManager; // Part of hacky shit.
     [SerializeField] GameObject _levelSelectCanvas;
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
+    [SerializeField] string[] scenesToLoad;
+    [SerializeField] private Animator _transition;
+    [SerializeField] private float _transitionTime = 1f;
     bool _isUIActive;
     GameObject _player;
     public PortalSelect _portalSelect;
     [HideInInspector] public GameObject _selectedPortal;
-    public string[] _levelNames;
     EventSystem _eventSystem;
 
-    string _levelOne;
-    string _levelTwo;
-    string _levelThree;
-    string _levelFour;
-    string _levelFive;
-
-    // Main Menu > Opening Cutscene  > Tutorial > Level Selector > Game > Level Selector.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
         _isUIActive = false;
@@ -49,29 +46,20 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-
-
-    }
-
     private void OnTriggerEnter(Collider other)
     {
-        if(_isUIActive == false)
+        if (_isUIActive == false)
         {
 
+            ChangeZoneText();
             _isUIActive = true;
             Debug.Log("Enabling UI Canvas");
             _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
             _levelSelectCanvas.SetActive(true);
-            SelectedPortal();
+            //SelectedPortal();
             SelectButton();
-            ChangeZoneText();
 
         }
-
 
     }
 
@@ -79,7 +67,8 @@ public class Hut_Portal_Script : MonoBehaviour
     {
         Jungle_Zone,
         Beach_Zone,
-        Snow_Zone
+        Snow_Zone,
+        Cave_Zone
     };
 
     void ChangeZoneText()
@@ -91,49 +80,25 @@ public class Hut_Portal_Script : MonoBehaviour
             case PortalSelect.Jungle_Zone:
                 Debug.Log("Jungle Zone portal.");
 
-                _levelOne = "";
-                _levelTwo = "";
-                _levelThree = "";
-                _levelFour = "";
-
                 _portalText.text = "Travel to Jungle Zone?";
                 break;
             case PortalSelect.Beach_Zone:
                 Debug.Log("Beach Zone portal.");
-
-                _levelOne = "";
-                _levelTwo = "";
-                _levelThree = "";
-                _levelFour = "";
 
                 _portalText.text = "Travel to Beach Zone?";
                 break;
             case PortalSelect.Snow_Zone:
                 Debug.Log("Snow Zone portal.");
 
-                _levelOne = "";
-                _levelTwo = "";
-                _levelThree = "";
-                _levelFour = "";
-
                 _portalText.text = "Travel to Snow Zone?";
+                break;
+            case PortalSelect.Cave_Zone:
+                Debug.Log("Cave Zone portal.");
+
+                _portalText.text = "Travel to Cave Zone?";
                 break;
 
         }
-
-    }
-
-    private void PlayerWalksIntoPortal()
-    {
-
-
-
-    }
-
-    private void FadePlayer()
-    {
-
-
 
     }
 
@@ -162,40 +127,69 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
-    // There's methods for extra levels for if we manage to get more levels in.
+    IEnumerator LevelTransition()
+    {
+        _transition.SetTrigger("Start");
+        yield return new WaitForSeconds(_transitionTime);
+    }
 
+    // There's methods for extra levels for if we manage to get more levels in.
     public void LevelOneButton()
     {
 
-        Debug.Log("Level One would've been loaded.");
+        if (scenesToLoad[0] != null)
+        {
+            StartCoroutine(LevelTransition());
+            _sceneManager.LoadLevel(scenesToLoad[0], gameObject);
 
+        }
     }
 
     public void LevelTwoButton()
     {
 
-        Debug.Log("Level Two would've been loaded.");
+        if (scenesToLoad[1] != null)
+        {
+            StartCoroutine(LevelTransition());
+            _sceneManager.LoadLevel(scenesToLoad[1], gameObject);
+
+        }
 
     }
 
     public void LevelThreeButton()
     {
 
-        Debug.Log("Level Three would've been loaded.");
+        if (scenesToLoad[2] != null)
+        {
+            StartCoroutine(LevelTransition());
+            _sceneManager.LoadLevel(scenesToLoad[2], gameObject);
+
+        }
 
     }
 
     public void LevelFourButton()
     {
 
-        Debug.Log("Level Two would've been loaded.");
+        if (scenesToLoad[3] != null)
+        {
+            StartCoroutine(LevelTransition());
+            _sceneManager.LoadLevel(scenesToLoad[3], gameObject);
+
+        }
 
     }
 
     public void LevelFiveButton()
     {
 
-        Debug.Log("Level Three would've been loaded.");
+        if (scenesToLoad[4] != null)
+        {
+            StartCoroutine(LevelTransition());
+            _sceneManager.LoadLevel(scenesToLoad[4], gameObject);
+
+        }
 
     }
 
