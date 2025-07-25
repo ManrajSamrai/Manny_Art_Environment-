@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LostRealms.Managers;
 using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEditor.SearchService;
@@ -25,7 +26,7 @@ public class UI_Manager : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     private EventSystem _eventSystem;
-    private SceneManager _sceneManager;
+    private Scene_Manager _sceneManager;
 
     private GameObject _mainMenu;
     private GameObject _settings;
@@ -50,6 +51,9 @@ public class UI_Manager : MonoBehaviour
     void Start()
     {
         //DontDestroyOnLoad(this.gameObject);
+
+        _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
+
 
         _eventSystem = EventSystem.current;
 
@@ -96,7 +100,7 @@ public class UI_Manager : MonoBehaviour
 
     public void NewGameSelected()
     {
-        //Enter cutscene here
+        _sceneManager.LoadLevel("CutscenePrototype", gameObject);
         Debug.Log("PLAYS CUTSCENE");
     }
 }
