@@ -1,4 +1,5 @@
 using LostRealms.Managers;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,8 +17,8 @@ public class Hut_Portal_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [24/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [25/07/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
@@ -26,6 +27,8 @@ public class Hut_Portal_Script : MonoBehaviour
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
     [SerializeField] string[] scenesToLoad;
+    [SerializeField] private Animator _transition;
+    [SerializeField] private float _transitionTime = 1f;
     bool _isUIActive;
     GameObject _player;
     public PortalSelect _portalSelect;
@@ -124,13 +127,19 @@ public class Hut_Portal_Script : MonoBehaviour
 
     }
 
+    IEnumerator LevelTransition()
+    {
+        _transition.SetTrigger("Start");
+        yield return new WaitForSeconds(_transitionTime);
+    }
+
     // There's methods for extra levels for if we manage to get more levels in.
     public void LevelOneButton()
     {
 
         if (scenesToLoad[0] != null)
         {
-
+            StartCoroutine(LevelTransition());
             _sceneManager.LoadLevel(scenesToLoad[0], gameObject);
 
         }
@@ -141,7 +150,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         if (scenesToLoad[1] != null)
         {
-
+            StartCoroutine(LevelTransition());
             _sceneManager.LoadLevel(scenesToLoad[1], gameObject);
 
         }
@@ -153,7 +162,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         if (scenesToLoad[2] != null)
         {
-
+            StartCoroutine(LevelTransition());
             _sceneManager.LoadLevel(scenesToLoad[2], gameObject);
 
         }
@@ -165,7 +174,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         if (scenesToLoad[3] != null)
         {
-
+            StartCoroutine(LevelTransition());
             _sceneManager.LoadLevel(scenesToLoad[3], gameObject);
 
         }
@@ -177,7 +186,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         if (scenesToLoad[4] != null)
         {
-
+            StartCoroutine(LevelTransition());
             _sceneManager.LoadLevel(scenesToLoad[4], gameObject);
 
         }
