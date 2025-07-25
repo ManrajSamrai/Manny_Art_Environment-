@@ -44,6 +44,7 @@ namespace LostRealms.CustomEditors {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("_stationaryTime"));
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("_matchTargetRotation"));
                 if (serializedObject.FindProperty("_matchTargetRotation").boolValue) EditorGUILayout.PropertyField(serializedObject.FindProperty("_platformRotationSpeed"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("_performSquishChecks"));
 
                 EditorGUI.indentLevel--;
             }
