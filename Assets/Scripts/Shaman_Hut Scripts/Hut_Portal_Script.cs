@@ -56,7 +56,7 @@ public class Hut_Portal_Script : MonoBehaviour
             Debug.Log("Enabling UI Canvas");
             _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
             _levelSelectCanvas.SetActive(true);
-            SelectedPortal();
+            //SelectedPortal();
             SelectButton();
 
         }
