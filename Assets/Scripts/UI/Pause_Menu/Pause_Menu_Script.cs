@@ -3,6 +3,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Pause_Menu_Script : MonoBehaviour
@@ -17,7 +19,7 @@ public class Pause_Menu_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
+    // Date last modified: [23/07/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
@@ -37,15 +39,22 @@ public class Pause_Menu_Script : MonoBehaviour
     // Just a bool to check if the game is paused.
     private bool _paused;
 
+    // To reload the scene with the restart button.
+    private Scene _scene;
+    private string _currentScene;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
+        _scene = SceneManager.GetActiveScene();
+        _currentScene = _scene.name;
+
         _paused = false;
         _pauseImage = GetComponentInChildren<Canvas>();
 
-        _vol =GetComponentInChildren<Volume>();
+        _vol = GetComponentInChildren<Volume>();
         _volProfile = _vol.profile;
 
         _volProfile.TryGet<DepthOfField>(out _volDOF);
@@ -121,7 +130,38 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
+    public void ResumeButton()
+    {
 
+        Debug.Log("Resume Button Clicked");
+        Debug.Log("Game is currently unpaused.");
+        _paused = false;
+        _currentFocusDistance += 50f * Time.deltaTime;
+
+    }
+
+    public void RestartButton()
+    {
+
+        Debug.Log("Restart Button Pressed");
+
+        SceneManager.LoadScene(_currentScene);
+
+        // Link this to Jake's scene manager when ready.
+        // Should reload the currently played scene.
+
+    }
+
+    public void QuitButton()
+    {
+
+        Debug.Log("Quit Button Pressed");
+
+        SceneManager.LoadScene("Level_Select_Screen");
+
+        // Link this to Jake's scene manager when ready.
+        // Should either go back to main menu or level select scene.
+
+    }
 
 }
-

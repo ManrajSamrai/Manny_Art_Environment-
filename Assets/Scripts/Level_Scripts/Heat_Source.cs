@@ -19,9 +19,9 @@ namespace LostRealms.Level {
     public class Heat_Source : MonoBehaviour {
         [SerializeField, Range(0, 100)] private int _coldDecreaseAmount = 1;
         [SerializeField, Range(0f, 2f)] private float _decreaseInterval = 0.25f;
-        [SerializeField] private Cold_Counter _coldCounter;
         [SerializeField] private Lit_Flammable_Object _flammableState;
         [SerializeField] private Transform _respawnLocation;
+        private Cold_Counter _coldCounter;
 
         private void Start() {
             if(_flammableState == null) _flammableState = GetComponent<Lit_Flammable_Object>();
@@ -29,6 +29,8 @@ namespace LostRealms.Level {
             if (Cold_Counter.Instance == null) {
                 Debug.Log("No cold counter found, disabling heat source component");
                 this.enabled = false;
+            } else {
+                _coldCounter = Cold_Counter.Instance;
             }
         }
 
