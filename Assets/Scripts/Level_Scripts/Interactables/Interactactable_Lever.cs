@@ -1,20 +1,21 @@
 ﻿// -----------------------------------------------------------------------------
 // File: [Interactable_Lever]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney]
+// Contributors: [Jake Finney, Alex Costin]
 // Created: [23/06/2025]
 // Description: [Class for any lever objects the player must interact with.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/06/2025]
-// Last modified by: [Jake Finney]
+// Date last modified: [25/07/2025]
+// Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Player;
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 namespace LostRealms.Level {
 
@@ -31,11 +32,18 @@ namespace LostRealms.Level {
         private Coroutine _animCoroutine;
         private Vector2 _rotationRanges;
 
+        StudioEventEmitter _interactSound;
 
-        private void Awake() => _rotationRanges = new Vector2(Quaternion.Euler(0, 0, 30).eulerAngles.z, Quaternion.Euler(0, 0, -30).eulerAngles.z);
+
+        private void Awake()
+        {
+            _interactSound = GetComponent<StudioEventEmitter>();
+            _rotationRanges = new Vector2(Quaternion.Euler(0, 0, 30).eulerAngles.z, Quaternion.Euler(0, 0, -30).eulerAngles.z);
+        }
 
         public void Interact(Player_item_Handler player) {
             if (_locked) return;
+            PlayLeverSound();
             _locked = true;
             _toggled = !_toggled;
             switch (_activationType) {
@@ -62,6 +70,7 @@ namespace LostRealms.Level {
         }
 
         private IEnumerator AnimateLever() {
+            
             _animDir = _animDir == 1 ? 2 : 1;
             while (Mathf.Abs((_animDir == 1 ? _rotationRanges.x : _rotationRanges.y) - _leverCrankPivot.rotation.eulerAngles.z) > 0.1f) {
                 float num = _animDir == 1 ? _rotationRanges.x : _rotationRanges.y;
@@ -79,6 +88,12 @@ namespace LostRealms.Level {
             TriggerTargets(_toggled);
             if(_animCoroutine != null) StopCoroutine(_animCoroutine);
             _animCoroutine = StartCoroutine(AnimateLever());
+        }
+
+        void PlayLeverSound()
+        {
+            if(_interactSound == null) { return; }
+            _interactSound.Play();
         }
 
         

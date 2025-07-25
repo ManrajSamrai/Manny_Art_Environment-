@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/07/2025]
+// Date last modified: [25/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -52,7 +52,7 @@ namespace LostRealms.Level {
 
         // sfx 
         bool _isOnPlatform;
-        bool _platformActivated;
+        bool _platformActivated = false;
         StudioEventEmitter _movingSound;
 
         private void Start() {
@@ -206,6 +206,7 @@ namespace LostRealms.Level {
                 return;
             }
             _movingSound.Stop();
+            _platformActivated = false;
 
 
         }
