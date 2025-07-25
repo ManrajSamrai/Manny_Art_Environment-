@@ -1,77 +1,31 @@
 // -----------------------------------------------------------------------------
 // File: [OnceLever]
 // Author: [Alex Costin]
-// Contributors: [Alex Costin]
+// Contributors: [Alex Costin, Mikyle Yakub]
 // Created: [09/06/25]
 // Description: [a lever that only needs to be activated once]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [01/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [24/07/25]
+// Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
 
 using FMODUnity;
-using System.Collections.Generic;
-using UnityEngine;
 
-public class OnceLever : MonoBehaviour
+namespace LostRealms.Level.ButtonsAndLevers
 {
-    [SerializeField] List<GameObject> doors;
-    //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
-    bool playerCol = false;
-    StudioEventEmitter onceLeverEmitter;
-
-    void Awake() 
+    public class OnceLever : OnOffLever
     {
-        onceLeverEmitter = gameObject.GetComponent<StudioEventEmitter>();
-    }
-    public void ActivateLever()
-    {
-        //TO DO: Add lever animation
-
-        //Implementation 1: This simply flips the door's active state
-        foreach (GameObject door in doors)
+        bool _closed = false;
+        public override void ActivateLever()
         {
-            Destroy(door);
-            onceLeverEmitter.Play();
-
-
-        }
-
-
-    }
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            playerCol = true;
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            playerCol = false;
-        }
-    }
-
-    /*public void OnActivate()
-    {
-        if (playerCol)
-        {
-            ActivateLever();
-        }
-    }*/
-
-  private void Update()
-    {
-        if (playerCol == true && Input.GetKeyDown(KeyCode.L))
-        {
-            ActivateLever();
+            if (_closed) return;
+            leverSoundEmitter.Play();
+            ActivateDoors();
+            _closed = true;
         }
     }
 }
