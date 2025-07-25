@@ -88,7 +88,7 @@ namespace LostRealms.Level.Cannons
             {
                 loaded = true;
                 ball.layer = 0;
-                ballScript.RemoveOutline();
+            //    ballScript.RemoveOutline();   This produces a compiler error.
                 ball.transform.rotation = transform.rotation;
                 ball.transform.position = transform.position + transform.right * positionOffset.x + transform.up * positionOffset.y + transform.forward * positionOffset.z;
                 return true;
