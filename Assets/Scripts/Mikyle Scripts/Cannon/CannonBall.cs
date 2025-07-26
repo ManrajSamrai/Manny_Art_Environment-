@@ -20,7 +20,7 @@ namespace LostRealms.Level.Cannons
 {
     public partial class CannonBall : Pickupable_Item_Base
     {
-        [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damage;
+        [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damageToWalls;
         [SerializeField][Tooltip("Set flammables on fire")] bool _setAblaze;
         [SerializeField][Tooltip("Whether or not to destroy cannonball on collision")] bool _destroyOnCollision;
 
@@ -74,7 +74,7 @@ namespace LostRealms.Level.Cannons
 
             if (hitInfo.collider != null && (obj = hitInfo.collider.gameObject).CompareTag("BreakableWall") && !dealtDamage)
             {
-                obj.GetComponent<BreakableWall>().WallTakeDamage(damage);
+                obj.GetComponent<BreakableWall>().WallTakeDamage(damageToWalls);
                 dealtDamage = true;
             }
 
@@ -82,8 +82,13 @@ namespace LostRealms.Level.Cannons
             {
                 if (obj.TryGetComponent<Burnable_Obejct>(out Burnable_Obejct burnable_Obejct) == true && _setAblaze && burnable_Obejct.State == FlammableType.Doused)
                 {
-                    obj.GetComponent<Burnable_Obejct>().UpdateState(FlammableType.Burning);
+                    burnable_Obejct.UpdateState(FlammableType.Burning);
                     Debug.Log("Burnt");
+                }
+
+                else if (obj.TryGetComponent<Player_Health>(out Player_Health playerHealth) == true)
+                {
+                    playerHealth.PlayerTakeDamage();
                 }
 
                 if (_destroyOnCollision)
