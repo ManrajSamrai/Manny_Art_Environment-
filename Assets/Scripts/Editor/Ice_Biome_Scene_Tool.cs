@@ -23,12 +23,17 @@ namespace LostRealms.CustomEditors {
         //Controller bools
         private bool _showHeatSources = false;
         private bool _showLevelBounds = false;
+        private bool _showGroundSetup = false;
         //
         private Dictionary<Heat_Source, Gizmo_Drawer> _sceneHeatSources;
         private Gizmo_Drawer _sceneLevelBounds;
         private Vector3 _levelBounds = new Vector3(14, 12, 14);
         private Vector3 _levelOffset = new Vector3(0, 6, 0);
         private Color _heatSourceColour = new Color(1f, 0.6470588f, 0f, 1f);
+
+        //Ground Setup Values
+        private Transform _groundPoint01;
+        private Transform _groundPoint02;
 
         [MenuItem("Tools/Lost Realms/Ice Biome")]
         public static void ShowWindow() {
@@ -85,11 +90,6 @@ namespace LostRealms.CustomEditors {
             
         }
 
-        private void CreateGUI()
-        {
-            
-        }
-
         private void OnGUI() { //Known bug: When going from play mode to editor mode, the SceneDrawer object will duplicate for some reason but will have none of the values the actual drawer has, effectively being a random empty object. Still investigating.
             //Gizmos.DrawWireCube(new Vector3(0, 5, 0), new Vector3(10, 10, 10));
             if (GUILayout.Button((_showHeatSources ? "Hide" : "Show") + " All Heat Source Radius")) {
@@ -134,6 +134,37 @@ namespace LostRealms.CustomEditors {
                 _sceneLevelBounds = drawer;
             } else if(_sceneLevelBounds != null && !_showLevelBounds) {
                 DestroyImmediate(_sceneLevelBounds.gameObject);
+            }
+
+            if (GUILayout.Button((_showGroundSetup ? "Hide" : "Show") + " Ground Setup")){
+                _showGroundSetup = !_showGroundSetup;
+            }
+
+            if (_showGroundSetup) {
+                EditorGUI.indentLevel++;
+
+                _groundPoint01 = (Transform)EditorGUILayout.ObjectField("Ground Point 1", _groundPoint01, typeof(Transform), true);
+                _groundPoint02 = (Transform)EditorGUILayout.ObjectField("Ground Point 2", _groundPoint02, typeof(Transform), true);
+
+                if (GUILayout.Button("Do Ground Setup")) {
+                    Bounds bounds = new Bounds() {
+                        min = _groundPoint01.position,
+                        max = _groundPoint02.position,
+                        center = (_groundPoint01.position + _groundPoint02.position) / 2,
+                    };
+                    Vector3 pos1 = _groundPoint01.position;
+                    Vector3 pos2 = _groundPoint02.position;
+                    Vector3 extents = new Vector3((pos1.x + pos2.x) / 2, (pos1.y + pos2.y) / 2, (pos1.z + pos2.z) / 2);
+                    Debug.Log($"Extents: {extents} | Center: {(_groundPoint01.position + _groundPoint02.position) / 2}");
+                    Debug.Log($"Bounds size: {bounds.size} | Bounds Min: {bounds.min} | Bounds Max: {bounds.max} | Bounds Center: {bounds.center}");
+                    Collider[] caught = Physics.OverlapBox(bounds.center, bounds.extents);
+                    foreach (Collider c in caught) {
+                        if (c.tag != "Fadeable") continue;
+                        c.tag = "Untagged";
+                        c.transform.name = "GROUNDDDDDD";
+                    }
+                }
+                EditorGUI.indentLevel--;
             }
         }
     }
