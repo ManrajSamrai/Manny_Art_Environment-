@@ -67,17 +67,15 @@ namespace LostRealms.Level.Cannons
 
         protected virtual void FindNewCannonBall()
         {
-            try
+            if(transform.childCount != 0)
             {
                 ball = transform.GetChild(0).gameObject;
                 ballScript = ball.GetComponent<CannonBall>();
-            }
-            catch(UnityException)
-            {
-                Debug.Log("No more ammo left for cannon");
-                ball = null;
                 return;
             }
+            
+            Debug.Log("No more ammo left for cannon");
+            ball = null;
         }
 
         public virtual bool FireCannon()
