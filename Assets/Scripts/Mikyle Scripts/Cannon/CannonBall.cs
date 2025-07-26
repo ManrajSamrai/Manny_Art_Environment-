@@ -22,6 +22,7 @@ namespace LostRealms.Level.Cannons
     {
         [SerializeField][Tooltip("How much damage to deal to breakable walls")] int damageToWalls;
         [SerializeField][Tooltip("Set flammables on fire")] bool _setAblaze;
+        [SerializeField] bool damagePlayer;
         [SerializeField][Tooltip("Whether or not to destroy cannonball on collision")] bool _destroyOnCollision;
 
         [Header("Custom Properties")]
@@ -86,7 +87,7 @@ namespace LostRealms.Level.Cannons
                     Debug.Log("Burnt");
                 }
 
-                else if (obj.TryGetComponent<Player_Health>(out Player_Health playerHealth) == true)
+                else if (obj.TryGetComponent<Player_Health>(out Player_Health playerHealth) == true && damagePlayer)
                 {
                     playerHealth.PlayerTakeDamage();
                 }
