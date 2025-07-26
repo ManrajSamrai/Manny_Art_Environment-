@@ -11,6 +11,7 @@
 // Date last modified: [24/07/25]
 // Last modified by: [Alex Costin]
 //
+// NOTE: Alex Costin did Sound
 // -----------------------------------------------------------------------------
 using LostRealms.Level;
 using LostRealms.Player;
@@ -418,8 +419,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     void PlayBlockSound() 
     {
-    if(_movingBlock == null) { return; }
-    _movingBlock.Play();
+        if(_movingBlock == null) { return; }
+        _movingBlock.Play();
     
     }
 }

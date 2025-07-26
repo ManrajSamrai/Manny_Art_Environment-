@@ -12,6 +12,8 @@
 // Date last modified: 18/07/2025
 // Last modified by: Alex Costin
 //
+// Contribution: [Alex Costin did sfx]
+//
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
@@ -230,11 +232,9 @@ public class PlayerGrabAction : MonoBehaviour
     }
     void PlaySwingSound()
     {
-        if (_swingSound != null)
-        {
-            Debug.Log("swinging");
-            _swingSound.Play();
-        }
+        if (_swingSound == null){ return; }
+           _swingSound.Play();
+
     }
 
     // ===================== TRIGGERS ==========================================================================

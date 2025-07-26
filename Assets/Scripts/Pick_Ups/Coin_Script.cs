@@ -14,9 +14,10 @@ using static UnityEngine.Rendering.DebugUI;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/25]
+// Date last modified: [26/07/25]
 // Last modified by: [Alex Costin]
 //
+// Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
@@ -203,10 +204,8 @@ public class Coin_Script : MonoBehaviour
     // null check for coin collection
     private void PlayCoinSound()
     {
-        if (_coinSound != null)
-        {
-            _coinSound.Play();
-        }
+        if (_coinSound == null){ return; }
+        _coinSound.Play();
 
     }
 

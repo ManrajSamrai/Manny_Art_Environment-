@@ -17,6 +17,7 @@ public class FireFly_Script : MonoBehaviour
     // Date last modified: [23/07/25]
     // Last modified by: [Ethan Cherrington, Alex Costin]
     //
+    // Contribution: [Alex Costin did sfx]
     // -----------------------------------------------------------------------------
 
     // Coin Manager Variables
@@ -196,10 +197,10 @@ public class FireFly_Script : MonoBehaviour
     // null check for coin collection
     private void PlayFireFlySound()
     {
-        if (_fireFlySound != null)
-        {
-            _fireFlySound.Play();
-        }
+        if (_fireFlySound == null){ return; }
+        
+        _fireFlySound.Play();
+
 
     }
 

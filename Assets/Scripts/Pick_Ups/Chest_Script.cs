@@ -17,7 +17,7 @@ public class Chest_Script : MonoBehaviour
     // Date last modified: [25/07/25]
     // Last modified by: [Ethan Cherrington, Alex Costin]
     // 
-    // NOTE: Had to comment out anything and everything related to playing sounds, something is severely broken with sounds/FMOD.
+    // Contribution: [Alex Costin did sfx]
     //
     // -----------------------------------------------------------------------------
 
@@ -187,6 +187,8 @@ public class Chest_Script : MonoBehaviour
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
     }
 
+    
+    // check to make sure that te chest has not already opened
     void EnableShakeSound()
     {
         if (_hasChestOpened == false) 

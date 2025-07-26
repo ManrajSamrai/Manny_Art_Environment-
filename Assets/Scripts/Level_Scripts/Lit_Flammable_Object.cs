@@ -11,6 +11,7 @@
 // Date last modified: [25/07/2025]
 // Last modified by: [Alex Costin]
 //
+//  Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
 using FMODUnity;
 using LostRealms.Player;
@@ -114,11 +115,8 @@ namespace LostRealms.Level {
 
         void PlayHeatSound()
         {
-            if (_heatSound != null) 
-            {
-                _heatSound.Play();
-            }
-
+            if (_heatSound == null) {return;}
+            _heatSound.Play();
 
         }
 

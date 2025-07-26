@@ -10,6 +10,7 @@
 // 
 // Date last modified: [25/07/2025]
 // Last modified by: [Alex Costin]
+// Contribution: [Alex Costin did sfx]
 //
 // -----------------------------------------------------------------------------
 using FMODUnity;
@@ -197,6 +198,8 @@ namespace LostRealms.Level {
             }
         }
 
+        // additional checks are there to ensure that the sound onlt plays when stood on platform 
+        // and the platform is not moving
         void PlayMoveSound() 
         {
             if (_movingSound == null) return;
