@@ -13,6 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 
+using System.Collections;
 using UnityEngine;
 
 namespace LostRealms.Level.ButtonsAndLevers
@@ -20,7 +21,7 @@ namespace LostRealms.Level.ButtonsAndLevers
     public class TimedLever : OnOffLever
     {
         [SerializeField] float _doorTime;
-        float leverTimer;
+        bool _closed = true;
 
         public override void ActivateLever()
         {
@@ -28,23 +29,23 @@ namespace LostRealms.Level.ButtonsAndLevers
 
             //TO DO: Add lever animation
 
-            if (leverTimer >= Time.time)
-            {
-                leverTimer = Time.time + _doorTime;
-                return;
-            }
-
-            leverTimer = Time.time + _doorTime;
-            ActivateDoors();
-        }
-
-        private void Update()
-        {
-            if (leverTimer < Time.time)
+            //Open the door
+            if (_closed)
             {
                 ActivateDoors();
-                Debug.Log((int)_doorTime);
+                _closed = false;
             }
+
+            StopAllCoroutines();
+            StartCoroutine(CloseDoorTimer());
+        }
+
+        //close the door
+        public IEnumerator CloseDoorTimer()
+        {
+            yield return new WaitForSeconds(_doorTime);
+            ActivateDoors();
+            _closed = true;
         }
     }
 }
