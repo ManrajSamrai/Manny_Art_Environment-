@@ -17,6 +17,7 @@
 //  05/06/2025 
 //  23/06/2025
 //  22/07/2025
+//  28/07/2025
 // 
 //
 //
@@ -25,77 +26,58 @@
 // - Scott
 
 using UnityEngine;
+using LostRealms.Player;
 
 public class MudScript : MonoBehaviour
 {
     private Rigidbody_Player_Controller playercontroller;
     [Range(15f, 40f)]public int mudthickness; // The factor by which the player's speed is reduced in the mud
     private float previousSpeed; // Variable to store the previous speed of the player
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        GetComponent<Rigidbody_Player_Controller>();
-    }
+    private bool wasSprinting;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            GameObject target = GameObject.FindWithTag("Player");
-
-
-            if (target != null)
-            {
-                Rigidbody_Player_Controller playercontroller = target.GetComponent<Rigidbody_Player_Controller>();
+            Rigidbody_Player_Controller playercontroller = other.GetComponent<Rigidbody_Player_Controller>();
 
                 if (playercontroller != null)
                 {
                     previousSpeed = playercontroller.MovementSpeed; // Store the previous speed before changing it
 
-                    playercontroller.MovementSpeed = previousSpeed / (mudthickness / 10f); // Example: Reduce player speed by half
+                float slowedSpeed = previousSpeed / (mudthickness / 10f);
+
+                playercontroller.MovementSpeed = previousSpeed / (mudthickness / 10f); // Example: Reduce player speed by half
+
                 }
+
                 else
                 {
-                    Debug.LogWarning("Target object not found: ");
+                    Debug.LogWarning("SlowDOwnnotworking ");
                     return;
                 }
 
-
-            }
         }
 
-        
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            GameObject target = GameObject.FindWithTag("Player");
-
-
-            if (target != null)
-            {
-                Rigidbody_Player_Controller playercontroller = target.GetComponent<Rigidbody_Player_Controller>();
+            Rigidbody_Player_Controller playercontroller = other.GetComponent<Rigidbody_Player_Controller>();
 
                 if (playercontroller != null)
                 {
-
-                    
-
-
                     playercontroller.MovementSpeed = previousSpeed; // Example: Reduce player speed by half
                 }
+
                 else
                 {
                     Debug.LogWarning("Target object not found: ");
                     return;
                 }
 
-
-
-            }
         }
     }
 }

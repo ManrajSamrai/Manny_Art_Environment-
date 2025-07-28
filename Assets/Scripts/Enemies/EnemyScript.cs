@@ -189,8 +189,13 @@ public class RollingEnemy : MonoBehaviour
 
         Transform patrolTarget = PatrolPoints[CurrentPatrolIndex]; // Gets the current patrol point based on the CurrentPatrolIndex
 
-        if (Vector3.Distance(transform.position, patrolTarget.position) < 1.2f) // Checks if the enemy is close enough to the patrol point to switch to the next one
-            CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length; // If so, it increments the CurrentPatrolIndex and wraps it around if it exceeds the length of the PatrolPoints array
+        float distancetotarget = Vector3.Distance(transform.position, patrolTarget.position);
+
+        if (distancetotarget < 0.3f)
+        {
+            CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length;
+            return;
+        }
 
         //-----------------------
 
@@ -246,7 +251,7 @@ public class RollingEnemy : MonoBehaviour
 
         //-----------------------
 
-        if (direction != Vector3.zero)
+        if (direction.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime * 100f);
@@ -256,12 +261,6 @@ public class RollingEnemy : MonoBehaviour
     }
 
     //-----------------------
-
-
-
-
-
-
 
     IEnumerator Cooldown(float cooldownTime)
     {
@@ -303,8 +302,8 @@ public class RollingEnemy : MonoBehaviour
                 hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
                 //DAMAGEPLAYERHERE
 
-                    lastlaserhittime = Time.time;
-                }
+                lastlaserhittime = Time.time;
             }
         }
     }
+}
