@@ -6,23 +6,27 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using static UnityEditor.Experimental.GraphView.GraphView;
+using UnityEngine.UI;
 
 public class Pause_Menu_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [Pause_Menu_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created: [09/07/25]
     // Description: [Responsible for background blur + bringing up the pause menu.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [23/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [28/07/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
+
+    [SerializeField] private GameObject _firstButton;
+    private bool _isButtonSet = false;
 
     // Blur Variables
     private Volume _vol;
@@ -93,6 +97,7 @@ public class Pause_Menu_Script : MonoBehaviour
                 Debug.Log("Game is currently unpaused.");
                 _paused = false;
                 _currentFocusDistance += 50f * Time.deltaTime;
+                _isButtonSet = false;
             }
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
@@ -116,10 +121,22 @@ public class Pause_Menu_Script : MonoBehaviour
             _pauseImage.enabled = true;
 
             _currentFocusDistance -= 50f * Time.deltaTime;
+
+            if (!_isButtonSet)
+            {
+                SetFirstButton();
+            }
+
             StartCoroutine(PauseDelay());
 
         }
 
+    }
+
+    private void SetFirstButton()
+    {
+        EventSystem.current.SetSelectedGameObject(_firstButton);
+        _isButtonSet = true;
     }
 
     IEnumerator PauseDelay()
