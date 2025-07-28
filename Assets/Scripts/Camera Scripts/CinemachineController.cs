@@ -21,6 +21,10 @@ public class CinemachineController : MonoBehaviour
     private Vector3 _positionThree;
     private Vector3 _positionFour;
     private int _currentPosition;
+    private GameObject _player;
+    private Vector3 _playerPosition;
+    private float[] _distances;
+    private int _indexPosition;
 
     private float _cameraHeight;
     private Level_Center_Script _levelCenterScript;
@@ -35,6 +39,8 @@ public class CinemachineController : MonoBehaviour
         // Testing - Ethan
         _rotateLeft = InputSystem.actions.FindAction("RotateCameraLeft");
         _rotateRight = InputSystem.actions.FindAction("RotateCameraRight");
+
+        _player = GameObject.FindWithTag("Player");
 
         _orbitalFollow = levelCamera.GetComponent<CinemachineOrbitalFollow>();
 
@@ -55,10 +61,12 @@ public class CinemachineController : MonoBehaviour
         //    (playerCamera.Priority, levelCamera.Priority) = (levelCamera.Priority, playerCamera.Priority); Also Lewi's bit
 
         GetInputs();
+        GetPlayersPosition();
+        GetPlayerDistanceToCameraPositions();
         UpdateCameraHeight();
         UpdateCameraRotation();
 
-        transform.position = new Vector3(_cameraPositions[_currentPosition].transform.position.x, _cameraHeight, _cameraPositions[_currentPosition].transform.position.z);
+        gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, new Vector3(_cameraPositions[_currentPosition].transform.position.x, _cameraHeight, _cameraPositions[_currentPosition].transform.position.z), 0.1f * Time.deltaTime);
 
     }
 
@@ -95,6 +103,41 @@ public class CinemachineController : MonoBehaviour
 
     }
 
+    private int GetPlayerDistanceToCameraPositions()
+    {
+
+        _distances[0] = Vector3.Distance(_playerPosition, _positionOne);
+        _distances[1] = Vector3.Distance(_playerPosition, _positionTwo);
+        _distances[2] = Vector3.Distance(_playerPosition, _positionThree);
+        _distances[3] = Vector3.Distance(_playerPosition, _positionFour);
+
+        float _lowestValue = float.PositiveInfinity;
+        _indexPosition = -1;
+
+        for(int i = 0; i < _distances.Length; i++)
+        {
+
+            if (_distances[i] < _lowestValue )
+            {
+
+                _indexPosition = i;
+                _lowestValue = _distances[i];
+
+            }
+
+        }
+
+        return _indexPosition;
+
+    }
+
+    private void GetPlayersPosition()
+    {
+
+        _playerPosition = _player.transform.position;
+
+    }
+
     private void UpdateCameraHeight()
     {
 
@@ -104,7 +147,7 @@ public class CinemachineController : MonoBehaviour
 
     private void UpdateCameraRotation() // Janky and should be improved, but it does the doodle.
     {
-        if(_currentPosition == 0)
+        if(_indexPosition == 0)
         {
 
             _orbitalFollow.HorizontalAxis.Range = new Vector3(120, 140, 130);
@@ -112,7 +155,7 @@ public class CinemachineController : MonoBehaviour
 
         }
 
-        if (_currentPosition == 1)
+        if (_indexPosition == 1)
         {
 
             _orbitalFollow.HorizontalAxis.Range = new Vector3(35, 55, 45);
@@ -120,14 +163,14 @@ public class CinemachineController : MonoBehaviour
 
         }
 
-        if (_currentPosition == 2)
+        if (_indexPosition == 2)
         {
 
             _orbitalFollow.HorizontalAxis.Range = new Vector3(-55, -35, -45);
             _orbitalFollow.HorizontalAxis.Center = -45f;
         }
 
-        if (_currentPosition == 3)
+        if (_indexPosition == 4)
         {
 
             _orbitalFollow.HorizontalAxis.Range = new Vector3(-140, -120, -130);
