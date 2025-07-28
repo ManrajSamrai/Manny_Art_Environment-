@@ -18,32 +18,18 @@ public class Confirm_Script : MonoBehaviour
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
-    private bool _isActive = false;
+    
     private Pause_Menu_Script _pauseScript;
     [SerializeField] private GameObject _pauseCanvas;
     private string _confirmOption;
     private GameObject _firstButton;
-    [SerializeField] private GameObject _confirmCanvas;
+    [SerializeField] public GameObject _confirmCanvas;
 
     private void Start()
     {
         _firstButton = GetComponentInChildren<Button>().gameObject;
         _pauseScript = GetComponentInParent<Pause_Menu_Script>();
         Deactivate();
-    }
-
-    public void Toggle(string _option)
-    {
-        _isActive = !_isActive;
-        gameObject.SetActive(_isActive);        
-        _confirmOption = _option;
-
-        if (_isActive)
-        {
-            Debug.Log("FHHSFGHSUF");
-            EventSystem.current.SetSelectedGameObject(_firstButton);
-            _pauseCanvas.gameObject.SetActive(false);
-        }
     }
 
     public void Activate(string _option)

@@ -187,7 +187,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 1, g: 0, b: 0, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -555,6 +555,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 77c36e3b4d8324740bbb3bd6c6cda124, type: 3}
+--- !u!1 &397175235 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9093043622182756383, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
+  m_PrefabInstance: {fileID: 1076897941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &426247324
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,7 +1095,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.9811321, g: 0, b: 0, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1272,6 +1277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adaba400c6f701e4881b5f6809309d19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pauseCanvas: {fileID: 397175235}
   _confirmCanvas: {fileID: 1009813143}
 --- !u!114 &1009813146
 MonoBehaviour:

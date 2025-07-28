@@ -83,7 +83,7 @@ public class Pause_Menu_Script : MonoBehaviour
     void GetInputs()
     {
 
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P) && _script._confirmCanvas.activeSelf == false)
         {
 
             if (!_paused)
