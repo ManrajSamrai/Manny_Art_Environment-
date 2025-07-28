@@ -25,8 +25,9 @@ public class Pause_Menu_Script : MonoBehaviour
     //
     // -----------------------------------------------------------------------------
 
-    [SerializeField] private GameObject _firstButton;
+    [SerializeField] public GameObject _firstButton;
     private bool _isButtonSet = false;
+    [SerializeField] private Confirm_Script _script;
 
     // Blur Variables
     private Volume _vol;
@@ -159,21 +160,34 @@ public class Pause_Menu_Script : MonoBehaviour
 
     public void RestartButton()
     {
-
-        Debug.Log("Restart Button Pressed");
-
+        if (_paused)
+        {
+            Debug.Log("Restart Button Pressed");
+            _script.Toggle("Restart");
+        }     
+    }
+    /// <summary>
+    /// Calls when scene is confirmed to reset
+    /// </summary>
+    public void RestartScene()
+    {
         SceneManager.LoadScene(_currentScene);
 
         // Link this to Jake's scene manager when ready.
         // Should reload the currently played scene.
-
     }
 
     public void QuitButton()
     {
+        if (_paused)
+        {
+            Debug.Log("Quit Button Pressed");
+            _script.Toggle("Quit");
+        }
+    }
 
-        Debug.Log("Quit Button Pressed");
-
+    public void QuitScene()
+    {
         SceneManager.LoadScene("Level_Select_Screen");
 
         // Link this to Jake's scene manager when ready.
