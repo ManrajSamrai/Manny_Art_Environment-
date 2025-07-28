@@ -25,7 +25,7 @@ namespace LostRealms.Player {
         private Camera _mainCamera;
         private List<Renderer> _fadedRenderers;
 
-        private void Start() {
+        private void Awake() {
             _mainCamera = Camera.main;
             _fadedRenderers = new List<Renderer>();
             Collider[] caught = Physics.OverlapSphere(transform.position, 40f, _detectionMask);
