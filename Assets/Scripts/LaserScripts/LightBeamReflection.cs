@@ -20,6 +20,7 @@
 //  18/07/2025
 //  21/07/2025
 //  23/07/2025
+//  28/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
@@ -38,10 +39,19 @@ public class LightBeamReflection : MonoBehaviour
     private List<LightBeamTriggerScript> previouslyHit = new List<LightBeamTriggerScript> ();
     Player_Health _player;
     BreakableWall _breakableWall;
+    private bool isSettingLaserNow;
     [SerializeField] private bool isLaserActive = true; //Is the laser on or off
 
     public void SetLaserActive(bool isActive) //Turns the lasers on and off and resets the triggers if its turning off
     {
+
+        if(isSettingLaserNow) //Prevent a infinite loop of turning on and off
+        {
+            return;
+        }
+
+        isSettingLaserNow = true; //Says that it is currently setting a lsaser
+
         this.enabled = isActive;
         lineRenderer.enabled = isActive;
         isLaserActive = isActive;
@@ -64,7 +74,7 @@ public class LightBeamReflection : MonoBehaviour
             }
             previouslyHit.Clear();
         }
-
+        isSettingLaserNow = false; //Finished setting the laser stopping it from trying to do it again
     }
     private void Start()
     {
@@ -73,6 +83,11 @@ public class LightBeamReflection : MonoBehaviour
 
     private void Update()
     {
+        if (isLaserActive && !lineRenderer.enabled) //A safty check to ensure that the linerender is visable if the script is acrive
+        {
+            lineRenderer.enabled = true;
+        }
+
         if (isLaserActive)
         {
             DrawReflectedRay(transform.position, transform.forward, maxReflections); //Draw the laser each frame
