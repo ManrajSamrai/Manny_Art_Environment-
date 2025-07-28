@@ -34,7 +34,6 @@ public class Confirm_Script : MonoBehaviour
 
     public void Activate(string _option)
     {
-        Debug.Log("Activate");
         _confirmCanvas.SetActive(true);
         _confirmOption = _option;
 

@@ -88,14 +88,12 @@ public class Pause_Menu_Script : MonoBehaviour
 
             if (!_paused)
             {
-                Debug.Log("Game is currently paused.");
                 _paused = true;
                 _currentFocusDistance -= 50f * Time.deltaTime;
 
             }
             else
             {
-                Debug.Log("Game is currently unpaused.");
                 _paused = false;
                 _currentFocusDistance += 50f * Time.deltaTime;
                 _isButtonSet = false;
@@ -151,8 +149,6 @@ public class Pause_Menu_Script : MonoBehaviour
     public void ResumeButton()
     {
 
-        Debug.Log("Resume Button Clicked");
-        Debug.Log("Game is currently unpaused.");
         _paused = false;
         _currentFocusDistance += 50f * Time.deltaTime;
 
@@ -162,7 +158,6 @@ public class Pause_Menu_Script : MonoBehaviour
     {
         if (_paused)
         {
-            Debug.Log("Restart Button Pressed");
             _script.Activate("Restart");
         }     
     }
@@ -181,11 +176,12 @@ public class Pause_Menu_Script : MonoBehaviour
     {
         if (_paused)
         {
-            Debug.Log("Quit Button Pressed");
             _script.Activate("Quit");
         }
     }
-
+    /// <summary>
+    /// Calls when quit is confirmed
+    /// </summary>
     public void QuitScene()
     {
         SceneManager.LoadScene("Level_Select_Screen");
