@@ -73,7 +73,7 @@ namespace LostRealms.Level {
                     _coreSoundState.Play();
                     break;
             }
-            _player.DropItem();
+            _player.DropItem(true);
             _sockettedCore = core;
             _sockettedCore.LockedInPlace = true;
             _sockettedCore.transform.parent = transform;
