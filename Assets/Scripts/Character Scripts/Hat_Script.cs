@@ -26,6 +26,8 @@ public class Hat_Script : MonoBehaviour
 
     private Rigidbody rb;
 
+    private CapsuleCollider _collider;
+
     // Hat Appearing variables
     private Vector3 _maxScale;
     private Vector3 _minScale = Vector3.zero;
@@ -39,6 +41,8 @@ public class Hat_Script : MonoBehaviour
     private void Start()
     {
 
+        _collider = GetComponent<CapsuleCollider>();
+        _collider.enabled = false;
         _maxScale = transform.localScale;
         _shrinkingHat = false;
         _growingHat = false;
@@ -72,7 +76,8 @@ public class Hat_Script : MonoBehaviour
             rb = gameObject.AddComponent<Rigidbody>();
         }
 
-        rb.AddForce(Vector3.up, ForceMode.Impulse);
+        _collider.enabled = true;
+        rb.AddForce(Vector3.up * 4f, ForceMode.Impulse);
 
         _hatDespawnTime = _hatDespawnTimer;
     }
@@ -108,15 +113,16 @@ public class Hat_Script : MonoBehaviour
     {
         Debug.Log("Respawning Hat");
 
+        _collider.enabled = false;
         _isHatDespawned = false;
         gameObject.SetActive(true);
         _growingHat = true;
 
         _hatWearingPosition = Vector3.zero;
-        _hatWearingPosition.y = 0.85f;
+        _hatWearingPosition.y = 0.33f;
 
         _hatAppearPosition = Vector3.zero;
-        _hatAppearPosition.y = 2;
+        _hatAppearPosition.y = 0.5f;
 
         transform.localPosition = _hatAppearPosition;
 
@@ -130,11 +136,11 @@ public class Hat_Script : MonoBehaviour
         if (_isLoweringHat)
         {
 
-            transform.localPosition = Vector3.MoveTowards(transform.localPosition, _hatWearingPosition, 10f * Time.deltaTime);
+            transform.localPosition = Vector3.MoveTowards(transform.localPosition, _hatWearingPosition, 1.5f * Time.deltaTime);
 
         }
 
-        if (Vector3.Distance(transform.localPosition, _hatWearingPosition) < 0.1f)
+        if (Vector3.Distance(transform.localPosition, _hatWearingPosition) < 0.01f)
         {
 
             _isLoweringHat = false;
@@ -149,11 +155,11 @@ public class Hat_Script : MonoBehaviour
         if (_growingHat)
         {
 
-            transform.localScale = Vector3.MoveTowards(transform.localScale, _maxScale, 0.5f);
+            transform.localScale = Vector3.MoveTowards(transform.localScale, _maxScale, 0.02f);
 
         }
 
-        if (Vector3.Distance(transform.localScale, _maxScale) < 0.1f && _growingHat == true)
+        if (Vector3.Distance(transform.localScale, _maxScale) < 0.01f && _growingHat == true)
         {
 
             _growingHat = false;
@@ -168,7 +174,7 @@ public class Hat_Script : MonoBehaviour
         if (_shrinkingHat)
         {
 
-            transform.localScale = Vector3.MoveTowards(transform.localScale, _minScale, 0.5f);
+            transform.localScale = Vector3.MoveTowards(transform.localScale, _minScale, 0.02f);
 
         }
 
