@@ -163,7 +163,7 @@ public class Pause_Menu_Script : MonoBehaviour
         if (_paused)
         {
             Debug.Log("Restart Button Pressed");
-            _script.Toggle("Restart");
+            _script.Activate("Restart");
         }     
     }
     /// <summary>
@@ -182,7 +182,7 @@ public class Pause_Menu_Script : MonoBehaviour
         if (_paused)
         {
             Debug.Log("Quit Button Pressed");
-            _script.Toggle("Quit");
+            _script.Activate("Quit");
         }
     }
 

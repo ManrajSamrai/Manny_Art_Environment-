@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class Confirm_Script : MonoBehaviour
 {
@@ -19,19 +20,46 @@ public class Confirm_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     private bool _isActive = false;
     private Pause_Menu_Script _pauseScript;
+    [SerializeField] private GameObject _pauseCanvas;
     private string _confirmOption;
+    private GameObject _firstButton;
+    [SerializeField] private GameObject _confirmCanvas;
 
     private void Start()
     {
+        _firstButton = GetComponentInChildren<Button>().gameObject;
         _pauseScript = GetComponentInParent<Pause_Menu_Script>();
-        Toggle("");
+        Deactivate();
     }
 
     public void Toggle(string _option)
     {
-        gameObject.SetActive(_isActive);
         _isActive = !_isActive;
+        gameObject.SetActive(_isActive);        
         _confirmOption = _option;
+
+        if (_isActive)
+        {
+            Debug.Log("FHHSFGHSUF");
+            EventSystem.current.SetSelectedGameObject(_firstButton);
+            _pauseCanvas.gameObject.SetActive(false);
+        }
+    }
+
+    public void Activate(string _option)
+    {
+        Debug.Log("Activate");
+        _confirmCanvas.SetActive(true);
+        _confirmOption = _option;
+
+        EventSystem.current.SetSelectedGameObject(_firstButton);
+        _pauseCanvas.gameObject.SetActive(false);
+    }
+
+    public void Deactivate()
+    {
+        _confirmCanvas.SetActive(false);
+        _confirmOption = "";
     }
 
     public void Confirm()
@@ -39,18 +67,19 @@ public class Confirm_Script : MonoBehaviour
         if(_confirmOption == "Quit")
         {
             _pauseScript.QuitScene();
-            Toggle("");
+            Deactivate();
         }
         if( _confirmOption == "Restart")
         {
             _pauseScript.RestartScene();
-            Toggle("");
+            Deactivate();
         }
     }
 
     public void GoBack()
     {
-        Toggle("");
+        Deactivate();
+        _pauseCanvas.gameObject.SetActive(true);
         EventSystem.current.SetSelectedGameObject(_pauseScript._firstButton);
     }
 }
