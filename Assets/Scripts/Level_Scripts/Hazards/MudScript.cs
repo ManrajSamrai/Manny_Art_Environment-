@@ -17,7 +17,7 @@
 //  05/06/2025 
 //  23/06/2025
 //  22/07/2025
-//  28/07/1015
+//  28/07/2025
 // 
 //
 //
@@ -26,12 +26,14 @@
 // - Scott
 
 using UnityEngine;
+using LostRealms.Player;
 
 public class MudScript : MonoBehaviour
 {
     private Rigidbody_Player_Controller playercontroller;
     [Range(15f, 40f)]public int mudthickness; // The factor by which the player's speed is reduced in the mud
     private float previousSpeed; // Variable to store the previous speed of the player
+    private bool wasSprinting;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -43,12 +45,15 @@ public class MudScript : MonoBehaviour
                 {
                     previousSpeed = playercontroller.MovementSpeed; // Store the previous speed before changing it
 
-                    playercontroller.MovementSpeed = previousSpeed / (mudthickness / 10f); // Example: Reduce player speed by half
+                float slowedSpeed = previousSpeed / (mudthickness / 10f);
+
+                playercontroller.MovementSpeed = previousSpeed / (mudthickness / 10f); // Example: Reduce player speed by half
+
                 }
 
                 else
                 {
-                    Debug.LogWarning("Target object not found: ");
+                    Debug.LogWarning("SlowDOwnnotworking ");
                     return;
                 }
 
