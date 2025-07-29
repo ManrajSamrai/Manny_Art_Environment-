@@ -1,4 +1,4 @@
-using FMODUnity;
+using FMODUnity; 
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,10 +14,10 @@ using static UnityEngine.Rendering.DebugUI;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [26/07/25] 
+// Last modified by: [Alex Costin] 
 //
-// Contribution: [Alex Costin did sfx]
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
@@ -41,8 +41,6 @@ public class Coin_Script : MonoBehaviour
     Rigidbody _rb;
     SphereCollider _collider;
 
-    // sfx
-    StudioEventEmitter _coinSound;
 
     // Raycast variables
     LayerMask _layerMask;
@@ -50,12 +48,18 @@ public class Coin_Script : MonoBehaviour
     float _targetDistanceToGround = 1f;
 
 
+    // sfx
+    StudioEventEmitter _coinSound;
 
-        
-    
+
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        _coinSound = GetComponent<StudioEventEmitter>();
 
         CheckIfChild();
 
@@ -73,7 +77,7 @@ public class Coin_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        _coinSound = GetComponent<StudioEventEmitter>();
+
 
     }
 
@@ -164,7 +168,7 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
-        PlayCoinSound();
+        PlayCoinSound(); 
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
@@ -172,7 +176,6 @@ public class Coin_Script : MonoBehaviour
         _coinHolderScript.CoinCollected();
 
         StartCoroutine(DestroyCoin());
-
 
     }
 

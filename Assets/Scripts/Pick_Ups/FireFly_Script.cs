@@ -7,7 +7,7 @@ public class FireFly_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [FireFly_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington, Alex Costin]
+    // Contributors: [Ethan Cherrington, Alex Costin] 
     // Created: [16/07/25]
     // Description: [Controls behaviour for the Fireflies(apparently) floating around and being picked up.]
     // 
@@ -45,7 +45,8 @@ public class FireFly_Script : MonoBehaviour
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 1f;
 
-    // sfx
+
+    // sfx variable
     StudioEventEmitter _fireFlySound;
 
 
@@ -69,7 +70,7 @@ public class FireFly_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        _fireFlySound = GetComponent<StudioEventEmitter>(); //Needs to be changed to FireFly sound.
+        _fireFlySound = GetComponent<StudioEventEmitter>();
 
     }
 
@@ -194,11 +195,12 @@ public class FireFly_Script : MonoBehaviour
 
     }
 
-    // null check for coin collection
+
+    // null check for Firefly collection
     private void PlayFireFlySound()
     {
-        if (_fireFlySound == null){ return; }
-        
+        if (_fireFlySound == null) { return; }
+
         _fireFlySound.Play();
 
 

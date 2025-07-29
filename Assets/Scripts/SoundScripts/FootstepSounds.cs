@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/2025]
-// Last modified by: [Alex Costin]
+// Date last modified: [18/07/2025] 
+// Last modified by: [Alex Costin] 
 //
 // -----------------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         {
             _currentFootstepMaterial = surfaceMaterial.SurfaceType;
             _isOnSurface = true;
-            
+
         }
 
 
@@ -69,7 +69,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
         if (collision.collider.TryGetComponent<SurfaceMaterial>(out SurfaceMaterial surfaceMaterial))
         {
-            
+
 
             FootstepEvent.Stop();
 
@@ -77,17 +77,18 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
 
 
     }
-    
+
+
     // null check for footstep sfx
     void FootstepCheck()
     {
-        if (FootstepEvent != null)
-        {
-            FootstepEvent.Play();
+        if (FootstepEvent == null) { return; }
+        FootstepEvent.Play();
 
-        }
+
 
     }
+
 
     public void PlayFootstepSound()
     {
@@ -101,9 +102,5 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
             Debug.Log(_currentFootstepMaterial.ToString());
         }
     }
-
-
-
-
 
 }

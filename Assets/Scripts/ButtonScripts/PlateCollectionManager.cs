@@ -1,4 +1,4 @@
-using FMODUnity;
+using FMODUnity; 
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,8 +12,8 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [26/07/25] 
+// Last modified by: [Alex Costin] 
 //
 // -----------------------------------------------------------------------------
 public class PlateCollectionManager : MonoBehaviour
@@ -38,13 +38,14 @@ public class PlateCollectionManager : MonoBehaviour
     {
         if(AmountPressed >= _plateList.Count) 
         {
-            PlayOpenSound();
+            PlayOpenSound(); 
             _sequenceDoor.SetActive(false);
             AmountPressed = 0;
         }
 
     }
 
+    
     // null check for open collection door 
     private void PlayOpenSound() 
     {
