@@ -13,7 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 
-//using FMODUnity;
+using FMODUnity;
 
 namespace LostRealms.Level.ButtonsAndLevers
 {
@@ -23,7 +23,7 @@ namespace LostRealms.Level.ButtonsAndLevers
         public override void ActivateLever()
         {
             if (_closed) return;
-            //leverSoundEmitter.Play();
+            leverSoundEmitter.Play();
             ActivateDoors();
             _closed = true;
         }

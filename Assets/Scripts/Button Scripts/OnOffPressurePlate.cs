@@ -1,4 +1,4 @@
-//using FMODUnity;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,11 +24,11 @@ public class OnOffPressurePlate : MonoBehaviour
     [SerializeField] GameObject _keyObject;
     [SerializeField] Transform _keySpawnPoint;
     [SerializeField] bool _canSpawnCube;
-    //StudioEventEmitter plateSoundEmitter;
+    StudioEventEmitter plateSoundEmitter;
 
     private void Awake()
     {
-        //plateSoundEmitter = GetComponent<StudioEventEmitter>();
+        plateSoundEmitter = GetComponent<StudioEventEmitter>();
         if (_canSpawnCube)
         {
             spawnNewItem = GameObject.Find("RespawnTrigger").GetComponent<Respawn>();
@@ -57,7 +57,7 @@ public class OnOffPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Pass"))
         {
-            //plateSoundEmitter.Play();
+            plateSoundEmitter.Play();
         }
 
         if (_canSpawnCube)

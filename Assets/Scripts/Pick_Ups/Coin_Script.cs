@@ -1,4 +1,4 @@
-//using FMODUnity;
+using FMODUnity;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -39,7 +39,7 @@ public class Coin_Script : MonoBehaviour
 
     Rigidbody _rb;
     SphereCollider _collider;
-    //StudioEventEmitter _coinSound;
+    StudioEventEmitter _coinSound;
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
