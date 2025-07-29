@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [13/07/25]
+// Date last modified: [29/07/25]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -164,7 +164,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         
         if (Mathf.Abs(temp.y) <= 0)
         {
-            _isMoving = false;
             return;
         }
 
@@ -174,19 +173,22 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_pushCoroutine != null)
         {
             StopCoroutine(_pushCoroutine);
+            _onCooldown = false;
+            Debug.Log("STOP PUSH CO");
         }
         _pushCoroutine = StartCoroutine(HandleConstant());
-        
+
     }
 
     private IEnumerator HandleConstant() //ToDo: Fix slight latency from switching keys
     {
-        while (_isMoving)
+        while (_isMoving && _interacting)
         {
             PushPull();
             _onCooldown = true;
             yield return new WaitForSeconds(_pushCd);
             _onCooldown = false;
+            Debug.Log("Handle Con");
         }
     }
 
@@ -294,16 +296,6 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
             yield return null;
         }
     }
-    private IEnumerator CoolDown()
-    {
-        _onCooldown = true;
-        yield return new WaitForSeconds(_pushCd);
-        //_isMoving = false;
-        //_moveVector = Vector3.zero;
-        //_facingVector = Vector2.zero;
-        _onCooldown = false;
-    }
-
     private bool GroundSlopeCheck()
     {
 
