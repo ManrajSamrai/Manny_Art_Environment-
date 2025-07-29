@@ -21,7 +21,7 @@ public class Coin_Manager : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     // Variables
-    [HideInInspector] public int totalCoins;
+    public int totalCoins;
     [HideInInspector] public int playerCoins;
 
     [HideInInspector] public int totalGems;
