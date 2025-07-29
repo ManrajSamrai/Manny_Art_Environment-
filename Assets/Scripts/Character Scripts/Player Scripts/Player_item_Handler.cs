@@ -251,6 +251,7 @@ namespace LostRealms.Player {
             _heldItem = item;
             _player.MovementSpeed = _player.MovementSpeed * item.SpeedMultiplier;
             item.PickUp(this);
+            item.transform.position = _heldTorchPosition.position;
         }
 
         public Pickupable_Item_Base GetNearestItem() => _nearestItem;
@@ -293,9 +294,9 @@ namespace LostRealms.Player {
             if (_heldItem == null) return;
             _heldItem.Use(this);
         }
-        public void DropItem() {
+        public void DropItem(bool ignoreWallCheck = false) {
             if (HeldItem == null) return;
-            if (Physics.Raycast(transform.position, transform.forward, 0.5f)) return;
+            if (Physics.Raycast(transform.position, transform.forward, 0.5f) && !ignoreWallCheck) return;
             State = InventoryState.EmptyHanded;
             _heldItem.transform.parent = _heldItem.OriginalParent;
             _heldItem.transform.position = _player.transform.position + (_player.transform.forward * 0.5f);

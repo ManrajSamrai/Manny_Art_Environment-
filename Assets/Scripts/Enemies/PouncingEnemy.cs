@@ -41,7 +41,7 @@ public class PouncingEnemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         originalPosition = transform.position; //Get and save original position
-        StartCoroutine(JumpRoutine()); //Start the sequence to jump
+        StartCoroutine(JumpRoutine()); //Start the sequence to attack
     }
 
     IEnumerator JumpRoutine()
@@ -50,17 +50,17 @@ public class PouncingEnemy : MonoBehaviour
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player"); //Find player
 
-            if (player != null && !isMoving && !returning)
+            if (player != null && !isMoving && !returning) //Only attack if its back in its original position and not returning or moving
             {
                 float distance = Vector3.Distance(transform.position, player.transform.position);
-                if (distance <= detectionRange)
+                if (distance <= detectionRange) //If the okayer is close enough attack
                 {
                     isMoving = true;
 
-                    Vector3 targetPosition = player.transform.position;
+                    Vector3 targetPosition = player.transform.position; //Finds the players position and attacks it
                     Vector3 direction = targetPosition - transform.position;
 
-                    direction.y += 2f;
+                    direction.y += 2f; //Making the enemy go higher not just along the ground
 
                     rb.AddForce(direction.normalized * jumpForce, ForceMode.Impulse); //Push the enemy towards the player
 
@@ -82,14 +82,14 @@ public class PouncingEnemy : MonoBehaviour
         //rb.isKinematic = true; //Turn of iskinematic so that the player returns to position no matter what
         while (Vector3.Distance(transform.position, originalPosition) > 0.01f)
         {
-            transform.position = Vector3.MoveTowards(transform.position, originalPosition, returnSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, originalPosition, returnSpeed * Time.deltaTime); //Moves slowly back to where it started
             yield return null;
         }
 
         transform.position = originalPosition; //Move to original positon
         //rb.isKinematic = false;
 
-        yield return new WaitForSeconds(waitTime);
+        yield return new WaitForSeconds(waitTime); //Now wait
         isMoving = false;
         returning = false;
     }

@@ -15,34 +15,35 @@
 //
 //  10/07/2025
 //  18/07/2025
-//
+//  21/07/2025
+//  23/07/2025
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
-// - Scott
+// - Jake Finney (Note: Made it not force the laser to be active at the start, was an issue for Anya's level)
 
 using LostRealms.Level;
 using UnityEngine;
 
 public class UsingSwitchesToTurnOffLasers : Switchable_Base
 {
-    [SerializeField] private LightBeamReflection laserScript; //Gets the main laser beam script
+    [SerializeField] private LightBeamReflection mainlaserScript; //Gets the main laser beam script
     [SerializeField] private LineRenderer lineRenderer; //Gets the line render
 
     [SerializeField] private bool isLaserActive; //Variable to know if the laser is on or off
 
     private void Awake() //When the script starts
     {
-        if (laserScript == null)
-            laserScript = GetComponent<LightBeamReflection>(); //Forces the game object to the variable
+        if (mainlaserScript == null)
+            mainlaserScript = GetComponent<LightBeamReflection>(); //Forces the game object to the variable
 
         if (lineRenderer == null)
             lineRenderer = GetComponent<LineRenderer>(); //Forces the game object to the variable
 
         lineRenderer.enabled = isLaserActive;
-        isLaserActive = true;
+        //isLaserActive = true; //Starts the script with the lasers shooting
 
-        if (laserScript != null)
-            laserScript.SetLaserActive(isLaserActive);
+        if (mainlaserScript != null)
+            mainlaserScript.SetLaserActive(isLaserActive);
 
     }
 
@@ -51,10 +52,12 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
     {
         isLaserActive = !isLaserActive;
 
-        if (laserScript != null)
+        //Debug.Log("Laser is " + isLaserActive);
+
+        if (mainlaserScript != null)
         {
-            laserScript.enabled = isLaserActive; 
-            laserScript.SetLaserActive(isLaserActive);
+            mainlaserScript.enabled = isLaserActive; 
+            mainlaserScript.SetLaserActive(isLaserActive);
         }
 
         if (lineRenderer != null)
@@ -67,7 +70,7 @@ public class UsingSwitchesToTurnOffLasers : Switchable_Base
     public override void Switch(uint pathIndex = 0) //Usings jakes lever system to move the laser.
     {
         SetlaserOnAndOff();
-        laserScript.SetLaserActive(isLaserActive);
+        mainlaserScript.SetLaserActive(isLaserActive); //Turns laser on and off uing the switch
 
     }
 
