@@ -38,5 +38,6 @@ public class GrabbablePole : MonoBehaviour
     [Header("Animation")]
     [SerializeField, Tooltip("If true, the arc swing will curve downward instead of upward")]
     public bool useDownwardArc = false;
+    public float swingAdjust = 1f;
 
 }

@@ -6,23 +6,28 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using static UnityEditor.Experimental.GraphView.GraphView;
+using UnityEngine.UI;
 
 public class Pause_Menu_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [Pause_Menu_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created: [09/07/25]
     // Description: [Responsible for background blur + bringing up the pause menu.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [23/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [28/07/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
+
+    [SerializeField] public GameObject _firstButton;
+    private bool _isButtonSet = false;
+    [SerializeField] private Confirm_Script _script;
 
     // Blur Variables
     private Volume _vol;
@@ -78,21 +83,20 @@ public class Pause_Menu_Script : MonoBehaviour
     void GetInputs()
     {
 
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P) && _script._confirmCanvas.activeSelf == false)
         {
 
             if (!_paused)
             {
-                Debug.Log("Game is currently paused.");
                 _paused = true;
                 _currentFocusDistance -= 50f * Time.deltaTime;
 
             }
             else
             {
-                Debug.Log("Game is currently unpaused.");
                 _paused = false;
                 _currentFocusDistance += 50f * Time.deltaTime;
+                _isButtonSet = false;
             }
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
@@ -116,10 +120,22 @@ public class Pause_Menu_Script : MonoBehaviour
             _pauseImage.enabled = true;
 
             _currentFocusDistance -= 50f * Time.deltaTime;
+
+            if (!_isButtonSet)
+            {
+                SetFirstButton();
+            }
+
             StartCoroutine(PauseDelay());
 
         }
 
+    }
+
+    private void SetFirstButton()
+    {
+        EventSystem.current.SetSelectedGameObject(_firstButton);
+        _isButtonSet = true;
     }
 
     IEnumerator PauseDelay()
@@ -133,8 +149,6 @@ public class Pause_Menu_Script : MonoBehaviour
     public void ResumeButton()
     {
 
-        Debug.Log("Resume Button Clicked");
-        Debug.Log("Game is currently unpaused.");
         _paused = false;
         _currentFocusDistance += 50f * Time.deltaTime;
 
@@ -142,21 +156,34 @@ public class Pause_Menu_Script : MonoBehaviour
 
     public void RestartButton()
     {
-
-        Debug.Log("Restart Button Pressed");
-
+        if (_paused)
+        {
+            _script.Activate("Restart");
+        }     
+    }
+    /// <summary>
+    /// Calls when scene is confirmed to reset
+    /// </summary>
+    public void RestartScene()
+    {
         SceneManager.LoadScene(_currentScene);
 
         // Link this to Jake's scene manager when ready.
         // Should reload the currently played scene.
-
     }
 
     public void QuitButton()
     {
-
-        Debug.Log("Quit Button Pressed");
-
+        if (_paused)
+        {
+            _script.Activate("Quit");
+        }
+    }
+    /// <summary>
+    /// Calls when quit is confirmed
+    /// </summary>
+    public void QuitScene()
+    {
         SceneManager.LoadScene("Level_Select_Screen");
 
         // Link this to Jake's scene manager when ready.
