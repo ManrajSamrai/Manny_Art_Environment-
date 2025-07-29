@@ -12,7 +12,7 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-using FMODUnity;
+//using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -51,10 +51,10 @@ namespace LostRealms.Level {
         private Vector3 _previousPosition;
 
         bool _isOnPlatform;
-        StudioEventEmitter _movingSound;
+        //StudioEventEmitter _movingSound;
 
         private void Start() {
-            _movingSound = GetComponent<StudioEventEmitter>();
+            //_movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
             _lateUpdatCollection = new List<Transform>();

@@ -1,4 +1,4 @@
-using FMODUnity;
+//using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,11 +20,11 @@ public class OncePressurePlate : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     [SerializeField] GameObject _levelBlock;
-    StudioEventEmitter pressureSoundEmitter;
+    //StudioEventEmitter pressureSoundEmitter;
 
     private void Awake()
     {
-        pressureSoundEmitter = gameObject.GetComponent<StudioEventEmitter>();
+        //pressureSoundEmitter = gameObject.GetComponent<StudioEventEmitter>();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -36,7 +36,7 @@ public class OncePressurePlate : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player")) 
         {
-            pressureSoundEmitter.Play();
+            //pressureSoundEmitter.Play();
         }
     }
 

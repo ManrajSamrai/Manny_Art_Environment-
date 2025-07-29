@@ -1,4 +1,4 @@
-using FMODUnity;
+//using FMODUnity;
 using UnityEngine;
 // -----------------------------------------------------------------------------
 // File: [SoundTest]
@@ -26,7 +26,7 @@ public class SoundTest : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        audioManager.IdleSound.Play();
+        //audioManager.IdleSound.Play();
     }
 
     // Update is called once per frame

@@ -15,7 +15,7 @@
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
-using FMODUnity;
+//using FMODUnity;
 public class PlayerGrabAction : MonoBehaviour
 {
 
@@ -34,7 +34,7 @@ public class PlayerGrabAction : MonoBehaviour
     private bool _isReversing = false;
 
 
-    StudioEventEmitter _swingSound;
+    //StudioEventEmitter _swingSound;
 
     private void Start()
     {
@@ -231,7 +231,7 @@ public class PlayerGrabAction : MonoBehaviour
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
 
-            _swingSound = other.GetComponentInParent<StudioEventEmitter>();
+            //_swingSound = other.GetComponentInParent<StudioEventEmitter>();
 
 
 
@@ -253,7 +253,7 @@ public class PlayerGrabAction : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
-        _swingSound = null;
+        //_swingSound = null;
 
         if (_currentPole != null && pole == _currentPole &&
             (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))

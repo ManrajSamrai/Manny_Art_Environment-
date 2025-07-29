@@ -13,7 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 
-using FMODUnity;
+//using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,15 +25,15 @@ namespace LostRealms.Level.ButtonsAndLevers
         [SerializeField] protected List<GameObject> doors;
         //[SerializeField] List<GameObject> invertDoors;    //Needed only for implementation 2. The active state of these doors will be the opposite of the doors in the doors list.
         bool playerCol = false;
-        protected StudioEventEmitter leverSoundEmitter;
+        //protected StudioEventEmitter leverSoundEmitter;
 
         private void Awake()
         {
-            leverSoundEmitter = GetComponent<StudioEventEmitter>();
+            //leverSoundEmitter = GetComponent<StudioEventEmitter>();
         }
         public virtual void ActivateLever()
         {
-            leverSoundEmitter.Play();
+            //leverSoundEmitter.Play();
             //TO DO: Add lever animation
 
             ActivateDoors();
