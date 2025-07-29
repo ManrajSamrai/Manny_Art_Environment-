@@ -1,19 +1,17 @@
 ﻿// -----------------------------------------------------------------------------
 // File: [Pressure_Plate]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney, Alex Costin]
+// Contributors: [Jake Finney]
 // Created: [23/06/2025]
 // Description: [Class for pressureplates that trigger Switchable_Base components depending on weight presence.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/07/2025]
-// Last modified by: [Alex Costin]
-// 
-// Contribution: [Alex Costin did sfx]
+// Date last modified: [22/07/2025]
+// Last modified by: [Jake Finney]
+//
 // -----------------------------------------------------------------------------
-using FMODUnity;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -21,21 +19,13 @@ namespace LostRealms.Level {
 
         [SerializeField, Range(1, 5), Tooltip("How many objects need to be on the pressure plate for it to activate/trigger.")] private int _weightRequired = 1;
         private int _weightPresent = 0;
-        StudioEventEmitter _interactSound;
-
-        private void Awake()
-        {
-            _interactSound = GetComponent<StudioEventEmitter>();
-        }
 
         private void OnTriggerEnter(Collider other) {
-            PlayPlateSound();
             //Weight present increase
             if (other.isTrigger) return;
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             _weightPresent++;
             UpdateWeight();
-
         }
 
         private void OnTriggerExit(Collider other) {
@@ -63,13 +53,6 @@ namespace LostRealms.Level {
                     TriggerTargets(true);
                     break;
             }
-        }
-
-        void PlayPlateSound() 
-        {
-            if (_interactSound == null) { return; }
-            _interactSound.Play();
-        
         }
 
     }

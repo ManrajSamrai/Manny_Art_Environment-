@@ -14,10 +14,9 @@ using static UnityEngine.Rendering.DebugUI;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25]
+// Date last modified: [07/07/25]
 // Last modified by: [Alex Costin]
 //
-// Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
@@ -40,10 +39,7 @@ public class Coin_Script : MonoBehaviour
 
     Rigidbody _rb;
     SphereCollider _collider;
-
-    // sfx
     StudioEventEmitter _coinSound;
-
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
@@ -73,7 +69,7 @@ public class Coin_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        _coinSound = GetComponent<StudioEventEmitter>();
+        //_coinSound = GetComponent<StudioEventEmitter>();
 
     }
 
@@ -164,7 +160,7 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
-        PlayCoinSound();
+        //_coinSound.Play();
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
@@ -196,16 +192,6 @@ public class Coin_Script : MonoBehaviour
         {
 
         }
-
-
-
-    }
-
-    // null check for coin collection
-    private void PlayCoinSound()
-    {
-        if (_coinSound == null){ return; }
-        _coinSound.Play();
 
     }
 

@@ -9,10 +9,9 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 29/07/2025
-// Last modified by: Alex Costin
+// Date last modified: 14/07/2025
+// Last modified by: Szymon N
 //
-// Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
@@ -34,12 +33,12 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
-    FallingSounds _fallingSounds;
+
     StudioEventEmitter _swingSound;
 
     private void Start()
     {
-        _fallingSounds = GetComponent<FallingSounds>();
+        
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -110,7 +109,6 @@ public class PlayerGrabAction : MonoBehaviour
 
         transform.position = end;
         ReleasePole();
-        _fallingSounds.IsFalling = true;
     }
 
     // =========== POLE METHODS ========================================================================================================
@@ -138,8 +136,7 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        _fallingSounds.IsFalling = false;
-        PlaySwingSound();
+        //PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -228,13 +225,6 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
-    // plays swing/attach sfx
-    void PlaySwingSound()
-    {
-        if (_swingSound == null) { return; }
-        _swingSound.Play();
-    }
-
     // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
@@ -276,5 +266,9 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-
+    void PlaySwingSound() 
+    {
+        Debug.Log("swinging");
+        //_swingSound.Play();
+    }
 }

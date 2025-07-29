@@ -7,17 +7,16 @@ public class FireFly_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [FireFly_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington, Alex Costin]
+    // Contributors: [Ethan Cherrington]
     // Created: [16/07/25]
     // Description: [Controls behaviour for the Fireflies(apparently) floating around and being picked up.]
     // 
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [23/07/25]
-    // Last modified by: [Ethan Cherrington, Alex Costin]
+    // Date last modified: [16/07/25]
+    // Last modified by: [Ethan Cherrington]
     //
-    // Contribution: [Alex Costin did sfx]
     // -----------------------------------------------------------------------------
 
     // Coin Manager Variables
@@ -45,9 +44,6 @@ public class FireFly_Script : MonoBehaviour
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 1f;
 
-    // sfx
-    StudioEventEmitter _fireFlySound;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -69,7 +65,7 @@ public class FireFly_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-        _fireFlySound = GetComponent<StudioEventEmitter>(); //Needs to be changed to FireFly sound.
+        //_coinSound = GetComponent<StudioEventEmitter>(); Needs to be changed to FireFly sound.
 
     }
 
@@ -160,7 +156,7 @@ public class FireFly_Script : MonoBehaviour
     private void FireFlyCollected()
     {
 
-        PlayFireFlySound();
+        //_coinSound.Play(); Needs to be changed to FireFly sound.
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
@@ -191,16 +187,6 @@ public class FireFly_Script : MonoBehaviour
         {
 
         }
-
-    }
-
-    // null check for coin collection
-    private void PlayFireFlySound()
-    {
-        if (_fireFlySound == null){ return; }
-        
-        _fireFlySound.Play();
-
 
     }
 

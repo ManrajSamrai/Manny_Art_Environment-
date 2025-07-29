@@ -8,9 +8,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/07/2025]
-// Last modified by: [Alex Costin]
-// Contribution: [Alex Costin did sfx]
+// Date last modified: [08/07/2025]
+// Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
 using FMODUnity;
@@ -51,9 +50,7 @@ namespace LostRealms.Level {
         private List<Transform> _lateUpdateRemoval;
         private Vector3 _previousPosition;
 
-        // sfx 
         bool _isOnPlatform;
-        bool _platformActivated = false;
         StudioEventEmitter _movingSound;
 
         private void Start() {
@@ -144,7 +141,6 @@ namespace LostRealms.Level {
                 transform.rotation = Quaternion.Slerp(transform.rotation, _moveTargets[_currentPointIndex].rotation, _platformRotationSpeed * Time.fixedDeltaTime);
             }
             if (_easingStyle == PlatformEasingStyle.Linear) {
-                _platformActivated = true;
                 transform.position = Vector3.MoveTowards(transform.position, _moveTargets[_currentPointIndex].position, _platformSpeed * Time.fixedDeltaTime);
             }else { //Slow speed down depending on distance from target. Once they're around 75% of the way, slow down
                 float perc = (distance / _originalTargetDistance) * 100;
@@ -198,18 +194,15 @@ namespace LostRealms.Level {
             }
         }
 
-        // additional checks are there to ensure that the sound onlt plays when stood on platform 
-        // and the platform is not moving
         void PlayMoveSound() 
         {
             if (_movingSound == null) return;
-            if (_isOnPlatform == true && _platformActivated == true) 
+            if (_isOnPlatform == true) 
             {
                 _movingSound.Play();
                 return;
             }
             _movingSound.Stop();
-            _platformActivated = false;
 
 
         }
