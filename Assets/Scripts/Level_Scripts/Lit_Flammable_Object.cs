@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/2025]
+// Date last modified: [18/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -58,6 +58,7 @@ namespace LostRealms.Level {
         
         
         public void Interact(Player_item_Handler player) {
+            if (player.HeldTorch == null) return;
             if(State == FlammableType.Lit && player.HeldTorch.State == FlammableType.Unlit) {
                 player.HeldTorch.UpdateState(FlammableType.Lit);
             }else if(State == FlammableType.Unlit && player.HeldTorch.State == FlammableType.Lit) {

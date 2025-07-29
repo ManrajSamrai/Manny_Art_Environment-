@@ -8,9 +8,9 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [16/06/25]
-// Last modified by: [Veronica]
-//
+// Date last modified: [18/07/25]
+// Last modified by: [Jake Finney]
+// Note: Updated to work with the current torch system, due to no longer using Flammable tag.
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
@@ -33,10 +33,11 @@ namespace LostRealms.Level {
         {            
             Debug.LogWarning("Collided with " + other.gameObject);
             //checks 
-            if (!(other.gameObject.CompareTag("Flammable"))) return;
+            //if (!(other.gameObject.CompareTag("Flammable"))) return;
+            if (!other.gameObject.TryGetComponent(out Flammable_Object_Base flamObj)) return;
             if (State != FlammableType.Doused) return;
 
-            Flammable_Object_Base flamObj = other.gameObject.GetComponent<Flammable_Object_Base>();
+            //Flammable_Object_Base flamObj = other.gameObject.GetComponent<Flammable_Object_Base>();
             if (flamObj.State != FlammableType.Lit) { return; }
             UpdateState(FlammableType.Burning);
         }

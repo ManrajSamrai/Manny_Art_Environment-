@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 09/06/2025
+// Date last modified: 14/07/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -34,5 +34,10 @@ public class GrabbablePole : MonoBehaviour
     public Collider returnTriggerCollider;
     [SerializeField, Tooltip("Where the player will end up")]
     public Transform returnEndLocation;
+
+    [Header("Animation")]
+    [SerializeField, Tooltip("If true, the arc swing will curve downward instead of upward")]
+    public bool useDownwardArc = false;
+    public float swingAdjust = 1f;
 
 }

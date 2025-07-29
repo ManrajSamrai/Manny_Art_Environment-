@@ -36,6 +36,7 @@ namespace LostRealms.Level {
         [SerializeField, Range(0, 30f)] private float _platformSpeed = 5f;
         [SerializeField, Range(0, 30f)] private float _platformRotationSpeed = 5f;
         [SerializeField, Tooltip("How many seconds the platform will stay stationary for when reaching their destination."), Range(0f, 5f)] private float _stationaryTime = 1f;
+        [SerializeField, Tooltip("Whether or not the platform will teleport Koa on top of it when it detects Koa underneath while moving.")] private bool _performSquishChecks = true;
         private Dictionary<uint, Transform[]> _pathDict;
         private Dictionary<uint, MovePath> _movePathDict;
         private int _currentPointIndex = 0;
@@ -45,6 +46,9 @@ namespace LostRealms.Level {
         private float _originalTargetDistance = 0;
         private int _currentStations = 0;
         private uint _previousSwitchType = 0;
+        private List<Transform> _lateUpdatCollection;
+        private List<Transform> _lateUpdateRemoval;
+        private Vector3 _previousPosition;
 
         bool _isOnPlatform;
         StudioEventEmitter _movingSound;
@@ -53,12 +57,15 @@ namespace LostRealms.Level {
             _movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
+            _lateUpdatCollection = new List<Transform>();
+            _lateUpdateRemoval = new List<Transform>();
             foreach (MovePath path in _movePaths) {
                 _pathDict.Add(path.RequiredSwitchID, path.MoveTargets);
                 _movePathDict.Add(path.RequiredSwitchID, path);
             }
             _pathDict.TryGetValue(0, out _moveTargets);
             _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[0].position);
+            _previousPosition = transform.position;
         }
 
         public override void Switch(uint pathIndex) {
@@ -103,7 +110,6 @@ namespace LostRealms.Level {
         }
 
         private void FixedUpdate() { // Using FixedUpdate so that it moves the platform in time with the physics engine to prevent awkward jitter for the player.
-            PerformSquishCheck();
             float distance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
             if (distance <= 0.001f && _currentIdleTime <= 0) { //distance <= 0.05f
                 transform.position = _moveTargets[_currentPointIndex].position;
@@ -140,13 +146,29 @@ namespace LostRealms.Level {
                 float perc = (distance / _originalTargetDistance) * 100;
                 transform.position = Vector3.Lerp(transform.position, _moveTargets[_currentPointIndex].position, perc > 0.25f ? _platformSpeed * Time.fixedDeltaTime : (_platformSpeed * 0.3f) * Time.fixedDeltaTime);
             }
+            PerformSquishCheck();
+            _previousPosition = transform.position;
+        }
 
+        private void LateUpdate() //Attempt to fix the weird physics interavtion with the push-pull block, doesn't seem to affect it. Seems to be related to the movement logic in the push-pull block where the FixedUpdate position it.
+        {
+            for (int x = 0; x < _lateUpdatCollection.Count; x++)
+            {
+                _lateUpdatCollection[x].SetParent(transform);
+            }
+            _lateUpdatCollection.Clear();
+            for (int x = 0; x < _lateUpdateRemoval.Count; x++)
+            {
+                _lateUpdateRemoval[x].SetParent(null);
+            }
+            _lateUpdateRemoval.Clear();
         }
 
         private void OnTriggerEnter(Collider other) {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             if (other.transform.parent == transform) return;
-            other.transform.SetParent(transform);
+            //other.transform.SetParent(transform);
+            _lateUpdatCollection.Add(other.transform);
             _isOnPlatform = true;
         }
 
@@ -154,13 +176,15 @@ namespace LostRealms.Level {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
-            other.transform.SetParent(null);
+            //other.transform.SetParent(null);
+            _lateUpdateRemoval.Add(other.transform);
             if(_movingSound != null) _movingSound.Stop();
             _isOnPlatform = false;
 
         }
 
         private void PerformSquishCheck() {
+            if (_previousPosition == transform.position || !_performSquishChecks) return;
             RaycastHit[] hits = Physics.BoxCastAll(transform.position, new Vector3(transform.localScale.x * 0.45f, transform.localScale.y * 0.5f, transform.localScale.z * 0.45f), Vector3.down, transform.rotation, transform.localScale.y, LayerMask.GetMask("Player", "Interactable"));
             for (int x = 0; x < hits.Length; x++) {
                 Transform obj = hits[x].transform.transform;

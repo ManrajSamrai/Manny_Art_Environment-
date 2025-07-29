@@ -9,8 +9,8 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 09/07/2025
-// Last modified by: George Barrett
+// Date last modified: 14/07/2025
+// Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
 using System.Collections;
@@ -81,13 +81,14 @@ public class PlayerGrabAction : MonoBehaviour
 
     private IEnumerator PerformSetPoleSwing()
     {
-
         float duration = 1f;
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
         Vector3 end = _isReversing ? _currentPole.returnEndLocation.position : _currentPole.setPoleEndLocation.position;
-        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f + Vector3.up * 3f;
+
+        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f;
+        center += (_currentPole.useDownwardArc ? Vector3.down : Vector3.up) * 3f * _currentPole.swingAdjust;
 
         while (timeElapsed < duration)
         {
