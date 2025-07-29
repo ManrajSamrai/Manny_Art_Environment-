@@ -1,14 +1,14 @@
-// -----------------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------------
 // File: [Tongue_Grapple]
 // Author: [Callum Hadley]
-// Contributors: [Callum Hadley]
+// Contributors: [Callum Hadley] , Szymon N
 // Created: [16/06/2025]
 // Description: [Allows players to use portals to access different parts of the map]
 // 
 // Unity Version: [6000.0.030f1]
 // Project: [Lost Realms]
-// Date last modified: 15/07/2025
-// Last modified by: Callum Hadley
+// Date last modified: 29/07/2025
+// Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
 
@@ -25,6 +25,7 @@ public enum PortalColor
     Orange,
     Pink,
     Purple,
+    None,
     // Add more below if needed
 }
 public class Portal : MonoBehaviour
@@ -45,6 +46,7 @@ public class Portal : MonoBehaviour
     private Renderer portalRenderer;
     private Color inactiveColor = Color.grey; // Grey when inactive
     private Color activeColor;
+    public static Portal LastActivatedPortal { get; private set; } // mark the last activated portal
 
     private Tongue_Grapple tongueGrapple;
 
@@ -54,9 +56,16 @@ public class Portal : MonoBehaviour
         // Set activeColor based on portalColor
         activeColor = GetColorFromPortalColor(portalColor);
 
-        SetInactiveState();
-
         tongueGrapple = Object.FindFirstObjectByType<Tongue_Grapple>();
+
+        if (portalColor == PortalColor.None)
+        {
+            ActivatePortal();
+        }
+        else
+        {
+            SetInactiveState();
+        }
     }
 
     private void SetInactiveState()
@@ -74,6 +83,11 @@ public class Portal : MonoBehaviour
         if (portalRenderer != null)
         {
             portalRenderer.material.color = activeColor;
+        }
+
+        if (portalColor != PortalColor.None)
+        {
+            LastActivatedPortal = this;
         }
     }
 
@@ -103,9 +117,21 @@ public class Portal : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!isActive || teleportDestination == null) return;
+        if (!isActive) return;
 
-        // Detach grapple immediately if applicable
+        Transform destination = teleportDestination;
+
+        if (portalColor == PortalColor.None)
+        {
+            if (LastActivatedPortal != null)
+            {
+                destination = LastActivatedPortal.teleportDestination;
+            }
+        }
+
+        if (destination == null) return;
+
+        // Detach grapple immediately if applicable         
         if (tongueGrapple != null)
         {
             tongueGrapple.DetachIfAttached(other.gameObject);
@@ -113,15 +139,15 @@ public class Portal : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            StartCoroutine(TeleportWithDelay(other.gameObject));
+            StartCoroutine(TeleportWithDelay(other.gameObject, destination));
         }
         else if (other.CompareTag("Object"))
         {
-            other.transform.position = teleportDestination.position;
+            other.transform.position = destination.position;
         }
     }
 
-    private IEnumerator TeleportWithDelay(GameObject target)
+    private IEnumerator TeleportWithDelay(GameObject target, Transform destination)
     {
         Rigidbody_Player_Controller playerController = target.GetComponent<Rigidbody_Player_Controller>();
         if (playerController != null)
@@ -136,8 +162,20 @@ public class Portal : MonoBehaviour
 
         // Disable child game objects
         Transform torch = target.transform.Find("Torch");
+        Transform fire = torch != null ? torch.Find("Fire") : null;
+        ParticleSystem fireParticles = fire != null ? fire.GetComponent<ParticleSystem>() : null;
+        
+        // Check if fire was playing before teleport
+        bool wasFirePlaying = fireParticles != null && fireParticles.isPlaying;
+
+        // Disable visuals
         if (torch != null)
+        {
             torch.gameObject.SetActive(false);
+        }
+        Light light = torch != null ? torch.GetComponentInChildren<Light>() : null;
+        bool wasLightEnabled = light != null && light.enabled;
+        if (light != null) light.enabled = false;
 
         // Disable CharacterController if player
         CharacterController cc = target.GetComponent<CharacterController>();
@@ -145,31 +183,38 @@ public class Portal : MonoBehaviour
 
         // Hide Line Renderer
         LineRenderer line = target.GetComponentInChildren<LineRenderer>();
-        if (line != null)
-            line.positionCount = 0;
+        if (line != null) line.positionCount = 0;
 
         // Wait delay
         yield return new WaitForSeconds(teleportDelay);
 
         // Move to destination
-        target.transform.position = teleportDestination.position;
+        target.transform.position = destination.position;
 
         // Re enable player movement after all visuals are restored
-        if (playerController != null)
-            playerController.ResumeControls();
+        if (playerController != null) playerController.ResumeControls();
 
         // Re enable renderers
         foreach (Renderer rend in renderers)
             rend.enabled = true;
 
         // Re enable child game objects
-        if (torch != null)
-            torch.gameObject.SetActive(true);
+        if (torch != null) torch.gameObject.SetActive(true);
+
+        // Re enable light if it was on
+        if (light != null && wasLightEnabled) light.enabled = true;
+
+        // Re enable fire if it was playing
+        if (fireParticles != null)
+        {
+            if (wasFirePlaying) fireParticles.Play();
+            else fireParticles.Stop();
+        }
 
         // Reactivate CharacterController
-        if (cc != null) cc.enabled = true;
-
-        if (line != null)
+        if (cc != null) 
+            cc.enabled = true;
+        if (line != null) 
             line.enabled = true;
     }
 

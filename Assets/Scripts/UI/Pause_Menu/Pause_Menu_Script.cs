@@ -3,25 +3,33 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using static UnityEditor.Experimental.GraphView.GraphView;
+using UnityEngine.UI;
 
 public class Pause_Menu_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [Pause_Menu_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington]
+    // Contributors: [Ethan Cherrington, George Barrett]
     // Created: [09/07/25]
     // Description: [Responsible for background blur + bringing up the pause menu.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [09/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [28/07/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
+    [SerializeField] public GameObject _firstButton;
+    private bool _isButtonSet = false;
+    [SerializeField] private Confirm_Script _script;
+
+    // Blur Variables
     private Volume _vol;
     private VolumeProfile _volProfile;
     private DepthOfField _volDOF;
@@ -30,14 +38,23 @@ public class Pause_Menu_Script : MonoBehaviour
     private float _currentFocusDistance;
     private float _startingFocusDistance = 5f;
 
+    // Pause Image Canvas (Holds the buttons and whatnot)
     private Canvas _pauseImage;
 
+    // Just a bool to check if the game is paused.
     private bool _paused;
+
+    // To reload the scene with the restart button.
+    private Scene _scene;
+    private string _currentScene;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        _scene = SceneManager.GetActiveScene();
+        _currentScene = _scene.name;
 
         _paused = false;
         _pauseImage = GetComponentInChildren<Canvas>();
@@ -66,7 +83,7 @@ public class Pause_Menu_Script : MonoBehaviour
     void GetInputs()
     {
 
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P) && _script._confirmCanvas.activeSelf == false)
         {
 
             if (!_paused)
@@ -79,6 +96,7 @@ public class Pause_Menu_Script : MonoBehaviour
             {
                 _paused = false;
                 _currentFocusDistance += 50f * Time.deltaTime;
+                _isButtonSet = false;
             }
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
@@ -87,7 +105,7 @@ public class Pause_Menu_Script : MonoBehaviour
     void PauseBehaviour()
     {
 
-        if (!_paused)
+        if (!_paused) // Behaviour when the game is upaused.
         {
 
             _pauseImage.enabled = false;
@@ -96,16 +114,28 @@ public class Pause_Menu_Script : MonoBehaviour
             Time.timeScale = 1;
 
         }
-        else
+        else // Behaviour for when the game is paused.
         {
 
             _pauseImage.enabled = true;
 
             _currentFocusDistance -= 50f * Time.deltaTime;
+
+            if (!_isButtonSet)
+            {
+                SetFirstButton();
+            }
+
             StartCoroutine(PauseDelay());
 
         }
 
+    }
+
+    private void SetFirstButton()
+    {
+        EventSystem.current.SetSelectedGameObject(_firstButton);
+        _isButtonSet = true;
     }
 
     IEnumerator PauseDelay()
@@ -116,6 +146,49 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
+    public void ResumeButton()
+    {
 
+        _paused = false;
+        _currentFocusDistance += 50f * Time.deltaTime;
+
+    }
+
+    public void RestartButton()
+    {
+        if (_paused)
+        {
+            _script.Activate("Restart");
+        }     
+    }
+    /// <summary>
+    /// Calls when scene is confirmed to reset
+    /// </summary>
+    public void RestartScene()
+    {
+        SceneManager.LoadScene(_currentScene);
+
+        // Link this to Jake's scene manager when ready.
+        // Should reload the currently played scene.
+    }
+
+    public void QuitButton()
+    {
+        if (_paused)
+        {
+            _script.Activate("Quit");
+        }
+    }
+    /// <summary>
+    /// Calls when quit is confirmed
+    /// </summary>
+    public void QuitScene()
+    {
+        SceneManager.LoadScene("Level_Select_Screen");
+
+        // Link this to Jake's scene manager when ready.
+        // Should either go back to main menu or level select scene.
+
+    }
 
 }

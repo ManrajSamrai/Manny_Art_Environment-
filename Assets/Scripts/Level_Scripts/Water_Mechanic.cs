@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [14/07/23]
+// Date last modified: [15/07/23]
 // Last modified by: [Veronica]
 //
 // -----------------------------------------------------------------------------
@@ -22,10 +22,17 @@ using UnityEngine.WSA;
 
 public class Water_Mechanic : Switchable_Base   
 {
+    public enum HighOrLow
+    {
+        LowToHigh,
+        HighToLow,
+        Both
+    }
+    public HighOrLow onSelect;
     [SerializeField, Range(0, 1)] float _speedDecrease;
     [SerializeField, Range(0, 50)] private float _highTargetSize;
+    [SerializeField, Range(0,50)] private float _midTargetSize;
     [SerializeField, Range(0, 50)] private float _speedRate = 2f;
-    [SerializeField, Range(0,50)] private float _midHeight;
     [SerializeField] private Transform _respawnPoint;
 
     private bool _isDecreasing = false;
@@ -33,24 +40,30 @@ public class Water_Mechanic : Switchable_Base
     private bool _isActivated = true;    
     Rigidbody_Player_Controller playerMovement;
     private Coroutine _sizeCoroutine;
-    private float lowY;
+    [SerializeField] private float lowY;
+
+
 
     public void Start()
     {
-        lowY = transform.localScale.y;
     }
-    public override void Switch(object switcher, bool enabled = true)
+    //public override void Switch(object switcher, bool enabled = true)
+    //{
+    //    //base.Switch(switcher, enabled);
+    //    if (_sizeCoroutine != null) 
+    //    {
+    //        StopCoroutine(_sizeCoroutine);
+    //    }
+
+    //    _sizeCoroutine = StartCoroutine(SizeControl(enabled));
+    //}
+
+    public override void Switch(object switcher, int pathIndex = 0, bool enabled = true)
     {
-        //base.Switch(switcher, enabled);
-        if (_sizeCoroutine != null) 
-        {
-            StopCoroutine(_sizeCoroutine);
-        }
-
-        _sizeCoroutine = StartCoroutine(SizeControl(enabled));
+        
+        _sizeCoroutine = StartCoroutine(SizeControl(enabled, pathIndex));
     }
-
-    private IEnumerator SizeControl(bool increasing)
+    private IEnumerator SizeControl(bool increasing, int currentIndex)
     {
         float elapsed = 0f;
         float duration = Mathf.Abs(_highTargetSize - lowY) / (_speedRate / 5f);
@@ -60,25 +73,74 @@ public class Water_Mechanic : Switchable_Base
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            if (increasing)
-            {   //bottom to top        
-                _isIncreasing = true;
-                _isDecreasing = false;
-                float newY = Mathf.Lerp(lowY, _highTargetSize, elapsed / duration);
-                scale.y = newY;
-                transform.localScale = Vector3.MoveTowards(transform.localScale, scale,2);
+
+            switch (onSelect) {
+                case HighOrLow.LowToHigh:
+
+                    if (increasing && currentIndex == 0)
+                    {   //bottom to top
+
+                        _isIncreasing = true;
+                        _isDecreasing = false;
+                        float newY = Mathf.Lerp(lowY, _midTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+                    else
+                    {
+
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_midTargetSize, _highTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+
+                    break;
+
+                case HighOrLow.HighToLow:
+
+                    if (increasing && currentIndex == 0)
+                    {
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_highTargetSize, _midTargetSize, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+                    else
+                    {
+                        _isIncreasing = false;
+                        _isDecreasing = true;
+                        float newY = Mathf.Lerp(_midTargetSize, lowY, elapsed / duration);
+                        scale.y = newY;
+                        transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+                    }
+                    break;
+
+
             }
-            else
-            {   //top to bottom
-                _isIncreasing = false;
-                _isDecreasing = true;
-                float newY = Mathf.Lerp(_highTargetSize, lowY, elapsed / duration);
-                scale.y = newY;
-                transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
-            }//help
 
             transform.position = new Vector3(transform.position.x, transform.localScale.y / 2, transform.position.z);
             yield return null;
+            //elapsed += Time.deltaTime;
+            //if (increasing)
+            //{   //bottom to top        
+            //    _isIncreasing = true;
+            //    _isDecreasing = false;
+            //    float newY = Mathf.Lerp(lowY, _highTargetSize, elapsed / duration);
+            //    scale.y = newY;
+            //    transform.localScale = Vector3.MoveTowards(transform.localScale, scale,2);
+            //}
+            //else
+            //{   //top to bottom
+            //    _isIncreasing = false;
+            //    _isDecreasing = true;
+            //    float newY = Mathf.Lerp(_highTargetSize, lowY, elapsed / duration);
+            //    scale.y = newY;
+            //    transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
+            //}//help
+
         }
         
     }
@@ -96,7 +158,7 @@ public class Water_Mechanic : Switchable_Base
         if (!other.gameObject.CompareTag("Player")) { return; }
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
 
-        if (Mathf.Abs(playerMovement.transform.position.y - transform.localScale.y) >= 2)
+        if (Mathf.Abs(playerMovement.transform.position.y - transform.localScale.y) >= 1)
         {
             playerMovement.Respawn(_respawnPoint.position, 1f);
             Debug.Log("GG");
