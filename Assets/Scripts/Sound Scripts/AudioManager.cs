@@ -1,5 +1,5 @@
-using FMOD.Studio;
-using FMODUnity;
+//using FMOD.Studio;
+//using FMODUnity;
 using UnityEngine;
 // -----------------------------------------------------------------------------
 // File: [AudioManager]
@@ -18,16 +18,16 @@ using UnityEngine;
 // -----------------------------------------------------------------------------
 public class AudioManager : MonoBehaviour
 {
-    StudioEventEmitter backgroundMusic;
+    //StudioEventEmitter backgroundMusic;
 
-    public StudioEventEmitter
-        WalkingSound,
-        IdleSound,
-        PressureSound,
-        LeverSound,
-        CollectionDoorSound,
-        SlidingDoorSound,
-        DoorSnapSound;
+    //public StudioEventEmitter
+        //WalkingSound,
+        //IdleSound,
+        //PressureSound,
+        //LeverSound,
+        //CollectionDoorSound,
+        //SlidingDoorSound,
+        //DoorSnapSound;
 
 
 
@@ -40,7 +40,7 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        backgroundMusic = GameObject.Find("BackgroundEmitter").GetComponent<StudioEventEmitter>();
+        //backgroundMusic = GameObject.Find("BackgroundEmitter").GetComponent<StudioEventEmitter>();
     }
 
     // Update is called once per frame

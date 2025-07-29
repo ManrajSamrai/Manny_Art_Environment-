@@ -13,6 +13,7 @@
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class Minecart : MonoBehaviour
 {
@@ -37,6 +38,11 @@ public class Minecart : MonoBehaviour
     public float raycastHeightOffset = 0.5f;
     public float raycastRadius = 0.5f;
     public LayerMask obstacleLayers = Physics.DefaultRaycastLayers;
+
+    [Header("VFX")]
+    [SerializeField] private VisualEffect[] _sparksVFX;
+
+    private void Start() => ToggleSparks();
 
     void Update()
     {
@@ -98,7 +104,7 @@ public class Minecart : MonoBehaviour
     {
         isMoving = false;
         hasCompletedRide = false;
-
+        ToggleSparks();
         if (triggerCollider != null)
             triggerCollider.enabled = true;
 
@@ -108,7 +114,7 @@ public class Minecart : MonoBehaviour
     public void StartMoving()
     {
         if (hasCompletedRide) return;
-
+        ToggleSparks(true);
         isMoving = true;
         _currentWaypointIndex = 0;
         _isReturning = false;
@@ -126,5 +132,22 @@ public class Minecart : MonoBehaviour
 
         if (triggerCollider != null)
             triggerCollider.enabled = true;
+    }
+
+    private void ToggleSparks(bool enabled = false)
+    {
+        if (_sparksVFX == null || _sparksVFX.Length == 0) return;
+        for (int x = 0; x < _sparksVFX.Length; x++)
+        {
+            if (enabled)
+            {
+                _sparksVFX[x].Play();
+            }
+            else
+            {
+                _sparksVFX[x].Stop();
+            }
+        }
+
     }
 }
