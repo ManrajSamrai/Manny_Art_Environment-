@@ -14,13 +14,13 @@ public class Level_Names : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [23/07/25]
-    // Last modified by: [Ethan Cherrington]
+    // Date last modified: [29/07/25]
+    // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     public GameObject _selectedPortal;
-    [SerializeField] Scene_Manager _sceneManager;
+    [SerializeField] private Scene_Manager _sceneManager;
     private string[] _levelNames;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,7 +37,7 @@ public class Level_Names : MonoBehaviour
 
     public void LevelSelect(int _levelNum)
     {
-    //    _levelNames = _selectedPortal.GetComponent<Hut_Portal_Script>()._levelNames;
+        _levelNames = _selectedPortal.GetComponent<Hut_Portal_Script>().scenesToLoad;
 
         Debug.Log($"Loading scene --- " + _levelNames[_levelNum - 1]);
 
