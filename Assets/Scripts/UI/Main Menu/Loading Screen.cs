@@ -27,9 +27,6 @@ public class LoadingScreen : MonoBehaviour
     [SerializeField] private Image _fadeinimage;
     [SerializeField] private Slider _loadingbar;
 
-    private Rigidbody2D _rb;
-    private float speed = 5.0f;
-
     public GameManager gamemanager;
 
     private Text _tipsandtricks;
@@ -38,8 +35,6 @@ public class LoadingScreen : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        _rb = GetComponent<Rigidbody2D>();
 
         messages.Add("tip1");
         messages.Add("tip2");
@@ -79,12 +74,6 @@ public class LoadingScreen : MonoBehaviour
 
             yield return new WaitForEndOfFrame();
         }
-
-        if (HutLoad.isDone)
-        {
-            
-
-        }
     }
 
     // Update is called once per frame
@@ -96,9 +85,5 @@ public class LoadingScreen : MonoBehaviour
 
         }
 
-        float Horizonalmovement = Input.GetAxis("Horizontal");
-        Vector2 movement = new Vector2(Horizonalmovement, 0);
-        _rb.AddForce(movement * speed);
-            
     }
 }
