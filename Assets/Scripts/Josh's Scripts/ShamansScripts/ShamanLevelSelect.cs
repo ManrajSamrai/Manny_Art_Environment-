@@ -4,23 +4,34 @@ using UnityEngine.UI;
 
 public class ShamanLevelSelect : MonoBehaviour
 {
-    [Header("List of Scenes to Load!")]
-    public List<string> scenesToLoad = new List<string>();
+    [Header("List of Hats to Load!")]
+    public List<GameObject> HatToLoad = new List<GameObject>();
 
-    [Header("Prices for each scene")]
-    public List<int> scenePrices = new List<int>();
+    [Header("Prices for each Hat")]
+    public List<int> hatPrices = new List<int>();
 
     [Header("UI")]
     public GameObject menuPanel;
     public GameObject levelButtonPrefab;
     public Transform buttonContainer;
 
-    public static string selectedScene; // THIS IS THE TELEPORT SCENE NAME / REFERENCE
+    public static string selectedHat; // THIS IS THE TELEPORT SCENE NAME / REFERENCE
 
     private LevelSelect_Menu levelSelectMenu;
 
+
+
+
+
+
     public bool isMenuOpen = false;
     public bool isAYSMenuOpen = false;
+
+
+
+
+
+
 
     private void Start()
     {
@@ -36,6 +47,7 @@ public class ShamanLevelSelect : MonoBehaviour
             CloseMenu();
         }
     }
+    // this is to refresh
 
     private void GenerateButtons()
     {
@@ -45,21 +57,21 @@ public class ShamanLevelSelect : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        for (int i = 0; i < scenesToLoad.Count; i++)
+        for (int i = 0; i < HatToLoad.Count; i++)
         {
             GameObject buttonObject = Instantiate(levelButtonPrefab, buttonContainer);
 
             Text buttonText = buttonObject.GetComponentInChildren<Text>();
-            buttonText.text = scenesToLoad[i];
+            buttonText.text = HatToLoad[i].name;
 
             LevelUnlock buttonScript = buttonObject.GetComponent<LevelUnlock>();
             if (buttonScript != null)
             {
-                buttonScript.sceneToLoad = scenesToLoad[i];
+                buttonScript.sceneToLoad = HatToLoad[i].name;
 
                 // Safely assign price or default to 0
-                if (scenePrices != null && i < scenePrices.Count)
-                    buttonScript.price = scenePrices[i];
+                if (hatPrices != null && i < hatPrices.Count)
+                    buttonScript.price = hatPrices[i];
                 else
                     buttonScript.price = 0;
             }

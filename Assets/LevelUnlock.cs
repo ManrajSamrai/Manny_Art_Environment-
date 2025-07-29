@@ -29,7 +29,7 @@ public class LevelUnlock : MonoBehaviour
             _button.onClick.AddListener(OnClick);
         }
 
-        if (LevelSaveController.IsLevelUnlocked(sceneToLoad) && priceText != null)
+        if (LevelSaveController.IsHatUnlocked(sceneToLoad) && priceText != null)
         {
             priceText.text = "Unlocked";
         }
@@ -41,10 +41,10 @@ public class LevelUnlock : MonoBehaviour
         if (_coinManager == null || _shamanLevelSelect == null)
             return;
 
-        if(LevelSaveController.IsLevelUnlocked(sceneToLoad))
+        if(LevelSaveController.IsHatUnlocked(sceneToLoad))
         {
             Debug.Log("Level already unlocked, loading scene directly.");
-            ShamanLevelSelect.selectedScene = sceneToLoad;
+            ShamanLevelSelect.selectedHat = sceneToLoad; // THIS IS WHERE YOU CHANGE THE HAT THAT IS ATTACHED TO THE PLAYER
             _shamanLevelSelect.CloseMenu();
             return;
         }
@@ -52,7 +52,7 @@ public class LevelUnlock : MonoBehaviour
 
         if (_coinManager.playerCoins >= price)
         {
-            ShamanLevelSelect.selectedScene = sceneToLoad;
+            ShamanLevelSelect.selectedHat = sceneToLoad;
             _shamanLevelSelect.CloseMenu();
             _shamanLevelSelect.OpenAYSMenu();
             // Here you can later deduct coins when player confirms

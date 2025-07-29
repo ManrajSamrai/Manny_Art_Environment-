@@ -8,16 +8,16 @@ public class ShamanPortal : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         
-        if(!string.IsNullOrEmpty(ShamanLevelSelect.selectedScene))
-        {
-
-            SceneManager.LoadScene(ShamanLevelSelect.selectedScene);
-
-        }
-        else
-        {
-            Debug.Log("No Level Selected");
-        }
+        //if(!string.IsNullOrEmpty(ShamanLevelSelect.selectedScene))
+        //{
+        //
+        //    SceneManager.LoadScene(ShamanLevelSelect.selectedScene);
+        //
+        //}
+        //else
+        //{
+        //    Debug.Log("No Level Selected");
+        //}
     }
 
 }

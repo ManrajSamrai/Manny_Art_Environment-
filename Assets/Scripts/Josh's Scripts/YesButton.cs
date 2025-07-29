@@ -15,14 +15,14 @@ public class YesButton : MonoBehaviour
 
     public void OnYesPress()
     {
-        string sceneToLoad = ShamanLevelSelect.selectedScene;
-        int index = _shamanLevelSelect.scenesToLoad.IndexOf(sceneToLoad);
-        int price = _shamanLevelSelect.scenePrices[index];
+        string hatToLoad = ShamanLevelSelect.selectedHat;
+        int index = _shamanLevelSelect.HatToLoad.FindIndex(h => h.name == hatToLoad);
+        int price = _shamanLevelSelect.hatPrices[index];
 
 
         _coinManager.playerCoins -= price;
 
-        LevelSaveController.UnlockLevel(sceneToLoad);
+        LevelSaveController.UnlockHat(hatToLoad);
 
         _shamanLevelSelect.CloseAYSMenu();
         _shamanLevelSelect.OpenMenu();

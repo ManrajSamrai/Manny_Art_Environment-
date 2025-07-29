@@ -1084,7 +1084,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63c1b6ce826c4a43815b39e78f1a3f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  portal: {fileID: 7003037788956770535}
+  portal: {fileID: 0}
   playerInside: 0
 --- !u!1 &899893129 stripped
 GameObject:
@@ -2383,19 +2383,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5266611303938839286}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5266611303938839287}
-        m_TargetAssemblyTypeName: YesButton, Assembly-CSharp
-        m_MethodName: OnYesPress
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1051485397780412833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2512,7 +2500,6 @@ GameObject:
   - component: {fileID: 627392348087033900}
   - component: {fileID: 657018809065465894}
   - component: {fileID: 7003037788956770534}
-  - component: {fileID: 7003037788956770535}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -2899,28 +2886,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1284301030352406102}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ad53b367cd393f40847e56682be4658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &7003037788956770535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1284301030352406102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47d842892eef584438dacdff6be1c431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scenesToLoad:
-  - Josh'sTestScene
-  - ScottsMechanicScene
-  scenePrices: 0300000004000000
-  menuPanel: {fileID: 1229059582632268070}
-  levelButtonPrefab: {fileID: 1960754852170030539, guid: be7f49d14f52b0448a56dd99845f4d30, type: 3}
-  buttonContainer: {fileID: 795725089}
+  HatToLoad:
+  - {fileID: 0}
+  - {fileID: 0}
+  hatPrices: 
+  menuPanel: {fileID: 0}
+  levelButtonPrefab: {fileID: 0}
+  buttonContainer: {fileID: 0}
   isMenuOpen: 0
   isAYSMenuOpen: 0
 --- !u!114 &7351410359947439465
