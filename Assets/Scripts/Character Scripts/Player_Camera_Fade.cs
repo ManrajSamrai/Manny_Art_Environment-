@@ -25,7 +25,7 @@ namespace LostRealms.Player {
         private Camera _mainCamera;
         private List<Renderer> _fadedRenderers;
 
-        private void Start() {
+        private void Awake() {
             _mainCamera = Camera.main;
             _fadedRenderers = new List<Renderer>();
             Collider[] caught = Physics.OverlapSphere(transform.position, 40f, _detectionMask);
@@ -34,7 +34,7 @@ namespace LostRealms.Player {
                 if (!caught[x].TryGetComponent(out Renderer renderer)) continue;
                 if (renderer.material.shader != _targetShader) continue;
                 _fadedRenderers.Add(renderer);
-                caught[x].gameObject.layer = LayerMask.NameToLayer("Stencil_Removal");
+                //caught[x].gameObject.layer = LayerMask.NameToLayer("Stencil_Removal");
                 SetupNewMaterial(renderer);
             }
         }
