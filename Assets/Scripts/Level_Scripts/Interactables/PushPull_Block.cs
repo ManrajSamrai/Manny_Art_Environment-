@@ -23,7 +23,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Splines;
 using UnityEngine.UIElements;
 using UnityEngine.Windows;
-using FMODUnity;
+//using FMODUnity;
 using static UnityEngine.UI.Image;
 
 public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
@@ -82,10 +82,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isForBack = false;
     private FixedJoint _fixedJoint;
 
-    StudioEventEmitter _movingBlock;
+    //StudioEventEmitter _movingBlock;
     private void Awake()
     {
-        _movingBlock = GetComponent<StudioEventEmitter>();
+        //_movingBlock = GetComponent<StudioEventEmitter>();
 
         _block = transform.gameObject;
         _blockRB = GetComponent<Rigidbody>();

@@ -1,4 +1,4 @@
-using FMODUnity;
+//using FMODUnity;
 using System.Collections;
 using Unity.Hierarchy;
 using UnityEngine;
@@ -23,15 +23,15 @@ public class SlidingPressurePlate : MonoBehaviour
     [SerializeField] Transform _slidingPointClosed, _slidingPointOpen;
     [SerializeField] float _slidingSpeed;
     [SerializeField] float _holdAmount;
-   StudioEventEmitter slidingDoorEmitter, doorSnapEmitter;
+    //StudioEventEmitter slidingDoorEmitter, doorSnapEmitter;
 
     float interval = 0;
 
 
     private void Awake()
     {
-        slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
-        doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
+        //slidingDoorEmitter = _slidingDoor.GetComponent<StudioEventEmitter>();
+        //doorSnapEmitter = _slidingPointClosed.GetComponentInParent<StudioEventEmitter>();
     }
     public IEnumerator SlidingDoor(Transform target, bool opening) 
     {
@@ -63,7 +63,7 @@ public class SlidingPressurePlate : MonoBehaviour
         StartCoroutine(SlidingDoor(_slidingPointOpen, interval < 0.5));
         if (other.gameObject.CompareTag("Player")) 
         {
-            slidingDoorEmitter.Play();
+            //slidingDoorEmitter.Play();
         }
     }
 
@@ -71,8 +71,8 @@ public class SlidingPressurePlate : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player")) 
         {
-            doorSnapEmitter.Play();
-            slidingDoorEmitter.Stop();
+            //doorSnapEmitter.Play();
+            //slidingDoorEmitter.Stop();
         }
 
         StopAllCoroutines();

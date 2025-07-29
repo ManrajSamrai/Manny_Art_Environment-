@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using FMODUnity;
+//using FMODUnity;
 public class TimedPressurePlate : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
@@ -19,7 +19,7 @@ public class TimedPressurePlate : MonoBehaviour
     // -----------------------------------------------------------------------------
     [SerializeField] GameObject _timedDoor;
 
-    StudioEventEmitter plateSoundEmitter;
+    //StudioEventEmitter plateSoundEmitter;
 
     [SerializeField] float _doorTime;
     float plateTimer;
@@ -27,13 +27,13 @@ public class TimedPressurePlate : MonoBehaviour
 
     void Awake() 
     {
-        plateSoundEmitter = GetComponent<StudioEventEmitter>();
+        //plateSoundEmitter = GetComponent<StudioEventEmitter>();
     }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            plateSoundEmitter.Play();
+            //plateSoundEmitter.Play();
         }
     }
     private void OnTriggerStay(Collider other)
