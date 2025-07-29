@@ -1,5 +1,68 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1377325551313258058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4488394597655080576}
+  - component: {fileID: 6887951083492744298}
+  m_Layer: 0
+  m_Name: HatCollectSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4488394597655080576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377325551313258058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6218152947711726560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6887951083492744298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377325551313258058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1465271353
+      Data2: 1256335423
+      Data3: 1997054593
+      Data4: -2058488108
+    Path: event:/Player/GainHatHealth
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &2531049057670012124
 GameObject:
   m_ObjectHideFlags: 0
@@ -15,6 +78,8 @@ GameObject:
   - component: {fileID: 522772864874525645}
   - component: {fileID: 2121723605916055934}
   - component: {fileID: 6916060555699489031}
+  - component: {fileID: 2583994450749650685}
+  - component: {fileID: 8713502342211263233}
   m_Layer: 0
   m_Name: Chest_Body
   m_TagString: Coin Chest
@@ -36,6 +101,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5987238115297997030}
+  - {fileID: 4488394597655080576}
   - {fileID: 943070909220160106}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -227,6 +293,53 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _hatPrefab: {fileID: 144567027861414027, guid: 942298898b46e4f48a13beae8e3e5abc, type: 3}
+--- !u!114 &2583994450749650685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2531049057670012124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1290758598
+      Data2: 1199021142
+      Data3: 1878754702
+      Data4: -99351005
+    Path: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &8713502342211263233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2531049057670012124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49422f86a77f024cb8ed93f899cc603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CoinCollectSound: {fileID: 0}
+  HatCollectSound: {fileID: 0}
+  OpenSound: {fileID: 0}
+  ShakeSound: {fileID: 0}
 --- !u!1 &2985760068376880300
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,11 +470,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -485106966
-      Data2: 1304872141
-      Data3: -996806782
-      Data4: -1177379070
-    Path: event:/Collectibles/Treasure Chest/Open_Chest
+      Data1: -644158669
+      Data2: 1312495260
+      Data3: -1711516523
+      Data4: 890834015
+    Path: event:/Level_Elements/Collectibles/Treasure_Chest/Open_Chest
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -384,7 +497,7 @@ GameObject:
   - component: {fileID: 5987238115297997030}
   - component: {fileID: 2448670465553811431}
   m_Layer: 0
-  m_Name: CollectableSound
+  m_Name: CoinCollectSound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -420,11 +533,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -1871542899
-      Data2: 1181797271
-      Data3: -1539072887
-      Data4: -1089709742
-    Path: event:/Collectibles/CoinCollection
+      Data1: 1048321167
+      Data2: 1295706048
+      Data3: -35402850
+      Data4: -737834819
+    Path: event:/Level_Elements/Collectibles/CoinCollection
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
