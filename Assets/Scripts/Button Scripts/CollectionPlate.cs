@@ -1,4 +1,4 @@
-//using FMODUnity;
+using FMODUnity;
 using UnityEngine;
 
 // -----------------------------------------------------------------------------
@@ -19,7 +19,7 @@ public class CollectionPlate : MonoBehaviour
 {
     PlateCollectionManager _plateCollectionManager;
     Collider _plateCollider;
-    //[SerializeField] StudioEventEmitter _pressureSoundEmitter;
+    [SerializeField] StudioEventEmitter _pressureSoundEmitter;
 
     private void Awake()
     {
@@ -40,7 +40,7 @@ public class CollectionPlate : MonoBehaviour
     {
         if (_plateCollider.enabled)
         {
-            //_pressureSoundEmitter.Play();
+            _pressureSoundEmitter.Play();
             _plateCollectionManager.AmountPressed++;
         }
     }

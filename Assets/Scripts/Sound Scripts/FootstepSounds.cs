@@ -14,7 +14,7 @@
 // -----------------------------------------------------------------------------
 
 using UnityEngine;
-//using FMODUnity;
+using FMODUnity;
 
 [RequireComponent(typeof(Animator))]
 public class FootstepSounds : MonoBehaviour //Make it set movement speed to always be x value when holding an item of a higher weight type than Light
@@ -23,7 +23,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     // temporary - Itsa me Mattia
     private Animator _animator;
     private Rigidbody _rb;
-    //private StudioEventEmitter footstepEvent;
+    private StudioEventEmitter footstepEvent;
     bool _isOnSurface = false;
 
     
@@ -34,7 +34,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
     {
         _animator = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
-        //footstepEvent = GetComponent<StudioEventEmitter>();
+        footstepEvent = GetComponent<StudioEventEmitter>();
     }
 
     /*private void Start()
@@ -71,7 +71,7 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         {
             
 
-            //footstepEvent.Stop();
+            footstepEvent.Stop();
 
         }
 
@@ -88,8 +88,8 @@ public class FootstepSounds : MonoBehaviour //Make it set movement speed to alwa
         if (_isOnSurface)
         {
 
-            //footstepEvent.Play();
-            //footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
+            footstepEvent.Play();
+            footstepEvent.EventInstance.setParameterByNameWithLabel("Material", _currentFootstepMaterial.ToString());
             Debug.Log(_currentFootstepMaterial.ToString());
         }
     }
