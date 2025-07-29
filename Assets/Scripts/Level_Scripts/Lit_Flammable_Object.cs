@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/2025]
+// Date last modified: [29/07/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -55,8 +55,9 @@ namespace LostRealms.Level {
         //    }
         //}
         #endregion
-        
-        
+
+        private void Start() => UpdateSources(State == FlammableType.Lit);
+
         public void Interact(Player_item_Handler player) {
             if (player.HeldTorch == null) return;
             if(State == FlammableType.Lit && player.HeldTorch.State == FlammableType.Unlit) {
@@ -66,21 +67,31 @@ namespace LostRealms.Level {
             }
         }
 
+        private void UpdateSources(bool enable = false)
+        {
+            foreach (GameObject obj in _lightSources)
+            {
+                obj.SetActive(enable);
+            }
+        }
+
         public override void UpdateState(FlammableType newState) {
             State = newState;
             OnStateUpdate?.Invoke(newState);
             switch (State) {
                 case FlammableType.Lit:
                     //Light up area
-                    foreach(GameObject obj in _lightSources) {
-                        obj.SetActive(true);
-                    }
+                    //foreach(GameObject obj in _lightSources) {
+                    //    obj.SetActive(true);
+                    //}
+                    UpdateSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    foreach(GameObject obj in _lightSources) {
-                        obj.SetActive(false);
-                    }
+                    //foreach(GameObject obj in _lightSources) {
+                    //    obj.SetActive(false);
+                    //}
+                    UpdateSources();
                     break;
             }
         }
