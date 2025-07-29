@@ -12,7 +12,7 @@
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
-using FMODUnity;
+//using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -36,6 +36,7 @@ namespace LostRealms.Level {
         [SerializeField, Range(0, 30f)] private float _platformSpeed = 5f;
         [SerializeField, Range(0, 30f)] private float _platformRotationSpeed = 5f;
         [SerializeField, Tooltip("How many seconds the platform will stay stationary for when reaching their destination."), Range(0f, 5f)] private float _stationaryTime = 1f;
+        [SerializeField, Tooltip("Whether or not the platform will teleport Koa on top of it when it detects Koa underneath while moving.")] private bool _performSquishChecks = true;
         private Dictionary<uint, Transform[]> _pathDict;
         private Dictionary<uint, MovePath> _movePathDict;
         private int _currentPointIndex = 0;
@@ -47,12 +48,13 @@ namespace LostRealms.Level {
         private uint _previousSwitchType = 0;
         private List<Transform> _lateUpdatCollection;
         private List<Transform> _lateUpdateRemoval;
+        private Vector3 _previousPosition;
 
         bool _isOnPlatform;
-        StudioEventEmitter _movingSound;
+        //StudioEventEmitter _movingSound;
 
         private void Start() {
-            _movingSound = GetComponent<StudioEventEmitter>();
+            //_movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
             _lateUpdatCollection = new List<Transform>();
@@ -63,6 +65,7 @@ namespace LostRealms.Level {
             }
             _pathDict.TryGetValue(0, out _moveTargets);
             _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[0].position);
+            _previousPosition = transform.position;
         }
 
         public override void Switch(uint pathIndex) {
@@ -107,7 +110,6 @@ namespace LostRealms.Level {
         }
 
         private void FixedUpdate() { // Using FixedUpdate so that it moves the platform in time with the physics engine to prevent awkward jitter for the player.
-            PerformSquishCheck();
             float distance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
             if (distance <= 0.001f && _currentIdleTime <= 0) { //distance <= 0.05f
                 transform.position = _moveTargets[_currentPointIndex].position;
@@ -144,7 +146,8 @@ namespace LostRealms.Level {
                 float perc = (distance / _originalTargetDistance) * 100;
                 transform.position = Vector3.Lerp(transform.position, _moveTargets[_currentPointIndex].position, perc > 0.25f ? _platformSpeed * Time.fixedDeltaTime : (_platformSpeed * 0.3f) * Time.fixedDeltaTime);
             }
-
+            PerformSquishCheck();
+            _previousPosition = transform.position;
         }
 
         private void LateUpdate() //Attempt to fix the weird physics interavtion with the push-pull block, doesn't seem to affect it. Seems to be related to the movement logic in the push-pull block where the FixedUpdate position it.
@@ -181,6 +184,7 @@ namespace LostRealms.Level {
         }
 
         private void PerformSquishCheck() {
+            if (_previousPosition == transform.position || !_performSquishChecks) return;
             RaycastHit[] hits = Physics.BoxCastAll(transform.position, new Vector3(transform.localScale.x * 0.45f, transform.localScale.y * 0.5f, transform.localScale.z * 0.45f), Vector3.down, transform.rotation, transform.localScale.y, LayerMask.GetMask("Player", "Interactable"));
             for (int x = 0; x < hits.Length; x++) {
                 Transform obj = hits[x].transform.transform;

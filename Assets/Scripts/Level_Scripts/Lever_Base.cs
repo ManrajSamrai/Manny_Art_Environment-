@@ -19,7 +19,8 @@ namespace LostRealms.Level {
     public enum Lever_Type {
         Toggle,
         Continuous,
-        Timed
+        Timed,
+        Once
     }
 
     public abstract class Lever_Base : MonoBehaviour {

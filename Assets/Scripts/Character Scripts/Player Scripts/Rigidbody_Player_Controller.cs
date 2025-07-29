@@ -14,6 +14,7 @@
 //
 // -----------------------------------------------------------------------------
 using LostRealms.Player;
+using LostRealms.SaveSystem;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -41,6 +42,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     [SerializeField] private AnimationCurve _movementEndCurve;
     [Header("[=== VFX ===]")]
     [SerializeField] private VisualEffect _sprintDustVFX;
+    [SerializeField] private GameObject _snowFootprintVFX;
 
     private Vector3 _moveVector;
     private InputSystem_Actions _inputActions;
@@ -63,7 +65,9 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         if (_sprintDustVFX != null) {
             _sprintDustVFX.Stop();
         }
-
+        if (SceneSaveData.Instance == null || SceneSaveData.Instance.SceneZoneType != LostRealms.Util.ZoneType.Ice) {
+            _snowFootprintVFX.SetActive(false);
+        }
         BaseSpeed = MovementSpeed;
     }
 
@@ -177,9 +181,10 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         }
         _rb.AddForce(new Vector3(camVector.x, 0, camVector.z) * currentForce + _externalForce, ForceMode.Force); //Creating a new vector to ensure y is always 0, due to a bug where angling the camera downwards could allow the player to "fly"
         float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
-        if (totalSpeed >= currentSpeed)
+        //Debug.Log($"Current speed: {totalSpeed} | Current force: {currentForce} | Current Eval: {currentEval} | Current Speed: {currentSpeed}");
+        if (totalSpeed > currentSpeed) //
         {
-            //Debug.Log($"Current speed: {totalSpeed} | Current force: {currentForce} | Current Eval: {currentEval}");
+            //Debug.Log("Exceeded speed limit");
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_previousCamVector.x * MovementSpeed, 0, _previousCamVector.z * MovementSpeed), 1) * currentSpeed + new Vector3(0, _rb.linearVelocity.y, 0);
 
         }
