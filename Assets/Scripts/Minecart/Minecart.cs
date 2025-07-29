@@ -8,11 +8,12 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 23/06/2025
+// Date last modified: 14/07/2025
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class Minecart : MonoBehaviour
 {
@@ -29,50 +30,96 @@ public class Minecart : MonoBehaviour
     [Header("Ignore")]
     public bool isMoving = false;
     public bool hasCompletedRide = false;
-
+    
     private int _currentWaypointIndex = 0;
+    private bool _isReturning = false;
+
+    [Header("Obstacle Check")]
+    public float raycastHeightOffset = 0.5f;
+    public float raycastRadius = 0.5f;
+    public LayerMask obstacleLayers = Physics.DefaultRaycastLayers;
+
+    [Header("VFX")]
+    [SerializeField] private VisualEffect[] _sparksVFX;
+
+    private void Start() => ToggleSparks();
 
     void Update()
     {
-
-        if (!isMoving || hasCompletedRide || waypoints.Length == 0) return;
+        if (!isMoving || waypoints.Length == 0) return;
 
         Transform target = waypoints[_currentWaypointIndex];
+        Vector3 direction = (target.position - transform.position).normalized;
+        float distance = Vector3.Distance(transform.position, target.position);
 
-        Vector3 fullDirection = target.position - transform.position;
-
-        Vector3 flatDirection = new Vector3(fullDirection.x, 0f, fullDirection.z);
-
-        if (flatDirection.sqrMagnitude > 0.01f)
+        Vector3 rayOrigin = transform.position + Vector3.up * raycastHeightOffset;
+        if (Physics.SphereCast(rayOrigin, raycastRadius, direction, out RaycastHit hit, distance, obstacleLayers))
         {
-            Quaternion targetRotation = Quaternion.LookRotation(flatDirection.normalized);
+            Debug.Log("Minecart blocked");
+            EndRideEarly();
+            return;
+        }
+
+        if (direction.sqrMagnitude > 0.01f)
+        {
+            Vector3 lookDirection = _isReturning ? -direction : direction;
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
         }
 
         transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
 
-        // checks to go to next waypoint
         if (Vector3.Distance(transform.position, target.position) < 0.1f)
         {
-            _currentWaypointIndex++;
-            if (_currentWaypointIndex >= waypoints.Length)
+            var waypointComponent = target.GetComponent<MinecartWaypoint>();
+            if (!_isReturning && waypointComponent != null && waypointComponent.returnHere)
             {
-                isMoving = false;
-                hasCompletedRide = true;
+                _isReturning = true;
+                _currentWaypointIndex--;
+                return;
+            }
 
-                if (triggerCollider != null)
-                    triggerCollider.enabled = false;
+            if (_isReturning)
+            {
+                _currentWaypointIndex--;
+                if (_currentWaypointIndex < 0)
+                {
+                    _currentWaypointIndex = 0;
+                    isMoving = false;
+                    Debug.Log("Minecart returned to start");
+                }
+            }
+            else
+            {
+                _currentWaypointIndex++;
+                if (_currentWaypointIndex >= waypoints.Length)
+                {
+                    EndRideEarly();
+                }
             }
         }
+    }
+
+    private void EndRideEarly()
+    {
+        isMoving = false;
+        hasCompletedRide = false;
+        ToggleSparks();
+        if (triggerCollider != null)
+            triggerCollider.enabled = true;
+
+        Debug.Log("Ride ended");
     }
 
     public void StartMoving()
     {
         if (hasCompletedRide) return;
-
+        ToggleSparks(true);
         isMoving = true;
         _currentWaypointIndex = 0;
+        _isReturning = false;
     }
+
     public void SwapPath(Transform[] newWaypoints)
     {
         if (newWaypoints == null || newWaypoints.Length == 0) return;
@@ -81,9 +128,26 @@ public class Minecart : MonoBehaviour
         _currentWaypointIndex = 0;
         hasCompletedRide = false;
         isMoving = true;
+        _isReturning = false;
 
         if (triggerCollider != null)
             triggerCollider.enabled = true;
     }
 
+    private void ToggleSparks(bool enabled = false)
+    {
+        if (_sparksVFX == null || _sparksVFX.Length == 0) return;
+        for (int x = 0; x < _sparksVFX.Length; x++)
+        {
+            if (enabled)
+            {
+                _sparksVFX[x].Play();
+            }
+            else
+            {
+                _sparksVFX[x].Stop();
+            }
+        }
+
+    }
 }

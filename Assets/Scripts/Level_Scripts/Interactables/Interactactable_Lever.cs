@@ -49,6 +49,9 @@ namespace LostRealms.Level {
                 case Lever_Type.Timed:
                     StartCoroutine(TimedLever());
                     break;
+                case Lever_Type.Once:
+                    TriggerTargets(true);
+                    break;
             }
             if (_animCoroutine != null) StopCoroutine(_animCoroutine);
             _animCoroutine = StartCoroutine(AnimateLever());

@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// File: [Cannon]
+// File: [CannonInteract]
 // Author: [Mikyle Yakub]
 // Contributors: [Mikyle Yakub]
 // Created: [03/06/25]
@@ -8,42 +8,64 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [03/07/25]
+// Date last modified: [17/07/25]
 // Last modified by: [Mikyle Yakub]
 //
 // -----------------------------------------------------------------------------
+using LostRealms.Player;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class CannonInteract : MonoBehaviour
+namespace LostRealms.Level.Cannons
 {
-    Cannon cannonScript;
-    List<Cannon> overlappedCannons = new();
-
-    private void OnTriggerEnter(Collider other)
+    public class CannonInteract : CoreInputs
     {
-        if (other.gameObject.GetComponent<Cannon>() != null)
+        Player_item_Handler itemHandler;
+        static List<Cannon> overlappedCannons = new();
+
+        private void Start()
         {
-            overlappedCannons.Add(other.gameObject.GetComponent<Cannon>());
+            itemHandler = gameObject.GetComponent<Player_item_Handler>();
         }
-    }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.GetComponent<Cannon>() != null)
+        private void OnTriggerStay(Collider other)
         {
-            overlappedCannons.Remove(other.gameObject.GetComponent<Cannon>());
-        }
-    }
-
-    void OnActivate()
-    {
-        if (overlappedCannons.Count != 0)
-        {
-            for (int i = overlappedCannons.Count - 1; i > -1; i--)
+            if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon && !overlappedCannons.Contains(cannon))
             {
-                if (overlappedCannons[i].FireCannon() == true) return;
+                overlappedCannons.Add(cannon);
             }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (other.gameObject.GetComponent(typeof(Cannon)) is Cannon cannon)
+            {
+                overlappedCannons.Remove(cannon);
+            }
+        }
+
+        bool IterateArray(List<Cannon> cannons)
+        {
+            for (int i = cannons.Count - 1; i > -1; i--)
+            {
+                cannons[i].Interact(itemHandler);
+                if (cannons[i].Fired) return true;
+            }
+            return false;
+        }
+        protected override void OnInteract(InputAction.CallbackContext context)
+        {
+            if (overlappedCannons.Count != 0)
+            {
+                if (IterateArray(overlappedCannons)) return;
+            }
+
+            //if (overlappedCannonBalls.Count != 0)
+            //{
+            //    IterateArray(null, overlappedCannonBalls);
+            //}
         }
     }
 }
+
