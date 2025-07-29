@@ -1,5 +1,110 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8935941969198525899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Torch/Torch_Extinguished
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Torch/Torch_Extinguished
+  Guid:
+    Data1: 27965934
+    Data2: 1251409470
+    Data3: 116034214
+    Data4: -279640819
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1330
+--- !u!114 &-8354913604492716576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Plates_and_Levers/Crank
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Plates_and_Levers/Crank
+  Guid:
+    Data1: 1507128577
+    Data2: 1144149378
+    Data3: -845738818
+    Data4: 617959631
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 270
+--- !u!114 &-8333722990089683404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Footsteps/Material
+  m_EditorClassIdentifier: 
+  Name: Material
+  StudioPath: 
+  Min: 0
+  Max: 6
+  Default: 0
+  ID:
+    data1: 3972895013
+    data2: 2173514596
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Empty
+  - Wood
+  - Mud
+  - Grass
+  - Sand
+  - Water
+  - Stone
+  Exists: 1
+--- !u!114 &-8264674246348465416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Misc.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Misc.bank
+  Name: Misc
+  StudioPath: bank:/Player/Misc
+  lastModified: 638894034922126417
+  FileSizes:
+  - Name: Desktop
+    Value: 4512
+  Exists: 1
 --- !u!114 &-8116359955283316182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28,6 +133,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-7991296838813054178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Ice/Campfire
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Ice/Campfire
+  Guid:
+    Data1: 1090647185
+    Data2: 1139072893
+    Data3: 1964578978
+    Data4: 1323545880
+  Banks:
+  - {fileID: -4130154282628601851}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 6900
 --- !u!114 &-7860031046306591452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48,6 +180,53 @@ MonoBehaviour:
   - Name: Desktop
     Value: 1794
   Exists: 1
+--- !u!114 &-7844416957835740019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Beach_Castle_Zone_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Beach_Castle_Zone_Mechanics.bank
+  Name: Beach_Castle_Zone_Mechanics
+  StudioPath: bank:/Level Elements/Beach_Castle_Zone_Mechanics
+  lastModified: 638894034922016692
+  FileSizes:
+  - Name: Desktop
+    Value: 153376
+  Exists: 1
+--- !u!114 &-7245810978375289960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/Tablet_Pickup
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/Tablet_Pickup
+  Guid:
+    Data1: -1178811907
+    Data2: 1110362333
+    Data3: 130343586
+    Data4: 508354464
+  Banks:
+  - {fileID: -1905286541831106874}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3300
 --- !u!114 &-6924999053302429063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,6 +247,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
+--- !u!114 &-6303498421473342260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/Firefly_Collectible
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/Firefly_Collectible
+  Guid:
+    Data1: -857232504
+    Data2: 1342116065
+    Data3: -1252217962
+    Data4: 639055308
+  Banks:
+  - {fileID: -1905286541831106874}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 890
 --- !u!114 &-5943712513408275535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114,6 +320,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
+--- !u!114 &-5316478298109997777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/GainHatHealth
+  m_EditorClassIdentifier: 
+  Path: event:/Player/GainHatHealth
+  Guid:
+    Data1: -1465271353
+    Data2: 1256335423
+    Data3: 1997054593
+    Data4: -2058488108
+  Banks:
+  - {fileID: -1305068369423859671}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 640
 --- !u!114 &-5116323608364436155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,6 +366,120 @@ MonoBehaviour:
   FileSizes:
   - Name: Desktop
     Value: 735296
+  Exists: 1
+--- !u!114 &-4976564029865674471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Universal_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Universal_Mechanics.bank
+  Name: Universal_Mechanics
+  StudioPath: bank:/Level Elements/Universal_Mechanics
+  lastModified: 638894034922223470
+  FileSizes:
+  - Name: Desktop
+    Value: 193632
+  Exists: 1
+--- !u!114 &-4683249113213454170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Cave/Track_Switching
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Cave/Track_Switching
+  Guid:
+    Data1: 2099083337
+    Data2: 1110962653
+    Data3: 1328804762
+    Data4: 1189051887
+  Banks:
+  - {fileID: -382347060153739743}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 597
+--- !u!114 &-4416559342597370736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 638894034922106465
+  FileSizes:
+  - Name: Desktop
+    Value: 1036
+  Exists: 1
+--- !u!114 &-4381952729495733381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Level_selected
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Level_selected
+  Guid:
+    Data1: -193190087
+    Data2: 1310376119
+    Data3: -1116744808
+    Data4: 1654251991
+  Banks:
+  - {fileID: -1147913552096910841}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1040
+--- !u!114 &-4130154282628601851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ice_Zone_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Ice_Zone_Mechanics.bank
+  Name: Ice_Zone_Mechanics
+  StudioPath: bank:/Level Elements/Ice_Zone_Mechanics
+  lastModified: 638894034922086804
+  FileSizes:
+  - Name: Desktop
+    Value: 222368
   Exists: 1
 --- !u!114 &-4087381874533501255
 MonoBehaviour:
@@ -154,6 +501,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
+--- !u!114 &-3919130678329359056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Background_Music/Music_Tracks/Placeholder_Music
+  m_EditorClassIdentifier: 
+  Path: event:/Background_Music/Music_Tracks/Placeholder_Music
+  Guid:
+    Data1: 1051402940
+    Data2: 1299581345
+    Data3: 1367251103
+    Data4: 941194194
+  Banks:
+  - {fileID: -1218230370815595337}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 36466
 --- !u!114 &-3867652104454171217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,6 +582,84 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 463
+--- !u!114 &-2024909589483391731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Misc/Falling
+  m_EditorClassIdentifier: 
+  Path: event:/Player/Misc/Falling
+  Guid:
+    Data1: -1277200677
+    Data2: 1305714572
+    Data3: -1524066140
+    Data4: 1235492649
+  Banks:
+  - {fileID: -1305068369423859671}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 957
+--- !u!114 &-1927676593409544199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Impact/Impact
+  m_EditorClassIdentifier: 
+  Name: Impact
+  StudioPath: 
+  Min: 0
+  Max: 6
+  Default: 0
+  ID:
+    data1: 3255227863
+    data2: 4253133003
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Empty
+  - Wood
+  - Grass
+  - Stone
+  - Sand
+  - Water
+  - Mud
+  Exists: 1
+--- !u!114 &-1905286541831106874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Collectibles.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Collectibles.bank
+  Name: Collectibles
+  StudioPath: bank:/Level Elements/Collectibles
+  lastModified: 638894034922046629
+  FileSizes:
+  - Name: Desktop
+    Value: 100416
+  Exists: 1
 --- !u!114 &-1684425330527520687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,6 +687,215 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 462
+--- !u!114 &-1682245043820778475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Misc/Impact
+  m_EditorClassIdentifier: 
+  Path: event:/Player/Misc/Impact
+  Guid:
+    Data1: 1378890490
+    Data2: 1177515500
+    Data3: 883796901
+    Data4: 1988849298
+  Banks:
+  - {fileID: -1305068369423859671}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -1927676593409544199}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1305068369423859671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Surface_SFX.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Surface_SFX.bank
+  Name: Surface_SFX
+  StudioPath: bank:/Player/Surface_SFX
+  lastModified: 638894034922186498
+  FileSizes:
+  - Name: Desktop
+    Value: 358624
+  Exists: 1
+--- !u!114 &-1276320995164177288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Jungle_Zone_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Jungle_Zone_Mechanics.bank
+  Name: Jungle_Zone_Mechanics
+  StudioPath: bank:/Level Elements/Jungle_Zone_Mechanics
+  lastModified: 638894034922106465
+  FileSizes:
+  - Name: Desktop
+    Value: 5216
+  Exists: 1
+--- !u!114 &-1218230370815595337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/BackgroundMusic.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/BackgroundMusic.bank
+  Name: BackgroundMusic
+  StudioPath: bank:/BGM/BackgroundMusic
+  lastModified: 638894034921996759
+  FileSizes:
+  - Name: Desktop
+    Value: 500960
+  Exists: 1
+--- !u!114 &-1205735518266669074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Plates_and_Levers/InteractablesSound
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Plates_and_Levers/InteractablesSound
+  Guid:
+    Data1: 1771679556
+    Data2: 1144028120
+    Data3: -1177450091
+    Data4: -912722759
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 193
+--- !u!114 &-1167181477960259028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Moving_camera
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Moving_camera
+  Guid:
+    Data1: -1153361833
+    Data2: 1083619491
+    Data3: 533016490
+    Data4: 827214781
+  Banks:
+  - {fileID: -1147913552096910841}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3572
+--- !u!114 &-1147913552096910841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/UI.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/UI.bank
+  Name: UI
+  StudioPath: bank:/UI/UI
+  lastModified: 638894034922203528
+  FileSizes:
+  - Name: Desktop
+    Value: 69792
+  Exists: 1
+--- !u!114 &-963514098006594279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Misc/Swing
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Misc/Swing
+  Guid:
+    Data1: 1584063277
+    Data2: 1164577373
+    Data3: -603089531
+    Data4: 230690463
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 643
+--- !u!114 &-664776417114406141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Grasslands_Zone_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Grasslands_Zone_Mechanics.bank
+  Name: Grasslands_Zone_Mechanics
+  StudioPath: bank:/Level Elements/Grasslands_Zone_Mechanics
+  lastModified: 638894034922056607
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
 --- !u!114 &-424444124623611795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,6 +923,53 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 207
+--- !u!114 &-382347060153739743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Cave_Zone_Mechanics.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Cave_Zone_Mechanics.bank
+  Name: Cave_Zone_Mechanics
+  StudioPath: bank:/Level Elements/Cave_Zone_Mechanics
+  lastModified: 638894034922036742
+  FileSizes:
+  - Name: Desktop
+    Value: 89600
+  Exists: 1
+--- !u!114 &-50197797582826423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Misc/Push_Pull_Block
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Misc/Push_Pull_Block
+  Guid:
+    Data1: -1369931911
+    Data2: 1094503275
+    Data3: 1374895745
+    Data4: 1202890768
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1622
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,34 +983,63 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
   EditorBanks:
-  - {fileID: -7860031046306591452}
-  - {fileID: 6144004879991665580}
-  - {fileID: 5857168427548058862}
-  - {fileID: -5116323608364436155}
-  - {fileID: -4087381874533501255}
-  - {fileID: 6549987794715882162}
-  - {fileID: -6924999053302429063}
-  - {fileID: 5439254711323813997}
-  - {fileID: -5724039105567412464}
-  - {fileID: 293715421600876537}
-  - {fileID: 4402303245413631323}
+  - {fileID: 3175297374333331719}
+  - {fileID: -1218230370815595337}
+  - {fileID: -7844416957835740019}
+  - {fileID: -382347060153739743}
+  - {fileID: -1905286541831106874}
+  - {fileID: -664776417114406141}
+  - {fileID: 6587814963205552244}
+  - {fileID: -4130154282628601851}
+  - {fileID: -1276320995164177288}
+  - {fileID: -4416559342597370736}
+  - {fileID: -8264674246348465416}
+  - {fileID: -1305068369423859671}
+  - {fileID: -1147913552096910841}
+  - {fileID: -4976564029865674471}
   EditorEvents:
-  - {fileID: 2235491671089003742}
-  - {fileID: -8116359955283316182}
-  - {fileID: -3867652104454171217}
-  - {fileID: -424444124623611795}
-  - {fileID: 5963033222128433100}
-  - {fileID: -1684425330527520687}
-  - {fileID: 5612381168429597837}
-  - {fileID: -2581370505938505410}
-  - {fileID: 7480481723562333099}
-  - {fileID: 4181680748879339245}
+  - {fileID: -3919130678329359056}
+  - {fileID: 8880117720711556206}
+  - {fileID: 3693378732999911780}
+  - {fileID: 4244186621399616716}
+  - {fileID: -4683249113213454170}
+  - {fileID: 3660383840735348085}
+  - {fileID: 3862937375955221745}
+  - {fileID: 9160010887910595516}
+  - {fileID: -6303498421473342260}
+  - {fileID: 7909728185498793928}
+  - {fileID: 8366710113778942425}
+  - {fileID: -7245810978375289960}
+  - {fileID: -7991296838813054178}
+  - {fileID: 2881654304653534281}
+  - {fileID: 5991059654163618734}
+  - {fileID: 3322965176131019904}
+  - {fileID: 5271239517537145730}
+  - {fileID: -5316478298109997777}
+  - {fileID: -2024909589483391731}
+  - {fileID: -1682245043820778475}
+  - {fileID: 6288040510099834086}
+  - {fileID: -4381952729495733381}
+  - {fileID: 7801449276065889250}
+  - {fileID: -1167181477960259028}
+  - {fileID: 5141261222906245875}
+  - {fileID: -8354913604492716576}
+  - {fileID: 5660339999312851451}
+  - {fileID: 4014552867975550792}
+  - {fileID: -963514098006594279}
+  - {fileID: 6566980441793617538}
+  - {fileID: -1205735518266669074}
+  - {fileID: -50197797582826423}
+  - {fileID: 1941241271671371754}
+  - {fileID: 6221771919947071539}
+  - {fileID: 5229186731874045166}
+  - {fileID: -8935941969198525899}
   EditorParameters: []
   MasterBanks:
-  - {fileID: 6144004879991665580}
+  - {fileID: -4416559342597370736}
   StringsBanks:
-  - {fileID: -7860031046306591452}
-  cacheTime: 638875731677903096
+  - {fileID: 3175297374333331719}
+  cacheTime: 638894034922223470
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -324,6 +1061,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
+--- !u!114 &1941241271671371754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Torch/Setting_Torch_Alight
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Torch/Setting_Torch_Alight
+  Guid:
+    Data1: -144961622
+    Data2: 1160499351
+    Data3: -1551708485
+    Data4: 1631252063
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5629
 --- !u!114 &2235491671089003742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,6 +1115,188 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 41965
+--- !u!114 &2881654304653534281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Ice/Freezing
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Ice/Freezing
+  Guid:
+    Data1: -306745954
+    Data2: 1116146375
+    Data3: -754483535
+    Data4: -100664600
+  Banks:
+  - {fileID: -4130154282628601851}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 7007
+--- !u!114 &3175297374333331719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 638894034922116603
+  FileSizes:
+  - Name: Desktop
+    Value: 3616
+  Exists: 1
+--- !u!114 &3322965176131019904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Misc/Drop_Item
+  m_EditorClassIdentifier: 
+  Path: event:/Player/Misc/Drop_Item
+  Guid:
+    Data1: -1454793680
+    Data2: 1229121596
+    Data3: -450990416
+    Data4: 426955911
+  Banks:
+  - {fileID: -8264674246348465416}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 242
+--- !u!114 &3660383840735348085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Cave/Braking_Minecart
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Cave/Braking_Minecart
+  Guid:
+    Data1: 1687508107
+    Data2: 1132534223
+    Data3: 1883537556
+    Data4: -1124295396
+  Banks:
+  - {fileID: -382347060153739743}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1494
+--- !u!114 &3693378732999911780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Beach/Light_Beam_Reflect
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Beach/Light_Beam_Reflect
+  Guid:
+    Data1: 331410417
+    Data2: 1155354235
+    Data3: 873179536
+    Data4: 912808159
+  Banks:
+  - {fileID: -7844416957835740019}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1043
+--- !u!114 &3862937375955221745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Cave/Water_Drop
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Cave/Water_Drop
+  Guid:
+    Data1: 1173554381
+    Data2: 1324260878
+    Data3: -1232075087
+    Data4: -632907480
+  Banks:
+  - {fileID: -382347060153739743}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3552
+--- !u!114 &4014552867975550792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Torch/Something_Set_Alight
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Torch/Something_Set_Alight
+  Guid:
+    Data1: 518656274
+    Data2: 1180422601
+    Data3: -1123459926
+    Data4: 292682990
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1959
 --- !u!114 &4181680748879339245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,6 +1324,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1622
+--- !u!114 &4244186621399616716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Cave/Rolling_Minecart
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Cave/Rolling_Minecart
+  Guid:
+    Data1: -1519584766
+    Data2: 1131089347
+    Data3: 1923417993
+    Data4: -1515126604
+  Banks:
+  - {fileID: -382347060153739743}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 4783
 --- !u!114 &4402303245413631323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,6 +1371,88 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
+--- !u!114 &5141261222906245875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Button_no
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Button_no
+  Guid:
+    Data1: 1392919271
+    Data2: 1105535889
+    Data3: -1635023975
+    Data4: -1804941404
+  Banks:
+  - {fileID: -1147913552096910841}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1200
+--- !u!114 &5229186731874045166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Plates_and_Levers/Levers
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Plates_and_Levers/Levers
+  Guid:
+    Data1: -846083408
+    Data2: 1197179331
+    Data3: 2005309598
+    Data4: 1739128248
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 140
+--- !u!114 &5271239517537145730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Footsteps/Footsteps
+  m_EditorClassIdentifier: 
+  Path: event:/Player/Footsteps/Footsteps
+  Guid:
+    Data1: -1451948407
+    Data2: 1334362835
+    Data3: 1837589174
+    Data4: 673205271
+  Banks:
+  - {fileID: -1305068369423859671}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -8333722990089683404}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &5439254711323813997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -446,6 +1501,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 643
+--- !u!114 &5660339999312851451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Plates_and_Levers/Collection_Door_Open
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Plates_and_Levers/Collection_Door_Open
+  Guid:
+    Data1: -326994169
+    Data2: 1289701677
+    Data3: -1443892607
+    Data4: 893597438
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 207
 --- !u!114 &5857168427548058862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -465,6 +1547,32 @@ MonoBehaviour:
   FileSizes:
   - Name: Desktop
     Value: 83040
+  Exists: 1
+--- !u!114 &5882907818944322220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Power_Core/PowerCore
+  m_EditorClassIdentifier: 
+  Name: PowerCore
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3258240182
+    data2: 1196092237
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Insert
+  - Eject
   Exists: 1
 --- !u!114 &5963033222128433100
 MonoBehaviour:
@@ -493,6 +1601,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 584
+--- !u!114 &5991059654163618734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Jungles/Flytrap
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Jungles/Flytrap
+  Guid:
+    Data1: 2135172188
+    Data2: 1179345651
+    Data3: -843703127
+    Data4: -1151398765
+  Banks:
+  - {fileID: -1276320995164177288}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 314
 --- !u!114 &6144004879991665580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -513,6 +1648,60 @@ MonoBehaviour:
   - Name: Desktop
     Value: 1036
   Exists: 1
+--- !u!114 &6221771919947071539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Misc/Moving_Platform
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Misc/Moving_Platform
+  Guid:
+    Data1: 1239176618
+    Data2: 1253969827
+    Data3: 1394225819
+    Data4: -1087942556
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 463
+--- !u!114 &6288040510099834086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Hovering_over
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Hovering_over
+  Guid:
+    Data1: -284228602
+    Data2: 1250181645
+    Data3: -570805874
+    Data4: -1980493365
+  Banks:
+  - {fileID: -1147913552096910841}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 192
 --- !u!114 &6549987794715882162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,6 +1718,54 @@ MonoBehaviour:
   Name: Cave zone
   StudioPath: bank:/Cave zone
   lastModified: 638874863746187343
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &6566980441793617538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Misc/Power_Core
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Misc/Power_Core
+  Guid:
+    Data1: 296677180
+    Data2: 1311506914
+    Data3: 529379726
+    Data4: 1600696279
+  Banks:
+  - {fileID: -4976564029865674471}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 5882907818944322220}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6587814963205552244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Health_Related_SFX.bank
+  m_EditorClassIdentifier: 
+  Path: Lost Realms FMOD/Build/Desktop/Health_Related_SFX.bank
+  Name: Health_Related_SFX
+  StudioPath: bank:/Player/Health_Related_SFX
+  lastModified: 638894034922066564
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -592,3 +1829,138 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &7801449276065889250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Button_yes
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Button_yes
+  Guid:
+    Data1: 623546944
+    Data2: 1103335331
+    Data3: -2034160975
+    Data4: -237725588
+  Banks:
+  - {fileID: -1147913552096910841}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1200
+--- !u!114 &7909728185498793928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/CoinCollection
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/CoinCollection
+  Guid:
+    Data1: 1048321167
+    Data2: 1295706048
+    Data3: -35402850
+    Data4: -737834819
+  Banks:
+  - {fileID: -1905286541831106874}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 584
+--- !u!114 &8366710113778942425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
+  Guid:
+    Data1: 1290758598
+    Data2: 1199021142
+    Data3: 1878754702
+    Data4: -99351005
+  Banks:
+  - {fileID: -1905286541831106874}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1500
+--- !u!114 &8880117720711556206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Beach/Rising_water
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Beach/Rising_water
+  Guid:
+    Data1: 2049685275
+    Data2: 1283786265
+    Data3: -514929734
+    Data4: 1031645340
+  Banks:
+  - {fileID: -7844416957835740019}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 11427
+--- !u!114 &9160010887910595516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/Treasure_Chest/Open_Chest
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/Treasure_Chest/Open_Chest
+  Guid:
+    Data1: -644158669
+    Data2: 1312495260
+    Data3: -1711516523
+    Data4: 890834015
+  Banks:
+  - {fileID: -1905286541831106874}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 470
