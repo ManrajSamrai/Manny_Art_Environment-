@@ -14,10 +14,9 @@ using static UnityEngine.Rendering.DebugUI;
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25] 
-// Last modified by: [Alex Costin] 
+// Date last modified: [07/07/25]
+// Last modified by: [Alex Costin]
 //
-// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
@@ -40,26 +39,19 @@ public class Coin_Script : MonoBehaviour
 
     Rigidbody _rb;
     SphereCollider _collider;
-
-
+    StudioEventEmitter _coinSound;
     // Raycast variables
     LayerMask _layerMask;
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 1f;
 
 
-    // sfx
-    StudioEventEmitter _coinSound;
 
-
-
-
-
+        
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        _coinSound = GetComponent<StudioEventEmitter>();
 
         CheckIfChild();
 
@@ -77,7 +69,7 @@ public class Coin_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
-
+        //_coinSound = GetComponent<StudioEventEmitter>();
 
     }
 
@@ -155,7 +147,7 @@ public class Coin_Script : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-
+        
         if (collision.gameObject.CompareTag("Player"))
         {
 
@@ -168,7 +160,7 @@ public class Coin_Script : MonoBehaviour
     private void CoinCollected()
     {
 
-        PlayCoinSound();
+        //_coinSound.Play();
         _collider.enabled = false;
         _rb.useGravity = true;
         _rotationSpeed = 800f;
@@ -176,6 +168,7 @@ public class Coin_Script : MonoBehaviour
         _coinHolderScript.CoinCollected();
 
         StartCoroutine(DestroyCoin());
+
 
     }
 
@@ -192,23 +185,13 @@ public class Coin_Script : MonoBehaviour
         {
 
             _raycastHitTransform = hit.transform;
-            transform.position = new Vector3(_raycastHitTransform.position.x, _raycastHitTransform.position.y + _targetDistanceToGround, _raycastHitTransform.position.z);
+            transform.position = new Vector3 (_raycastHitTransform.position.x, _raycastHitTransform.position.y + _targetDistanceToGround, _raycastHitTransform.position.z);
 
         }
         else
         {
 
         }
-
-
-
-    }
-
-    // null check for coin collection
-    private void PlayCoinSound()
-    {
-        if (_coinSound == null) { return; }
-        _coinSound.Play();
 
     }
 

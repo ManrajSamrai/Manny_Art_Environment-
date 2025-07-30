@@ -41,11 +41,6 @@ public class Level_Names : MonoBehaviour
 
         Debug.Log($"Loading scene --- " + _levelNames[_levelNum - 1]);
 
-        _sceneManager.LoadLevel(_levelNames[_levelNum - 1], gameObject);
-    }
-
-    public void CancelButton()
-    {
-        _selectedPortal.GetComponent<Hut_Portal_Script>().CancelButton();
+    //    _sceneManager.LoadLevel(_levelNames[_levelNum - 1], gameObject);
     }
 }

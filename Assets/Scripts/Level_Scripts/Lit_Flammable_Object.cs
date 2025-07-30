@@ -1,31 +1,24 @@
-﻿
-// -----------------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------------
 // File: [List_Flammable_Object]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney, Alex Costin] 
+// Contributors: [Jake Finney]
 // Created: [04/06/2025]
 // Description: [Any objects that can be lit/unlit.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
+// Date last modified: [29/07/2025]
+// Last modified by: [Jake Finney]
 //
-// Date last modified: [25/07/2025]
-// Last modified by: [Alex Costin]
-//
-//  Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
-
-using FMODUnity;
 using LostRealms.Player;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace LostRealms.Level
-{
-    public class Lit_Flammable_Object : Flammable_Object_Base, IInteractable
-    {
+namespace LostRealms.Level {
+    public class Lit_Flammable_Object : Flammable_Object_Base, IInteractable {
         [SerializeField] private GameObject[] _lightSources;
         public Action<FlammableType> OnStateUpdate;
         private InputSystem_Actions _input;
@@ -63,77 +56,54 @@ namespace LostRealms.Level
         //}
         #endregion
 
-        // sfx
-        [SerializeField] StudioEventEmitter _heatSound;
+        private void Start() => UpdateSources(State == FlammableType.Lit);
 
-        private void Awake()
-        {
-            _heatSound = GetComponentInChildren<StudioEventEmitter>();
-        }
-
-        void Start() { PlayHeatSound(); }
-
-        public void Interact(Player_item_Handler player)
-        {
+        public void Interact(Player_item_Handler player) {
             if (player.HeldTorch == null) return;
-            if (State == FlammableType.Lit && player.HeldTorch.State == FlammableType.Unlit)
-            {
+            if(State == FlammableType.Lit && player.HeldTorch.State == FlammableType.Unlit) {
                 player.HeldTorch.UpdateState(FlammableType.Lit);
-            }
-            else if (State == FlammableType.Unlit && player.HeldTorch.State == FlammableType.Lit)
-            {
+            }else if(State == FlammableType.Unlit && player.HeldTorch.State == FlammableType.Lit) {
                 UpdateState(FlammableType.Lit);
-
             }
         }
 
-        public override void UpdateState(FlammableType newState)
+        private void UpdateSources(bool enable = false)
         {
+            foreach (GameObject obj in _lightSources)
+            {
+                obj.SetActive(enable);
+            }
+        }
+
+        public override void UpdateState(FlammableType newState) {
             State = newState;
             OnStateUpdate?.Invoke(newState);
-            switch (State)
-            {
+            switch (State) {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(true);
-
-                    }
+                    //foreach(GameObject obj in _lightSources) {
+                    //    obj.SetActive(true);
+                    //}
+                    UpdateSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(false);
-                    }
+                    //foreach(GameObject obj in _lightSources) {
+                    //    obj.SetActive(false);
+                    //}
+                    UpdateSources();
                     break;
             }
         }
 
-        private void OnDisable()
-        {
+        private void OnDisable() {
             if (_input == null) return;
             _input.Disable();
-
         }
 
-        private void OnEnable()
-        {
+        private void OnEnable() {
             if (_input == null) return;
             _input.Enable();
-
-        }
-
-
-        // plays flame sound based on null check 
-        void PlayHeatSound()
-        {
-            if (_heatSound == null) { return; }
-            _heatSound.Play();
-
         }
 
     }
