@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1738757765030623131}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalPosition: {x: 0, y: -0.16666666, z: 0.16666667}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -584,7 +584,7 @@ VisualEffect:
       m_Array: []
     m_Vector3f:
       m_Array:
-      - m_Value: {x: -0.000000009835276, y: 0.23000002, z: 0.0000000044756234}
+      - m_Value: {x: -0.000000044703484, y: 0.23, z: 0.000000044703484}
         m_Name: Player_position
         m_Overridden: 1
       - m_Value: {x: -0, y: 0, z: 0}
@@ -710,6 +710,7 @@ GameObject:
   - component: {fileID: 5646684212014476615}
   - component: {fileID: 2382167231468809643}
   - component: {fileID: 7616123822014727365}
+  - component: {fileID: 7906338875277900918}
   m_Layer: 7
   m_Name: Current Player
   m_TagString: Player
@@ -1177,6 +1178,24 @@ MonoBehaviour:
   _fallingSound: {fileID: 3111376028129759662}
   _impactSound: {fileID: 4104598215802836616}
   IsFalling: 1
+--- !u!114 &7906338875277900918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984847590252863468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8168a412e9a73c478c8b8a4e67e2d46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _capsuleRadius: 2
+  _detectionMask:
+    serializedVersion: 2
+    m_Bits: 1
+  _targetShader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  _replacerMaterial: {fileID: 2100000, guid: 1c67d1cbfd85fb240b54aaaba09178a8, type: 2}
 --- !u!1 &7320205644238012060
 GameObject:
   m_ObjectHideFlags: 0
