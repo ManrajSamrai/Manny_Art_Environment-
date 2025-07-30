@@ -24,10 +24,12 @@ public class YesButton : MonoBehaviour
 
         LevelSaveController.UnlockHat(hatToLoad);
 
-        ReplaceHatBaseWithSelectedHat();
-
         _shamanLevelSelect.CloseAYSMenu();
         _shamanLevelSelect.OpenMenu();
+
+        ReplaceHatBaseWithSelectedHat();
+
+        
 
 
     }
