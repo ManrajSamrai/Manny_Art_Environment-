@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class ShamanLevelSelect : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class ShamanLevelSelect : MonoBehaviour
     public GameObject menuPanel;
     public GameObject levelButtonPrefab;
     public Transform buttonContainer;
+    public GameObject yesButton; // Reference to the Yes button in the AYS menu
 
     public static string selectedHat; // THIS IS THE TELEPORT SCENE NAME / REFERENCE
 
@@ -26,6 +28,8 @@ public class ShamanLevelSelect : MonoBehaviour
 
     public bool isMenuOpen = false;
     public bool isAYSMenuOpen = false;
+
+    private GameObject firstButton;
 
 
 
@@ -57,9 +61,16 @@ public class ShamanLevelSelect : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+
         for (int i = 0; i < HatToLoad.Count; i++)
         {
             GameObject buttonObject = Instantiate(levelButtonPrefab, buttonContainer);
+
+            if(firstButton == null)
+            {
+                firstButton = buttonObject; // Set the first button
+            }
+
 
             Text buttonText = buttonObject.GetComponentInChildren<Text>();
             buttonText.text = HatToLoad[i].name;
@@ -74,7 +85,14 @@ public class ShamanLevelSelect : MonoBehaviour
                     buttonScript.price = hatPrices[i];
                 else
                     buttonScript.price = 0;
+
+                
             }
+        }
+
+        if (firstButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(firstButton);
         }
     }
 
@@ -82,6 +100,10 @@ public class ShamanLevelSelect : MonoBehaviour
     {
         levelSelectMenu.OpenLevelSelectMenu();
         isMenuOpen = true;
+
+        EventSystem.current.SetSelectedGameObject(null); // Deselect any button to avoid focus issues
+        EventSystem.current.SetSelectedGameObject(firstButton); // Set focus to the first button in AYS menu
+    
     }
 
     public void CloseMenu()
@@ -94,6 +116,9 @@ public class ShamanLevelSelect : MonoBehaviour
     {
         levelSelectMenu.OpenLevelSelectMenuAYS();
         isAYSMenuOpen = true;
+
+        EventSystem.current.SetSelectedGameObject(null); // Deselect any button to avoid focus issues
+        EventSystem.current.SetSelectedGameObject(yesButton); // Set focus to the first button in AYS menu
     }
 
     public void CloseAYSMenu()

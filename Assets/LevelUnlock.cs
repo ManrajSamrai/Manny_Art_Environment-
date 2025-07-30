@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class LevelUnlock : MonoBehaviour
 {
+    
+
     [Header("Scene Name")]
     public string sceneToLoad;
 
@@ -14,6 +17,8 @@ public class LevelUnlock : MonoBehaviour
     private Coin_Manager _coinManager;
 
     public Text priceText; // Assign in prefab to show coin price
+
+
 
     void Start()
     {

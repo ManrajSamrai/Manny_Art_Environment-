@@ -1,18 +1,19 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class ShamanTriggerSelect : MonoBehaviour
+public class ShamanTriggerSelect : CoreInputs
 {
     public ShamanLevelSelect portal;
     public bool playerInside;
 
-    void Start()
+    protected override void EnabledTasks()
     {
         portal = FindObjectOfType<ShamanLevelSelect>();
     }
 
-    void Update()
+    protected override void OnInteract(InputAction.CallbackContext context)
     {
-        if (playerInside && Input.GetKeyDown(KeyCode.E))
+        if (playerInside)
         {
             if (!portal.isMenuOpen)
             {
