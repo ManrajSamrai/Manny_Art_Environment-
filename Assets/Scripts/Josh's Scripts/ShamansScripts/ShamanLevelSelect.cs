@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 
 public class ShamanLevelSelect : MonoBehaviour
 {
@@ -23,7 +25,7 @@ public class ShamanLevelSelect : MonoBehaviour
 
     public LevelUnlock currentHatToUnlock;
 
-
+    public CinemachineController cameraController;
 
 
 
@@ -100,8 +102,10 @@ public class ShamanLevelSelect : MonoBehaviour
 
     public void OpenMenu()
     {
+        
         levelSelectMenu.OpenLevelSelectMenu();
         isMenuOpen = true;
+        cameraController.SwitchToPlayerCamera(); // Switch back to the player camera
 
         EventSystem.current.SetSelectedGameObject(null); // Deselect any button to avoid focus issues
         EventSystem.current.SetSelectedGameObject(firstButton); // Set focus to the first button in AYS menu
@@ -110,12 +114,16 @@ public class ShamanLevelSelect : MonoBehaviour
 
     public void CloseMenu()
     {
+        
         levelSelectMenu.CloseMenu();
         isMenuOpen = false;
+        
+        cameraController.SwitchToMenuCamera(); // Switch to the level select camera
     }
 
     public void OpenAYSMenu()
     {
+        cameraController.SwitchToPlayerCamera(); // Switch back to the player camera
         levelSelectMenu.OpenLevelSelectMenuAYS();
         isAYSMenuOpen = true;
 
