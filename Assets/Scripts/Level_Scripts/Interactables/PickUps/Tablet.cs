@@ -1,5 +1,3 @@
-
-
 // -----------------------------------------------------------------------------
 // File: [Tablet]
 // Author: [Veronica]
@@ -15,7 +13,6 @@
 //
 // Contribution: [Alex Costin did sfx]  
 // -----------------------------------------------------------------------------
-
 using FMODUnity;
 using LostRealms.Managers;
 using LostRealms.SaveSystem;

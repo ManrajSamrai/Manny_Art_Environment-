@@ -1,9 +1,6 @@
-
-
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
-
 public class FireFly_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------

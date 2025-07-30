@@ -1,6 +1,3 @@
-
-
-
 using FMODUnity;
 using System.Collections;
 using Unity.VisualScripting;

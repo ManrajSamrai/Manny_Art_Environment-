@@ -1,6 +1,3 @@
-
-
-
 // -----------------------------------------------------------------------------
 // File: VenusTrap
 // Author: Joshua Byrne
@@ -26,8 +23,6 @@
 //
 // - Alex Costin
 // Contribution: [Alex Costin did sfx] 
-
-
 
 using FMODUnity;
 using System.Collections;
