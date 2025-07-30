@@ -70,8 +70,10 @@ namespace LostRealms.Level {
                     break;
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");
-                    _coreSoundState.Play();
+                    if (_coreSoundState != null) {
+                        _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");
+                        _coreSoundState.Play();
+                    }
                     break;
             }
             _player.DropItem(true);
@@ -105,7 +107,7 @@ namespace LostRealms.Level {
                 for (int y = 0; y < _switchTargets[x].SwitchTargets.Length; y++) {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
                     PlayCoreSound();
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject");
+                    if(_coreSoundState != null) _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject");
 
 
                 }

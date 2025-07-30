@@ -8,8 +8,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/07/2025]
-// Last modified by: [Alex Costin]
+// Date last modified: [30/07/2025]
+// Last modified by: [Jake Finney]
 //
 //  Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
@@ -67,7 +67,10 @@ namespace LostRealms.Level {
             _heatSound = GetComponentInChildren<StudioEventEmitter>();
         }
 
-        void Start() { PlayHeatSound(); }
+        private void Start() {
+            ToggleHeatSound();
+            UpdateState(State);
+        }
 
         public void Interact(Player_item_Handler player) {
             if (player.HeldTorch == null) return;
@@ -79,24 +82,28 @@ namespace LostRealms.Level {
             }
         }
 
+        private void UpdateSources(bool enable = false)
+        {
+            foreach (GameObject obj in _lightSources)
+            {
+                obj.SetActive(enable);
+            }
+        }
+
         public override void UpdateState(FlammableType newState) {
             State = newState;
             OnStateUpdate?.Invoke(newState);
             switch (State) {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
-                    foreach (GameObject obj in _lightSources) {
-                        obj.SetActive(true);
-
-                    }
+                    ToggleHeatSound();
+                    UpdateSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
-                    foreach (GameObject obj in _lightSources) {
-                        obj.SetActive(false);
-                    }
+                    //_heatSound.Stop();
+                    ToggleHeatSound(false);
+                    UpdateSources();
                     break;
             }
         }
@@ -113,10 +120,15 @@ namespace LostRealms.Level {
 
         }
 
-        void PlayHeatSound()
+        private void ToggleHeatSound(bool play = true)
         {
             if (_heatSound == null) {return;}
-            _heatSound.Play();
+            
+            if (play) {
+                _heatSound.Play();
+            } else {
+                _heatSound.Stop();
+            }
 
         }
 
