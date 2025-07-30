@@ -181,9 +181,10 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         }
         _rb.AddForce(new Vector3(camVector.x, 0, camVector.z) * currentForce + _externalForce, ForceMode.Force); //Creating a new vector to ensure y is always 0, due to a bug where angling the camera downwards could allow the player to "fly"
         float totalSpeed = Mathf.Abs(_rb.linearVelocity.x) + Mathf.Abs(_rb.linearVelocity.z);
-        if (totalSpeed >= currentSpeed)
+        //Debug.Log($"Current speed: {totalSpeed} | Current force: {currentForce} | Current Eval: {currentEval} | Current Speed: {currentSpeed}");
+        if (totalSpeed > currentSpeed) //
         {
-            //Debug.Log($"Current speed: {totalSpeed} | Current force: {currentForce} | Current Eval: {currentEval}");
+            //Debug.Log("Exceeded speed limit");
             _rb.linearVelocity = Vector3.ClampMagnitude(new Vector3(_previousCamVector.x * MovementSpeed, 0, _previousCamVector.z * MovementSpeed), 1) * currentSpeed + new Vector3(0, _rb.linearVelocity.y, 0);
 
         }
