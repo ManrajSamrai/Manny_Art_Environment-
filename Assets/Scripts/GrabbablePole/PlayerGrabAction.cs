@@ -9,9 +9,10 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 09/07/2025
-// Last modified by: George Barrett
+// Date last modified: 29/07/2025
+// Last modified by: Alex Costin
 //
+// Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
 using System.Collections;
 using UnityEngine;
@@ -33,12 +34,12 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
-
+    FallingSounds _fallingSounds;
     StudioEventEmitter _swingSound;
 
     private void Start()
     {
-        
+        _fallingSounds = GetComponent<FallingSounds>();
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -81,13 +82,14 @@ public class PlayerGrabAction : MonoBehaviour
 
     private IEnumerator PerformSetPoleSwing()
     {
-
         float duration = 1f;
         float timeElapsed = 0f;
 
         Vector3 start = transform.position;
         Vector3 end = _isReversing ? _currentPole.returnEndLocation.position : _currentPole.setPoleEndLocation.position;
-        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f + Vector3.up * 3f;
+
+        Vector3 center = (_currentPole.grabPoint.position + start + end) / 3f;
+        center += (_currentPole.useDownwardArc ? Vector3.down : Vector3.up) * 3f * _currentPole.swingAdjust;
 
         while (timeElapsed < duration)
         {
@@ -108,6 +110,7 @@ public class PlayerGrabAction : MonoBehaviour
 
         transform.position = end;
         ReleasePole();
+        _fallingSounds.IsFalling = true;
     }
 
     // =========== POLE METHODS ========================================================================================================
@@ -135,7 +138,8 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        //PlaySwingSound();
+        _fallingSounds.IsFalling = false;
+        PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -224,6 +228,13 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
+    // plays swing/attach sfx
+    void PlaySwingSound()
+    {
+        if (_swingSound == null) { return; }
+        _swingSound.Play();
+    }
+
     // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
@@ -265,9 +276,5 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    void PlaySwingSound() 
-    {
-        Debug.Log("swinging");
-        //_swingSound.Play();
-    }
+
 }
