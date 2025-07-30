@@ -20,8 +20,11 @@ using static UnityEngine.Rendering.DebugUI;
 // -----------------------------------------------------------------------------
 public class Coin_Script : MonoBehaviour
 {
+
+
     // Coin Value
-    [SerializeField] private CoinInfo _coinInfo;             // Added by Jaedon for testing purposes
+    [SerializeField] public CoinInfo _coinInfo;             // Added by Jaedon for testing purposes
+    public bool canBeCollected = true;
 
     // Coin Manager Variables
     Coin_Manager _coinManager;

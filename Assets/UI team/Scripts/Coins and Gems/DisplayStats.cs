@@ -32,6 +32,6 @@ public class DisplayStats : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        data.text = $"Number of Gems: {player.Gems} / {PlayerData.maxGems} \n Number of Coins: {player.Coins} / {PlayerData.maxCoins}";
+        data.text = $"Number of Fireflies: {player.Gems} / {PlayerData.maxGems} \n Number of Coins: {player.Coins} / {PlayerData.maxCoins} \n Number of Lives: {player.Lives}";
     }
 }
