@@ -1,13 +1,16 @@
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
-
 public class FireFly_Script : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [FireFly_Script]
     // Author: [Ethan Cherrington]
+<<<<<<< HEAD
     // Contributors: [Ethan Cherrington]
+=======
+    // Contributors: [Ethan Cherrington, Alex Costin] 
+>>>>>>> Production
     // Created: [16/07/25]
     // Description: [Controls behaviour for the Fireflies(apparently) floating around and being picked up.]
     // 
@@ -44,6 +47,13 @@ public class FireFly_Script : MonoBehaviour
     Transform _raycastHitTransform;
     float _targetDistanceToGround = 1f;
 
+<<<<<<< HEAD
+=======
+
+    // sfx variable
+    StudioEventEmitter _fireFlySound;
+
+>>>>>>> Production
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,7 +75,11 @@ public class FireFly_Script : MonoBehaviour
         _bobDistance = 0.25f;
         FlipBobbingOffset();
 
+<<<<<<< HEAD
         //_coinSound = GetComponent<StudioEventEmitter>(); Needs to be changed to FireFly sound.
+=======
+        _fireFlySound = GetComponent<StudioEventEmitter>();
+>>>>>>> Production
 
     }
 
@@ -190,4 +204,18 @@ public class FireFly_Script : MonoBehaviour
 
     }
 
+<<<<<<< HEAD
+=======
+
+    // null check for Firefly collection
+    private void PlayFireFlySound()
+    {
+        if (_fireFlySound == null) { return; }
+
+        _fireFlySound.Play();
+
+
+    }
+
+>>>>>>> Production
 }

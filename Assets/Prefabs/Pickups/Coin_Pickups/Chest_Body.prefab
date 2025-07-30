@@ -15,6 +15,11 @@ GameObject:
   - component: {fileID: 522772864874525645}
   - component: {fileID: 2121723605916055934}
   - component: {fileID: 6916060555699489031}
+<<<<<<< HEAD
+=======
+  - component: {fileID: 5795853227934914650}
+  - component: {fileID: 3000913860097023653}
+>>>>>>> Production
   m_Layer: 0
   m_Name: Chest_Body
   m_TagString: Coin Chest
@@ -36,6 +41,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5987238115297997030}
+<<<<<<< HEAD
+=======
+  - {fileID: 4844194317071180772}
+>>>>>>> Production
   - {fileID: 943070909220160106}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -227,6 +236,53 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _hatPrefab: {fileID: 144567027861414027, guid: 942298898b46e4f48a13beae8e3e5abc, type: 3}
+<<<<<<< HEAD
+=======
+--- !u!114 &5795853227934914650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2531049057670012124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49422f86a77f024cb8ed93f899cc603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShakeSound: {fileID: 0}
+--- !u!114 &3000913860097023653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2531049057670012124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1290758598
+      Data2: 1199021142
+      Data3: 1878754702
+      Data4: -99351005
+    Path: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+>>>>>>> Production
 --- !u!1 &2985760068376880300
 GameObject:
   m_ObjectHideFlags: 0
@@ -362,6 +418,69 @@ MonoBehaviour:
       Data3: -996806782
       Data4: -1177379070
     Path: event:/Collectibles/Treasure Chest/Open_Chest
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &3524072299408377114
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4844194317071180772}
+  - component: {fileID: 2580021780779248213}
+  m_Layer: 0
+  m_Name: HatCollectSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4844194317071180772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3524072299408377114}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6218152947711726560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2580021780779248213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3524072299408377114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1465271353
+      Data2: 1256335423
+      Data3: 1997054593
+      Data4: -2058488108
+    Path: event:/Player/GainHatHealth
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0

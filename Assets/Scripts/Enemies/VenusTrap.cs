@@ -4,7 +4,11 @@
 // Contributors: [Everyone who's made modifications to this script]
 //
 // - Josh Byrne
+<<<<<<< HEAD
 //
+=======
+// - Alex Costin 
+>>>>>>> Production
 //
 // Created: 09/06/2025
 //
@@ -13,6 +17,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
+//
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  09/06/2025 
 //  16/07/2025
@@ -20,9 +25,14 @@
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
+<<<<<<< HEAD
 // - Josh
 
 
+=======
+// - Alex Costin
+// Contribution: [Alex Costin did sfx] 
+>>>>>>> Production
 
 using System.Collections;
 using UnityEngine;
@@ -52,6 +62,7 @@ public class VenusTrap : MonoBehaviour
     [Range(0f, 10f)] public int PlayerHold; // The time the trap holds the player before opening again
     [Range(0f, 10f)] public float ResetTime; // The time before the trap resets and can be triggered again
 
+<<<<<<< HEAD
     private Rigidbody_Player_Controller player; // Reference to the player controller script
 
 
@@ -68,6 +79,15 @@ public class VenusTrap : MonoBehaviour
     // Setting up the flytrap for use!
     //
 
+=======
+    private Rigidbody_Player_Controller player;
+
+
+    private StudioEventEmitter _closeSound;
+
+
+
+>>>>>>> Production
     void Start()
     {
         // Cache references
@@ -127,7 +147,11 @@ public class VenusTrap : MonoBehaviour
 
         if (playerDetected && !PlayerinRange && !TrapTriggered) // Checking if the player is detected, not already in range and the trap hasnt been triggered
         {
+<<<<<<< HEAD
             PlayerinRange = true; // We then set PlayerinRange to true
+=======
+            PlayerinRange = true;
+>>>>>>> Production
 
             if (trapCoroutine == null)
             {
@@ -199,6 +223,10 @@ public class VenusTrap : MonoBehaviour
     //
 
 
+<<<<<<< HEAD
+=======
+    }
+>>>>>>> Production
 
     IEnumerator TriggerTrap()
     {
@@ -345,4 +373,16 @@ public class VenusTrap : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
+<<<<<<< HEAD
+=======
+
+
+    // plays trap sound
+    void PlayTrapSound()
+    {
+
+        if (_closeSound == null) { return; }
+        _closeSound.Play();
+    }
+>>>>>>> Production
 }

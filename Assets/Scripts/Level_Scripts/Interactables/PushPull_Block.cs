@@ -1,17 +1,27 @@
-﻿// -----------------------------------------------------------------------------
+﻿
+
+// -----------------------------------------------------------------------------
 // File: [Push_Block]
 // Author: [Veronica]
-// Contributors: [Veronica, Jake Finney, Alex Costin]
+// Contributors: [Veronica, Jake Finney, Alex Costin] 
 // Created: [10/06/25]
 // Description: [Push and pull block ]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
+<<<<<<< HEAD
 // Date last modified: [13/07/25]
 // Last modified by: [Veronica]
 //
+=======
+// Date last modified: [24/07/25]
+// Last modified by: [Alex Costin]
+//
+// Contribution: [Alex Costin did Sound]
+>>>>>>> Production
 // -----------------------------------------------------------------------------
+
 using LostRealms.Level;
 using LostRealms.Player;
 using System.Collections;
@@ -82,7 +92,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isForBack = false;
     private FixedJoint _fixedJoint;
 
+
+    //sfx
     StudioEventEmitter _movingBlock;
+
     private void Awake()
     {
         _movingBlock = GetComponent<StudioEventEmitter>();
@@ -163,11 +176,19 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _isMoving = true;
         StartCoroutine(CoolDown());
     }
+<<<<<<< HEAD
     
     private void FixedUpdate()
     {
         if (_blockRB == null || !_isMoving || _isFalling) return; 
         _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition , _pushSpeed * Time.fixedDeltaTime);
+=======
+
+    private void FixedUpdate()
+    {
+        if (_blockRB == null || !_isMoving || _isFalling) return;
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
+>>>>>>> Production
         _blockRB.isKinematic = true;
     }
     public void PushPull()
@@ -175,8 +196,12 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
+<<<<<<< HEAD
         //TODO: FIX .PLAY() BRICKS GAME
         //_movingBlock.Play();
+=======
+        PlayBlockMoveSound();
+>>>>>>> Production
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
@@ -401,7 +426,8 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     {
         if (_puzzleLocationPoint == null) { return; }
 
-        for (int i = 0; i < _puzzleTargets.Length; i++) {
+        for (int i = 0; i < _puzzleTargets.Length; i++)
+        {
             Switchable_Base targ = _puzzleTargets[i];
             targ.Switch(this, _blockRB.position == _puzzleLocationPoint.position);
         }
@@ -416,4 +442,15 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
 
     }
+<<<<<<< HEAD
+=======
+
+    // plays the block moving sound
+    void PlayBlockMoveSound()
+    {
+        if (_movingBlock == null) { return; }
+        _movingBlock.Play();
+
+    }
+>>>>>>> Production
 }
