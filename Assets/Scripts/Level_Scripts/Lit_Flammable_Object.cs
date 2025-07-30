@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [29/07/2025]
+// Date last modified: [30/07/2025]
 // Last modified by: [Jake Finney]
 //
 //  Contribution: [Alex Costin did sfx]
@@ -68,7 +68,7 @@ namespace LostRealms.Level {
         }
 
         private void Start() {
-            PlayHeatSound();
+            ToggleHeatSound();
             UpdateState(State);
         }
 
@@ -96,12 +96,13 @@ namespace LostRealms.Level {
             switch (State) {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
+                    ToggleHeatSound();
                     UpdateSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
+                    //_heatSound.Stop();
+                    ToggleHeatSound(false);
                     UpdateSources();
                     break;
             }
@@ -119,10 +120,15 @@ namespace LostRealms.Level {
 
         }
 
-        void PlayHeatSound()
+        private void ToggleHeatSound(bool play = true)
         {
             if (_heatSound == null) {return;}
-            _heatSound.Play();
+            
+            if (play) {
+                _heatSound.Play();
+            } else {
+                _heatSound.Stop();
+            }
 
         }
 
