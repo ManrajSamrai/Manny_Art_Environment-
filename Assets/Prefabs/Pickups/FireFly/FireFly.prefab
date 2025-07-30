@@ -272,6 +272,7 @@ GameObject:
   - component: {fileID: 4780835665463220185}
   - component: {fileID: 4742998908397510080}
   - component: {fileID: 6643490824657862886}
+  - component: {fileID: 8498641818784760501}
   m_Layer: 0
   m_Name: FireFly
   m_TagString: FireFly
@@ -413,6 +414,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8498641818784760501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6058862002012941989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -857232504
+      Data2: 1342116065
+      Data3: -1252217962
+      Data4: 639055308
+    Path: event:/Level_Elements/Collectibles/Firefly_Collectible
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &6237635042697215653
 GameObject:
   m_ObjectHideFlags: 0
