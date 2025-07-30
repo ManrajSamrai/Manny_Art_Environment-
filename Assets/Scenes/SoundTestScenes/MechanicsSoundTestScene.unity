@@ -468,29 +468,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2766594832207061034, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      propertyPath: AttackDelay
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2766594832207061034, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      propertyPath: WarningSpeed
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2945825548754470045, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
       propertyPath: m_Name
       value: VenusTrap
-      objectReference: {fileID: 0}
-    - target: {fileID: 7828517045301216249, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.61109
-      objectReference: {fileID: 0}
-    - target: {fileID: 7828517045301216249, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.61109
-      objectReference: {fileID: 0}
-    - target: {fileID: 7828517045301216249, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.61109
       objectReference: {fileID: 0}
     - target: {fileID: 7828517045301216249, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -535,47 +515,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2945825548754470045, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 401356855}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
---- !u!1 &401356854 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2945825548754470045, guid: 8297e0dee9bbaae49a68749cba80723e, type: 3}
-  m_PrefabInstance: {fileID: 401356853}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &401356855
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 401356854}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 2135172188
-      Data2: 1179345651
-      Data3: -843703127
-      Data4: -1151398765
-    Path: event:/Zone-Specific/Jungles/Flytrap
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!114 &417132082 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2865909991486673448, guid: b7098d41c37e5c5499cf2001ef255f5f, type: 3}
@@ -816,26 +757,6 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Coin
       objectReference: {fileID: 0}
-    - target: {fileID: 1312082071953299243, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
-      propertyPath: EventReference.Path
-      value: event:/Level_Elements/Collectibles/CoinCollection
-      objectReference: {fileID: 0}
-    - target: {fileID: 1312082071953299243, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
-      propertyPath: EventReference.Guid.Data1
-      value: 1048321167
-      objectReference: {fileID: 0}
-    - target: {fileID: 1312082071953299243, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
-      propertyPath: EventReference.Guid.Data2
-      value: 1295706048
-      objectReference: {fileID: 0}
-    - target: {fileID: 1312082071953299243, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
-      propertyPath: EventReference.Guid.Data3
-      value: -35402850
-      objectReference: {fileID: 0}
-    - target: {fileID: 1312082071953299243, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
-      propertyPath: EventReference.Guid.Data4
-      value: -737834819
-      objectReference: {fileID: 0}
     - target: {fileID: 4738554833183404061, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8000006
@@ -893,42 +814,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d02a96314ea27794fb159fb7c2c51d3b, type: 3}
---- !u!1 &759110538 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2240742238582696288, guid: c0d4387f1901e864dac222fa2fe00f39, type: 3}
-  m_PrefabInstance: {fileID: 1029391041}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &759110544
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 759110538}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 296677180
-      Data2: 1311506914
-      Data3: 529379726
-      Data4: 1600696279
-    Path: event:/Level_Elements/Universal/Misc/Power_Core
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &879257349
 GameObject:
   m_ObjectHideFlags: 0
@@ -1140,10 +1025,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2240742238582696288, guid: c0d4387f1901e864dac222fa2fe00f39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 759110544}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0d4387f1901e864dac222fa2fe00f39, type: 3}
 --- !u!1001 &1118471847
 PrefabInstance:

@@ -63,12 +63,13 @@ namespace LostRealms.Level
         //}
         #endregion
 
+
         // sfx
-        [SerializeField] StudioEventEmitter _heatSound;
+        StudioEventEmitter _heatSound;
 
         private void Awake()
         {
-            _heatSound = GetComponentInChildren<StudioEventEmitter>();
+            _heatSound = GetComponentInChildren<StudioEventEmitter>();  // in "fire" child object
         }
 
         void Start() { PlayHeatSound(); }

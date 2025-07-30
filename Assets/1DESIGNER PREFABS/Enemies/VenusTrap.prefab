@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4206405484165489479}
   - component: {fileID: 1760960304302105333}
   - component: {fileID: 2493545576150040370}
-  - component: {fileID: 6972197493440005193}
   - component: {fileID: 6944899777290144860}
   m_Layer: 0
   m_Name: RightLip
@@ -110,21 +109,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6972197493440005193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2307065885623284138}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &6944899777290144860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,6 +137,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7828517045301216249}
   - component: {fileID: 2766594832207061034}
+  - component: {fileID: 1106368177288436946}
   m_Layer: 0
   m_Name: VenusTrap
   m_TagString: Untagged
@@ -168,9 +153,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2945825548754470045}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.4536505, z: -0, w: 0.8911797}
+  m_LocalRotation: {x: 0, y: -0.45364836, z: 0, w: 0.89118075}
   m_LocalPosition: {x: 706.13, y: 94.186, z: 591.87}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.61109, y: 0.61109, z: 0.61109}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7372922049764830746}
@@ -193,10 +178,41 @@ MonoBehaviour:
   CanTrigger: 1
   leftPage: {fileID: 4651481039316917414}
   rightPage: {fileID: 2307065885623284138}
-  WarningSpeed: 2
-  AttackDelay: 2
+  WarningSpeed: 0
+  AttackDelay: 0
   PlayerHold: 3
   ResetTime: 2
+--- !u!114 &1106368177288436946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2945825548754470045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 2135172188
+      Data2: 1179345651
+      Data3: -843703127
+      Data4: -1151398765
+    Path: event:/Zone-Specific/Jungles/Flytrap
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &4608381347432320998
 GameObject:
   m_ObjectHideFlags: 0
@@ -241,7 +257,6 @@ GameObject:
   - component: {fileID: 6920375002555955949}
   - component: {fileID: 3369481516781509498}
   - component: {fileID: 7302679775243016836}
-  - component: {fileID: 5718665074296446796}
   - component: {fileID: 3532077557236979533}
   m_Layer: 0
   m_Name: LeftLip
@@ -339,21 +354,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5718665074296446796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4651481039316917414}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1304d0ceca056bc438a140182e6797b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 19
-  intensity: 0.2
-  originalPosition: {x: 0.86859, y: 0, z: 0}
 --- !u!114 &3532077557236979533
 MonoBehaviour:
   m_ObjectHideFlags: 0
