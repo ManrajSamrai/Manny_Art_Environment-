@@ -17,7 +17,7 @@ public class Hut_Portal_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [30/07/25]
+    // Date last modified: [25/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
@@ -26,7 +26,7 @@ public class Hut_Portal_Script : MonoBehaviour
     [SerializeField] GameObject _levelSelectCanvas;
     [SerializeField] GameObject _resetPoint;
     [SerializeField] TMP_Text _portalText;
-    [SerializeField] public string[] scenesToLoad;
+    [SerializeField] string[] scenesToLoad;
     [SerializeField] private Animator _transition;
     [SerializeField] private float _transitionTime = 1f;
     bool _isUIActive;
@@ -56,7 +56,7 @@ public class Hut_Portal_Script : MonoBehaviour
             Debug.Log("Enabling UI Canvas");
             _player.GetComponent<Rigidbody_Player_Controller>().FreezeControls(); //Freeze player movement
             _levelSelectCanvas.SetActive(true);
-            SelectedPortal();
+            //SelectedPortal();
             SelectButton();
 
         }
