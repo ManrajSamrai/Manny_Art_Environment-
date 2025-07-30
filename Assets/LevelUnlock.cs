@@ -59,6 +59,7 @@ public class LevelUnlock : MonoBehaviour
 
             // Replace the hat visually
             ReplaceHatBaseWithSelectedHat();
+            
 
             _shamanLevelSelect.CloseMenu();
             return;
@@ -67,6 +68,9 @@ public class LevelUnlock : MonoBehaviour
         if (_coinManager.playerCoins >= price)
         {
             ShamanLevelSelect.selectedHat = sceneToLoad;
+
+            _shamanLevelSelect.currentHatToUnlock = this;
+
             _shamanLevelSelect.CloseMenu();
             _shamanLevelSelect.OpenAYSMenu();
             // Here you can later deduct coins when player confirms
@@ -78,7 +82,7 @@ public class LevelUnlock : MonoBehaviour
         }
     }
 
-    // Add this method to LevelUnlock.cs
+    
     private void ReplaceHatBaseWithSelectedHat()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -132,5 +136,10 @@ public class LevelUnlock : MonoBehaviour
         {
             hatScript.RespawnHat();
         }
+    }
+
+    public void MarkAsUnlocked()
+    {
+        priceText.text = "Unlocked";
     }
 }

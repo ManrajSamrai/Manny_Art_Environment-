@@ -21,6 +21,8 @@ public class ShamanLevelSelect : MonoBehaviour
 
     private LevelSelect_Menu levelSelectMenu;
 
+    public LevelUnlock currentHatToUnlock;
+
 
 
 

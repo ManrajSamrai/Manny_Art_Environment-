@@ -23,13 +23,15 @@ public class YesButton : MonoBehaviour
         _coinManager.playerCoins -= price;
 
         LevelSaveController.UnlockHat(hatToLoad);
+        _shamanLevelSelect.currentHatToUnlock.MarkAsUnlocked();
 
         _shamanLevelSelect.CloseAYSMenu();
         _shamanLevelSelect.OpenMenu();
 
         ReplaceHatBaseWithSelectedHat();
-
         
+
+
 
 
     }
