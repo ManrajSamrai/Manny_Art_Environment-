@@ -1037,7 +1037,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5918541970802327156, guid: 49530ed47ee63434ca32a686d3a9bfbb, type: 3}
       propertyPath: _state
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7721260755165531404, guid: 49530ed47ee63434ca32a686d3a9bfbb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11819,6 +11819,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6921703792121103874, guid: 4aba08b722476f84dab8dd6563b33bca, type: 3}
   m_PrefabInstance: {fileID: 1354472604}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1371613779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904877850113633051, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8667483718087906268, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
+      propertyPath: m_Name
+      value: PushPull_Block (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67936069d21dbfe4eb46ef7e4a46a7b5, type: 3}
 --- !u!4 &1384098418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6921703792121103874, guid: 4aba08b722476f84dab8dd6563b33bca, type: 3}
@@ -17160,8 +17217,12 @@ PrefabInstance:
       value: Pressure_Plate
       objectReference: {fileID: 0}
     - target: {fileID: 9086640434509639409, guid: e20f59561603d0d4aaa5569e1abf95fc, type: 3}
-      propertyPath: _activationTargets.Array.data[0].ValueToPass
+      propertyPath: _activationTargets.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9086640434509639409, guid: e20f59561603d0d4aaa5569e1abf95fc, type: 3}
+      propertyPath: _activationTargets.Array.data[0].ValueToPass
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9086640434509639409, guid: e20f59561603d0d4aaa5569e1abf95fc, type: 3}
       propertyPath: _activationTargets.Array.data[0].SwitchTargets.Array.size
@@ -18450,3 +18511,4 @@ SceneRoots:
   - {fileID: 1220003957}
   - {fileID: 108400238}
   - {fileID: 2020713910}
+  - {fileID: 1371613779}
