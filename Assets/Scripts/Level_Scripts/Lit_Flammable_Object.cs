@@ -1,7 +1,7 @@
 ﻿// -----------------------------------------------------------------------------
 // File: [List_Flammable_Object]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney]
+// Contributors: [Jake Finney, Alex Costin]
 // Created: [04/06/2025]
 // Description: [Any objects that can be lit/unlit.]
 // 
@@ -11,7 +11,9 @@
 // Date last modified: [29/07/2025]
 // Last modified by: [Jake Finney]
 //
+//  Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
+using FMODUnity;
 using LostRealms.Player;
 using System;
 using UnityEngine;
@@ -56,7 +58,19 @@ namespace LostRealms.Level {
         //}
         #endregion
 
-        private void Start() => UpdateSources(State == FlammableType.Lit);
+        // sfx
+        [SerializeField]StudioEventEmitter _heatSound;
+        bool _heatActivated;
+
+        private void Awake()
+        {
+            _heatSound = GetComponentInChildren<StudioEventEmitter>();
+        }
+
+        private void Start() {
+            PlayHeatSound();
+            UpdateState(State);
+        }
 
         public void Interact(Player_item_Handler player) {
             if (player.HeldTorch == null) return;
@@ -64,6 +78,7 @@ namespace LostRealms.Level {
                 player.HeldTorch.UpdateState(FlammableType.Lit);
             }else if(State == FlammableType.Unlit && player.HeldTorch.State == FlammableType.Lit) {
                 UpdateState(FlammableType.Lit);
+
             }
         }
 
@@ -81,16 +96,12 @@ namespace LostRealms.Level {
             switch (State) {
                 case FlammableType.Lit:
                     //Light up area
-                    //foreach(GameObject obj in _lightSources) {
-                    //    obj.SetActive(true);
-                    //}
+                    PlayHeatSound();
                     UpdateSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    //foreach(GameObject obj in _lightSources) {
-                    //    obj.SetActive(false);
-                    //}
+                    _heatSound.Stop();
                     UpdateSources();
                     break;
             }
@@ -99,11 +110,20 @@ namespace LostRealms.Level {
         private void OnDisable() {
             if (_input == null) return;
             _input.Disable();
+
         }
 
         private void OnEnable() {
             if (_input == null) return;
             _input.Enable();
+
+        }
+
+        void PlayHeatSound()
+        {
+            if (_heatSound == null) {return;}
+            _heatSound.Play();
+
         }
 
     }
