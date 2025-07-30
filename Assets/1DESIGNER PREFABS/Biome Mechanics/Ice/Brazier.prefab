@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 1569523722071062419}
   - component: {fileID: 2582129509834525586}
   - component: {fileID: 1165542414748311455}
+  - component: {fileID: 3054997958059139295}
   m_Layer: 0
   m_Name: Fire (1)
   m_TagString: Untagged
@@ -4864,6 +4865,37 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &3054997958059139295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3310108538324224099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1090647185
+      Data2: 1139072893
+      Data3: 1964578978
+      Data4: 1323545880
+    Path: event:/Zone-Specific/Ice/Campfire
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &3344872675727351998
 GameObject:
   m_ObjectHideFlags: 0
@@ -5117,6 +5149,7 @@ MonoBehaviour:
   _lightSources:
   - {fileID: 3310108538324224099}
   - {fileID: 3344872675727351998}
+  _heatSound: {fileID: 0}
 --- !u!114 &5994188097837137445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5131,7 +5164,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _coldDecreaseAmount: 25
   _decreaseInterval: 0.25
-  _coldCounter: {fileID: 0}
   _flammableState: {fileID: 3597841753744414356}
   _respawnLocation: {fileID: 1859190501277339741}
 --- !u!136 &4687053322920446249
