@@ -1,7 +1,9 @@
+
+
 // -----------------------------------------------------------------------------
 // File: [Tablet]
 // Author: [Veronica]
-// Contributors: [Veronica, Alex Costin]
+// Contributors: [Veronica, Alex Costin] 
 // Created: [19/07/25]
 // Description: [Picks up tablet and saves it]
 // 
@@ -9,10 +11,11 @@
 // Project: [Lost Realms]
 // 
 // Date last modified: [26/07/25]
-// Last modified by: [Alex Costin]
+// Last modified by: [Alex Costin] 
 //
-// Contribution: [Alex Costin did sfx]
+// Contribution: [Alex Costin did sfx]  
 // -----------------------------------------------------------------------------
+
 using FMODUnity;
 using LostRealms.Managers;
 using LostRealms.SaveSystem;
@@ -33,10 +36,10 @@ public class Tablet : MonoBehaviour
     //    Save_Manager.UpdateData(Save_Manager.SaveData);
     //}
 
-    void Awake() 
+    void Awake()
     {
         _tabletSound = GetComponent<StudioEventEmitter>();
-    
+
     }
     private void Update()
     {
@@ -61,9 +64,10 @@ public class Tablet : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Player"))
         {
+
             PlayTabletSound();
             _tabletCount++;
-            if(SceneSaveData.Instance != null)
+            if (SceneSaveData.Instance != null)
             {
                 SceneSaveData.Instance.TabletCollected();
             }
@@ -74,7 +78,8 @@ public class Tablet : MonoBehaviour
 
     }
 
-    void PlayTabletSound() 
+    // play tablet collection sound if null check is not met
+    void PlayTabletSound()
     {
         if (_tabletSound == null) { return; }
         _tabletSound.Play();

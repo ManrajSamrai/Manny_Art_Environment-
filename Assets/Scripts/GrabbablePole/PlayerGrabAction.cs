@@ -1,3 +1,5 @@
+
+
 // -----------------------------------------------------------------------------
 // File: PlayerGrabAction
 // Author: Szymon N
@@ -9,11 +11,12 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 29/07/2025
-// Last modified by: Alex Costin
+// Date last modified: 29/07/2025 
+// Last modified by: Alex Costin 
 //
-// Contribution: [Alex Costin did sfx]
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
+
 using System.Collections;
 using UnityEngine;
 using FMODUnity;
@@ -34,6 +37,7 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
+    // sfx variables
     FallingSounds _fallingSounds;
     StudioEventEmitter _swingSound;
 
@@ -228,12 +232,7 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
-    // plays swing/attach sfx
-    void PlaySwingSound()
-    {
-        if (_swingSound == null) { return; }
-        _swingSound.Play();
-    }
+
 
     // ===================== TRIGGERS ==========================================================================
 
@@ -241,7 +240,7 @@ public class PlayerGrabAction : MonoBehaviour
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
 
-            _swingSound = other.GetComponentInParent<StudioEventEmitter>();
+        _swingSound = other.GetComponentInParent<StudioEventEmitter>();
 
 
 
@@ -250,7 +249,7 @@ public class PlayerGrabAction : MonoBehaviour
             if (other == pole.triggerCollider)
             {
                 _currentPole = pole;
-                _isReversing = false;;
+                _isReversing = false; ;
             }
             else if (other == pole.returnTriggerCollider)
             {
@@ -274,6 +273,13 @@ public class PlayerGrabAction : MonoBehaviour
                 _currentPole = null;
             }
         }
+    }
+
+    // plays swing/attach sfx
+    void PlaySwingSound()
+    {
+        if (_swingSound == null) { return; }
+        _swingSound.Play();
     }
 
 

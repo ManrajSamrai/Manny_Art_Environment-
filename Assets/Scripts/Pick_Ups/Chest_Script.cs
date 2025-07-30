@@ -1,3 +1,5 @@
+
+
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
@@ -7,17 +9,17 @@ public class Chest_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Chest_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington, Alex Costin]
+    // Contributors: [Ethan Cherrington, Alex Costin] 
     // Created: [27/06/25]
     // Description: [Responsible for the chest that shoots out coins, dispenses a hat instead if the player has no hat.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/07/25]
-    // Last modified by: [Ethan Cherrington, Alex Costin]
+    // Date last modified: [25/07/25] 
+    // Last modified by: [Ethan Cherrington, Alex Costin] 
     // 
-    // Contribution: [Alex Costin did sfx]
+    // Contribution: [Alex Costin did sfx] 
     //
     // -----------------------------------------------------------------------------
 
@@ -52,6 +54,7 @@ public class Chest_Script : MonoBehaviour
     private int _health;
 
 
+
     // sfx
     ChestSoundsStore _soundStore;
 
@@ -75,7 +78,7 @@ public class Chest_Script : MonoBehaviour
     private void OnTriggerEnter(Collider collision)
     {
 
-        if(collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
             EnableShakeSound();
             if (!_hasChestOpened)
@@ -83,7 +86,7 @@ public class Chest_Script : MonoBehaviour
 
                 _playerHealth = collision.GetComponent<Player_Health>();
 
-                if (_playerHealth != null )
+                if (_playerHealth != null)
                 {
 
                     _health = _playerHealth._remainingHits;
@@ -141,15 +144,17 @@ public class Chest_Script : MonoBehaviour
             _shakeStrength = curve.Evaluate(_shakeTimer / _shakeDuration);
             transform.localPosition = _startingPosition + Random.insideUnitSphere * _shakeStrength;
 
-            yield return null;  
+            yield return null;
         }
 
         transform.localPosition = _startingPosition;
 
 
         yield return new WaitForSeconds(0.75f);
+
         _soundStore.ShakeSound.Stop();
         _soundStore.PlayOpenSound();
+
         if (_health == 1)
         {
 
@@ -187,11 +192,12 @@ public class Chest_Script : MonoBehaviour
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.down) * 100f, Color.yellow);
     }
 
-    
-    // check to make sure that te chest has not already opened
+
+
+    // check to make sure that te chest has not already opened 
     void EnableShakeSound()
     {
-        if (_hasChestOpened == false) 
+        if (_hasChestOpened == false)
         {
 
             _soundStore.PlayShakeSound();

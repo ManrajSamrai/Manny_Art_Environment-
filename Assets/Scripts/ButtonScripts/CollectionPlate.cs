@@ -1,3 +1,4 @@
+
 using FMODUnity;
 using UnityEngine;
 
@@ -11,8 +12,8 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25]
-// Last modified by: [Alex Costin]
+// Date last modified: [26/07/25] 
+// Last modified by: [Alex Costin] 
 //
 // -----------------------------------------------------------------------------
 public class CollectionPlate : MonoBehaviour
@@ -38,7 +39,7 @@ public class CollectionPlate : MonoBehaviour
     }
 
     // makes sure that the sfx cannot play when alreay pressed
-    public void PlatePressed() 
+    public void PlatePressed()
     {
         if (_plateCollider.enabled)
         {
@@ -47,11 +48,12 @@ public class CollectionPlate : MonoBehaviour
         }
     }
 
+
     // null check for when the 
-    void PlayPlateSound() 
+    void PlayPlateSound()
     {
-        if (_pressureSoundEmitter == null){ return; }
+        if (_pressureSoundEmitter == null) { return; }
         _pressureSoundEmitter.Play();
-        
+
     }
 }
