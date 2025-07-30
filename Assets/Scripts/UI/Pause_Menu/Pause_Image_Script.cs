@@ -36,7 +36,7 @@ public class Pause_Image_Script : MonoBehaviour
         _currentPosition = _unpausedPosition;
         _pausedPosition = new Vector3(1000, 265, 0);
         _unpausedPosition = new Vector3(1500, 265, 0);
-        
+
         _image = GetComponentInChildren<Image>();
         _imageTransform = _image.transform;
 

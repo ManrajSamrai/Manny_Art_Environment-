@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5848994722501340886}
   - component: {fileID: 6308877166919025708}
   - component: {fileID: 1009149112447045069}
+  - component: {fileID: 9130576977289150861}
   m_Layer: 6
   m_Name: Power Core Station
   m_TagString: Untagged
@@ -129,6 +130,37 @@ MonoBehaviour:
   - SwitchTargets:
     - {fileID: 0}
     ValueToPass: 1
+--- !u!114 &9130576977289150861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2240742238582696288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 296677180
+      Data2: 1311506914
+      Data3: 529379726
+      Data4: 1600696279
+    Path: event:/Level_Elements/Universal/Misc/Power_Core
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &6803642118419243760
 GameObject:
   m_ObjectHideFlags: 0
