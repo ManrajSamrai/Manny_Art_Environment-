@@ -38,6 +38,7 @@ namespace LostRealms.Level
         Orange,
         Pink,
         Purple,
+        None,
     }
     [System.Serializable]
     public struct Power_Core_Target
