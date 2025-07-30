@@ -54,14 +54,18 @@ public class PowerCoreAnySocket : MonoBehaviour, IInteractable
         Renderer renderer = core.GetComponent<Renderer>();
         if (renderer != null)
         {
-            if (core.ChargeState == Core_Charge.Charged)
-                renderer.material.EnableKeyword("_EMISSION");
-            else
-                renderer.material.DisableKeyword("_EMISSION");
+            switch (core.ChargeState)
+            {
+                case Core_Charge.Uncharged:
+                    renderer.material.DisableKeyword("_EMISSION");
+                    break;
+                case Core_Charge.Charged:
+                    renderer.material.EnableKeyword("_EMISSION");
+                    break;
+            }
         }
 
-        _player.DropItem();
-
+        _player.DropItem(true);
         _sockettedCore = core;
         _sockettedCore.LockedInPlace = true;
         _sockettedCore.transform.parent = transform;
