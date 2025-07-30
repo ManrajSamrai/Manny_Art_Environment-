@@ -10,7 +10,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/2025] 
+// Date last modified: [30/07/2025] 
 
 // Last modified by: [Alex Costin] 
 //
@@ -83,8 +83,7 @@ namespace LostRealms.Level
                     break;
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
-                    PlayCoreSound();
+                    PlayCoreSound(true);
                     break;
             }
             _player.DropItem(true);
@@ -123,8 +122,8 @@ namespace LostRealms.Level
                 {
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
 
-                    PlayCoreSound();
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject"); // plays "Eject" parameter sound
+                    PlayCoreSound(false);
+                    
 
 
                 }
@@ -133,12 +132,24 @@ namespace LostRealms.Level
 
 
         // plays core sound when null check is not met
-        void PlayCoreSound()
+        void PlayCoreSound(bool inStation)
         {
             if (_coreSoundState == null) { return; }
+            
+            if (inStation == true) 
+            {
+                _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
+                _coreSoundState.Play();
 
+            }
 
-            _coreSoundState.Play();
+            else if (inStation == false) 
+            {
+                _coreSoundState.Play();
+                _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject"); // plays "Eject" parameter sound
+
+            }
+
 
 
         }

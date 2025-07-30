@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/2025]
+// Date last modified: [30/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -93,7 +93,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
         {
             if (IsFalling == true)
             {
-                PlayFallingSound();
+                PlayFallingSound(true);
                 _footstepSounds.FootstepEvent.Stop();
                 return;
             }
@@ -109,24 +109,22 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
     }
 
     // the two function below perform  null chexhecks to make sure that the mechanics can run if the sounds aren't attached
-    public void PlayFallingSound()
+    public void PlayFallingSound(bool isDescending)
     {
 
         if (_fallingSound == null) { return; }
-        _fallingSound.Play();
+
+        if (isDescending == false) { _fallingSound.Stop(); }
+
+        else { _fallingSound.Play(); }
+
     }
 
     public void PlayImpactSound()
     {
-        if (_fallingSound == null) { return; }
-        _fallingSound.Stop();
+        PlayFallingSound(false);
         if (_impactSound == null) { return; }
         _impactSound.Play();
     }
-
-
-
-
-
 
 }

@@ -10,7 +10,7 @@
 // Project: [Lost Realms]
 // 
 //
-// Date last modified: [25/07/2025]
+// Date last modified: [30/07/2025]
 // Last modified by: [Alex Costin]
 //
 //  Contribution: [Alex Costin did sfx]
@@ -72,7 +72,7 @@ namespace LostRealms.Level
             _heatSound = GetComponentInChildren<StudioEventEmitter>();  // in "fire" child object
         }
 
-        void Start() { PlayHeatSound(); }
+        void Start() { PlayHeatSound(true); }
 
         public void Interact(Player_item_Handler player)
         {
@@ -96,7 +96,7 @@ namespace LostRealms.Level
             {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
+                    PlayHeatSound(true);
                     foreach (GameObject obj in _lightSources)
                     {
                         obj.SetActive(true);
@@ -105,7 +105,7 @@ namespace LostRealms.Level
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
+                    PlayHeatSound(false);
                     foreach (GameObject obj in _lightSources)
                     {
                         obj.SetActive(false);
@@ -130,10 +130,18 @@ namespace LostRealms.Level
 
 
         // plays flame sound based on null check 
-        void PlayHeatSound()
+        void PlayHeatSound(bool playerClose)
         {
-            if (_heatSound == null) { return; }
-            _heatSound.Play();
+            if (_heatSound == null)  { return;}
+            
+            if (playerClose == true) { _heatSound.Play(); }
+
+            else if (playerClose == false) { _heatSound.Stop(); }
+
+
+            
+
+
 
         }
 
