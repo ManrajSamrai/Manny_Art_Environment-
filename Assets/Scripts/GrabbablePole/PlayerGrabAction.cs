@@ -9,13 +9,15 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/07/2025
-// Last modified by: Szymon N
+// Date last modified: 29/07/2025 
+// Last modified by: Alex Costin 
 //
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
+
 using System.Collections;
 using UnityEngine;
-//using FMODUnity;
+using FMODUnity;
 public class PlayerGrabAction : MonoBehaviour
 {
 
@@ -33,12 +35,13 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
-
-    //StudioEventEmitter _swingSound;
+    // sfx variables
+    FallingSounds _fallingSounds;
+    StudioEventEmitter _swingSound;
 
     private void Start()
     {
-        
+        _fallingSounds = GetComponent<FallingSounds>();
         _rb = GetComponent<Rigidbody>();
         _lineRenderer = GetComponent<LineRenderer>();
         _lineRenderer.positionCount = 2;
@@ -109,6 +112,7 @@ public class PlayerGrabAction : MonoBehaviour
 
         transform.position = end;
         ReleasePole();
+        _fallingSounds.IsFalling = true;
     }
 
     // =========== POLE METHODS ========================================================================================================
@@ -136,7 +140,8 @@ public class PlayerGrabAction : MonoBehaviour
         _lineRenderer.enabled = true;
         _rb.useGravity = true;
         _rb.linearVelocity = Vector3.zero;
-        //PlaySwingSound();
+        _fallingSounds.IsFalling = false;
+        PlaySwingSound();
 
         if (_currentPole.isSetPole)
         {
@@ -225,13 +230,15 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
+
+
     // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
 
-            //_swingSound = other.GetComponentInParent<StudioEventEmitter>();
+        _swingSound = other.GetComponentInParent<StudioEventEmitter>();
 
 
 
@@ -240,7 +247,7 @@ public class PlayerGrabAction : MonoBehaviour
             if (other == pole.triggerCollider)
             {
                 _currentPole = pole;
-                _isReversing = false;;
+                _isReversing = false; ;
             }
             else if (other == pole.returnTriggerCollider)
             {
@@ -253,7 +260,7 @@ public class PlayerGrabAction : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
-        //_swingSound = null;
+        _swingSound = null;
 
         if (_currentPole != null && pole == _currentPole &&
             (other == _currentPole.triggerCollider || other == _currentPole.returnTriggerCollider))
@@ -266,9 +273,12 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-    void PlaySwingSound() 
+    // plays swing/attach sfx
+    void PlaySwingSound()
     {
-        Debug.Log("swinging");
-        //_swingSound.Play();
+        if (_swingSound == null) { return; }
+        _swingSound.Play();
     }
+
+
 }
