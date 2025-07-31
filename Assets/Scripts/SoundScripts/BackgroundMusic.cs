@@ -11,7 +11,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/2025]
+// Date last modified: [31/07/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -28,14 +28,20 @@ public class BackgroundMusic : MonoBehaviour
     void Start()
     {
         //TO DO: have multiple music tracks based on the level
-        PlayLevelMusic();
+        PlayLevelMusic(true);
     }
 
    // null check for level music
-   void PlayLevelMusic() 
+   public void PlayLevelMusic(bool isPlaying) 
+        
     {
         if(_levelMusicEmitter == null) {return;}
-        _levelMusicEmitter.Play();
+        if (isPlaying == true)
+{
+            _levelMusicEmitter.Play();
+            return;
+        }
+        _levelMusicEmitter.Stop();
     }
 
 

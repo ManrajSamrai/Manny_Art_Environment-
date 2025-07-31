@@ -1,17 +1,19 @@
 // -----------------------------------------------------------------------------
 // File: [Water_Mechanic]
 // Author: [Veronica]
-// Contributors: [Veronica]
+// Contributors: [Veronica,Alex Costin]
 // Created: [24/06/25]
 // Description: [While in shallow water it slows you down but if the water gets high enough instant death]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/23]
-// Last modified by: [Veronica]
+// Date last modified: [31/07/23]
+// Last modified by: [Alex Costin]
 //
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
+using FMODUnity;
 using LostRealms.Level;
 using System.Collections;
 using System.Drawing;
@@ -42,10 +44,12 @@ public class Water_Mechanic : Switchable_Base
     private Coroutine _sizeCoroutine;
     [SerializeField] private float lowY;
 
+    StudioEventEmitter _risingSound;
 
 
-    public void Start()
+    private void Awake()
     {
+        _risingSound = GetComponent<StudioEventEmitter>();        
     }
     //public override void Switch(object switcher, bool enabled = true)
     //{
@@ -65,10 +69,12 @@ public class Water_Mechanic : Switchable_Base
     }
     private IEnumerator SizeControl(bool increasing, int currentIndex)
     {
+        PlayRisingSound();
         float elapsed = 0f;
         float duration = Mathf.Abs(_highTargetSize - lowY) / (_speedRate / 5f);
         Vector3 scale = transform.localScale;
         _isActivated = true;
+
 
         while (elapsed < duration)
         {
@@ -95,13 +101,14 @@ public class Water_Mechanic : Switchable_Base
                         scale.y = newY;
                         transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
                     }
-
+                    PlayRisingSound();
                     break;
 
                 case HighOrLow.HighToLow:
 
                     if (increasing && currentIndex == 0)
                     {
+
                         _isIncreasing = false;
                         _isDecreasing = true;
                         float newY = Mathf.Lerp(_highTargetSize, _midTargetSize, elapsed / duration);
@@ -116,12 +123,15 @@ public class Water_Mechanic : Switchable_Base
                         scale.y = newY;
                         transform.localScale = Vector3.MoveTowards(transform.localScale, scale, 2);
                     }
+
                     break;
 
 
             }
 
+
             transform.position = new Vector3(transform.position.x, transform.localScale.y / 2, transform.position.z);
+
             yield return null;
             //elapsed += Time.deltaTime;
             //if (increasing)
@@ -142,6 +152,7 @@ public class Water_Mechanic : Switchable_Base
             //}//help
 
         }
+
         
     }
 
@@ -172,4 +183,11 @@ public class Water_Mechanic : Switchable_Base
         playerMovement.ResetMovementSpeed();
     }
 
+   void PlayRisingSound() 
+   {
+        if (_risingSound == null) { return; }    
+        _risingSound.Play();
+        Debug.Log("rising");
+   
+   }
 }
