@@ -1,6 +1,7 @@
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class Chest_Script : MonoBehaviour
 {
@@ -50,6 +51,7 @@ public class Chest_Script : MonoBehaviour
     [SerializeField] GameObject _hatPrefab;
     Player_Health _playerHealth;
     private int _health;
+    [SerializeField] private VisualEffect _collectionEffect;
 
 
 
@@ -70,7 +72,7 @@ public class Chest_Script : MonoBehaviour
         _hasChestOpened = false;
         _hinge = GetComponent<HingeJoint>();
         _hinge.useLimits = true;
-
+        if (_collectionEffect != null) _collectionEffect.Stop();
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -165,7 +167,7 @@ public class Chest_Script : MonoBehaviour
             StartCoroutine(SpawnCoins(numberOfCoins, _coinSpawnDelay));
 
         }
-
+        if (_collectionEffect != null) _collectionEffect.Play();
     }
 
     void SetChestHeight()
