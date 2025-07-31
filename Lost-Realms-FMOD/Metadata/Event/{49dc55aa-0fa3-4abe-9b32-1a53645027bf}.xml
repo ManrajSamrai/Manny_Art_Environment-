@@ -90,10 +90,7 @@
 	<object class="MixerBusPanner" id="{e5af3c56-66f1-4342-95a9-e558285288b7}" />
 	<object class="SingleSound" id="{81d302e3-8c04-44bb-8fdc-7234bb87b281}">
 		<property name="length">
-			<value>0.46389583333333334</value>
-		</property>
-		<property name="pitch">
-			<value>-1</value>
+			<value>0.40000000000000002</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{f765a2f2-a724-44d0-bc2b-1d44ccdaac2d}</destination>
@@ -117,6 +114,7 @@
 		<relationship name="effects">
 			<destination>{b22c2caa-e052-4056-affd-8916ef99a41b}</destination>
 			<destination>{f48803bb-bbcf-4ab0-9bf0-a0c624fb7093}</destination>
+			<destination>{0cd16290-8d53-463b-baf6-ea8572c7d4a8}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9e671ba6-a02c-4be4-8f61-84bccbdc7c2d}" />
@@ -129,5 +127,10 @@
 	<object class="MixerBusPanner" id="{decb2353-b022-4e73-92a0-479bc76fe3bb}" />
 	<object class="MixerBusFader" id="{b22c2caa-e052-4056-affd-8916ef99a41b}" />
 	<object class="SpatialiserEffect" id="{f48803bb-bbcf-4ab0-9bf0-a0c624fb7093}" />
+	<object class="PitchShifterEffect" id="{0cd16290-8d53-463b-baf6-ea8572c7d4a8}">
+		<property name="pitch">
+			<value>0.870000005</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{42bf4bc1-53f3-4fa7-8855-b2a8113313e9}" />
 </objects>

@@ -117,6 +117,7 @@
 		<relationship name="effects">
 			<destination>{4e9f9963-a94a-42c0-81d9-246a441ac277}</destination>
 			<destination>{5af2383c-764e-4b66-a490-ad30f09707e7}</destination>
+			<destination>{28de049e-b86a-4f7c-ad62-edad0e154f88}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{6af77141-60c9-41fd-bc4e-e73cec6160ae}" />
@@ -129,5 +130,10 @@
 	<object class="MixerBusPanner" id="{867c40b2-5cfd-43da-897b-cfd034a4748a}" />
 	<object class="MixerBusFader" id="{4e9f9963-a94a-42c0-81d9-246a441ac277}" />
 	<object class="SpatialiserEffect" id="{5af2383c-764e-4b66-a490-ad30f09707e7}" />
+	<object class="HighpassSimpleEffect" id="{28de049e-b86a-4f7c-ad62-edad0e154f88}">
+		<property name="cutoff">
+			<value>1050</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{00099fe2-08ee-4994-8757-d00a0912e9bb}" />
 </objects>

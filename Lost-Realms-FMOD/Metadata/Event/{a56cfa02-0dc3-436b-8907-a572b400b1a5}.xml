@@ -70,6 +70,9 @@
 		<relationship name="modules">
 			<destination>{a8605ab8-00d7-437f-84d5-712c07a20626}</destination>
 		</relationship>
+		<relationship name="markers">
+			<destination>{fb454cc6-a43f-4e9f-af8d-338a8eefbfd2}</destination>
+		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{6870e3ea-0070-442e-bf67-0fb095b1c1de}">
 		<relationship name="effectChain">
@@ -97,6 +100,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{67125cf6-2873-48b9-9097-d466bdcc2f40}">
+		<property name="volume">
+			<value>-14</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
@@ -108,6 +114,20 @@
 		</relationship>
 		<relationship name="output">
 			<destination>{6870e3ea-0070-442e-bf67-0fb095b1c1de}</destination>
+		</relationship>
+	</object>
+	<object class="LoopRegion" id="{fb454cc6-a43f-4e9f-af8d-338a8eefbfd2}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="length">
+			<value>4.7833106575963722</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{0a927035-2e35-40d1-9e84-b0e5b9d0b87e}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{b070f1a0-3c28-4e93-9878-13ba00a39b01}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{7dd906d6-24f2-4519-92b4-2c4878580a6f}">

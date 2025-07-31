@@ -144,6 +144,7 @@
 	<object class="MixerBusEffectChain" id="{8d74e858-fcfe-4fe9-9897-18765dc65d1d}">
 		<relationship name="effects">
 			<destination>{d9cdce97-747f-4100-a288-7fd26ec385ce}</destination>
+			<destination>{7bfa9e9f-01b0-46fd-b098-9025d6290645}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{6656d94b-1153-4d75-b422-f167d5589cf3}" />
@@ -163,6 +164,11 @@
 	</object>
 	<object class="MixerBusPanner" id="{a203805e-7694-4b0a-ad4d-caa6cb7e6c80}" />
 	<object class="MixerBusFader" id="{d9cdce97-747f-4100-a288-7fd26ec385ce}" />
+	<object class="LowpassSimpleEffect" id="{7bfa9e9f-01b0-46fd-b098-9025d6290645}">
+		<property name="cutoff">
+			<value>10500</value>
+		</property>
+	</object>
 	<object class="AutomationCurve" id="{f29415fb-ee84-4560-a7ce-49322b8aebc6}">
 		<relationship name="parameter">
 			<destination>{4f38e16f-de9f-4be9-8185-ca6a7ad5bd66}</destination>
