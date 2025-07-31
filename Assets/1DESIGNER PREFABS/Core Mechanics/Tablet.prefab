@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6171111308599752636}
   - component: {fileID: 912582700917711487}
   - component: {fileID: 5802249988752171044}
+  - component: {fileID: 5755068247332754526}
   m_Layer: 0
   m_Name: Tablet
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3371444935661130021}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.087613866, y: 0.20049258, z: -0.39072677, w: 0.8941248}
+  m_LocalRotation: {x: -0.087613426, y: 0.20049156, z: -0.3907265, w: 0.89412516}
   m_LocalPosition: {x: 0, y: 1.269, z: 1}
   m_LocalScale: {x: 1.19, y: 0.19, z: 1}
   m_ConstrainProportionsScale: 0
@@ -150,3 +151,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _tabletCount: 0
+--- !u!114 &5755068247332754526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3371444935661130021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1178811907
+      Data2: 1110362333
+      Data3: 130343586
+      Data4: 508354464
+    Path: event:/Level_Elements/Collectibles/Tablet_Pickup
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
