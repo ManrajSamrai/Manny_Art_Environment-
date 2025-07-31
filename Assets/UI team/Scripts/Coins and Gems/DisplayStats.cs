@@ -20,12 +20,17 @@ using TMPro;
 public class DisplayStats : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public TMP_Text data;
+    private TMP_Text data;
     public GameObject avatar;
     private PlayerData player;
     void Start()
     {
         data = GetComponent<TextMeshProUGUI>();
+        if (avatar == null )
+        {
+            avatar = GameObject.Find("Current Player");
+        }
+
         player = avatar.GetComponent<PlayerData>();
     }
 
@@ -33,5 +38,6 @@ public class DisplayStats : MonoBehaviour
     void Update()
     {
         data.text = $"Number of Fireflies: {player.Gems} / {PlayerData.maxGems} \n Number of Coins: {player.Coins} / {PlayerData.maxCoins} \n Number of Lives: {player.Lives}";
+        print( "data" );
     }
 }
