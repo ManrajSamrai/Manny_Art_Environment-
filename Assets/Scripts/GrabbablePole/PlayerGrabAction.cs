@@ -9,18 +9,10 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-<<<<<<< HEAD
 // Date last modified: 14/07/2025
 // Last modified by: Szymon N
 //
-=======
-// Date last modified: 29/07/2025 
-// Last modified by: Alex Costin 
-//
-// Contribution: [Alex Costin did sfx] 
->>>>>>> Production
 // -----------------------------------------------------------------------------
-
 using System.Collections;
 using UnityEngine;
 using FMODUnity;
@@ -41,12 +33,7 @@ public class PlayerGrabAction : MonoBehaviour
     private SpringJoint _joint;
     private bool _isReversing = false;
 
-<<<<<<< HEAD
 
-=======
-    // sfx variables
-    FallingSounds _fallingSounds;
->>>>>>> Production
     StudioEventEmitter _swingSound;
 
     private void Start()
@@ -238,18 +225,13 @@ public class PlayerGrabAction : MonoBehaviour
         _rb.angularVelocity *= 0.98f;
     }
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> Production
     // ===================== TRIGGERS ==========================================================================
 
     private void OnTriggerStay(Collider other)
     {
         var pole = other.GetComponentInParent<GrabbablePole>();
 
-        _swingSound = other.GetComponentInParent<StudioEventEmitter>();
+            _swingSound = other.GetComponentInParent<StudioEventEmitter>();
 
 
 
@@ -258,7 +240,7 @@ public class PlayerGrabAction : MonoBehaviour
             if (other == pole.triggerCollider)
             {
                 _currentPole = pole;
-                _isReversing = false; ;
+                _isReversing = false;;
             }
             else if (other == pole.returnTriggerCollider)
             {
@@ -284,20 +266,9 @@ public class PlayerGrabAction : MonoBehaviour
         }
     }
 
-<<<<<<< HEAD
     void PlaySwingSound() 
     {
         Debug.Log("swinging");
         //_swingSound.Play();
     }
-=======
-    // plays swing/attach sfx
-    void PlaySwingSound()
-    {
-        if (_swingSound == null) { return; }
-        _swingSound.Play();
-    }
-
-
->>>>>>> Production
 }

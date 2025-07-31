@@ -16,7 +16,6 @@ using LostRealms.Level;
 using LostRealms.Player;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.VFX;
 
 namespace LostRealms.Items {
     public class Torch : Pickupable_Item_Base {

@@ -1,23 +1,15 @@
-
-
 // -----------------------------------------------------------------------------
 // File: [Moving_Platform]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney, Alex Costin] 
+// Contributors: [Jake Finney, Alex Costin]
 // Created: [30/05/2025]
 // Description: [Basic moving platform that moves between the provided points.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-<<<<<<< HEAD
 // Date last modified: [08/07/2025]
 // Last modified by: [Jake Finney]
-=======
-// Date last modified: [25/07/2025] 
-// Last modified by: [Alex Costin] 
-// Contribution: [Alex Costin did sfx] 
->>>>>>> Production
 //
 // -----------------------------------------------------------------------------
 using FMODUnity;
@@ -25,22 +17,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace LostRealms.Level
-{
-    public enum PlatformEasingStyle
-    {
+namespace LostRealms.Level {
+    public enum PlatformEasingStyle {
         Linear,
         Sine
     }
     [System.Serializable]
-    public struct MovePath
-    {
+    public struct MovePath {
         [Tooltip("The switch id/number associated to this path.")] public uint RequiredSwitchID;
         public Transform[] MoveTargets;
-        [Tooltip("The amount of power core stations to be triggered for this switch path to be enabled.")] public int RequiredStations;
+        [Tooltip("The amount of power core stations to be triggered for this switch path to be enabled.")]public int RequiredStations;
     }
-    public class Moving_Platform : Switchable_Base
-    {
+    public class Moving_Platform : Switchable_Base {
         private Transform[] _moveTargets;
         [SerializeField, Tooltip("The list of possible paths that you want this platform to move in. The first entry will be the default.")] private MovePath[] _movePaths;
         [SerializeField, Tooltip("Controls the style the platform will move in.\nLinear = Moves the same speed the entire time.\nSine = Moves slower as it approaches the end target.")] private PlatformEasingStyle _easingStyle = PlatformEasingStyle.Linear;
@@ -62,23 +50,16 @@ namespace LostRealms.Level
         private List<Transform> _lateUpdateRemoval;
         private Vector3 _previousPosition;
 
-<<<<<<< HEAD
-=======
-
-        // sfx 
->>>>>>> Production
         bool _isOnPlatform;
         StudioEventEmitter _movingSound;
 
-        private void Start()
-        {
+        private void Start() {
             _movingSound = GetComponent<StudioEventEmitter>();
             _pathDict = new Dictionary<uint, Transform[]>();
             _movePathDict = new Dictionary<uint, MovePath>();
             _lateUpdatCollection = new List<Transform>();
             _lateUpdateRemoval = new List<Transform>();
-            foreach (MovePath path in _movePaths)
-            {
+            foreach (MovePath path in _movePaths) {
                 _pathDict.Add(path.RequiredSwitchID, path.MoveTargets);
                 _movePathDict.Add(path.RequiredSwitchID, path);
             }
@@ -87,8 +68,7 @@ namespace LostRealms.Level
             _previousPosition = transform.position;
         }
 
-        public override void Switch(uint pathIndex)
-        {
+        public override void Switch(uint pathIndex) {
             if (_switchQueued) return;
             _switchQueued = true;
             _currentSwitchType = pathIndex;
@@ -96,102 +76,73 @@ namespace LostRealms.Level
             StartCoroutine(DoSwitchCheck());
         }
 
-        public override void Switch(object switcher, int pathIndex = 0, bool enabled = true)
-        {
+        public override void Switch(object switcher, int pathIndex = 0, bool enabled = true) {
             if (_switchQueued) return;
             _currentStations += enabled ? 1 : -1;
             _currentStations = Mathf.Max(_currentStations, 0);
             StartCoroutine(DoSwitchCheck(true, enabled, pathIndex));
         }
 
-        private IEnumerator DoSwitchCheck(bool stationCall = false, bool enabled = true, int pathIndex = 0)
-        {
-            while (_currentPointIndex != 0 || _currentIdleTime > 0)
-            {
+        private IEnumerator DoSwitchCheck(bool stationCall = false, bool enabled = true, int pathIndex = 0) {
+            while (_currentPointIndex != 0 || _currentIdleTime > 0) {
                 yield return null;
             }
 
             _currentPointIndex = 0;
             _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[0].position);
-            if (stationCall)
-            {
+            if (stationCall) {
                 _movePathDict.TryGetValue((uint)pathIndex, out MovePath path);
-                if (!enabled)
-                {
+                if (!enabled) {
                     _pathDict.TryGetValue(_previousSwitchType, out _moveTargets);
                     yield break;
                 }
-                if (path.RequiredStations > _currentStations)
-                {
+                if (path.RequiredStations > _currentStations) {
                     yield break;
                 }
                 _pathDict.TryGetValue((uint)pathIndex, out _moveTargets);
                 _currentSwitchType = (uint)pathIndex;
 
             }
-            else
-            {
+            else {
                 _pathDict.TryGetValue(_currentSwitchType, out _moveTargets);
             }
             _switchQueued = false;
         }
 
-        private void FixedUpdate()
-        { // Using FixedUpdate so that it moves the platform in time with the physics engine to prevent awkward jitter for the player.
+        private void FixedUpdate() { // Using FixedUpdate so that it moves the platform in time with the physics engine to prevent awkward jitter for the player.
             float distance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
-            if (distance <= 0.001f && _currentIdleTime <= 0)
-            { //distance <= 0.05f
+            if (distance <= 0.001f && _currentIdleTime <= 0) { //distance <= 0.05f
                 transform.position = _moveTargets[_currentPointIndex].position;
-                if (_matchTargetRotation) transform.rotation = _moveTargets[_currentPointIndex].rotation;
+                if(_matchTargetRotation) transform.rotation = _moveTargets[_currentPointIndex].rotation;
                 _currentIdleTime = _stationaryTime;
-                if (_reverseDirection)
-                {
-                    if (_currentPointIndex - 1 < 0)
-                    {
+                if (_reverseDirection) {
+                    if(_currentPointIndex - 1 < 0) {
                         _reverseDirection = false;
                         _currentPointIndex++;
-                    }
-                    else
-                    {
+                    } else {
                         _currentPointIndex--;
                     }
-                }
-                else
-                {
-                    if (_currentPointIndex + 1 >= _moveTargets.Length)
-                    {
+                } else {
+                    if (_currentPointIndex + 1 >= _moveTargets.Length) {
                         _currentPointIndex--;
                         _reverseDirection = true;
-                    }
-                    else
-                    {
+                    } else {
                         _currentPointIndex++;
                     }
                 }
                 _originalTargetDistance = Vector3.Distance(transform.position, _moveTargets[_currentPointIndex].position);
                 PlayMoveSound();
             }
-            if (_currentIdleTime > 0)
-            {
+            if (_currentIdleTime > 0) {
                 _currentIdleTime -= Time.fixedDeltaTime;
                 return;
             }
-            if (_matchTargetRotation)
-            {
+            if (_matchTargetRotation) {
                 transform.rotation = Quaternion.Slerp(transform.rotation, _moveTargets[_currentPointIndex].rotation, _platformRotationSpeed * Time.fixedDeltaTime);
             }
-<<<<<<< HEAD
             if (_easingStyle == PlatformEasingStyle.Linear) {
-=======
-            if (_easingStyle == PlatformEasingStyle.Linear)
-            {
-                _platformActivated = true;
-
->>>>>>> Production
                 transform.position = Vector3.MoveTowards(transform.position, _moveTargets[_currentPointIndex].position, _platformSpeed * Time.fixedDeltaTime);
-            }
-            else
-            { //Slow speed down depending on distance from target. Once they're around 75% of the way, slow down
+            }else { //Slow speed down depending on distance from target. Once they're around 75% of the way, slow down
                 float perc = (distance / _originalTargetDistance) * 100;
                 transform.position = Vector3.Lerp(transform.position, _moveTargets[_currentPointIndex].position, perc > 0.25f ? _platformSpeed * Time.fixedDeltaTime : (_platformSpeed * 0.3f) * Time.fixedDeltaTime);
             }
@@ -213,8 +164,7 @@ namespace LostRealms.Level
             _lateUpdateRemoval.Clear();
         }
 
-        private void OnTriggerEnter(Collider other)
-        {
+        private void OnTriggerEnter(Collider other) {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             if (other.transform.parent == transform) return;
             //other.transform.SetParent(transform);
@@ -222,25 +172,21 @@ namespace LostRealms.Level
             _isOnPlatform = true;
         }
 
-        private void OnTriggerExit(Collider other)
-        {
+        private void OnTriggerExit(Collider other) {
             if (other.transform.parent != null && other.transform.parent.CompareTag("Player")) return;
             //if (!other.gameObject.CompareTag("Player")) return;
             if (other.transform.parent != transform) return;
             //other.transform.SetParent(null);
             _lateUpdateRemoval.Add(other.transform);
-
-            if (_movingSound != null) _movingSound.Stop();
+            if(_movingSound != null) _movingSound.Stop();
             _isOnPlatform = false;
 
         }
 
-        private void PerformSquishCheck()
-        {
+        private void PerformSquishCheck() {
             if (_previousPosition == transform.position || !_performSquishChecks) return;
             RaycastHit[] hits = Physics.BoxCastAll(transform.position, new Vector3(transform.localScale.x * 0.45f, transform.localScale.y * 0.5f, transform.localScale.z * 0.45f), Vector3.down, transform.rotation, transform.localScale.y, LayerMask.GetMask("Player", "Interactable"));
-            for (int x = 0; x < hits.Length; x++)
-            {
+            for (int x = 0; x < hits.Length; x++) {
                 Transform obj = hits[x].transform.transform;
                 if (obj.gameObject.layer == LayerMask.NameToLayer("Player") && !obj.CompareTag("Player")) continue;
                 if (obj.transform.parent != null) continue;
@@ -248,30 +194,17 @@ namespace LostRealms.Level
             }
         }
 
-<<<<<<< HEAD
         void PlayMoveSound() 
         {
             if (_movingSound == null) return;
             if (_isOnPlatform == true) 
-=======
-        // additional checks are there to ensure that the sound onlt plays when stood on platform 
-        // and the platform is not moving 
-        void PlayMoveSound()
-        {
-            if (_movingSound == null) return;
-            if (_isOnPlatform == true && _platformActivated == true)
->>>>>>> Production
             {
                 _movingSound.Play();
                 return;
             }
             _movingSound.Stop();
-<<<<<<< HEAD
 
 
-=======
-            _platformActivated = false;
->>>>>>> Production
         }
     }
 }
