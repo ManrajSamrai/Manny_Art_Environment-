@@ -9,9 +9,11 @@
 // Project: [Lost Realms]
 // 
 // Date last modified: 14/07/2025
-// Last modified by: Szymon N
+// Last modified by: Alex Costin
 //
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -41,6 +43,14 @@ public class Minecart : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] private VisualEffect[] _sparksVFX;
+
+
+    StudioEventEmitter _trackSound;
+
+    private void Awake()
+    {
+        _trackSound = GetComponent<StudioEventEmitter>();
+    }
 
     private void Start() => ToggleSparks();
 
@@ -103,6 +113,7 @@ public class Minecart : MonoBehaviour
     private void EndRideEarly()
     {
         isMoving = false;
+        PlayTrackSound(1);
         hasCompletedRide = false;
         ToggleSparks();
         if (triggerCollider != null)
@@ -116,6 +127,7 @@ public class Minecart : MonoBehaviour
         if (hasCompletedRide) return;
         ToggleSparks(true);
         isMoving = true;
+        PlayTrackSound(0);
         _currentWaypointIndex = 0;
         _isReturning = false;
     }
@@ -150,4 +162,14 @@ public class Minecart : MonoBehaviour
         }
 
     }
+
+    void PlayTrackSound( float cartStop) 
+    {
+        if (_trackSound == null) { return; }
+        _trackSound.Play();
+        _trackSound.EventInstance.setParameterByName("Transition", cartStop);
+
+    }
+
+
 }

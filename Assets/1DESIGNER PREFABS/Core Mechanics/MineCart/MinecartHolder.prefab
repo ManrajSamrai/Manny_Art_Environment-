@@ -587,6 +587,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4383990023203425119}
   - component: {fileID: 6760722015034602775}
+  - component: {fileID: 8201013319527827961}
   m_Layer: 2
   m_Name: Minecart
   m_TagString: Untagged
@@ -650,6 +651,37 @@ MonoBehaviour:
   _sparksVFX:
   - {fileID: 514529938912462274}
   - {fileID: 284509128625954026}
+--- !u!114 &8201013319527827961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4744662828217470705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1519584766
+      Data2: 1131089347
+      Data3: 1923417993
+      Data4: -1515126604
+    Path: event:/Zone-Specific/Cave/Minecart
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &5455550052810280317
 GameObject:
   m_ObjectHideFlags: 0

@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 2744352048816930924}
   - component: {fileID: 2011350560180058538}
   - component: {fileID: 243578696655517608}
+  - component: {fileID: 1559795970885755741}
   m_Layer: 0
   m_Name: Bomb
   m_TagString: Untagged
@@ -185,6 +186,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1559795970885755741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834121823929784320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -981662383
+      Data2: 1112856944
+      Data3: 1357811120
+      Data4: -1808851938
+    Path: event:/Enemies/Bomber_Snake/Bomber_Snake_Bomb
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &8164078558771037576
 GameObject:
   m_ObjectHideFlags: 0

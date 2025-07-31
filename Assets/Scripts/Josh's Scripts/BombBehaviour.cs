@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic; // Importing for List<T> usage, if needed
 using System.Collections; // Importing for IEnumerator usage, if needed
-
+using FMODUnity;
 public class BombBehaviour : MonoBehaviour
 {
 
@@ -13,17 +13,24 @@ public class BombBehaviour : MonoBehaviour
     private Player_Health playerHealth;
     private bool _exploded = false;
 
+    StudioEventEmitter _explodeSound;
 
+    private void Awake()
+    {
+        _explodeSound = GetComponent<StudioEventEmitter>();
+    }
     private void OnCollisionEnter(Collision collision)
     {
         if (_exploded) return;
         Explode();
+        PlayExplodeSound();
     }
 
     void Explode()
     {
         _exploded = true;
         StartCoroutine(WaitAndDestroy(explosionTimer)); // Start the coroutine to wait and destroy the bomb after 2 seconds
+
     }
 
 
@@ -72,6 +79,11 @@ public class BombBehaviour : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, explosionRadius);
     }
 
+    void PlayExplodeSound() 
+    {
+        if (_explodeSound == null) {return;}
+        _explodeSound.Play();
 
+    }
 
 }
