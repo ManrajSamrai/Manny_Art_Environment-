@@ -15,8 +15,8 @@ public class Chest_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/07/25] 
-    // Last modified by: [Ethan Cherrington, Alex Costin] 
+    // Date last modified: [31/07/25] 
+    // Last modified by: [Alex Costin] 
     // 
     // Contribution: [Alex Costin did sfx] 
     //
@@ -27,7 +27,7 @@ public class Chest_Script : MonoBehaviour
 
 
     private HingeJoint _hinge;
-    // StudioEventEmitter _openSound,_collectSoundEmitter;
+
 
     private float _coinSpawnDelay = 0.15f;
     private bool _hasChestOpened;
@@ -152,7 +152,7 @@ public class Chest_Script : MonoBehaviour
 
         yield return new WaitForSeconds(0.75f);
 
-        _soundStore.ShakeSound.Stop();
+        _soundStore.PlayShakeSound(false);
         _soundStore.PlayOpenSound();
 
         if (_health == 1)
@@ -200,11 +200,11 @@ public class Chest_Script : MonoBehaviour
         if (_hasChestOpened == false)
         {
 
-            _soundStore.PlayShakeSound();
+            _soundStore.PlayShakeSound(true);
             return;
 
         }
-        _soundStore.ShakeSound.Stop();
+        
 
     }
 

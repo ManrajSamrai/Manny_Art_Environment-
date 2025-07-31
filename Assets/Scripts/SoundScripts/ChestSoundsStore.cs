@@ -21,14 +21,13 @@ public class ChestSoundsStore : MonoBehaviour
    StudioEventEmitter
         _coinCollectSound,
         _hatCollectSound,
-        _openSound;
-
-    [HideInInspector] public StudioEventEmitter ShakeSound;
+        _openSound,
+        _shakeSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        ShakeSound = GetComponent<StudioEventEmitter>();
+        _shakeSound = GetComponent<StudioEventEmitter>();
         _hatCollectSound = GameObject.Find("HatCollectSound").GetComponent<StudioEventEmitter>();
         _coinCollectSound = GameObject.Find("CoinCollectSound").GetComponent<StudioEventEmitter>();
 
@@ -37,11 +36,17 @@ public class ChestSoundsStore : MonoBehaviour
     }
 
     // reference in "Chest_Script" to play sound (4 functions below)
-    public void PlayShakeSound() 
+    public void PlayShakeSound(bool isShaking) 
     {
 
-            if (ShakeSound == null) { return; }
-            ShakeSound.Play();
+        if (_shakeSound == null) { return; }
+
+        if (isShaking == true)
+        {
+            _shakeSound.Play();
+            return;
+        }
+        _shakeSound.Stop();
 
 
     }
