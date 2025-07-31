@@ -28,6 +28,7 @@ public class Coin_Manager : MonoBehaviour
     [HideInInspector] public int totalGems;
     [HideInInspector] public int playerFireFlies;
 
+    [SerializeField] GameObject _coinFireflyUI;
     Coin_Firefly_UI_Script _uiScript;
 
     GameObject[] _chestsInLevel;
@@ -49,7 +50,7 @@ public class Coin_Manager : MonoBehaviour
         _chestsInLevel = _coinChests;
         CountChestCoins();
 
-        _uiScript = GetComponentInChildren<Coin_Firefly_UI_Script>();
+        _uiScript = _coinFireflyUI.GetComponent<Coin_Firefly_UI_Script>();
 
     }
 
