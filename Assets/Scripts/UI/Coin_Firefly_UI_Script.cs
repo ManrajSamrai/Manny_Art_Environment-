@@ -38,11 +38,21 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     private Coroutine _coinIconBounceCoroutine;
 
     // Firefly Variables
-    private Sprite _fireFlySpriteOne;
-    private Sprite _fireFlySpriteTwo;
-    private Sprite _fireFlySpriteThree;
+    [SerializeField] Image _fireflyIcon;
+    [SerializeField] TMP_Text _fireflyText;
+    [SerializeField] Image _fireflyFillBar;
+    private Vector3 _fireflyFillbarScale;
+    private float _fireflyCount;
+    private float _fireflyUIAlpha;
 
     // Bouncing the Firefly icon Variables
+    private Vector3 _fireflyIconStartingScale;
+    private Vector3 _fireflyIconMaxScale = new Vector3(1.2f, 1.2f, 1.2f);
+    private Vector3 _fireflyIconMinScale = new Vector3(0.8f, 0.8f, 0.8f);
+    [SerializeField] private AnimationCurve _fireflyIconBounceAnim;
+    private float _fireflyIconBounceDuration = 0.5f;
+    private Coroutine _fireflyIconBounceCoroutine;
+
 
     // Canvas Variables
     [SerializeField] CanvasGroup _coinCanvasGroup;
@@ -59,6 +69,12 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         _coinUIAlpha = 255;
         _coinFillbarScale = _coinFillBar.transform.localScale;
         _coinIconStartingScale = _coinIcon.transform.localScale;
+
+        // For the firefly part of the UI
+        _fireflyCount = 0;
+        _fireflyUIAlpha = 255;
+        _fireflyFillbarScale = _fireflyFillBar.transform.localScale;
+        _fireflyIconStartingScale = _fireflyIcon.transform.localScale;
 
         // For Canvas part of the UI
         _isUIActive = false;
@@ -117,7 +133,20 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     public void CollectedAFireFly()
     {
 
-        // This is going to be largely the same as the coin, but with 3 sprites that are greyed out until the player collects a firefly.
+        if (_fireflyIconBounceCoroutine != null)
+        {
+
+            StopCoroutine(_fireflyIconBounceCoroutine);
+
+        }
+
+        _canvas.enabled = true;
+        _isUIActive = true;
+        _fireflyCount++;
+        _fireflyText.text = _fireflyCount.ToString();
+        _fadeCoroutine = StartCoroutine(CanvasFadeDelay());
+        _fireflyIconBounceCoroutine = StartCoroutine(FireflyIconBounce());
+        _fireflyFillBar.transform.localScale = _coinFillbarScale = new Vector3(Mathf.Clamp01(_coinFillbarScale.x + 0.333f), 1f, 1f);
 
     }
 
@@ -160,6 +189,28 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         _coinIcon.transform.localScale = _coinIconStartingScale;
 
         _coinIconBounceCoroutine = null;
+
+    }
+
+    private IEnumerator FireflyIconBounce()
+    {
+
+        float _fireflyIconBounceTime = 0f;
+
+        while (_fireflyIconBounceTime < _fireflyIconBounceDuration)
+        {
+
+            _fireflyIconBounceTime += Time.deltaTime;
+            float _fireflyBounceCurveValue = (_fireflyIconBounceAnim.Evaluate(_fireflyIconBounceTime / _fireflyIconBounceDuration));
+
+            _fireflyIcon.transform.localScale = Vector3.LerpUnclamped(_fireflyIconStartingScale, _fireflyIconMaxScale, _fireflyBounceCurveValue);
+
+            yield return null;
+        }
+
+        _fireflyIcon.transform.localScale = _fireflyIconStartingScale;
+
+        _fireflyIconBounceCoroutine = null;
 
     }
 
