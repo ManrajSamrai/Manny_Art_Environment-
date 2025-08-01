@@ -1,3 +1,28 @@
+// -----------------------------------------------------------------------------
+// File: Level Unlock
+// Author: Joshua Byrne
+// Contributors: [Everyone who's made modifications to this script]
+//
+// - Josh Byrne
+//
+//
+// Created: 01/08/2025
+//
+// Description: This script is attached to the Hat buttons on the clothing store UI. Checking if the player has enough coins to unlock the level. and if so, it will unlock the level and change the player's hat to the selected one.
+// if not enough coins, it will show a message saying "Not enough coins".
+// 
+// Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
+// Project: [Lost Realms]
+// 
+// Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
+//  01/08/2025 
+//  
+//
+//
+// Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
+//
+// - Josh
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -7,36 +32,48 @@ public class LevelUnlock : MonoBehaviour
     
 
     [Header("Scene Name")]
-    public string sceneToLoad;
+    public string sceneToLoad; // The name of the HAT to load when the level is unlocked. This should match the scene name in Unity.
 
     [Header("Cost to unlock level")]
-    [Range(0,10)] public int price = 0;
+    [Range(0,10)] public int price = 0; // The cost to unlock the level, set in the inspector. This should be a value between 0 and 10.
 
-    private Button _button;
-    private ShamanLevelSelect _shamanLevelSelect;
-    private Coin_Manager _coinManager;
+    private Button _button; // Reference to the Button component on this GameObject
+    private ShamanLevelSelect _shamanLevelSelect; // Reference to the ShamanLevelSelect script, which handles the level selection UI
+    private Coin_Manager _coinManager; // Reference to the Coin_Manager script, which manages the player's coins
 
     public Text priceText; // Assign in prefab to show coin price
 
 
 
+    //
+    //
+    //                Start Function               
+    //
+    //
+    // We find the Button component on this GameObject and assign it to _button.
+    // We also find the ShamanLevelSelect and Coin_Manager scripts in the scene.
+    // And if the button isnt null we add a listener to the button's onClick event.
+    // If the priceText is assigned, we set its text to the price value.
+    // If the level is already unlocked, we change the priceText to "Unlocked".
+    //
+
     void Start()
     {
-        _button = GetComponent<Button>();
-        _shamanLevelSelect = FindObjectOfType<ShamanLevelSelect>();
-        _coinManager = FindObjectOfType<Coin_Manager>();
+        _button = GetComponent<Button>(); // Get the Button component attached to this GameObject
+        _shamanLevelSelect = FindObjectOfType<ShamanLevelSelect>(); // Find the ShamanLevelSelect script in the scene
+        _coinManager = FindObjectOfType<Coin_Manager>(); // Find the Coin_Manager script in the scene
 
         if (priceText != null)
-            priceText.text = price.ToString();
+            priceText.text = price.ToString(); // Set the price text to the price value as a string
 
         if (_button != null)
         {
-            _button.onClick.AddListener(OnClick);
+            _button.onClick.AddListener(OnClick); // Add a listener to the button's onClick event
         }
 
-        if (LevelSaveController.IsHatUnlocked(sceneToLoad) && priceText != null)
+        if (LevelSaveController.IsHatUnlocked(sceneToLoad) && priceText != null) // Check if the level is already unlocked
         {
-            priceText.text = "Unlocked";
+            priceText.text = "Unlocked"; // If the level is already unlocked, change the price text to "Unlocked"
         }
         
     }
