@@ -19,6 +19,7 @@ using UnityEngine;
 
 public class PowerCoreAnySocket : MonoBehaviour, IInteractable
 {
+
     [SerializeField] private Core_Charge _socketType = Core_Charge.Uncharged;
     [SerializeField] private Transform _socketPosition;
     [SerializeField] private Power_Core_Target[] _switchTargets;
@@ -40,7 +41,10 @@ public class PowerCoreAnySocket : MonoBehaviour, IInteractable
 
         TryInsertCore();
     }
-
+    public Core_Colour GetInsertedCoreColour()
+    {
+        return _isOccupied && _sockettedCore != null ? _sockettedCore.Colour : Core_Colour.None;
+    }
     private void TryInsertCore()
     {
         if (_player.HeldItem == null) return;
@@ -54,18 +58,14 @@ public class PowerCoreAnySocket : MonoBehaviour, IInteractable
         Renderer renderer = core.GetComponent<Renderer>();
         if (renderer != null)
         {
-            switch (core.ChargeState)
-            {
-                case Core_Charge.Uncharged:
-                    renderer.material.DisableKeyword("_EMISSION");
-                    break;
-                case Core_Charge.Charged:
-                    renderer.material.EnableKeyword("_EMISSION");
-                    break;
-            }
+            if (core.ChargeState == Core_Charge.Charged)
+                renderer.material.EnableKeyword("_EMISSION");
+            else
+                renderer.material.DisableKeyword("_EMISSION");
         }
 
-        _player.DropItem(true);
+        _player.DropItem();
+
         _sockettedCore = core;
         _sockettedCore.LockedInPlace = true;
         _sockettedCore.transform.parent = transform;
@@ -99,8 +99,11 @@ public class PowerCoreAnySocket : MonoBehaviour, IInteractable
 
         foreach (var targetGroup in _switchTargets)
         {
+            if (targetGroup.SwitchTargets == null) continue;
+
             foreach (var target in targetGroup.SwitchTargets)
             {
+                if (target == null) continue;
                 target.Switch(this, targetGroup.ValueToPass, isActivating);
             }
         }

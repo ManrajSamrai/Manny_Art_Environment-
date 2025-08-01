@@ -17,7 +17,7 @@ public class Hut_Portal_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [25/07/25]
+    // Date last modified: [30/07/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
