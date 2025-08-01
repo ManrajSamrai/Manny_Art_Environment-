@@ -64,6 +64,7 @@ namespace LostRealms.Items
                 FlyingShootingEnemy enemy1 = hit.GetComponent<FlyingShootingEnemy>();
                 Levitation enemy2 = hit.GetComponent<Levitation>();
                 RunningShootingEnemy enemy3 = hit.GetComponent<RunningShootingEnemy>();
+                RevampedGroundEnemy enemy4 = hit.GetComponent<RevampedGroundEnemy>();
 
                 if (enemy0 != null)
                 {
@@ -89,6 +90,12 @@ namespace LostRealms.Items
                 if (enemy3 != null)
                 {
                     enemy3.overrideToPatrol = true;
+                    Debug.Log("Called Patrol on: " + hit.name);
+                    break; // Only call on the first found enemy
+                }
+                if (enemy4 != null)
+                {
+                    enemy4.overridePatrol = true;
                     Debug.Log("Called Patrol on: " + hit.name);
                     break; // Only call on the first found enemy
                 }
