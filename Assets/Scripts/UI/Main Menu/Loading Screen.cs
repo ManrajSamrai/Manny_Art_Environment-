@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 21/7/2025
+// Date last modified: 30/7/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
@@ -23,11 +23,13 @@ using JetBrains.Annotations;
 
 public class LoadingScreen : MonoBehaviour
 {
-   // public static Singleton instance { get; private set; }
-    [SerializeField] private Image _fadeinimage;
-    [SerializeField] private Slider _loadingbar;
+    // public static Singleton instance { get; private set; }
+    [SerializeField] Animator _loadingbar;
+    [SerializeField] Image _fadeinimage;
+
 
     public GameManager gamemanager;
+    private bool _isLoading = false;
 
     private Text _tipsandtricks;
     private List<string> messages = new(); 
@@ -45,18 +47,12 @@ public class LoadingScreen : MonoBehaviour
         
     }
 
-    public void Fadein()
-    {
-        _fadeinimage.CrossFadeAlpha((float)0.5, 5.0f, false);
-
-    }
-
-   /* public void LoadLevel()
+    public void LoadLevel()
     {
        StartCoroutine(LoadShamanHut());
        // StartCoroutine(LoadGame());
 
-    }   */
+    }   
 
     private IEnumerator LoadGame()
     {
@@ -66,11 +62,11 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator LoadShamanHut()
     {
-        AsyncOperation HutLoad = SceneManager.LoadSceneAsync("JakeTestScene");
+        _loadingbar.SetTrigger("Loading");
+
+        AsyncOperation HutLoad = SceneManager.LoadSceneAsync("Level_Select_Screen");
         while (!HutLoad.isDone)
         {
-            float progress = Mathf.Clamp01(HutLoad.progress); 
-            _loadingbar.value = progress;
 
             yield return new WaitForEndOfFrame();
         }
@@ -79,9 +75,10 @@ public class LoadingScreen : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (_fadeinimage.isActiveAndEnabled)
+        if (_fadeinimage.isActiveAndEnabled && !_isLoading)
         {
-
+            _isLoading = true;
+            LoadLevel();
 
         }
 
