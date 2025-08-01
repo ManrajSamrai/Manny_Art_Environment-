@@ -162,9 +162,6 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     private void UIFading()
     {
 
-        Debug.Log("Fading UI Image");
-
-
         _coinUIAlpha = Mathf.Clamp01(_coinUIAlpha - Time.deltaTime);
         _coinCanvasGroup.alpha = _coinUIAlpha;
 
