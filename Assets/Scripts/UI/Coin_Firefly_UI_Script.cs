@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,24 +16,36 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [31/07/25]
+    // Date last modified: [1/08/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
 
     // Coin Variables
-    [SerializeField] Image _coinSprite;
-    private Image _coinSpriteImage;
+    [SerializeField] Image _coinIcon;
     [SerializeField] TMP_Text _coinText;
+    [SerializeField] Image _coinFillBar;
+    private Vector3 _coinFillbarScale;
     private float _coinCount;
     private float _coinUIAlpha;
+
+    // Bouncing the coin icon Variables
+    private Vector3 _coinIconStartingScale;
+    private Vector3 _coinIconMaxScale = new Vector3 (1.2f, 1.2f, 1.2f);
+    private Vector3 _coinIconMinScale = new Vector3(0.8f, 0.8f, 0.8f);
+    [SerializeField] private AnimationCurve _coinIconBounceAnim;
+    private float _coinIconBounceDuration = 0.5f;
+    private Coroutine _coinIconBounceCoroutine;
 
     // Firefly Variables
     private Sprite _fireFlySpriteOne;
     private Sprite _fireFlySpriteTwo;
     private Sprite _fireFlySpriteThree;
 
+    // Bouncing the Firefly icon Variables
+
     // Canvas Variables
+    [SerializeField] CanvasGroup _coinCanvasGroup;
     private Canvas _canvas;
     private bool _isUIActive;
     private Coroutine _fadeCoroutine;
@@ -43,11 +56,12 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     {
         // For coin part of the UI
         _coinCount = 0;
-        _coinSpriteImage = _coinSprite.GetComponent<Image>();
         _coinUIAlpha = 255;
+        _coinFillbarScale = _coinFillBar.transform.localScale;
+        _coinIconStartingScale = _coinIcon.transform.localScale;
 
         // For Canvas part of the UI
-        _isUIActive = true;
+        _isUIActive = false;
         _canvas = gameObject.GetComponent<Canvas>();
 
     }
@@ -67,7 +81,7 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         {
 
             _coinUIAlpha = 1f;
-            _coinSpriteImage.color = new Color(1f, 1f, 1f, _coinUIAlpha);
+            _coinCanvasGroup.alpha = _coinUIAlpha;
 
         }
 
@@ -83,11 +97,20 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
 
         }
 
+        if (_coinIconBounceCoroutine != null)
+        {
+
+            StopCoroutine(_coinIconBounceCoroutine);
+
+        }
+
         _canvas.enabled = true;
         _isUIActive = true;
         _coinCount++;
         _coinText.text = _coinCount.ToString();
         _fadeCoroutine = StartCoroutine(CanvasFadeDelay());
+        _coinIconBounceCoroutine = StartCoroutine(CoinIconBounce());
+        _coinFillBar.transform.localScale = _coinFillbarScale = new Vector3(Mathf.Clamp01(_coinFillbarScale.x + (1f / 20f)), 1f, 1f);
 
     }
 
@@ -105,7 +128,6 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         _fadeCoroutine = null;
         _isUIActive = false;
 
-
     }
 
     private void UIFading()
@@ -115,8 +137,29 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
 
 
         _coinUIAlpha = Mathf.Clamp01(_coinUIAlpha - Time.deltaTime);
+        _coinCanvasGroup.alpha = _coinUIAlpha;
 
-        _coinSpriteImage.color = new Color(1f, 1f, 1f, _coinUIAlpha);
+    }
+
+    private IEnumerator CoinIconBounce()
+    {
+
+        float _coinIconBounceTime = 0f;
+
+        while (_coinIconBounceTime < _coinIconBounceDuration)
+        {
+
+            _coinIconBounceTime += Time.deltaTime;
+            float _coinBounceCurveValue = (_coinIconBounceAnim.Evaluate(_coinIconBounceTime / _coinIconBounceDuration));
+
+            _coinIcon.transform.localScale = Vector3.LerpUnclamped(_coinIconStartingScale, _coinIconMaxScale, _coinBounceCurveValue);
+
+            yield return null;
+        }
+
+        _coinIcon.transform.localScale = _coinIconStartingScale;
+
+        _coinIconBounceCoroutine = null;
 
     }
 
