@@ -7,6 +7,7 @@ public class RevampedGroundEnemy : MonoBehaviour
 { 
 
     private Transform target; // The target the enemy will follow
+    private Player_Health healthScript; // Reference to the Player_Health script to check player health
     private NavMeshAgent navMeshAgent; // The NavMeshAgent component for pathfinding
     private float distance; // Distance to the target
     public float detectionDistance = 10.0f; // Distance within which the enemy will detect the player
@@ -30,6 +31,7 @@ public class RevampedGroundEnemy : MonoBehaviour
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
         target = GameObject.FindGameObjectWithTag("Player").transform; // Find the player GameObject and get its Transform
+        healthScript = target.GetComponent<Player_Health>(); // Get the Player_Health component from the player GameObject
     }
 
     // Update is called once per frame
@@ -83,7 +85,7 @@ public class RevampedGroundEnemy : MonoBehaviour
             return;
         }
 
-        if (floorDistance < BumpDistance && onSameFloor)
+        if (floorDistance < BumpDistance && onSameFloor && !isBumped)
         {
             
             StartCoroutine(Bump(2f)); // Start the bump coroutine when within bump distance
@@ -128,19 +130,15 @@ public class RevampedGroundEnemy : MonoBehaviour
     IEnumerator Bump(float bumpTime)
     {
         isBumped = true; // Set the bump flag to true
-        Debug.Log("Bumped into player, starting bump coroutine.");
-        if (isBumped)
-        {
-            Debug.Log("Activated Once");
-            navMeshAgent.speed = 1.0f; // Set the speed to a bump speed, adjust as needed
-            yield return new WaitForSeconds(bumpTime); // Wait for the specified bump time
-            isBumped = false; // Reset the bump flag after waiting
-            navMeshAgent.speed = 2.0f; // Reset the speed back to normal, adjust as needed
-        }
-        else
-        {
-            
-        }
+        Debug.Log("Activated Once");
+
+        healthScript.PlayerTakeDamage(); // Call the TakeDamage method from Player_Health script to damage the player
+
+        navMeshAgent.speed = 1.0f; // Set the speed to a bump speed, adjust as needed
+        yield return new WaitForSeconds(bumpTime); // Wait for the specified bump time
+        isBumped = false; // Reset the bump flag after waiting
+        navMeshAgent.speed = 2.0f; // Reset the speed back to normal, adjust as needed
+
     }
 
 
