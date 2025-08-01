@@ -74,7 +74,7 @@ public class RevampedGroundEnemy : MonoBehaviour
 
         bool onSameFloor = Mathf.Abs(transform.position.y - target.position.y) < Ythreshold; // Adjust the threshold as needed
 
-        if (floorDistance < detectionDistance && onSameFloor)
+        if (floorDistance < detectionDistance && onSameFloor && HasLineOfSight())
         {
             MoveEnemy();
         }
@@ -141,6 +141,37 @@ public class RevampedGroundEnemy : MonoBehaviour
 
     }
 
+
+
+    bool HasLineOfSight()
+    {
+        Vector3 directionToTarget = (target.position - transform.position).normalized; // Calculate the direction to the target
+        float distanceToPlayer = Vector3.Distance(transform.position, target.position); // Calculate the distance to the target
+
+        if (Physics.Raycast(transform.position, directionToTarget, out RaycastHit hit, distanceToPlayer));
+        {
+            if (hit.collider.CompareTag("Player"))
+            {
+                return true; // If the raycast hits the player, return true
+            }
+            else
+            {
+                return false; // If the raycast hits something else, return false
+            }
+        }
+
+        return false; // If no raycast hit, return false
+    }
+
+
+    void OnDrawGizmosSelected()
+    {
+        if (target != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(transform.position, target.position);
+        }
+    }
 
 
 }
