@@ -383,7 +383,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4603909831233813924}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
   m_Name: 
@@ -414,11 +414,74 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4603909831233813924}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7430704f0883f4d45905ba3707e1ad87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5382225205404249744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2967367848308203600}
+  - component: {fileID: 5957743774509612558}
+  m_Layer: 7
+  m_Name: DamageSoundEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2967367848308203600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5382225205404249744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8846903069883546517}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5957743774509612558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5382225205404249744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 86949036
+      Data2: 1178092171
+      Data3: 1779720856
+      Data4: -2136046152
+    Path: event:/Player/Taking_Damage/HitTaken
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &5527877956645356959
 GameObject:
   m_ObjectHideFlags: 0
@@ -584,7 +647,7 @@ VisualEffect:
       m_Array: []
     m_Vector3f:
       m_Array:
-      - m_Value: {x: 0, y: 0.23000003, z: 0.00000008940697}
+      - m_Value: {x: 0.000000109672555, y: 0.23000003, z: 0.00000008940697}
         m_Name: Player_position
         m_Overridden: 1
       - m_Value: {x: -0, y: 0, z: 0}
@@ -710,6 +773,7 @@ GameObject:
   - component: {fileID: 5646684212014476615}
   - component: {fileID: 2382167231468809643}
   - component: {fileID: 7616123822014727365}
+  - component: {fileID: 3241198591167006771}
   m_Layer: 7
   m_Name: Current Player
   m_TagString: Player
@@ -738,6 +802,7 @@ Transform:
   - {fileID: 3722500798732952606}
   - {fileID: 1961082999823251222}
   - {fileID: 1645473168400342069}
+  - {fileID: 2967367848308203600}
   - {fileID: 6904341166599712209}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1082,6 +1147,7 @@ MonoBehaviour:
   _remainingHits: 0
   _invulnerableTimer: 1
   _hatScript: {fileID: 0}
+  _damageSound: {fileID: 5957743774509612558}
 --- !u!114 &4199034937469570556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1177,6 +1243,21 @@ MonoBehaviour:
   _fallingSound: {fileID: 3111376028129759662}
   _impactSound: {fileID: 4104598215802836616}
   IsFalling: 1
+--- !u!114 &3241198591167006771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984847590252863468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 754960cb979c7194eb188ea899814538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactKey: 101
+  attackLeftKey: 323
+  attackRightKey: 324
 --- !u!1 &7320205644238012060
 GameObject:
   m_ObjectHideFlags: 0

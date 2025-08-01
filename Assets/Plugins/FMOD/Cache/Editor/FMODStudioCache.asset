@@ -1,32 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-9121429290569542678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/Button_yes
-  m_EditorClassIdentifier: 
-  Path: event:/UI/Button_yes
-  Guid:
-    Data1: 623546944
-    Data2: 1103335331
-    Data3: -2034160975
-    Data4: -237725588
-  Banks:
-  - {fileID: -5129645124166986739}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1200
 --- !u!114 &-8603055263042386460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,10 +345,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Health_Related_SFX.bank
   Name: Health_Related_SFX
   StudioPath: bank:/Player/Health_Related_SFX
-  lastModified: 638895847220107978
+  lastModified: 638896565131662159
   FileSizes:
   - Name: Desktop
-    Value: 64544
+    Value: 67680
   Exists: 1
 --- !u!114 &-7247826374513532325
 MonoBehaviour:
@@ -583,7 +556,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Enemies.bank
   Name: Enemies
   StudioPath: bank:/Enemies/Enemies
-  lastModified: 638895881865102139
+  lastModified: 638896409135801546
   FileSizes:
   - Name: Desktop
     Value: 122848
@@ -705,10 +678,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI/UI
-  lastModified: 638895742357068508
+  lastModified: 638896532245455236
   FileSizes:
   - Name: Desktop
-    Value: 70048
+    Value: 69056
   Exists: 1
 --- !u!114 &-5116323608364436155
 MonoBehaviour:
@@ -730,33 +703,6 @@ MonoBehaviour:
   - Name: Desktop
     Value: 260448
   Exists: 1
---- !u!114 &-5059219756079818894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/Button_no
-  m_EditorClassIdentifier: 
-  Path: event:/UI/Button_no
-  Guid:
-    Data1: 1392919271
-    Data2: 1105535889
-    Data3: -1635023975
-    Data4: -1804941404
-  Banks:
-  - {fileID: -5129645124166986739}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1200
 --- !u!114 &-5050403750774613814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,6 +730,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 597
+--- !u!114 &-4545987142629815819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/User_Interface
+  m_EditorClassIdentifier: 
+  Path: event:/UI/User_Interface
+  Guid:
+    Data1: 1820786776
+    Data2: 1141949574
+    Data3: -1788876140
+    Data4: -925496192
+  Banks:
+  - {fileID: -5129645124166986739}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 8430831253259024529}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-4116457682354314807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -799,7 +773,7 @@ MonoBehaviour:
   Name: Material
   StudioPath: 
   Min: 0
-  Max: 6
+  Max: 7
   Default: 0
   ID:
     data1: 3972895013
@@ -814,34 +788,8 @@ MonoBehaviour:
   - Sand
   - Water
   - Stone
+  - Snow
   Exists: 1
---- !u!114 &-4113693151228201639
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/Level_selected
-  m_EditorClassIdentifier: 
-  Path: event:/UI/Level_selected
-  Guid:
-    Data1: -193190087
-    Data2: 1310376119
-    Data3: -1116744808
-    Data4: 1654251991
-  Banks:
-  - {fileID: -5129645124166986739}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1040
 --- !u!114 &-4087381874533501255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1287,10 +1235,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Surface_SFX.bank
   Name: Surface_SFX
   StudioPath: bank:/Player/Surface_SFX
-  lastModified: 638895847222224028
+  lastModified: 638896600779011450
   FileSizes:
   - Name: Desktop
-    Value: 407648
+    Value: 380704
   Exists: 1
 --- !u!114 &-1528319668855824584
 MonoBehaviour:
@@ -1545,11 +1493,7 @@ MonoBehaviour:
   - {fileID: -8053149868301817019}
   - {fileID: 1113271387528427731}
   - {fileID: -7682851983368757760}
-  - {fileID: 3829749518091692126}
-  - {fileID: -4113693151228201639}
-  - {fileID: -9121429290569542678}
   - {fileID: 9091723158618959907}
-  - {fileID: -5059219756079818894}
   - {fileID: -1150097055770534767}
   - {fileID: -8083907024133757671}
   - {fileID: 3290826412929901740}
@@ -1569,14 +1513,15 @@ MonoBehaviour:
   - {fileID: -105877380149540878}
   - {fileID: 7953643072640140893}
   - {fileID: 3254828464763890216}
-  - {fileID: 2254842986441552988}
   - {fileID: 1738167816514797453}
+  - {fileID: -4545987142629815819}
+  - {fileID: 9201381744457208683}
   EditorParameters: []
   MasterBanks:
   - {fileID: 1045570500251189928}
   StringsBanks:
   - {fileID: 1948210799913925637}
-  cacheTime: 638895881865102139
+  cacheTime: 638896600779011450
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -1694,7 +1639,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Cave_Zone_Mechanics.bank
   Name: Cave_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Cave_Zone_Mechanics
-  lastModified: 638895847218276340
+  lastModified: 638896409136584031
   FileSizes:
   - Name: Desktop
     Value: 82368
@@ -1714,7 +1659,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638895847215733489
+  lastModified: 638896600777218140
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -1842,10 +1787,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638895847215754058
+  lastModified: 638896600777249014
   FileSizes:
   - Name: Desktop
-    Value: 4238
+    Value: 4114
   Exists: 1
 --- !u!114 &1966601570129849160
 MonoBehaviour:
@@ -1876,33 +1821,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &2254842986441552988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Footsteps/Surface Footsteps/Snow_Footsteps
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Footsteps/Surface Footsteps/Snow_Footsteps
-  Guid:
-    Data1: 933747257
-    Data2: 1272084791
-    Data3: -1058083143
-    Data4: 838580709
-  Banks:
-  - {fileID: -1548698256584012513}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 6200
 --- !u!114 &2506426372406091034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2084,33 +2002,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 643
---- !u!114 &3829749518091692126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/Hovering_over
-  m_EditorClassIdentifier: 
-  Path: event:/UI/Hovering_over
-  Guid:
-    Data1: -284228602
-    Data2: 1250181645
-    Data3: -570805874
-    Data4: -1980493365
-  Banks:
-  - {fileID: -5129645124166986739}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 192
 --- !u!114 &4181680748879339245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2337,7 +2228,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Universal_Mechanics.bank
   Name: Universal_Mechanics
   StudioPath: bank:/Level-Elements/Universal_Mechanics
-  lastModified: 638895847219370936
+  lastModified: 638896409137715561
   FileSizes:
   - Name: Desktop
     Value: 197088
@@ -2862,6 +2753,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 584
+--- !u!114 &8430831253259024529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/User_Interface/UI_Actions
+  m_EditorClassIdentifier: 
+  Name: UI_Actions
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 0
+  ID:
+    data1: 306992470
+    data2: 1858852538
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Accept
+  - Back
+  - Level_Select
+  - Paused
+  Exists: 1
 --- !u!114 &8488687082824531240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3016,3 +2935,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 3572
+--- !u!114 &9201381744457208683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Taking_Damage/HitTaken
+  m_EditorClassIdentifier: 
+  Path: event:/Player/Taking_Damage/HitTaken
+  Guid:
+    Data1: 86949036
+    Data2: 1178092171
+    Data3: 1779720856
+    Data4: -2136046152
+  Banks:
+  - {fileID: -7302098932715118621}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 111

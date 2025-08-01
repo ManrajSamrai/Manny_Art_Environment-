@@ -1,3 +1,4 @@
+using FMODUnity;
 using System;
 using UnityEngine;
 
@@ -6,18 +7,19 @@ public class Player_Health : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Player_Health]
     // Author: [George Barrett]
-    // Contributors: [George Barrett]
+    // Contributors: [George Barrett, Alex Costin]
     // Created: [08/07/25]
     // Description: [Script to detect players lives]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [14/07/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [01/08/25]
+    // Last modified by: [Alex Costin]
     //
+    // Contribution: [Alex Costin did sfx]  
     // -----------------------------------------------------------------------------
-        
+
     private Vector3 _respawnLocation;
     [SerializeField]
     private int _totalHits;
@@ -31,6 +33,8 @@ public class Player_Health : MonoBehaviour
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
+
+    [SerializeField] StudioEventEmitter _damageSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -67,6 +71,7 @@ public class Player_Health : MonoBehaviour
             _remainingHits--;
             CheckPlayerHits();
             InvulnerableTimerReset();
+            PlayDamageSound();
         }                
     }
 
@@ -119,5 +124,12 @@ public class Player_Health : MonoBehaviour
         {
             return false;
         }
+    }
+
+    void PlayDamageSound() 
+    {
+        if (_damageSound == null) { return; }
+        _damageSound.Play();
+    
     }
 }

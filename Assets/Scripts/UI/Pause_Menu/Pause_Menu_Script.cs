@@ -13,16 +13,17 @@ public class Pause_Menu_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Pause_Menu_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington, George Barrett]
+    // Contributors: [Ethan Cherrington, George Barrett, Alex Costin]
     // Created: [09/07/25]
     // Description: [Responsible for background blur + bringing up the pause menu.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [28/07/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [01/08/25]
+    // Last modified by: [Alex Costin]
     //
+    // Contribution: [Alex Costin did sfx]  
     // -----------------------------------------------------------------------------
 
     [SerializeField] public GameObject _firstButton;
@@ -48,7 +49,14 @@ public class Pause_Menu_Script : MonoBehaviour
     private Scene _scene;
     private string _currentScene;
 
+    // sfx
+    MenuSounds _pauseSound;
 
+
+    private void Awake()
+    {
+        _pauseSound = GetComponentInChildren<MenuSounds>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -86,9 +94,11 @@ public class Pause_Menu_Script : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.P) && _script._confirmCanvas.activeSelf == false)
         {
 
+
             if (!_paused)
             {
                 _paused = true;
+                _pauseSound.PlayMenuSound(3);
                 _currentFocusDistance -= 50f * Time.deltaTime;
 
             }

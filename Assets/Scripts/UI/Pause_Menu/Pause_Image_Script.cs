@@ -28,6 +28,8 @@ public class Pause_Image_Script : MonoBehaviour
     Vector3 _currentPosition;
     Vector3 _targetPosition;
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,6 +41,7 @@ public class Pause_Image_Script : MonoBehaviour
 
         _image = GetComponentInChildren<Image>();
         _imageTransform = _image.transform;
+
 
     }
 
@@ -60,6 +63,7 @@ public class Pause_Image_Script : MonoBehaviour
         }
 
         _imageTransform.position = Vector3.Lerp(_imageTransform.position, _targetPosition, 35f * Time.unscaledDeltaTime);
+
 
     }
 

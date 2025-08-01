@@ -48,4 +48,9 @@ public class Level_Names : MonoBehaviour
     {
         _selectedPortal.GetComponent<Hut_Portal_Script>().CancelButton();
     }
+
+    public void PlayUISounds() 
+    {
+    
+    }
 }

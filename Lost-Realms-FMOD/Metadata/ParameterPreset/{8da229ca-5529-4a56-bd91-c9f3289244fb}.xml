@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{8da229ca-5529-4a56-bd91-c9f3289244fb}">
+		<property name="name">
+			<value>UI_Actions</value>
+		</property>
+		<relationship name="folder">
+			<destination>{8dddaf13-f886-4f5e-b32c-1f8a66c72132}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{defd7564-c584-463f-aa7f-bbbb3651a3c5}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{defd7564-c584-463f-aa7f-bbbb3651a3c5}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>4</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Accept</value>
+			<value>Back</value>
+			<value>Level_Select</value>
+			<value>Paused</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
