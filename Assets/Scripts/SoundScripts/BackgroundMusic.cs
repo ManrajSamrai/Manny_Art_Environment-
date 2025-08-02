@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ using UnityEngine;
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [31/07/2025]
+// Date last modified: [02/08/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -19,6 +20,8 @@ using UnityEngine;
 public class BackgroundMusic : MonoBehaviour
 {
     StudioEventEmitter _levelMusicEmitter;
+
+
 
     void Awake()
     {
@@ -28,20 +31,24 @@ public class BackgroundMusic : MonoBehaviour
     void Start()
     {
         //TO DO: have multiple music tracks based on the level
-        PlayLevelMusic(true);
+        PlayLevelMusic();
     }
 
-   // null check for level music
-   public void PlayLevelMusic(bool isPlaying) 
+    // null checks for level music
+
+    void PlayLevelMusic() 
+    {
+        if (_levelMusicEmitter == null) { return; }
+
+        _levelMusicEmitter.Play();
+    }
+    // this function decides whether the music is paused or un-paused
+   public void PauseLevelMusic(bool isPaused) 
         
     {
         if(_levelMusicEmitter == null) {return;}
-        if (isPlaying == true)
-{
-            _levelMusicEmitter.Play();
-            return;
-        }
-        _levelMusicEmitter.Stop();
+
+        _levelMusicEmitter.EventInstance.setPaused(isPaused);
     }
 
 

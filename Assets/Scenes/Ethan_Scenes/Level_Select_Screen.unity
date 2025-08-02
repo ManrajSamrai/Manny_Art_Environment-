@@ -570,18 +570,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 402934822}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &254208707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -624,11 +612,6 @@ CanvasRenderer:
 Transform:
   m_CorrespondingSourceObject: {fileID: 9020547935473316927, guid: 77c36e3b4d8324740bbb3bd6c6cda124, type: 3}
   m_PrefabInstance: {fileID: 699238855}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &402934822 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4603909831233813924, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
-  m_PrefabInstance: {fileID: 1404381405}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &434853883
 GameObject:
@@ -1749,18 +1732,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 402934822}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1356936312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1826,11 +1797,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4158286512351455183, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5642369001861369670, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5646684212014476615, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_Controller
@@ -1995,7 +1966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_IgnoreReversedGraphics: 1
+  m_IgnoreReversedGraphics: 0
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
@@ -2461,6 +2432,10 @@ PrefabInstance:
     - target: {fileID: 4471734145099616261, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5837053779586423760, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
+      propertyPath: _pauseMusic
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7099949050741899966, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_Name

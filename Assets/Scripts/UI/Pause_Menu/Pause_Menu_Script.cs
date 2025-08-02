@@ -49,12 +49,14 @@ public class Pause_Menu_Script : MonoBehaviour
     private Scene _scene;
     private string _currentScene;
 
-    // sfx
+    // sfx related variables
     MenuSounds _pauseSound;
+    BackgroundMusic _musicPaused;
 
 
     private void Awake()
     {
+        _musicPaused = GameObject.FindWithTag("Player").GetComponentInChildren<BackgroundMusic>();
         _pauseSound = GetComponentInChildren<MenuSounds>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -108,8 +110,10 @@ public class Pause_Menu_Script : MonoBehaviour
                 _currentFocusDistance += 50f * Time.deltaTime;
                 _isButtonSet = false;
             }
+            MusicCheck();
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
+        
     }
 
     void PauseBehaviour()
@@ -160,6 +164,7 @@ public class Pause_Menu_Script : MonoBehaviour
     {
 
         _paused = false;
+        MusicCheck();
         _currentFocusDistance += 50f * Time.deltaTime;
 
     }
@@ -200,5 +205,15 @@ public class Pause_Menu_Script : MonoBehaviour
         // Should either go back to main menu or level select scene.
 
     }
+
+    void MusicCheck() 
+    {
+        if (_musicPaused == null) { return; }
+        _musicPaused.PauseLevelMusic(_paused);
+    
+    }
+
+
+
 
 }

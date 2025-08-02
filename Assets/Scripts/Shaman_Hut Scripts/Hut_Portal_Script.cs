@@ -10,16 +10,17 @@ public class Hut_Portal_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Hut_Portal_Script]
     // Author: [Ethan Cherrington]
-    // Contributors: [Ethan Cherrington, George Barrett]
+    // Contributors: [Ethan Cherrington, George Barrett, Alex Costin]
     // Created: [09/07/25]
     // Description: [Brings up the level select for each individual portal in the Shaman hut.]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [30/07/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [02/08/25]
+    // Last modified by: [Alex Costin]
     //
+    // Contribution: [Alex Costin did sfx]  
     // -----------------------------------------------------------------------------
 
     [SerializeField] Scene_Manager _sceneManager; // Part of hacky shit.
@@ -35,12 +36,16 @@ public class Hut_Portal_Script : MonoBehaviour
     [HideInInspector] public GameObject _selectedPortal;
     EventSystem _eventSystem;
 
+    //sfx related variable
+    BackgroundMusic _backgroundMusic;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
+        _backgroundMusic = _player.GetComponentInChildren<BackgroundMusic>();
         _isUIActive = false;
         _levelSelectCanvas.SetActive(false);
 
@@ -50,7 +55,7 @@ public class Hut_Portal_Script : MonoBehaviour
     {
         if (_isUIActive == false)
         {
-
+            PausedMusicCheck(true);
             ChangeZoneText();
             _isUIActive = true;
             Debug.Log("Enabling UI Canvas");
@@ -121,6 +126,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         _isUIActive = false;
         _levelSelectCanvas.SetActive(false);
+        PausedMusicCheck(false);
 
         _player.transform.position = _resetPoint.transform.position;
         _player.GetComponent<Rigidbody_Player_Controller>().ResumeControls();
@@ -190,6 +196,14 @@ public class Hut_Portal_Script : MonoBehaviour
             _sceneManager.LoadLevel(scenesToLoad[4], gameObject);
 
         }
+
+    }
+
+   void PausedMusicCheck(bool paused) 
+   {
+        if (_backgroundMusic == null) { return; }
+        _backgroundMusic.PauseLevelMusic(paused);
+
 
     }
 
