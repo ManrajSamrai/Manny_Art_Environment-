@@ -35,14 +35,12 @@ public class Player_Health : MonoBehaviour
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
-    [SerializeField] Scene_Manager _sceneManager;
-    private string _currentScene;
+    private Scene_Manager _sceneManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        _currentScene = SceneManager.GetActiveScene().ToString();
+        _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
 
         Vector3 _startPos = transform.position;
         _respawnLocation = _startPos;
