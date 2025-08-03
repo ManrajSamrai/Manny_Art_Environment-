@@ -1,4 +1,5 @@
 using System.Collections;
+using LostRealms.Managers;
 using UnityEngine;
 
 public class Main_Menu : MonoBehaviour
@@ -13,16 +14,15 @@ public class Main_Menu : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [02/08/25]
+    // Date last modified: [03/08/25]
     // Last modified by: [George Barrett]
     //
     // -----------------------------------------------------------------------------
 
     [Header("Objects")]
     [SerializeField] private GameObject _startScreen;
-    [SerializeField] private GameObject _mainMenu;
-    [SerializeField] private Animator _fadeAnimator;
-    [SerializeField] private Animator _mainMenuAnim;
+    [SerializeField] private Scene_Manager _sceneManager;
+    private Animator _animator;
 
     [Header("Values")]
     [SerializeField] private float _transitionTime = 1f;
@@ -31,7 +31,7 @@ public class Main_Menu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        _animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -41,21 +41,28 @@ public class Main_Menu : MonoBehaviour
         {
             if (Input.anyKey)
             {
-                StartCoroutine(FadeTransition());
-                StartCoroutine(MainMenuFadeIn());
+                _animator.SetTrigger("Start Trigger");
             }
         }
     }
 
-    IEnumerator FadeTransition()
+    public void NewGame(string _cutSceneName)
     {
-        _fadeAnimator.SetTrigger("Fade Menu");
-        yield return new WaitForSeconds(_transitionTime);
+        _sceneManager.LoadLevel(_cutSceneName, gameObject);
     }
 
-    IEnumerator MainMenuFadeIn()
+    public void ContinueGame()
     {
-        _mainMenuAnim.SetTrigger("Start Fade");
-        yield return new WaitForSeconds(_transitionTime);
+
+    }
+
+    public void Settings()
+    {
+
+    }
+
+    public void ExitGame()
+    {
+
     }
 }
