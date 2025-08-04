@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/7/2025
+// Date last modified: 4/8/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
@@ -67,5 +67,17 @@ public class Settings : MonoBehaviour
         mixer.SetFloat("SFXVolume", sfxslider.value);
         PlayerPrefs.SetFloat("SFXVolume", sfxslider.value);
     }
+
+    public void Increase()
+    {
+
+
+    }
+
+    public void Decrease() 
+    { 
+    
+    }
+
 
 }
