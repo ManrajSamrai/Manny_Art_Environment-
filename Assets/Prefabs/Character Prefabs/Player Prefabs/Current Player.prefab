@@ -584,7 +584,7 @@ VisualEffect:
       m_Array: []
     m_Vector3f:
       m_Array:
-      - m_Value: {x: 0, y: 0.23000003, z: 0.00000008940697}
+      - m_Value: {x: 0, y: 0.23, z: 0}
         m_Name: Player_position
         m_Overridden: 1
       - m_Value: {x: -0, y: 0, z: 0}
@@ -710,6 +710,7 @@ GameObject:
   - component: {fileID: 5646684212014476615}
   - component: {fileID: 2382167231468809643}
   - component: {fileID: 7616123822014727365}
+  - component: {fileID: 2590060796465038017}
   m_Layer: 7
   m_Name: Current Player
   m_TagString: Player
@@ -997,7 +998,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0.10163917
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -1177,6 +1178,21 @@ MonoBehaviour:
   _fallingSound: {fileID: 3111376028129759662}
   _impactSound: {fileID: 4104598215802836616}
   IsFalling: 1
+--- !u!114 &2590060796465038017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984847590252863468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 754960cb979c7194eb188ea899814538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactKey: 101
+  attackLeftKey: 323
+  attackRightKey: 324
 --- !u!1 &7320205644238012060
 GameObject:
   m_ObjectHideFlags: 0
