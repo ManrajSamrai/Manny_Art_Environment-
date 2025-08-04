@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [30/07/2025]
+// Date last modified: [04/08/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -72,7 +72,7 @@ public class FallingSounds : MonoBehaviour //Make it set movement speed to alway
             {
 
                 PlayImpactSound();
-                _impactSound.EventInstance.setParameterByNameWithLabel("Impact", _currentImpactMaterial.ToString());
+                _impactSound.EventInstance.setParameterByNameWithLabel("Material", _currentImpactMaterial.ToString());
 
 
             }

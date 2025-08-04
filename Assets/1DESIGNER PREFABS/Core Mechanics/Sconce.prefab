@@ -5180,6 +5180,7 @@ GameObject:
   - component: {fileID: 3135469796705827219}
   - component: {fileID: 8531127299997955160}
   - component: {fileID: 7663200289747043766}
+  - component: {fileID: 3878805348872543014}
   m_Layer: 6
   m_Name: Torch
   m_TagString: Pickupable
@@ -5338,3 +5339,34 @@ MonoBehaviour:
   LockedInPlace: 1
   _flammableRadius: 1
   _onHitEffect: {fileID: 2670840140063743781, guid: a6737add391c5b54793d87c1561b24f8, type: 3}
+--- !u!114 &3878805348872543014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4610281793940499743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1090647185
+      Data2: 1139072893
+      Data3: 1964578978
+      Data4: 1323545880
+    Path: event:/Zone-Specific/Ice/Campfire
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

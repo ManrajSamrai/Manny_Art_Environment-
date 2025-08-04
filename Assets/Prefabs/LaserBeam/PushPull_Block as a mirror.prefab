@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7776238604309840808}
   - component: {fileID: 6709755898776588165}
   - component: {fileID: 1298102155595961571}
+  - component: {fileID: 4713482301560860964}
   m_Layer: 6
   m_Name: PushPull_Block as a mirror
   m_TagString: Moveable
@@ -156,6 +157,8 @@ MonoBehaviour:
   _pushSpeed: 2
   _pushCd: 1
   _maxDistance: 2.5
+  _puzzleLocationPoint: {fileID: 0}
+  _puzzleTargets: []
 --- !u!114 &1298102155595961571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,6 +172,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isHitByLaser: 0
-  isgoalblock: 0
+  ishitgoalblock: 0
   iscontinueblock: 0
   ismirror: 1
+  _activationTargets: []
+--- !u!114 &4713482301560860964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2178928232495260486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1369931911
+      Data2: 1094503275
+      Data3: 1374895745
+      Data4: 1202890768
+    Path: event:/Level_Elements/Universal/Misc/Push_Pull_Block
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

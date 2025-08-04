@@ -5,6 +5,7 @@
 //
 // - Josh Byrne
 // - Scott Tinsley
+// - Alex Costin
 //
 // Created: 30/05/2025
 //
@@ -21,12 +22,15 @@
 //  24/06/2025
 //  15/07/2025
 //  21/07/2025
+//  04/08/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-// - George Barrett
+// - Alex Costin
+// Contribution: [Alex Costin did sfx] 
 
 using UnityEngine;
 using System.Collections;
+using FMODUnity;
 
 public class RollingEnemy : MonoBehaviour
 {
@@ -55,12 +59,15 @@ public class RollingEnemy : MonoBehaviour
     [SerializeField] float lasercooldown = 5f;
     private float lastlaserhittime = -999f;
 
+    //sfx
+    StudioEventEmitter _noticeSound;
+
     void Start()
     {
         //-----------------------
 
         // Gets the players RigidBody, and the freezes its X and Z rotation in order to keep the enemy upright.
-
+        _noticeSound = GetComponent<StudioEventEmitter>();
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
@@ -74,6 +81,7 @@ public class RollingEnemy : MonoBehaviour
         if (PlayerObj != null)
         {
             player = PlayerObj.transform;
+
         }
         else
         {
@@ -168,9 +176,12 @@ public class RollingEnemy : MonoBehaviour
 
         if (direction.magnitude <= stoppingDistance) // Check if enemy is within stopping distance
         {
+
             rb.linearVelocity = Vector3.zero; // Stop moving
             return;
         }
+        //PlayDetectedSound(false);
+
 
         direction.Normalize(); // Normalize direction after checking distance
 
@@ -193,6 +204,7 @@ public class RollingEnemy : MonoBehaviour
 
         if (distancetotarget < 0.3f)
         {
+
             CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length;
             return;
         }
@@ -207,7 +219,6 @@ public class RollingEnemy : MonoBehaviour
         // See above for more information on how this works.
 
         Vector3 direction = (patrolTarget.position - transform.position);
-
 
         direction.Normalize();
         Vector3 velocity = direction * moveSpeed;
@@ -228,6 +239,7 @@ public class RollingEnemy : MonoBehaviour
 
         if (direction != Vector3.zero) // Checks if the direction is not zero to avoid errors when looking at the player
         {
+
             Quaternion TargetRotation = Quaternion.LookRotation(direction); // Creates a target rotation based on the direction to the player
             transform.rotation = Quaternion.Slerp(transform.rotation, TargetRotation, Time.deltaTime * rotationSpeed); // Smoothly rotates the enemy towards the player using Slerp
         }
@@ -253,8 +265,10 @@ public class RollingEnemy : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.01f)
         {
+
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime * 100f);
+
         }
 
         //-----------------------
@@ -268,6 +282,8 @@ public class RollingEnemy : MonoBehaviour
         yield return new WaitForSeconds(cooldownTime); // Wait for the specified cooldown time
         isCoolingDown = false; // Reset the cooldown flag after waiting
         overrideToPatrol = false; // Reset the override to patrol after the cooldown
+
+
     }
 
 
@@ -278,6 +294,7 @@ public class RollingEnemy : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
+
 
         if (PatrolPoints != null)
         {
@@ -297,6 +314,7 @@ public class RollingEnemy : MonoBehaviour
 
         if (Physics.Raycast(origin, direction, out RaycastHit hit, laserlength))
         {
+            //PlayDetectedSound(true);
             if (hit.collider.CompareTag("Player"))
             {
                 hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
@@ -305,5 +323,19 @@ public class RollingEnemy : MonoBehaviour
                 lastlaserhittime = Time.time;
             }
         }
+    }
+
+    // Alex Costin did function
+    void PlayDetectedSound(bool isPlaying) 
+    {
+        if(_noticeSound == null) {return;}
+
+        if (isPlaying)
+        {
+            _noticeSound.Play();
+            return;
+        }
+        _noticeSound.Stop();
+
     }
 }

@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6062457023338752164}
   - component: {fileID: 8368332607108372390}
   - component: {fileID: 1496156196225523426}
+  - component: {fileID: -316339654231146026}
   m_Layer: 6
   m_Name: PushPull_Block All_WithLaserBeam
   m_TagString: Moveable
@@ -158,6 +159,8 @@ MonoBehaviour:
   _pushSpeed: 2
   _pushCd: 1
   _maxDistance: 2.5
+  _puzzleLocationPoint: {fileID: 0}
+  _puzzleTargets: []
 --- !u!114 &6062457023338752164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,8 +173,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 218ae54c14b51de4c85580286d5af9af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  laserScript: {fileID: 8368332607108372390}
+  mainlaserScript: {fileID: 0}
   lineRenderer: {fileID: 1496156196225523426}
+  isLaserActive: 0
 --- !u!114 &8368332607108372390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +191,7 @@ MonoBehaviour:
   maxReflections: 2
   maxDistance: 100
   lineRenderer: {fileID: 1496156196225523426}
+  isLaserActive: 1
 --- !u!120 &1496156196225523426
 LineRenderer:
   serializedVersion: 2
@@ -294,3 +299,34 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &-316339654231146026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5331567864392325469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1369931911
+      Data2: 1094503275
+      Data3: 1374895745
+      Data4: 1202890768
+    Path: event:/Level_Elements/Universal/Misc/Push_Pull_Block
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

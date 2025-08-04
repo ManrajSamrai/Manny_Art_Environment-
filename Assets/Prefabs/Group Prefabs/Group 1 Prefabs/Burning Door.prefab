@@ -4969,6 +4969,7 @@ GameObject:
   - component: {fileID: 6400659789249157621}
   - component: {fileID: 8683788059295231551}
   - component: {fileID: 8517904010768158355}
+  - component: {fileID: -1342415241110529558}
   m_Layer: 0
   m_Name: Burning Door
   m_TagString: Flammable
@@ -5080,12 +5081,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <State>k__BackingField: 3
-  _radius: 5
   _burnableObjects: {fileID: 8269957039416493029}
   _lightSources:
   - {fileID: 633954649817081493}
   - {fileID: 927254955691261206}
   _burnDuration: 4
+  _testingSound: 0
 --- !u!54 &8683788059295231551
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5134,3 +5135,34 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-1342415241110529558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8269957039416493029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 724154404
+      Data2: 1276086115
+      Data3: 1786989479
+      Data4: 1897067579
+    Path: event:/Level_Elements/Universal/Fire/Burning_Door
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20

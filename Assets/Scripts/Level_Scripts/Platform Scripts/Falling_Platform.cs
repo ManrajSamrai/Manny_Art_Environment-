@@ -126,7 +126,7 @@ namespace LostRealms.Level {
             if(_platformSound == null) { return; }
             
             _platformSound.Play();
-            _platformSound.EventInstance.setParameterByName("PlatformFall", transition);
+            _platformSound.EventInstance.setParameterByName("Transition", transition);
 
 
         }

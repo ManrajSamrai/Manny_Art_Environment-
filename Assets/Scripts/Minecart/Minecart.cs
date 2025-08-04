@@ -8,7 +8,7 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/07/2025
+// Date last modified: 04/09/2025
 // Last modified by: Alex Costin
 //
 // Contribution: [Alex Costin did sfx] 
@@ -44,7 +44,7 @@ public class Minecart : MonoBehaviour
     [Header("VFX")]
     [SerializeField] private VisualEffect[] _sparksVFX;
 
-
+    // SFX
     StudioEventEmitter _trackSound;
 
     private void Awake()

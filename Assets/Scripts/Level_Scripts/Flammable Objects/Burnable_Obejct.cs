@@ -1,18 +1,22 @@
 // -----------------------------------------------------------------------------
 // File: [Set_On_Fire]
 // Author: [Veronica]
-// Contributors: [Veronica]
+// Contributors: [Veronica, Alex Costin]
 // Created: [04/06/25]
 // Description: [Sets Objects like planks on fire]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [18/07/25]
-// Last modified by: [Jake Finney]
+// Date last modified: [04/08/25]
+// Last modified by: [Alex Costin]
+// Contribution: [Alex Costin did sfx] 
 // Note: Updated to work with the current torch system, due to no longer using Flammable tag.
 // -----------------------------------------------------------------------------
+using FMOD;
+using FMODUnity;
 using System.Collections;
+using System.Data;
 using UnityEngine;
 
 namespace LostRealms.Level {
@@ -25,13 +29,32 @@ namespace LostRealms.Level {
         private float _burnTimer = 0f;
         private bool _isBurning = false;
 
+
+        //SFX/testing
+        StudioEventEmitter _burningSound;
+        [SerializeField] bool _testingSound; // is used to test sound while in burning state to begin with
+
+        private void Awake()
+        {
+            _burningSound = GetComponent<StudioEventEmitter>();
+        }
+
+        private void Start()
+        {
+            if (_testingSound == true)
+            {
+                UpdateState(FlammableType.Burning);
+            }
+
+        }
+
         private void Update()
         {
             _burnTimer = Time.deltaTime;
         }
         private void OnTriggerEnter(Collider other)
         {            
-            Debug.LogWarning("Collided with " + other.gameObject);
+            UnityEngine.Debug.LogWarning("Collided with " + other.gameObject);
             //checks 
             //if (!(other.gameObject.CompareTag("Flammable"))) return;
             if (!other.gameObject.TryGetComponent(out Flammable_Object_Base flamObj)) return;
@@ -50,6 +73,7 @@ namespace LostRealms.Level {
             {
                 case FlammableType.Burning:
                     //Light up area
+                    PlayBurningSound(0);
                     _isBurning = true;
                     foreach (GameObject obj in _lightSources)
                     {
@@ -66,7 +90,18 @@ namespace LostRealms.Level {
             //burning animation 
             yield return new WaitForSeconds(_burnDuration);
             Destroy(gameObject);
+            PlayBurningSound(1);
         }
+
+        
+        void PlayBurningSound(float transition)
+        {
+            if (_burningSound == null) { return; }
+            _burningSound.Play();
+            _burningSound.EventInstance.setParameterByName("Transition", transition);
+
+        }
+
 
     }
 }
