@@ -71,7 +71,18 @@ namespace LostRealms.Level
             _heatSound = GetComponentInChildren<StudioEventEmitter>();
         }
 
-        void Start() { ToggleSounds(State == FlammableType.Lit); }
+        void Start() {
+            ToggleSounds(State == FlammableType.Lit);
+            ToggleSources(State == FlammableType.Lit);
+        }
+
+        private void ToggleSources(bool enable)
+        {
+            for (int x = 0; x < _lightSources.Length; x++)
+            {
+                _lightSources[x].SetActive(enable);
+            }
+        }
 
         public void Interact(Player_item_Handler player)
         {
@@ -96,19 +107,12 @@ namespace LostRealms.Level
                 case FlammableType.Lit:
                     //Light up area
                     ToggleSounds(true);
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(true);
-
-                    }
+                    ToggleSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
                     ToggleSounds(false);
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(false);
-                    }
+                    ToggleSources(false);
                     break;
             }
         }
