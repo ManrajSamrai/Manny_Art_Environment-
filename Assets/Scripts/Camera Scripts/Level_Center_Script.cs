@@ -13,7 +13,7 @@ public class Level_Center_Script : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [05/07/25]
+    // Date last modified: [25/07/25]
     // Last modified by: [Ethan Cherrington]
     //
     // -----------------------------------------------------------------------------
@@ -27,6 +27,8 @@ public class Level_Center_Script : MonoBehaviour
     private float _zTotal;
     private float _xAverage;
     private float _zAverage;
+
+    public float playerHeight; // This is for the camera controller
 
     private void Start()
     {
@@ -62,7 +64,9 @@ public class Level_Center_Script : MonoBehaviour
     void UpdateHeight()
     {
 
-        transform.position = new Vector3(_xAverage, _player.transform.position.y , _zAverage);
+        playerHeight = _player.transform.position.y;
+
+        transform.position = new Vector3(_xAverage, playerHeight, _zAverage);
 
     }
 

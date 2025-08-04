@@ -121,6 +121,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     }
 
     private IEnumerator DoRespawn(Vector3 respawnPosition, float delay = 0) {
+        Debug.Log("Respawning Player");
         _respawning = true;
         _rb.isKinematic = true;
         yield return new WaitForSeconds(delay);
