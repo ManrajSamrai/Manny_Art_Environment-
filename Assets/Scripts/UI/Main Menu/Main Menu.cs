@@ -8,17 +8,17 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
-// Date last modified: 29/7/2025
+// Date last modified: 2/7/2025
 // Last modified by: Charlie
 //
 // -----------------------------------------------------------------------------
 
 using System.Collections;
-using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEditor.Animations;
+
 
 public class MainMenu : MonoBehaviour
 {
@@ -28,6 +28,8 @@ public class MainMenu : MonoBehaviour
     public Animator _mainuifadein;
     private float fadetime = 2.0f;
     private YieldInstruction fadeInstruction = new YieldInstruction();
+
+    private bool _isfading = false;
 
     void Start()
     {
@@ -62,20 +64,21 @@ public class MainMenu : MonoBehaviour
         if (elapsedtime > fadetime)
         {
             _mainuifadein.SetTrigger("Start");
-            yield return new WaitForSeconds(1.0f); // Wait for the fade animation to finish
+            yield return new WaitForSeconds(1.0f); // Avoids showing the empty background scene for a few frames
             titlescreen.SetActive(false);
         }
-    
     }
 
     private void Update()
     {
-        if(titlescreen.gameObject.activeSelf)
+        if(!_isfading && titlescreen.gameObject.activeSelf)
         {
             if(Input.anyKey)
             {
+                _isfading = true;
                 StartCoroutine(FadeOut());
             }
         }
+
     }
 }
