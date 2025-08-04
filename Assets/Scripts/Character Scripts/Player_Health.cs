@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class Player_Health : MonoBehaviour
@@ -6,16 +7,16 @@ public class Player_Health : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Player_Health]
     // Author: [George Barrett]
-    // Contributors: [George Barrett]
+    // Contributors: [George Barrett, Jake Finney]
     // Created: [08/07/25]
     // Description: [Script to detect players lives]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [14/07/25]
+    // Date last modified: [04/08/25]
     // Last modified by: [George Barrett]
-    //
+    // Note: Added dmg fullscreen effect for when Koa takes damage.
     // -----------------------------------------------------------------------------
         
     private Vector3 _respawnLocation;
@@ -31,6 +32,12 @@ public class Player_Health : MonoBehaviour
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
+
+    [Header("Damage VFX")]
+    [SerializeField] private float _minIntensity = 0.5f;
+    [SerializeField] private float _maxIntensity = 0.83f;
+    [SerializeField] private Material _dmgMaterial;
+    private Coroutine _dmgAnimateCoroutine;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -67,6 +74,8 @@ public class Player_Health : MonoBehaviour
             _remainingHits--;
             CheckPlayerHits();
             InvulnerableTimerReset();
+            if (_dmgAnimateCoroutine != null) StopCoroutine(_dmgAnimateCoroutine);
+            _dmgAnimateCoroutine = StartCoroutine(AnimateOuchEffect());
         }                
     }
 
@@ -95,6 +104,8 @@ public class Player_Health : MonoBehaviour
             _hatScript.CheckHatDespawn();
             _hatScript.RespawnHat();
         }
+        if (_dmgAnimateCoroutine != null) StopCoroutine(_dmgAnimateCoroutine);
+        if (_dmgMaterial != null) _dmgMaterial.SetFloat("_VignetteIntensity", _minIntensity);
     }
 
     private void InvulnerableTimerReset()
@@ -118,6 +129,25 @@ public class Player_Health : MonoBehaviour
         else
         {
             return false;
+        }
+    }
+
+    private IEnumerator AnimateOuchEffect() {
+        if (_dmgMaterial == null) {
+            Debug.Log($"No material assigned to the player damage fullscreen effect on the Player_Health component!");
+            yield break;
+        }
+        float currentIntensity = _minIntensity;
+        while (currentIntensity < _maxIntensity) {
+            currentIntensity += 0.01f;
+            _dmgMaterial.SetFloat("_VignetteIntensity", currentIntensity);
+            yield return null;
+        }
+        yield return new WaitForSeconds(0.5f);
+        while (currentIntensity > _minIntensity) {
+            currentIntensity -= 0.01f;
+            _dmgMaterial.SetFloat("_VignetteIntensity", currentIntensity);
+            yield return null;
         }
     }
 }

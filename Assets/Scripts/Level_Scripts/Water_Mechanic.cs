@@ -1,16 +1,16 @@
 // -----------------------------------------------------------------------------
 // File: [Water_Mechanic]
 // Author: [Veronica]
-// Contributors: [Veronica]
+// Contributors: [Veronica, Jake Finney]
 // Created: [24/06/25]
 // Description: [While in shallow water it slows you down but if the water gets high enough instant death]
 // 
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/23]
-// Last modified by: [Veronica]
-//
+// Date last modified: [04/08/23]
+// Last modified by: [Jake Finney]
+// Note: Added water droplet VFX to Koa for when they exit shallow water.
 // -----------------------------------------------------------------------------
 using LostRealms.Level;
 using System.Collections;
@@ -41,7 +41,7 @@ public class Water_Mechanic : Switchable_Base
     Rigidbody_Player_Controller playerMovement;
     private Coroutine _sizeCoroutine;
     [SerializeField] private float lowY;
-
+    private Coroutine _dropletCoroutine;
 
 
     public void Start()
@@ -151,7 +151,11 @@ public class Water_Mechanic : Switchable_Base
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
         playerMovement.ResetMovementSpeed();
         playerMovement.MovementSpeed *= _speedDecrease;
-
+        
+        if (_dropletCoroutine != null) {
+            StopCoroutine(_dropletCoroutine);
+        }
+        if (playerMovement.WaterDropletVFX != null) playerMovement.WaterDropletVFX.Stop();
     }
     private void OnTriggerStay(Collider other)
     {
@@ -170,6 +174,16 @@ public class Water_Mechanic : Switchable_Base
         playerMovement = other.gameObject.GetComponent<Rigidbody_Player_Controller>();
 
         playerMovement.ResetMovementSpeed();
+
+        if (_dropletCoroutine != null) StopCoroutine(_dropletCoroutine);
+        _dropletCoroutine = StartCoroutine(HandleDropletVFX(playerMovement));
+    }
+
+    private IEnumerator HandleDropletVFX(Rigidbody_Player_Controller player) {
+        if (player.WaterDropletVFX == null) yield break;
+        player.WaterDropletVFX.Play();
+        yield return new WaitForSeconds(2f);
+        player.WaterDropletVFX.Stop();
     }
 
 }

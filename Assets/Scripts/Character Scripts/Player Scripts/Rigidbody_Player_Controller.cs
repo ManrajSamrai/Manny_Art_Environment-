@@ -43,6 +43,8 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     [Header("[=== VFX ===]")]
     [SerializeField] private VisualEffect _sprintDustVFX;
     [SerializeField] private GameObject _snowFootprintVFX;
+    public VisualEffect WaterDropletVFX;
+    public VisualEffect LevelCompletionVFX;
 
     private Vector3 _moveVector;
     private InputSystem_Actions _inputActions;
@@ -95,8 +97,6 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
         if (_sprintDustVFX == null) return;
         if (_sprinting) {
             _sprintDustVFX.Play();
-        } else {
-            _sprintDustVFX.Stop(); //Reset it
         }
     }
 
@@ -123,6 +123,8 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     private IEnumerator DoRespawn(Vector3 respawnPosition, float delay = 0) {
         _respawning = true;
         _rb.isKinematic = true;
+        WaterDropletVFX.Stop();
+        LevelCompletionVFX.Stop();
         yield return new WaitForSeconds(delay);
         _rb.position = respawnPosition;
         _rb.isKinematic = false;
@@ -145,6 +147,7 @@ public class Rigidbody_Player_Controller : MonoBehaviour //Make it set movement 
     public void ResetMovementSpeed() {
         _movementSpeed = BaseSpeed;
     }
+
     private void FixedUpdate() {
         if (Respawning) return;
         _cameraRotation = _mainCam.transform.rotation.eulerAngles.y;
