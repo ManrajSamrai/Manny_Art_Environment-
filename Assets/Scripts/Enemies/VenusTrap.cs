@@ -4,7 +4,7 @@
 // Contributors: [Everyone who's made modifications to this script]
 //
 // - Josh Byrne
-// - Alex Costin
+// - Alex Costin 
 //
 // Created: 09/06/2025
 //
@@ -13,6 +13,7 @@
 // Unity Version: [6000.0.50f1 Hopefully this is the version you're on]
 // Project: [Lost Realms]
 // 
+//
 // Date last modified: [The date the last changes were made to this script, again in DD/MM/YY format]
 //  24/07/2025 
 // 
@@ -21,9 +22,7 @@
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
 //
 // - Alex Costin
-// Contribution: [Alex Costin did sfx]
-
-
+// Contribution: [Alex Costin did sfx] 
 
 using FMODUnity;
 using System.Collections;
@@ -56,10 +55,11 @@ public class VenusTrap : MonoBehaviour
 
     private Rigidbody_Player_Controller player;
 
+
     private StudioEventEmitter _closeSound;
 
 
-    
+
     void Start()
     {
         _closeSound = GetComponent<StudioEventEmitter>();
@@ -108,7 +108,7 @@ public class VenusTrap : MonoBehaviour
         if (playerDetected && !PlayerinRange && !TrapTriggered)
         {
             PlayerinRange = true;
-            
+
             if (trapCoroutine == null)
             {
                 trapCoroutine = StartCoroutine(TriggerTrap());
@@ -161,7 +161,7 @@ public class VenusTrap : MonoBehaviour
             }
         }
 
-        }
+    }
 
     IEnumerator TriggerTrap()
     {
@@ -310,6 +310,8 @@ public class VenusTrap : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
 
+
+    // plays trap sound
     void PlayTrapSound()
     {
 

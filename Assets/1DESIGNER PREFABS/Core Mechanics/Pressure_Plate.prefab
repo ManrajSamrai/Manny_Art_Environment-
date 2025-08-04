@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6091758667541962616}
   - component: {fileID: 8298245777061777892}
   - component: {fileID: 9086640434509639409}
-  - component: {fileID: 3842839461915716002}
+  - component: {fileID: 7398065255295055085}
   m_Layer: 0
   m_Name: Pressure_Plate
   m_TagString: Untagged
@@ -124,12 +124,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e7e4a19aa0e9b34db5868291765bf68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activationTargets: []
+  _activationTargets:
+  - SwitchTargets:
+    - {fileID: 0}
+    ValueToPass: 0
   _activationType: 0
   _timedDelay: 2
   _continuousTickRate: 0.5
   _weightRequired: 1
---- !u!114 &3842839461915716002
+--- !u!114 &7398065255295055085
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
