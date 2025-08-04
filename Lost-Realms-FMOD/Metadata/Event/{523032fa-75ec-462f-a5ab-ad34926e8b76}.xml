@@ -70,6 +70,7 @@
 			<destination>{ea9cb804-9c61-471a-8dfc-f800089701c7}</destination>
 			<destination>{1f542b94-7920-475f-a3e4-d717d8caef67}</destination>
 			<destination>{e8ad661a-5522-4cc8-95eb-32fcd482900e}</destination>
+			<destination>{79e071a0-a52c-4398-857d-60a8e9492b3d}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{0215b07d-d6ea-4f35-9d64-320b6f48e6cb}</destination>
@@ -89,6 +90,7 @@
 			<destination>{ea9cb804-9c61-471a-8dfc-f800089701c7}</destination>
 			<destination>{1f542b94-7920-475f-a3e4-d717d8caef67}</destination>
 			<destination>{e8ad661a-5522-4cc8-95eb-32fcd482900e}</destination>
+			<destination>{79e071a0-a52c-4398-857d-60a8e9492b3d}</destination>
 		</relationship>
 		<relationship name="preset">
 			<destination>{cc6d5142-63cf-4248-9d52-acee0d6f1bad}</destination>
@@ -160,6 +162,17 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{e8ad661a-5522-4cc8-95eb-32fcd482900e}" />
+	<object class="SingleSound" id="{79e071a0-a52c-4398-857d-60a8e9492b3d}">
+		<property name="start">
+			<value>7</value>
+		</property>
+		<property name="pitch">
+			<value>-5</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{17306c86-80b4-4bb3-b2fd-31ab9abe0a18}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerGroup" id="{0215b07d-d6ea-4f35-9d64-320b6f48e6cb}">
 		<property name="name">
 			<value>Audio 1</value>

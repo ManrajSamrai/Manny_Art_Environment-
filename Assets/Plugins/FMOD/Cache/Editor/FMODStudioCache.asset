@@ -59,7 +59,7 @@ MonoBehaviour:
   Name: Impact
   StudioPath: 
   Min: 0
-  Max: 6
+  Max: 7
   Default: 0
   ID:
     data1: 3255227863
@@ -74,6 +74,7 @@ MonoBehaviour:
   - Sand
   - Water
   - Mud
+  - Snow
   Exists: 1
 --- !u!114 &-8300471384661388474
 MonoBehaviour:
@@ -229,6 +230,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 470
+--- !u!114 &-7936240735662939500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Falling_Platform/PlatformFall
+  m_EditorClassIdentifier: 
+  Name: PlatformFall
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 828559643
+    data2: 1336920337
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-7860031046306591452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345,7 +370,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Health_Related_SFX.bank
   Name: Health_Related_SFX
   StudioPath: bank:/Player/Health_Related_SFX
-  lastModified: 638896612328293322
+  lastModified: 638899001611939694
   FileSizes:
   - Name: Desktop
     Value: 67680
@@ -483,10 +508,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/BackgroundMusic.bank
   Name: BackgroundMusic
   StudioPath: bank:/BGM/BackgroundMusic
-  lastModified: 638895742351133124
+  lastModified: 638899105638501294
   FileSizes:
   - Name: Desktop
-    Value: 501088
+    Value: 833920
   Exists: 1
 --- !u!114 &-6215050416540164685
 MonoBehaviour:
@@ -608,33 +633,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 6900
---- !u!114 &-5624097291180198229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
-  m_EditorClassIdentifier: 
-  Path: event:/Level_Elements/Collectibles/Treasure_Chest/Chest_Shaking
-  Guid:
-    Data1: 1290758598
-    Data2: 1199021142
-    Data3: 1878754702
-    Data4: -99351005
-  Banks:
-  - {fileID: -2474803729320943058}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1500
 --- !u!114 &-5169785735092859801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -678,7 +676,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI/UI
-  lastModified: 638896612328339099
+  lastModified: 638899032698469657
   FileSizes:
   - Name: Desktop
     Value: 69056
@@ -1059,7 +1057,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Collectibles.bank
   Name: Collectibles
   StudioPath: bank:/Level-Elements/Collectibles
-  lastModified: 638895742353620157
+  lastModified: 638899093344003204
   FileSizes:
   - Name: Desktop
     Value: 100672
@@ -1235,10 +1233,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Surface_SFX.bank
   Name: Surface_SFX
   StudioPath: bank:/Player/Surface_SFX
-  lastModified: 638896612328329064
+  lastModified: 638899028661291176
   FileSizes:
   - Name: Desktop
-    Value: 380704
+    Value: 384320
   Exists: 1
 --- !u!114 &-1528319668855824584
 MonoBehaviour:
@@ -1260,6 +1258,33 @@ MonoBehaviour:
   - Name: 
     Value: 1750
   Exists: 1
+--- !u!114 &-1414150190776408694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Collectibles/Treasure_Chest/Shaking_Chest
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Collectibles/Treasure_Chest/Shaking_Chest
+  Guid:
+    Data1: 1290758598
+    Data2: 1199021142
+    Data3: 1878754702
+    Data4: -99351005
+  Banks:
+  - {fileID: -2474803729320943058}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1500
 --- !u!114 &-1371146839621155145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1487,7 +1512,6 @@ MonoBehaviour:
   - {fileID: -4003986310613761744}
   - {fileID: -6215050416540164685}
   - {fileID: 1046016799437345124}
-  - {fileID: -5624097291180198229}
   - {fileID: -3237427337129296635}
   - {fileID: -5630619768000587104}
   - {fileID: -8053149868301817019}
@@ -1516,12 +1540,15 @@ MonoBehaviour:
   - {fileID: 1738167816514797453}
   - {fileID: -4545987142629815819}
   - {fileID: 9201381744457208683}
+  - {fileID: -1414150190776408694}
+  - {fileID: 7741399613274748092}
+  - {fileID: 1449214852472027820}
   EditorParameters: []
   MasterBanks:
   - {fileID: 1045570500251189928}
   StringsBanks:
   - {fileID: 1948210799913925637}
-  cacheTime: 638896612328339099
+  cacheTime: 638899105638501294
   cacheVersion: 131625
 --- !u!114 &293715421600876537
 MonoBehaviour:
@@ -1639,7 +1666,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Cave_Zone_Mechanics.bank
   Name: Cave_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Cave_Zone_Mechanics
-  lastModified: 638896409136584031
+  lastModified: 638899028659819081
   FileSizes:
   - Name: Desktop
     Value: 82368
@@ -1659,7 +1686,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638896600777218140
+  lastModified: 638899105638136335
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -1745,6 +1772,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 643
+--- !u!114 &1449214852472027820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Background_Music/Music_Tracks/ShamanHut_Music
+  m_EditorClassIdentifier: 
+  Path: event:/Background_Music/Music_Tracks/ShamanHut_Music
+  Guid:
+    Data1: 971440842
+    Data2: 1143451990
+    Data3: 676241322
+    Data4: -469761844
+  Banks:
+  - {fileID: -6257351564440270666}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 28447
 --- !u!114 &1738167816514797453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1787,10 +1841,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638896612328293322
+  lastModified: 638899105638167940
   FileSizes:
   - Name: Desktop
-    Value: 4114
+    Value: 4272
   Exists: 1
 --- !u!114 &1966601570129849160
 MonoBehaviour:
@@ -2228,10 +2282,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Universal_Mechanics.bank
   Name: Universal_Mechanics
   StudioPath: bank:/Level-Elements/Universal_Mechanics
-  lastModified: 638896409137715561
+  lastModified: 638899094308198675
   FileSizes:
   - Name: Desktop
-    Value: 197088
+    Value: 211680
   Exists: 1
 --- !u!114 &5612381168429597837
 MonoBehaviour:
@@ -2613,6 +2667,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &7741399613274748092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Level_Elements/Universal/Misc/Falling_Platform
+  m_EditorClassIdentifier: 
+  Path: event:/Level_Elements/Universal/Misc/Falling_Platform
+  Guid:
+    Data1: 2107342233
+    Data2: 1316597179
+    Data3: -555792961
+    Data4: 1202722496
+  Banks:
+  - {fileID: 5545430225738579397}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -7936240735662939500}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1252
 --- !u!114 &7953643072640140893
 MonoBehaviour:
   m_ObjectHideFlags: 0

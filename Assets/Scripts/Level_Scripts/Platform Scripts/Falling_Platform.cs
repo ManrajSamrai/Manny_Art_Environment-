@@ -1,17 +1,19 @@
 // -----------------------------------------------------------------------------
 // File: [Falling_Platform]
 // Author: [Jake Finney]
-// Contributors: [Jake Finney]
+// Contributors: [Jake Finney, Alex Costin]
 // Created: [30/05/2025]
 // Description: [Basic falling platforms for when the player steps on them.]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [14/07/2025]
-// Last modified by: [Jake Finney]
+// Date last modified: [04/08/2025]
+// Last modified by: [Alex Costin]
 //
+// Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,8 +31,12 @@ namespace LostRealms.Level {
         private Vector3 _originPos;
         private List<Collider> _colliders;
 
+        //sfx
+
+        StudioEventEmitter _platformSound;
         private void Start() {
             _originPos = transform.position;
+            _platformSound = GetComponent<StudioEventEmitter>();
             _renderer = GetComponent<Renderer>();
             _colliders = new List<Collider>();
             foreach (Collider coll in GetComponents<Collider>())
@@ -42,7 +48,9 @@ namespace LostRealms.Level {
 
         private void OnTriggerEnter(Collider other) {
             //Begin counter to fall;
+
             if (!other.gameObject.CompareTag("Player") || _isFalling) return;
+            PlayPlatformSound(0);
             _isFalling = true;
             StartCoroutine(DoWiggle());
         }
@@ -71,6 +79,8 @@ namespace LostRealms.Level {
                 }
                 yield return null;//new WaitForSeconds(0.1f);
             }
+ 
+            PlayPlatformSound(1);
             StartCoroutine(DoFall());
         }
 
@@ -109,6 +119,16 @@ namespace LostRealms.Level {
         private Vector3 GetRandomOffset() {
             Vector2 randomCircle = Random.insideUnitCircle * _randomRange;
             return _originPos + new Vector3(randomCircle.x, 0, randomCircle.y);
+        }
+        
+        void PlayPlatformSound(float transition) 
+        {
+            if(_platformSound == null) { return; }
+            
+            _platformSound.Play();
+            _platformSound.EventInstance.setParameterByName("PlatformFall", transition);
+
+
         }
     }
 }
