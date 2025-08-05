@@ -24,6 +24,7 @@ public class ColdEditor : Editor
     private AnimBool _showVFX;
     private AnimBool _showConstant;
 
+#if UNITY_EDITOR
     private void OnEnable() {
         _showPlayer = new AnimBool(false);
         _showVFX = new AnimBool(false);
@@ -32,7 +33,7 @@ public class ColdEditor : Editor
         _showVFX.valueChanged.AddListener(Repaint);
         _showConstant.valueChanged.AddListener(Repaint);
     }
-
+#endif
     public override void OnInspectorGUI() {
         serializedObject.Update();
 
