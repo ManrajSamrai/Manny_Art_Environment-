@@ -50,6 +50,7 @@ public class CutSceneTransitions : MonoBehaviour
         public AudioClip audioClip;
         public float duration = 3f;
         public GameObject pageImage;
+        public bool usesTransition;
     }
 
     [Header("Cutscene Settings")]
