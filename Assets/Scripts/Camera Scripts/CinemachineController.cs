@@ -1,16 +1,15 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 public class CinemachineController : MonoBehaviour
 {
     [Header("Camera Components")]
     public CinemachineVirtualCameraBase playerCamera;
     public CinemachineVirtualCameraBase levelCamera;
-    
+
     private InputAction _toggleCamera;
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

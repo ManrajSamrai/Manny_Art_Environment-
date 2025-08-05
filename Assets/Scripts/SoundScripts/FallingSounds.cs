@@ -14,8 +14,6 @@
 // -----------------------------------------------------------------------------
 
 using FMODUnity;
-using UnityEditor.Experimental.Rendering;
-using UnityEditor.PackageManager;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]

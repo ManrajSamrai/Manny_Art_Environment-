@@ -1,25 +1,24 @@
-using FMODUnity;
-using System;
+using LostRealms.Managers;
 using UnityEngine;
-
 public class Player_Health : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
     // File: [Player_Health]
     // Author: [George Barrett]
-    // Contributors: [George Barrett, Alex Costin]
+    // Contributors: [George Barrett]
     // Created: [08/07/25]
     // Description: [Script to detect players lives]
     // 
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [01/08/25]
-    // Last modified by: [Alex Costin]
+    // Date last modified: [02/08/25]
+    // Last modified by: [Ethan Cherrington]
     //
-    // Contribution: [Alex Costin did sfx]  
+    // Note: Last modification was to reload the scene on player death, instead of the current teleport respawn.
+    //
     // -----------------------------------------------------------------------------
-
+        
     private Vector3 _respawnLocation;
     [SerializeField]
     private int _totalHits;
@@ -33,12 +32,13 @@ public class Player_Health : MonoBehaviour
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
-
-    [SerializeField] StudioEventEmitter _damageSound;
+    private Scene_Manager _sceneManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
+
         Vector3 _startPos = transform.position;
         _respawnLocation = _startPos;
 
@@ -71,7 +71,6 @@ public class Player_Health : MonoBehaviour
             _remainingHits--;
             CheckPlayerHits();
             InvulnerableTimerReset();
-            PlayDamageSound();
         }                
     }
 
@@ -79,7 +78,9 @@ public class Player_Health : MonoBehaviour
     {
         if (_remainingHits <= 0)
         {
-            PlayerRespawn();
+            _sceneManager.RestartLevel(gameObject);
+
+            // PlayerRespawn();
         }
         else
         {
@@ -93,13 +94,14 @@ public class Player_Health : MonoBehaviour
     private void PlayerRespawn()
     {
         _remainingHits = _totalHits;
-        //TODO: Work out how to respawn player
-        _playerScript.Respawn(_respawnLocation);
+        // TODO: Work out how to respawn player
+         _playerScript.Respawn(_respawnLocation);
         if(_hatScript != null)
         {
             _hatScript.CheckHatDespawn();
             _hatScript.RespawnHat();
         }
+
     }
 
     private void InvulnerableTimerReset()
@@ -124,12 +126,5 @@ public class Player_Health : MonoBehaviour
         {
             return false;
         }
-    }
-
-    void PlayDamageSound() 
-    {
-        if (_damageSound == null) { return; }
-        _damageSound.Play();
-    
     }
 }

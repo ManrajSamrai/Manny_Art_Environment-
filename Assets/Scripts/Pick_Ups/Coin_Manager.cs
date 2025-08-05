@@ -1,6 +1,4 @@
-using FMODUnity;
 using LostRealms.SaveSystem;
-using TMPro;
 using UnityEngine;
 
 public class Coin_Manager : MonoBehaviour
@@ -15,9 +13,10 @@ public class Coin_Manager : MonoBehaviour
     // Unity Version: [6000.0.37f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [17/07/25]
-    // Last modified by: [Jake Finney]
-    // Note: Added support for the save system.
+    // Date last modified: [30/07/25]
+    // Last modified by: [Ethan Cherrington]
+    // Notes: Added support for the save system.
+    // Got a reference to the Coin_Firefly_UI_Script.
     // -----------------------------------------------------------------------------
 
     // Variables
@@ -26,6 +25,8 @@ public class Coin_Manager : MonoBehaviour
 
     [HideInInspector] public int totalGems;
     [HideInInspector] public int playerFireFlies;
+    [SerializeField] GameObject _coinFireflyUI;
+    Coin_Firefly_UI_Script _uiScript;
 
     GameObject[] _chestsInLevel;
 
@@ -45,6 +46,9 @@ public class Coin_Manager : MonoBehaviour
         GameObject[] _coinChests = GameObject.FindGameObjectsWithTag("Coin Chest");
         _chestsInLevel = _coinChests;
         CountChestCoins();
+
+        _uiScript = _coinFireflyUI.GetComponent<Coin_Firefly_UI_Script>();
+
     }
 
     void CountChestCoins()
@@ -66,6 +70,7 @@ public class Coin_Manager : MonoBehaviour
 
         playerCoins += 1;
         if (SceneSaveData.Instance != null) SceneSaveData.Instance.CoinsCollected(1);
+        _uiScript.CollectedACoin();
         Debug.Log("The player currently has " + playerCoins + " coins.");
 
     }
@@ -75,6 +80,7 @@ public class Coin_Manager : MonoBehaviour
 
         playerFireFlies += 1;
         if (SceneSaveData.Instance != null) SceneSaveData.Instance.FireflyCollected();
+        _uiScript.CollectedAFireFly();
         Debug.Log("The player currently has " + playerFireFlies + " Fire flies.");
 
     }
