@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [23/07/2025]
+// Date last modified: [04/08/2025]
 // Last modified by: [Alex Costin]
 //
 // -----------------------------------------------------------------------------
@@ -27,7 +27,7 @@ public class ChestSoundsStore : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        _shakeSound = GetComponent<StudioEventEmitter>();
+        _shakeSound = GameObject.Find("ShakeCollectSound").GetComponent<StudioEventEmitter>();
         _hatCollectSound = GameObject.Find("HatCollectSound").GetComponent<StudioEventEmitter>();
         _coinCollectSound = GameObject.Find("CoinCollectSound").GetComponent<StudioEventEmitter>();
 

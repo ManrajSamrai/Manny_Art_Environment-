@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [26/07/25]
+// Date last modified: [05/08/25]
 // Last modified by: [Alex Costin] 
 //
 // Contribution: [Alex Costin did sfx]  
@@ -35,7 +35,7 @@ public class Tablet : MonoBehaviour
 
     void Awake()
     {
-        _tabletSound = GetComponent<StudioEventEmitter>();
+        _tabletSound = GetComponentInChildren<StudioEventEmitter>();
 
     }
     private void Update()

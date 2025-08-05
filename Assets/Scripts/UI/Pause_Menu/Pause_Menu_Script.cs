@@ -7,6 +7,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using static UnityEditor.Experimental.GraphView.GraphView;
 using UnityEngine.UI;
+using FMOD.Studio;
+using FMODUnity;
 
 public class Pause_Menu_Script : MonoBehaviour
 {
@@ -20,7 +22,7 @@ public class Pause_Menu_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [01/08/25]
+    // Date last modified: [05/08/25]
     // Last modified by: [Alex Costin]
     //
     // Contribution: [Alex Costin did sfx]  
@@ -50,14 +52,17 @@ public class Pause_Menu_Script : MonoBehaviour
     private string _currentScene;
 
     // sfx related variables
-    MenuSounds _pauseSound;
+    MenuSounds _menuSound;
+    PauseGameplaySounds _pauseGameplaySounds;
     BackgroundMusic _musicPaused;
+
 
 
     private void Awake()
     {
+        _pauseGameplaySounds = GetComponent<PauseGameplaySounds>();
         _musicPaused = GameObject.FindWithTag("Player").GetComponentInChildren<BackgroundMusic>();
-        _pauseSound = GetComponentInChildren<MenuSounds>();
+        _menuSound = GetComponentInChildren<MenuSounds>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -100,7 +105,7 @@ public class Pause_Menu_Script : MonoBehaviour
             if (!_paused)
             {
                 _paused = true;
-                _pauseSound.PlayMenuSound(3);
+                _menuSound.PlayMenuSound(4);
                 _currentFocusDistance -= 50f * Time.deltaTime;
 
             }
@@ -110,10 +115,10 @@ public class Pause_Menu_Script : MonoBehaviour
                 _currentFocusDistance += 50f * Time.deltaTime;
                 _isButtonSet = false;
             }
-            MusicCheck();
+            GameplaySounds();
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
-        
+
     }
 
     void PauseBehaviour()
@@ -164,7 +169,7 @@ public class Pause_Menu_Script : MonoBehaviour
     {
 
         _paused = false;
-        MusicCheck();
+        GameplaySounds();
         _currentFocusDistance += 50f * Time.deltaTime;
 
     }
@@ -174,7 +179,7 @@ public class Pause_Menu_Script : MonoBehaviour
         if (_paused)
         {
             _script.Activate("Restart");
-        }     
+        }
     }
     /// <summary>
     /// Calls when scene is confirmed to reset
@@ -206,14 +211,20 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
-    void MusicCheck() 
+    void GameplaySounds()
     {
-        if (_musicPaused == null) { return; }
-        _musicPaused.PauseLevelMusic(_paused);
-    
+        if (_pauseGameplaySounds == null) { return; }
+
+        GameObject[] pausableAudio = _pauseGameplaySounds.PausedEmitters;
+        foreach (GameObject audioSource in pausableAudio)
+        {
+            Debug.Log(_paused);
+            if (audioSource == null) { return;}
+            audioSource.GetComponent<StudioEventEmitter>().EventInstance.setPaused(_paused);
+        }
     }
 
-
+   
 
 
 }

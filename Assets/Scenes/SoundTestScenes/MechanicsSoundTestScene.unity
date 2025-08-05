@@ -430,69 +430,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
   m_PrefabInstance: {fileID: 1118471847}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &197546631
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 197546632}
-  - component: {fileID: 197546633}
-  m_Layer: 2
-  m_Name: BrakeSoundEmitter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &197546632
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 197546631}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1482421254}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &197546633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 197546631}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 1687508107
-      Data2: 1132534223
-      Data3: 1883537556
-      Data4: -1124295396
-    Path: event:/Zone-Specific/Cave/Braking_Minecart
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &288443397
 GameObject:
   m_ObjectHideFlags: 0
@@ -822,7 +759,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6210055314153667388, guid: c3fe35bebf341a5459b1ef450ab987f5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7.04
+      value: 6.432789
       objectReference: {fileID: 0}
     - target: {fileID: 6210055314153667388, guid: c3fe35bebf341a5459b1ef450ab987f5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -863,10 +800,6 @@ PrefabInstance:
     - target: {fileID: 6210055314153667388, guid: c3fe35bebf341a5459b1ef450ab987f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8197700435279162863, guid: c3fe35bebf341a5459b1ef450ab987f5, type: 3}
-      propertyPath: _fallDelay
-      value: 4.97
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1324,69 +1257,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &959018169
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 959018170}
-  - component: {fileID: 959018171}
-  m_Layer: 2
-  m_Name: TrackSoundEmitter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &959018170
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 959018169}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1482421254}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &959018171
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 959018169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -1519584766
-      Data2: 1131089347
-      Data3: 1923417993
-      Data4: -1515126604
-    Path: event:/Zone-Specific/Cave/Minecart
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &964066390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1678,6 +1548,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Current Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7320205644238012060, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017210142750360339, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
+      propertyPath: _damageSound
+      value: 
+      objectReference: {fileID: 1589174095}
     - target: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.48
@@ -1720,7 +1598,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8846903069883546517, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
+      insertIndex: 6
+      addedObject: {fileID: 1589174094}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ba83d351bd94e74a85a4e2ae330414f, type: 3}
 --- !u!1001 &1143498462
@@ -1805,28 +1686,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1796829055}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 527708833}
+      objectReference: {fileID: 7099949050741899966, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: PauseLevelMusic
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: BackgroundMusic, Assembly-CSharp
+      value: MenuSounds, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4903289066434231890, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5837053779586423760, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
       propertyPath: _pauseMusic
@@ -1907,7 +1792,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7099949050741899966, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1386156322}
   m_SourcePrefab: {fileID: 100100000, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
 --- !u!1001 &1303587108
 PrefabInstance:
@@ -1976,6 +1864,14 @@ PrefabInstance:
     - target: {fileID: 3782220975229777067, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_Name
       value: PlateCollection
+      objectReference: {fileID: 0}
+    - target: {fileID: 3782220975229777067, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 4730008635775088512, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 7476587536069243392, guid: d9b5380978a21ee448063bb1adca8140, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2061,11 +1957,11 @@ PrefabInstance:
     - target: {fileID: 6760722015034602775, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
       propertyPath: _brakeSound
       value: 
-      objectReference: {fileID: 197546633}
+      objectReference: {fileID: 0}
     - target: {fileID: 6760722015034602775, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
       propertyPath: _trackSound
       value: 
-      objectReference: {fileID: 959018171}
+      objectReference: {fileID: 0}
     - target: {fileID: 6760722015034602775, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
       propertyPath: 'waypoints.Array.data[2]'
       value: 
@@ -2074,7 +1970,8 @@ PrefabInstance:
       propertyPath: 'waypoints.Array.data[3]'
       value: 
       objectReference: {fileID: 964066391}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8201013319527827961, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5444573636626900393, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
@@ -2083,12 +1980,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5444573636626900393, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
       insertIndex: 2
       addedObject: {fileID: 964066391}
-    - targetCorrespondingSourceObject: {fileID: 4383990023203425119, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 197546632}
-    - targetCorrespondingSourceObject: {fileID: 4383990023203425119, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 959018170}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
 --- !u!1 &1375857064
@@ -2199,15 +2090,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1386156321 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7099949050741899966, guid: 8f36abef7d7024d4ba13f4abf0dabad9, type: 3}
+  m_PrefabInstance: {fileID: 1239926107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1386156322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386156321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9dadc57797584243b49f40ec9a68fa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PausedEmitters: []
 --- !u!4 &1391794983 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 232347537536234484, guid: 8accc857050e0bf409374ba0fe389fe1, type: 3}
   m_PrefabInstance: {fileID: 526183314}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1482421254 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4383990023203425119, guid: c1748235ca20ac74fb73bafac1280fc2, type: 3}
-  m_PrefabInstance: {fileID: 1332956626}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1513288164
 PrefabInstance:
@@ -2347,6 +2251,69 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64ad6db6005ddbb4a8a92b15860d382b, type: 3}
+--- !u!1 &1589174093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1589174094}
+  - component: {fileID: 1589174095}
+  m_Layer: 7
+  m_Name: HitSoundEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1589174094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589174093}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 144745027}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1589174095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589174093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 86949036
+      Data2: 1178092171
+      Data3: 1779720856
+      Data4: -2136046152
+    Path: event:/Player/Taking_Damage/HitTaken
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1001 &1595153728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2760,6 +2727,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3310108538324224099, guid: bce072e224156884e83a908ad97502e0, type: 3}
+      propertyPath: m_TagString
+      value: Pausable
+      objectReference: {fileID: 0}
     - target: {fileID: 6437480695332396414, guid: bce072e224156884e83a908ad97502e0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.6
@@ -3303,10 +3274,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7407262154041588025, guid: c1c18ef43b5623d44a76e673e8f5a035, type: 3}
-      propertyPath: m_Name
-      value: CoinCollectSound
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3331,7 +3298,6 @@ SceneRoots:
   - {fileID: 18563731}
   - {fileID: 702874763}
   - {fileID: 1004198536}
-  - {fileID: 1029391041}
   - {fileID: 1947108843}
   - {fileID: 1965751591}
   - {fileID: 1143498462}
@@ -3353,3 +3319,4 @@ SceneRoots:
   - {fileID: 1513288164}
   - {fileID: 1644114647}
   - {fileID: 1788382897}
+  - {fileID: 1029391041}

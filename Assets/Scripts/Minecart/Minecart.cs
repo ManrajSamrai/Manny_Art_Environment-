@@ -32,7 +32,7 @@ public class Minecart : MonoBehaviour
     [Header("Ignore")]
     public bool isMoving = false;
     public bool hasCompletedRide = false;
-    
+
     private int _currentWaypointIndex = 0;
     private bool _isReturning = false;
 
@@ -49,7 +49,7 @@ public class Minecart : MonoBehaviour
 
     private void Awake()
     {
-        _trackSound = GetComponent<StudioEventEmitter>();
+        _trackSound = GetComponentInChildren<StudioEventEmitter>();
     }
 
     private void Start() => ToggleSparks();
@@ -163,13 +163,11 @@ public class Minecart : MonoBehaviour
 
     }
 
-    void PlayTrackSound( float cartStop) 
+    void PlayTrackSound(float cartStop)
     {
         if (_trackSound == null) { return; }
         _trackSound.Play();
         _trackSound.EventInstance.setParameterByName("Transition", cartStop);
 
     }
-
-
 }

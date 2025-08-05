@@ -72,7 +72,7 @@ namespace LostRealms.Level
             _heatSound = GetComponentInChildren<StudioEventEmitter>();  // in "fire" child object
         }
 
-        void Start() { PlayHeatSound(true); }
+        //void Start() { PlayHeatSound(true); }
 
         public void Interact(Player_item_Handler player)
         {
@@ -130,8 +130,8 @@ namespace LostRealms.Level
 
 
         // plays flame sound based on null check 
-        void PlayHeatSound(bool playerClose)
-        {
+       public void PlayHeatSound(bool playerClose)
+       {
             if (_heatSound == null)  { return;}
             
             if (playerClose == true) { _heatSound.Play(); }
@@ -143,7 +143,7 @@ namespace LostRealms.Level
 
 
 
-        }
+       }
 
     }
 }

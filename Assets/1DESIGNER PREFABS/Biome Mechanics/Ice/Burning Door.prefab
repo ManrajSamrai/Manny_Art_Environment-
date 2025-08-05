@@ -1,5 +1,68 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &934387888370266826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2408099315855264038}
+  - component: {fileID: 129261793632383739}
+  m_Layer: 0
+  m_Name: BurningSoundEmitter
+  m_TagString: Pausable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2408099315855264038
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934387888370266826}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7531262884246252738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &129261793632383739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934387888370266826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 724154404
+      Data2: 1276086115
+      Data3: 1786989479
+      Data4: 1897067579
+    Path: event:/Level_Elements/Universal/Fire/Burning_Door
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &5477884940336874380
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +199,6 @@ GameObject:
   - component: {fileID: 9072797841718607121}
   - component: {fileID: 1730792115617439080}
   - component: {fileID: 8817085522243749694}
-  - component: {fileID: 3306090834726472016}
   m_Layer: 0
   m_Name: Burning Door
   m_TagString: Flammable
@@ -159,6 +221,7 @@ Transform:
   m_Children:
   - {fileID: 5690773468878988103}
   - {fileID: 958065375947799908}
+  - {fileID: 2408099315855264038}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &19319785961721338
@@ -247,13 +310,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c25c204ed6831d4d91b84a829f2fc10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 3
+  <State>k__BackingField: 0
   _burnableObjects: {fileID: 8216220585836577783}
   _lightSources:
   - {fileID: 8913480303727566559}
   - {fileID: 5477884940336874380}
-  _burnDuration: 4
-  _testingSound: 0
+  _burnDuration: 5
+  _testingSound: 1
 --- !u!54 &1730792115617439080
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -302,37 +365,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3306090834726472016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8216220585836577783}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 724154404
-      Data2: 1276086115
-      Data3: 1786989479
-      Data4: 1897067579
-    Path: event:/Level_Elements/Universal/Fire/Burning_Door
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &8913480303727566559
 GameObject:
   m_ObjectHideFlags: 0

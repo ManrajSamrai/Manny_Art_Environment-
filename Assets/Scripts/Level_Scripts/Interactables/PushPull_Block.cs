@@ -10,7 +10,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [24/07/25]
+// Date last modified: [05/08/25]
 // Last modified by: [Alex Costin]
 //
 // Contribution: [Alex Costin did Sound]
@@ -92,7 +92,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     private void Awake()
     {
-        _movingBlock = GetComponent<StudioEventEmitter>();
+        _movingBlock = GetComponentInChildren<StudioEventEmitter>();
 
         _block = transform.gameObject;
         _blockRB = GetComponent<Rigidbody>();

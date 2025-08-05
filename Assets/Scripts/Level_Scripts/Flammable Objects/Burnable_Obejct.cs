@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.37f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/08/25]
+// Date last modified: [05/08/25]
 // Last modified by: [Alex Costin]
 // Contribution: [Alex Costin did sfx] 
 // Note: Updated to work with the current torch system, due to no longer using Flammable tag.
@@ -36,7 +36,7 @@ namespace LostRealms.Level {
 
         private void Awake()
         {
-            _burningSound = GetComponent<StudioEventEmitter>();
+            _burningSound = GetComponentInChildren<StudioEventEmitter>();
         }
 
         private void Start()

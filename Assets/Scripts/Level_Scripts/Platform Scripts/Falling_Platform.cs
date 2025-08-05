@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [04/08/2025]
+// Date last modified: [05/08/2025]
 // Last modified by: [Alex Costin]
 //
 // Contribution: [Alex Costin did sfx] 
@@ -36,7 +36,7 @@ namespace LostRealms.Level {
         StudioEventEmitter _platformSound;
         private void Start() {
             _originPos = transform.position;
-            _platformSound = GetComponent<StudioEventEmitter>();
+            _platformSound = GetComponentInChildren<StudioEventEmitter>();
             _renderer = GetComponent<Renderer>();
             _colliders = new List<Collider>();
             foreach (Collider coll in GetComponents<Collider>())

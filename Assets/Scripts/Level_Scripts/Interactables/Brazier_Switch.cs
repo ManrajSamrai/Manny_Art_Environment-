@@ -63,6 +63,7 @@ namespace LostRealms.Level {
 
         private void OnDisable() {
             _flammableComponent.OnStateUpdate -= OnStateUpdated;
+            _flammableComponent.PlayHeatSound(false);
         }
 
     }

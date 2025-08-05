@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 7776238604309840808}
   - component: {fileID: 6709755898776588165}
   - component: {fileID: 1298102155595961571}
-  - component: {fileID: 4713482301560860964}
   m_Layer: 6
   m_Name: PushPull_Block as a mirror
   m_TagString: Moveable
@@ -31,11 +30,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2178928232495260486}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.002991363, y: 0.7691502, z: 0.008202099, w: 0.63900834}
+  m_LocalRotation: {x: 0.0029886265, y: 0.7691516, z: 0.008201121, w: 0.63900673}
   m_LocalPosition: {x: 83.0037, y: 2.3692, z: 37.5214}
   m_LocalScale: {x: 3.8373942, y: 3.7458632, z: 1.57}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 4304928326847160463}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -0.504, y: 100.557, z: 0.864}
 --- !u!33 &3554494799111059024
@@ -176,13 +176,45 @@ MonoBehaviour:
   iscontinueblock: 0
   ismirror: 1
   _activationTargets: []
---- !u!114 &4713482301560860964
+--- !u!1 &5076816694301407700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4304928326847160463}
+  - component: {fileID: 6693251896260326002}
+  m_Layer: 6
+  m_Name: PushPullEmitter
+  m_TagString: Pausable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4304928326847160463
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5076816694301407700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9157639045348759810}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6693251896260326002
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2178928232495260486}
+  m_GameObject: {fileID: 5076816694301407700}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}

@@ -17,7 +17,7 @@ using UnityEngine;
 
 public class MenuSounds : MonoBehaviour
 {
-    string[] _soundType = {"Accept","Back","Level_Select", "Paused" };
+    string[] _soundType = {"Accept","Back","Hovering","Level_Select", "Paused" };
 
 
    StudioEventEmitter _soundsUI;

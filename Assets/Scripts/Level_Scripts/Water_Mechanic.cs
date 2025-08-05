@@ -49,7 +49,7 @@ public class Water_Mechanic : Switchable_Base
 
     private void Awake()
     {
-        _risingSound = GetComponent<StudioEventEmitter>();        
+        _risingSound = GetComponentInChildren<StudioEventEmitter>();        
     }
     //public override void Switch(object switcher, bool enabled = true)
     //{
