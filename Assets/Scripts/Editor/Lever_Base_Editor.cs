@@ -22,10 +22,12 @@ namespace LostRealms.CustomEditors {
     public class Lever_Base_Editor : Editor {
         private AnimBool _showValues;
 
+#if UNITY_EDITOR
         protected virtual void OnEnable() {
             _showValues = new AnimBool(false);
             _showValues.valueChanged.AddListener(Repaint);
         }
+#endif
 
         public override void OnInspectorGUI() {
             DrawBaseValues();
