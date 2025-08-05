@@ -1,5 +1,7 @@
+using LostRealms.Managers;
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player_Health : MonoBehaviour
 {
@@ -13,8 +15,10 @@ public class Player_Health : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [14/07/25]
-    // Last modified by: [George Barrett]
+    // Date last modified: [02/08/25]
+    // Last modified by: [Ethan Cherrington]
+    //
+    // Note: Last modification was to reload the scene on player death, instead of the current teleport respawn.
     //
     // -----------------------------------------------------------------------------
         
@@ -31,10 +35,13 @@ public class Player_Health : MonoBehaviour
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
+    private Scene_Manager _sceneManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
+
         Vector3 _startPos = transform.position;
         _respawnLocation = _startPos;
 
@@ -74,7 +81,9 @@ public class Player_Health : MonoBehaviour
     {
         if (_remainingHits <= 0)
         {
-            PlayerRespawn();
+            _sceneManager.RestartLevel(gameObject);
+
+            // PlayerRespawn();
         }
         else
         {
@@ -88,13 +97,14 @@ public class Player_Health : MonoBehaviour
     private void PlayerRespawn()
     {
         _remainingHits = _totalHits;
-        //TODO: Work out how to respawn player
-        _playerScript.Respawn(_respawnLocation);
+        // TODO: Work out how to respawn player
+         _playerScript.Respawn(_respawnLocation);
         if(_hatScript != null)
         {
             _hatScript.CheckHatDespawn();
             _hatScript.RespawnHat();
         }
+
     }
 
     private void InvulnerableTimerReset()
