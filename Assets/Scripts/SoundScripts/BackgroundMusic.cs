@@ -42,14 +42,15 @@ public class BackgroundMusic : MonoBehaviour
 
         _levelMusicEmitter.Play();
     }
+    
     // this function decides whether the music is paused or un-paused
-   public void PauseLevelMusic(bool isPaused) 
+   /*public void PauseLevelMusic(bool isPaused) 
         
     {
         if(_levelMusicEmitter == null) {return;}
 
         _levelMusicEmitter.EventInstance.setPaused(isPaused);
-    }
+    }*/
 
 
 }

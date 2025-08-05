@@ -1,3 +1,4 @@
+using FMODUnity;
 using LostRealms.Managers;
 using UnityEngine;
 public class Player_Health : MonoBehaviour
@@ -5,7 +6,7 @@ public class Player_Health : MonoBehaviour
     // -----------------------------------------------------------------------------
     // File: [Player_Health]
     // Author: [George Barrett]
-    // Contributors: [George Barrett]
+    // Contributors: [George Barrett, Alex Costin]
     // Created: [08/07/25]
     // Description: [Script to detect players lives]
     // 
@@ -13,8 +14,10 @@ public class Player_Health : MonoBehaviour
     // Project: [Lost Realms]
     // 
     // Date last modified: [02/08/25]
-    // Last modified by: [Ethan Cherrington]
+    // Last modified by: [Alex Costin]
     //
+    //
+    // Contribution[Alex Costion did sfx]
     // Note: Last modification was to reload the scene on player death, instead of the current teleport respawn.
     //
     // -----------------------------------------------------------------------------
@@ -28,15 +31,20 @@ public class Player_Health : MonoBehaviour
     private float _invulnerableTimer;
     private float _invulnerableTimeRemaining;
 
+    // SFX
+    [SerializeField] private StudioEventEmitter _hitSound;
     [SerializeField]
     private Hat_Script _hatScript;
 
     private Rigidbody_Player_Controller _playerScript;
     private Scene_Manager _sceneManager;
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         _sceneManager = GameObject.Find("SaveSystem").GetComponent<Scene_Manager>();
 
         Vector3 _startPos = transform.position;
@@ -68,9 +76,11 @@ public class Player_Health : MonoBehaviour
     {
         if(_invulnerableTimeRemaining <= 0)
         {
+
             _remainingHits--;
             CheckPlayerHits();
             InvulnerableTimerReset();
+            PlayHitSound();
         }                
     }
 
@@ -126,5 +136,12 @@ public class Player_Health : MonoBehaviour
         {
             return false;
         }
+    }
+
+    void PlayHitSound() 
+    {
+        if (_hitSound == null) { return; }
+        _hitSound.Play();
+    
     }
 }

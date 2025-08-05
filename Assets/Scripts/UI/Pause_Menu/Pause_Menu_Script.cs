@@ -115,7 +115,7 @@ public class Pause_Menu_Script : MonoBehaviour
                 _currentFocusDistance += 50f * Time.deltaTime;
                 _isButtonSet = false;
             }
-            GameplaySounds();
+            GameplaySounds(_paused);
         }
         _currentFocusDistance = Mathf.Clamp(_currentFocusDistance, _minFocusDistance, _maxFocusDistance);
 
@@ -169,7 +169,7 @@ public class Pause_Menu_Script : MonoBehaviour
     {
 
         _paused = false;
-        GameplaySounds();
+        GameplaySounds(_paused);
         _currentFocusDistance += 50f * Time.deltaTime;
 
     }
@@ -211,8 +211,8 @@ public class Pause_Menu_Script : MonoBehaviour
 
     }
 
-    void GameplaySounds()
-    {
+   public void GameplaySounds(bool paused)
+   {
         if (_pauseGameplaySounds == null) { return; }
 
         GameObject[] pausableAudio = _pauseGameplaySounds.PausedEmitters;
@@ -220,9 +220,9 @@ public class Pause_Menu_Script : MonoBehaviour
         {
             Debug.Log(_paused);
             if (audioSource == null) { return;}
-            audioSource.GetComponent<StudioEventEmitter>().EventInstance.setPaused(_paused);
+            audioSource.GetComponent<StudioEventEmitter>().EventInstance.setPaused(paused);
         }
-    }
+   }
 
    
 

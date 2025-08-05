@@ -17,7 +17,7 @@ public class Hut_Portal_Script : MonoBehaviour
     // Unity Version: [6000.0.50f1]
     // Project: [Lost Realms]
     // 
-    // Date last modified: [02/08/25]
+    // Date last modified: [05/08/25]
     // Last modified by: [Alex Costin]
     //
     // Contribution: [Alex Costin did sfx]  
@@ -37,7 +37,8 @@ public class Hut_Portal_Script : MonoBehaviour
     EventSystem _eventSystem;
 
     //sfx related variable
-    BackgroundMusic _backgroundMusic;
+    Pause_Menu_Script _GameplayPaused;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -45,7 +46,7 @@ public class Hut_Portal_Script : MonoBehaviour
 
         _eventSystem = EventSystem.current;
         _player = GameObject.FindWithTag("Player");
-        _backgroundMusic = _player.GetComponentInChildren<BackgroundMusic>();
+        _GameplayPaused = GameObject.Find("Pause_Menu").GetComponent<Pause_Menu_Script>();
         _isUIActive = false;
         _levelSelectCanvas.SetActive(false);
 
@@ -201,8 +202,8 @@ public class Hut_Portal_Script : MonoBehaviour
 
    void PausedMusicCheck(bool paused) 
    {
-        if (_backgroundMusic == null) { return; }
-        _backgroundMusic.PauseLevelMusic(paused);
+        if (_GameplayPaused == null) { return; }
+        _GameplayPaused.GameplaySounds(paused);
 
 
     }
