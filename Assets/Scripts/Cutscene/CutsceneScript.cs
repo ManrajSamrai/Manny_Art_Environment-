@@ -12,9 +12,8 @@
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
-using Unity.VisualScripting;
+
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Playables;
 
 public class CutsceneScript : MonoBehaviour

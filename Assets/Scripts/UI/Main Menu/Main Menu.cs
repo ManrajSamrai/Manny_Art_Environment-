@@ -14,11 +14,8 @@
 // -----------------------------------------------------------------------------
 
 using System.Collections;
-using UnityEditorInternal;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEditor.Animations;
 
 public class MainMenu : MonoBehaviour
 {

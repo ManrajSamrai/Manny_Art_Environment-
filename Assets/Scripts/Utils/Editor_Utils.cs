@@ -15,6 +15,7 @@
 using UnityEngine;
 using UnityEditor;
 
+#if UNITY_EDITOR
 namespace Assets.Scripts.Utils {
     public class Editor_Utils {
 
@@ -31,3 +32,4 @@ namespace Assets.Scripts.Utils {
         }
     }
 }
+#endif

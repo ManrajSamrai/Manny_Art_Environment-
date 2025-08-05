@@ -1,6 +1,7 @@
 using System.Collections;
 using LostRealms.Managers;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Main_Menu : MonoBehaviour
 {
@@ -28,12 +29,23 @@ public class Main_Menu : MonoBehaviour
 
     [Header("Values")]
     [SerializeField] private float _transitionTime = 1f;
-
+    private InputSystem_Actions _input;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _animator = GetComponent<Animator>();
+        _input = new InputSystem_Actions();
+
+        _input.UI.Enable();
+
+        _input.UI.Cancel.performed += OnCancel;
+
+    }
+
+    private void OnCancel(InputAction.CallbackContext context)
+    {
+        SettingsReturn();
     }
 
     // Update is called once per frame
@@ -44,14 +56,6 @@ public class Main_Menu : MonoBehaviour
             if (Input.anyKey)
             {
                 _animator.SetTrigger("Start Trigger");
-            }
-        }
-
-        if (_settingsScreen.gameObject.activeSelf)
-        {
-            if (Input.GetButtonDown("Button East"))
-            {
-                Debug.Log("BBBBBBBBBBBBBBBBB");
             }
         }
     }
@@ -81,5 +85,10 @@ public class Main_Menu : MonoBehaviour
     public void ExitGame()
     {
 
+    }
+
+    private void OnDisable()
+    {
+        _input.UI.Cancel.performed -= OnCancel;
     }
 }
