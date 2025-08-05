@@ -44,7 +44,8 @@ GameObject:
   - component: {fileID: 1952809533519496009}
   - component: {fileID: 6070460459487952606}
   - component: {fileID: 6572700522400631593}
-  - component: {fileID: 933853176496589386}
+  - component: {fileID: 5931001768849591615}
+  - component: {fileID: 6372503784048055200}
   m_Layer: 6
   m_Name: Lever_Test
   m_TagString: Untagged
@@ -62,7 +63,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -147.29, y: 0.963, z: -32.33}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.39012, y: 0.39012, z: 0.39012}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9105846730654356352}
@@ -142,7 +143,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &933853176496589386
+--- !u!114 &5931001768849591615
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -151,7 +152,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5937454223294705139}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82d210eb38a007a46bee725d78b7d8f5, type: 3}
+  m_Script: {fileID: 11500000, guid: 92bb2ed2afa5bd14d8e954ffc8a1abd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _activationTargets: []
@@ -160,6 +161,37 @@ MonoBehaviour:
   _continuousTickRate: 0.5
   _leverCrankPivot: {fileID: 9105846730654356352}
   _leverAnimateSpeed: 10
+--- !u!114 &6372503784048055200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5937454223294705139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -846083408
+      Data2: 1197179331
+      Data3: 2005309598
+      Data4: 1739128248
+    Path: event:/Level_Elements/Universal/Plates_and_Levers/Levers
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &6080734036021098890
 GameObject:
   m_ObjectHideFlags: 0
