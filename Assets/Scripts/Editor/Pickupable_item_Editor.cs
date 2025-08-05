@@ -22,10 +22,12 @@ namespace LostRealms.CustomEditors {
     public class Pickupable_item_Editor :  Editor {
         private AnimBool _showValues;
 
+#if UNITY_EDITOR
         protected virtual void OnEnable() {
             _showValues = new AnimBool(true);
             _showValues.valueChanged.AddListener(Repaint);
         }
+#endif
 
         public override void OnInspectorGUI() {
             DrawBaseValues();

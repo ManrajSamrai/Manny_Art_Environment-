@@ -9,7 +9,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [29/07/2025]
+// Date last modified: [02/08/2025]
 // Last modified by: Szymon N
 //
 // -----------------------------------------------------------------------------
@@ -88,7 +88,7 @@ public class SocketPortal : MonoBehaviour
         TogglePlayerVisibility(player, false);
         TogglePlayerMovement(player, false);
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
 
         player.transform.position = destination;
 
