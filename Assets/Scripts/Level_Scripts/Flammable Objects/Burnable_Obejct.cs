@@ -73,11 +73,12 @@ namespace LostRealms.Level {
             {
                 case FlammableType.Burning:
                     //Light up area
-                    PlayBurningSound(0);
+
                     _isBurning = true;
                     foreach (GameObject obj in _lightSources)
                     {
-                        obj.SetActive(true);                       
+                        obj.SetActive(true);
+                        PlayBurningSound(0);
                     }
                     StartCoroutine(BurnningTime());
                     break;

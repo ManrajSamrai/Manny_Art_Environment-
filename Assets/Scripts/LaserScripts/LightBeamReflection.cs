@@ -26,6 +26,7 @@
 //
 // - Jake Finney (Note: Just made it set isLaserActive to the value passed in SetLaserActive method)
 
+using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -39,6 +40,7 @@ public class LightBeamReflection : MonoBehaviour
     BreakableWall _breakableWall;
     private bool isSettingLaserNow;
     [SerializeField] private bool isLaserActive = true; //Is the laser on or off
+
 
     public void SetLaserActive(bool isActive) //Turns the lasers on and off and resets the triggers if its turning off
     {
@@ -77,6 +79,7 @@ public class LightBeamReflection : MonoBehaviour
     private void Start()
     {
         lineRenderer = GetComponent<LineRenderer>(); //Ensures whater the script is on the linerender is on
+
     }
 
     private void Update()
@@ -146,6 +149,7 @@ public class LightBeamReflection : MonoBehaviour
 
                             childlaser.SetLaserActive(true);
 
+
                             break;
                     }
 
@@ -194,6 +198,8 @@ public class LightBeamReflection : MonoBehaviour
             lineRenderer.positionCount = 0;
         }
     }
+
+
 
 
 }

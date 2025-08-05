@@ -319,7 +319,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Health_Related_SFX.bank
   Name: Health_Related_SFX
   StudioPath: bank:/Player/Health_Related_SFX
-  lastModified: 638899851426275323
+  lastModified: 638900135856944867
   FileSizes:
   - Name: Desktop
     Value: 67680
@@ -339,7 +339,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Grasslands_Zone_Mechanics.bank
   Name: Grasslands_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Grasslands_Zone_Mechanics
-  lastModified: 638899851420422324
+  lastModified: 638900135851036127
   FileSizes:
   - Name: Desktop
     Value: 494
@@ -509,7 +509,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/BackgroundMusic.bank
   Name: BackgroundMusic
   StudioPath: bank:/BGM/BackgroundMusic
-  lastModified: 638899851415229523
+  lastModified: 638900135845842854
   FileSizes:
   - Name: Desktop
     Value: 833920
@@ -582,7 +582,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Enemies.bank
   Name: Enemies
   StudioPath: bank:/Enemies/Enemies
-  lastModified: 638899851416217299
+  lastModified: 638900135846727581
   FileSizes:
   - Name: Desktop
     Value: 122848
@@ -704,7 +704,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI/UI
-  lastModified: 638899851430087173
+  lastModified: 638900135860510803
   FileSizes:
   - Name: Desktop
     Value: 71424
@@ -836,33 +836,6 @@ MonoBehaviour:
   - Name: Desktop
     Value: 494
   Exists: 1
---- !u!114 &-4003986310613761744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Zone-Specific/Beach/Light_Beam_Reflect
-  m_EditorClassIdentifier: 
-  Path: event:/Zone-Specific/Beach/Light_Beam_Reflect
-  Guid:
-    Data1: 331410417
-    Data2: 1155354235
-    Data3: 873179536
-    Data4: 912808159
-  Banks:
-  - {fileID: 7378557176613518236}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1043
 --- !u!114 &-3867652104454171217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1085,7 +1058,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Collectibles.bank
   Name: Collectibles
   StudioPath: bank:/Level-Elements/Collectibles
-  lastModified: 638899851420377168
+  lastModified: 638900135850995777
   FileSizes:
   - Name: Desktop
     Value: 100672
@@ -1138,7 +1111,7 @@ MonoBehaviour:
     Data4: 1031645340
   Banks:
   - {fileID: 7378557176613518236}
-  IsStream: 1
+  IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
@@ -1160,7 +1133,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Jungle_Zone_Mechanics.bank
   Name: Jungle_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Jungle_Zone_Mechanics
-  lastModified: 638899851422583507
+  lastModified: 638900135853287782
   FileSizes:
   - Name: Desktop
     Value: 5216
@@ -1234,7 +1207,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Surface_SFX.bank
   Name: Surface_SFX
   StudioPath: bank:/Player/Surface_SFX
-  lastModified: 638899851429320049
+  lastModified: 638900135859842056
   FileSizes:
   - Name: Desktop
     Value: 384160
@@ -1301,7 +1274,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Misc.bank
   Name: Misc
   StudioPath: bank:/Player/Misc
-  lastModified: 638899851426710558
+  lastModified: 638900135857365398
   FileSizes:
   - Name: Desktop
     Value: 4512
@@ -1534,7 +1507,6 @@ MonoBehaviour:
   - {fileID: -3773279755946325431}
   - {fileID: -2409037124174220634}
   - {fileID: -2122009382596810782}
-  - {fileID: -4003986310613761744}
   - {fileID: -6215050416540164685}
   - {fileID: 1046016799437345124}
   - {fileID: -3237427337129296635}
@@ -1569,13 +1541,42 @@ MonoBehaviour:
   - {fileID: -6459688726247886124}
   - {fileID: 1095721643808371877}
   - {fileID: 1479602161041845711}
+  - {fileID: 2268264541911914039}
   EditorParameters: []
   MasterBanks:
   - {fileID: 1045570500251189928}
   StringsBanks:
   - {fileID: 1948210799913925637}
-  cacheTime: 638899851430087173
+  cacheTime: 638900153771260434
   cacheVersion: 131625
+--- !u!114 &52186635263135938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Light_Beam/Beam
+  m_EditorClassIdentifier: 
+  Name: Beam
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 1
+  ID:
+    data1: 2658062832
+    data2: 4280796114
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Empty
+  - Activate
+  - Deactivate
+  - Refelect
+  Exists: 1
 --- !u!114 &293715421600876537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1692,7 +1693,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Cave_Zone_Mechanics.bank
   Name: Cave_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Cave_Zone_Mechanics
-  lastModified: 638899851419109284
+  lastModified: 638900135849597224
   FileSizes:
   - Name: Desktop
     Value: 82368
@@ -1712,7 +1713,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638899851407851367
+  lastModified: 638900135838480078
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -1921,10 +1922,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638899851407867323
+  lastModified: 638900135838495234
   FileSizes:
   - Name: Desktop
-    Value: 4242
+    Value: 4268
   Exists: 1
 --- !u!114 &1966601570129849160
 MonoBehaviour:
@@ -1952,6 +1953,34 @@ MonoBehaviour:
   Parameters:
   - {fileID: -8603055263042386460}
   - {fileID: 5115883377235729752}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2268264541911914039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Zone-Specific/Beach/Light_Beam
+  m_EditorClassIdentifier: 
+  Path: event:/Zone-Specific/Beach/Light_Beam
+  Guid:
+    Data1: 1356616347
+    Data2: 1296883269
+    Data3: 1502080688
+    Data4: -474283261
+  Banks:
+  - {fileID: 7378557176613518236}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 52186635263135938}
   MinDistance: 1
   MaxDistance: 20
   Length: 0
@@ -2050,7 +2079,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Ice_Zone_Mechanics.bank
   Name: Ice_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Ice_Zone_Mechanics
-  lastModified: 638899851422161795
+  lastModified: 638900135852862588
   FileSizes:
   - Name: Desktop
     Value: 222368
@@ -2335,7 +2364,7 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Universal_Mechanics.bank
   Name: Universal_Mechanics
   StudioPath: bank:/Level-Elements/Universal_Mechanics
-  lastModified: 638899851425433244
+  lastModified: 638900135856107456
   FileSizes:
   - Name: Desktop
     Value: 393376
@@ -2687,10 +2716,10 @@ MonoBehaviour:
   Path: Lost-Realms-FMOD/Build/Desktop/Beach_Castle_Zone_Mechanics.bank
   Name: Beach_Castle_Zone_Mechanics
   StudioPath: bank:/Level-Elements/Beach_Castle_Zone_Mechanics
-  lastModified: 638899851418288711
+  lastModified: 638900153771260434
   FileSizes:
   - Name: Desktop
-    Value: 153088
+    Value: 166304
   Exists: 1
 --- !u!114 &7480481723562333099
 MonoBehaviour:
