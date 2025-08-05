@@ -1,8 +1,5 @@
 using LostRealms.Managers;
-using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
 public class Player_Health : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
