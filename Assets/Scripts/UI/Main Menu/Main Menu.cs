@@ -14,15 +14,18 @@
 // -----------------------------------------------------------------------------
 
 using System.Collections;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEditor.Animations;
 
 public class MainMenu : MonoBehaviour
 {
     public GameObject titlescreen;
     [SerializeField] private Image _titlescreentext;
     [SerializeField] private Image _titlescreentitle;
+    public Animator _mainuifadein;
     private float fadetime = 2.0f;
     private YieldInstruction fadeInstruction = new YieldInstruction();
 
@@ -58,11 +61,9 @@ public class MainMenu : MonoBehaviour
 
         if (elapsedtime > fadetime)
         {
+            _mainuifadein.SetTrigger("Start");
+            yield return new WaitForSeconds(1.0f); // Wait for the fade animation to finish
             titlescreen.SetActive(false);
-
-
-
-            Debug.Log("??");
         }
     
     }
