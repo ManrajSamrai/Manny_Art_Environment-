@@ -114,10 +114,18 @@ public class Minecart : MonoBehaviour
     public void StartMoving()
     {
         if (hasCompletedRide) return;
+
         ToggleSparks(true);
         isMoving = true;
-        _currentWaypointIndex = 0;
-        _isReturning = false;
+
+        if (_currentWaypointIndex == 0 && !_isReturning)
+        {
+            _currentWaypointIndex = 0;
+            _isReturning = false;
+        }
+
+        if (triggerCollider != null)
+            triggerCollider.enabled = false;
     }
 
     public void SwapPath(Transform[] newWaypoints)
