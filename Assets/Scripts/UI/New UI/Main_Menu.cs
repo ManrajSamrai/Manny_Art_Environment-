@@ -21,6 +21,8 @@ public class Main_Menu : MonoBehaviour
 
     [Header("Objects")]
     [SerializeField] private GameObject _startScreen;
+    [SerializeField] private GameObject _mainMenu;
+    [SerializeField] private GameObject _settingsScreen;
     [SerializeField] private Scene_Manager _sceneManager;
     private Animator _animator;
 
@@ -44,6 +46,14 @@ public class Main_Menu : MonoBehaviour
                 _animator.SetTrigger("Start Trigger");
             }
         }
+
+        if (_settingsScreen.gameObject.activeSelf)
+        {
+            if (Input.GetButtonDown("Button East"))
+            {
+                Debug.Log("BBBBBBBBBBBBBBBBB");
+            }
+        }
     }
 
     public void NewGame(string _cutSceneName)
@@ -58,7 +68,14 @@ public class Main_Menu : MonoBehaviour
 
     public void Settings()
     {
+        _settingsScreen.SetActive(true);
+        _mainMenu.SetActive(false);
+    }
 
+    public void SettingsReturn()
+    {
+        _mainMenu.SetActive(true);
+        _settingsScreen.SetActive(false);
     }
 
     public void ExitGame()
