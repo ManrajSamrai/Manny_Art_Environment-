@@ -19,7 +19,6 @@ using UnityEngine.SceneManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using JetBrains.Annotations;
 
 public class LoadingScreen : MonoBehaviour
 {
@@ -31,20 +30,12 @@ public class LoadingScreen : MonoBehaviour
     public GameManager gamemanager;
     private bool _isLoading = false;
 
-    private Text _tipsandtricks;
-    private List<string> messages = new(); 
+    [SerializeField] private Text[] _tipsandtricks;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
-        messages.Add("tip1");
-        messages.Add("tip2");
-
-        string FirstTip = messages[0];
-
-        Debug.Log(FirstTip);
-        
     }
 
     public void LoadLevel()
@@ -67,6 +58,11 @@ public class LoadingScreen : MonoBehaviour
         AsyncOperation HutLoad = SceneManager.LoadSceneAsync("Level_Select_Screen");
         while (!HutLoad.isDone)
         {
+            foreach (Text uitext in _tipsandtricks)
+            {
+
+            }
+            
 
             yield return new WaitForEndOfFrame();
         }
