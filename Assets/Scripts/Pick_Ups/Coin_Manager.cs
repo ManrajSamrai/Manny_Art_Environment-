@@ -27,7 +27,6 @@ public class Coin_Manager : MonoBehaviour
 
     [HideInInspector] public int totalGems;
     [HideInInspector] public int playerFireFlies;
-
     [SerializeField] GameObject _coinFireflyUI;
     Coin_Firefly_UI_Script _uiScript;
 
