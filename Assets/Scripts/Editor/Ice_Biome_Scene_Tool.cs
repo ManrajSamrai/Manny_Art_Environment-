@@ -41,12 +41,13 @@ namespace LostRealms.CustomEditors {
             tool.titleContent = new GUIContent("Ice Biome Tool");
         }
 
+#if UNITY_EDITOR
         private void OnEnable() {
             _sceneHeatSources = new Dictionary<Heat_Source, Gizmo_Drawer>();
             _levelBounds = Editor_Value_Holder.instance.LevelBounds;
             _heatSourceColour = Editor_Value_Holder.instance.HeatSourceColour;
         }
-
+#endif
         private void OnDisable() {
             Editor_Value_Holder.instance.LevelBounds = _levelBounds;
             Editor_Value_Holder.instance.HeatSourceColour = _heatSourceColour;
