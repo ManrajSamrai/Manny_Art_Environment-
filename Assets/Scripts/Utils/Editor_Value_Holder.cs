@@ -15,8 +15,8 @@
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_EDITOR
 namespace LostRealms.CustomEditors {
-
     [FilePath("LostRealmsEditor/Ice_Tool_Values.txt", FilePathAttribute.Location.PreferencesFolder)]
     public class Editor_Value_Holder : ScriptableSingleton<Editor_Value_Holder> {
         public Color HeatSourceColour = new Color(1f, 0.2705882f, 0f, 1f);
@@ -27,3 +27,4 @@ namespace LostRealms.CustomEditors {
         }
     }
 }
+#endif

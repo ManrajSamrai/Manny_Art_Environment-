@@ -1,11 +1,7 @@
 using System.Collections.Generic;
 using LostRealms.Managers;
-using NUnit.Framework;
-using Unity.VisualScripting;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UI_Manager : MonoBehaviour

@@ -114,7 +114,8 @@ MonoBehaviour:
   - {fileID: -8883139266095201645}
   - {fileID: -7981219333716382766}
   - {fileID: 1502688938047167768}
-  m_RendererFeatureMap: ad6b866f10d7b46cb8a3c7963b01dd5293421202e7bfb884d2eb5a634d033d9118dd35a8a09fda14
+  - {fileID: 8518776578378393671}
+  m_RendererFeatureMap: ad6b866f10d7b46cb8a3c7963b01dd5293421202e7bfb884d2eb5a634d033d9118dd35a8a09fda14476829e329c63876
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -228,3 +229,23 @@ MonoBehaviour:
     BlurQuality: 0
     Falloff: 100
     SampleCount: -1
+--- !u!114 &8518776578378393671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
+  m_Name: Fullscreen Player Damage
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  injectionPoint: 600
+  fetchColorBuffer: 1
+  requirements: 0
+  passMaterial: {fileID: 2100000, guid: 77f4df23f0ae6f246ad2b95b0dac3053, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
+  m_Version: 1

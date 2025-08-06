@@ -15,7 +15,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static System.TimeZoneInfo;
 
 public class Win_Condition : MonoBehaviour
 {
