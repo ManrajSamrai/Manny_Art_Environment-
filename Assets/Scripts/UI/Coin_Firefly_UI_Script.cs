@@ -22,7 +22,7 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     // -----------------------------------------------------------------------------
 
     // Coin Variables
-    [SerializeField] Image _coinIcon;
+    [SerializeField] GameObject _coinIcon;
     [SerializeField] TMP_Text _coinText;
     [SerializeField] Image _coinFillBar;
     private Vector3 _coinFillbarScale;
@@ -38,7 +38,7 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
     private Coroutine _coinIconBounceCoroutine;
 
     // Firefly Variables
-    [SerializeField] Image _fireflyIcon;
+    [SerializeField] GameObject _fireflyIcon;
     [SerializeField] TMP_Text _fireflyText;
     [SerializeField] Image _fireflyFillBar;
     private Vector3 _fireflyFillbarScale;
@@ -126,7 +126,7 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         _coinText.text = _coinCount.ToString();
         _fadeCoroutine = StartCoroutine(CanvasFadeDelay());
         _coinIconBounceCoroutine = StartCoroutine(CoinIconBounce());
-        _coinFillBar.transform.localScale = _coinFillbarScale = new Vector3((_coinFillbarScale.x + (4.8f / 20f)), 8f, 1f);
+        _coinFillBar.transform.localScale = _coinFillbarScale = new Vector3((_coinFillbarScale.x + (3f / 20f)), 4.5f, 1f);
 
     }
 
@@ -146,7 +146,7 @@ public class Coin_Firefly_UI_Script : MonoBehaviour
         _fireflyText.text = _fireflyCount.ToString();
         _fadeCoroutine = StartCoroutine(CanvasFadeDelay());
         _fireflyIconBounceCoroutine = StartCoroutine(FireflyIconBounce());
-        _fireflyFillBar.transform.localScale = _fireflyFillbarScale = new Vector3((_fireflyFillbarScale.x + (13f / 3f)), 10f, 1f);
+        _fireflyFillBar.transform.localScale = _fireflyFillbarScale = new Vector3((_fireflyFillbarScale.x + (8f / 3f)), 4.5f, 1f);
 
     }
 

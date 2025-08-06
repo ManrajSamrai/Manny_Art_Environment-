@@ -22,11 +22,12 @@ namespace LostRealms.CustomEditors {
     public class Flame_Extinguisher_Editor : Editor {
         private AnimBool _showExtra;
 
+#if UNITY_EDITOR
         private void OnEnable() {
             _showExtra = new AnimBool(false);
             _showExtra.valueChanged.AddListener(Repaint);
         }
-
+#endif
 
         public override void OnInspectorGUI() {
             serializedObject.Update();

@@ -5,6 +5,7 @@
 //
 // - Josh Byrne
 // - Scott Tinsley
+// - George Barrett
 //
 // Created: 30/05/2025
 //
@@ -21,9 +22,10 @@
 //  24/06/2025
 //  15/07/2025
 //  21/07/2025
+//  04/08/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-// - George Barrett
+// - Scott Tinsley
 
 using UnityEngine;
 using System.Collections;
@@ -191,7 +193,7 @@ public class RollingEnemy : MonoBehaviour
 
         float distancetotarget = Vector3.Distance(transform.position, patrolTarget.position);
 
-        if (distancetotarget < 0.3f)
+        if (distancetotarget < 0.6f)
         {
             CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length;
             return;
