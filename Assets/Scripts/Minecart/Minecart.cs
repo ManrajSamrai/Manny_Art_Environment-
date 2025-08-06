@@ -64,7 +64,7 @@ public class Minecart : MonoBehaviour
         {
             Vector3 lookDirection = _isReturning ? -direction : direction;
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
         }
 
         transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
@@ -116,8 +116,13 @@ public class Minecart : MonoBehaviour
         if (hasCompletedRide) return;
         ToggleSparks(true);
         isMoving = true;
-        _currentWaypointIndex = 0;
-        _isReturning = false;
+        if (_currentWaypointIndex == 0 && !_isReturning)
+        {
+            _currentWaypointIndex = 0;
+            _isReturning = false;
+        }
+        if (triggerCollider != null)
+            triggerCollider.enabled = false;
     }
 
     public void SwapPath(Transform[] newWaypoints)
