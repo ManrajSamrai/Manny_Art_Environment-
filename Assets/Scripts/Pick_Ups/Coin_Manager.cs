@@ -1,6 +1,4 @@
-using FMODUnity;
 using LostRealms.SaveSystem;
-using TMPro;
 using UnityEngine;
 
 public class Coin_Manager : MonoBehaviour
