@@ -27,9 +27,7 @@
 // - Jake Finney (Note: Just made it set isLaserActive to the value passed in SetLaserActive method)
 
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class LightBeamReflection : MonoBehaviour
 {

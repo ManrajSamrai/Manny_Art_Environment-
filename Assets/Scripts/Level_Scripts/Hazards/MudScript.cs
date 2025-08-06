@@ -26,8 +26,6 @@
 // - Scott
 
 using UnityEngine;
-using LostRealms.Player;
-
 public class MudScript : MonoBehaviour
 {
     private Rigidbody_Player_Controller playercontroller;

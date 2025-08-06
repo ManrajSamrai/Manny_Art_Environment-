@@ -10,7 +10,7 @@
 // Project: [Lost Realms]
 // 
 //
-// Date last modified: [25/07/2025]
+// Date last modified: [04/08/2025]
 // Last modified by: [Alex Costin]
 //
 //  Contribution: [Alex Costin did sfx]
@@ -71,7 +71,18 @@ namespace LostRealms.Level
             _heatSound = GetComponentInChildren<StudioEventEmitter>();
         }
 
-        void Start() { PlayHeatSound(); }
+        void Start() {
+            ToggleSounds(State == FlammableType.Lit);
+            ToggleSources(State == FlammableType.Lit);
+        }
+
+        private void ToggleSources(bool enable)
+        {
+            for (int x = 0; x < _lightSources.Length; x++)
+            {
+                _lightSources[x].SetActive(enable);
+            }
+        }
 
         public void Interact(Player_item_Handler player)
         {
@@ -95,20 +106,13 @@ namespace LostRealms.Level
             {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(true);
-
-                    }
+                    ToggleSounds(true);
+                    ToggleSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(false);
-                    }
+                    ToggleSounds(false);
+                    ToggleSources(false);
                     break;
             }
         }
@@ -129,10 +133,17 @@ namespace LostRealms.Level
 
 
         // plays flame sound based on null check 
-        void PlayHeatSound()
+        void ToggleSounds(bool play)
         {
             if (_heatSound == null) { return; }
-            _heatSound.Play();
+            if (play)
+            {
+                _heatSound.Play();
+            }
+            else
+            {
+                _heatSound.Stop();
+            }
 
         }
 

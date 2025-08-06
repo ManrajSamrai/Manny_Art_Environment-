@@ -1,7 +1,5 @@
 using LostRealms.Managers;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
 public class Cutscene_End_Check : MonoBehaviour
 {
     // -----------------------------------------------------------------------------
