@@ -22,10 +22,13 @@ namespace LostRealms.CustomEditors {
     public class Power_Core_Station_Editor : Editor {
 
         private AnimBool _showSockets;
+
+#if UNITY_EDITOR
         private void OnEnable() {
             _showSockets = new AnimBool(false);
             _showSockets.valueChanged.AddListener(Repaint);
         }
+#endif
 
         public override void OnInspectorGUI() {
             serializedObject.Update();

@@ -23,11 +23,12 @@ namespace LostRealms.CustomEditors {
 
         private AnimBool _showExtra;
 
+#if UNITY_EDITOR
         private void OnEnable() {
             _showExtra = new AnimBool(false);
             _showExtra.valueChanged.AddListener(Repaint);
         }
-
+#endif
         public override void OnInspectorGUI() {
             serializedObject.Update();
 

@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic; // Importing for List<T> usage, if needed
 using System.Collections; // Importing for IEnumerator usage, if needed
 
 public class BombBehaviour : MonoBehaviour
@@ -8,36 +7,38 @@ public class BombBehaviour : MonoBehaviour
     [Range(0f, 5f)]public float explosionTimer = 0.1f; // Time before the bomb explodes
     [Range(0f, 5f)] public float explosionRadius = 1f; 
 
-    public ParticleSystem explosionEffect; // Assign an explosion effect in the inspector
+    public GameObject explosionEffect; // Assign an explosion effect in the inspector
 
     private Player_Health playerHealth;
-
+    private bool _exploded = false;
 
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (_exploded) return;
         Explode();
     }
 
     void Explode()
     {
+        _exploded = true;
         StartCoroutine(WaitAndDestroy(explosionTimer)); // Start the coroutine to wait and destroy the bomb after 2 seconds
     }
 
 
     IEnumerator WaitAndDestroy(float waitTime)
     {
-
         yield return new WaitForSeconds(waitTime);
 
         Quaternion rotation = Quaternion.Euler(-90f, 0f, 0f);
 
         // Spawn a detached explosion effect at the current position
-        ParticleSystem explosion = Instantiate(explosionEffect, transform.position, rotation);
-        explosion.Play();
+        //ParticleSystem explosion = Instantiate(explosionEffect, transform.position, rotation);
+        //explosion.Play();
 
-        // Optional: destroy the particle system after its duration
-        Destroy(explosion.gameObject, explosion.main.duration + explosion.main.startLifetime.constantMax);
+        //// Optional: destroy the particle system after its duration
+        //Destroy(explosion.gameObject, explosion.main.duration + explosion.main.startLifetime.constantMax);
+        Instantiate(explosionEffect, transform.position, Quaternion.identity);
 
         Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
 
