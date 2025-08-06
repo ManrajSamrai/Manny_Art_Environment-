@@ -13,7 +13,6 @@
 //
 // -----------------------------------------------------------------------------
 
-using UnityEngine;
 
 namespace LostRealms.Level {
     public class Targetable_Switch : Lever_Base, ITargetTriggerable {

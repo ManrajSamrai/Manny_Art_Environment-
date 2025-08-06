@@ -137,9 +137,11 @@ namespace LostRealms.Level
         {
             if (_coreSoundState == null) { return; }
 
-
-            _coreSoundState.Play();
-
+            try {
+                _coreSoundState.Play();
+            }catch(System.Exception e) {
+                Debug.LogWarning($"FMOD Error Caught! Exception: {e.Message}");
+            }
 
         }
     }

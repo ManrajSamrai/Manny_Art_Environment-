@@ -70,7 +70,7 @@ namespace LostRealms.Items {
             bool isHit = false;
             while (!isHit) {
                 yield return new WaitForFixedUpdate();
-                if (Vector3.Distance(transform.position, path.Point3) > 0.1f) {
+                if (Vector3.Distance(transform.position, target.position) > 0.1f) {
                     continue;
                 }
                 isHit = true;

@@ -10,8 +10,8 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [25/07/2025] 
-// Last modified by: [Alex Costin] 
+// Date last modified: [06/08/2025] 
+// Last modified by: [Jake Finney] 
 // 
 // Contribution: [Alex Costin did sfx] 
 // -----------------------------------------------------------------------------
@@ -78,8 +78,11 @@ namespace LostRealms.Level
         void PlayPlateSound()
         {
             if (_interactSound == null) { return; }
-            _interactSound.Play();
-
+            try {
+                _interactSound.Play();
+            }catch(System.Exception e) {
+                Debug.LogWarning($"FMOD Error Caught! Exception: {e.Message}");
+            }
         }
 
     }

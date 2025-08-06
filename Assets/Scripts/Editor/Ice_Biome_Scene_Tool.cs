@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [21/06/2025]
+// Date last modified: [05/08/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -163,13 +163,10 @@ namespace LostRealms.CustomEditors {
                     Vector3 pos1 = _groundPoint01.position;
                     Vector3 pos2 = _groundPoint02.position;
                     Vector3 extents = new Vector3((pos1.x + pos2.x) / 2, (pos1.y + pos2.y) / 2, (pos1.z + pos2.z) / 2);
-                    Debug.Log($"Extents: {extents} | Center: {(_groundPoint01.position + _groundPoint02.position) / 2}");
-                    Debug.Log($"Bounds size: {bounds.size} | Bounds Min: {bounds.min} | Bounds Max: {bounds.max} | Bounds Center: {bounds.center}");
                     Collider[] caught = Physics.OverlapBox(bounds.center, bounds.extents);
                     foreach (Collider c in caught) {
                         if (c.tag != "Fadeable") continue;
                         if (!c.TryGetComponent(out SurfaceMaterial soundMat)) continue;
-                        Debug.Log($"Block detected: {c.name}");
                         soundMat.SurfaceType = _materialHolder.GetSoundMaterial(c.gameObject);
                     }
                 }
