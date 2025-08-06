@@ -16,6 +16,7 @@ using UnityEditor;
 using UnityEngine;
 using System.Collections.Generic;
 using LostRealms.Level;
+using LostRealms.Util;
 
 namespace LostRealms.CustomEditors {
     public class Ice_Biome_Scene_Tool : EditorWindow { //Show bounds of level via gizmo component on an empty transform when button clicked. | Add a draw gizmo component to all heat sources and destroy when the button is clicked to hide them.
@@ -34,6 +35,7 @@ namespace LostRealms.CustomEditors {
         //Ground Setup Values
         private Transform _groundPoint01;
         private Transform _groundPoint02;
+        private Editor_Material_Holder _materialHolder;
 
         [MenuItem("Tools/Lost Realms/Ice Biome")]
         public static void ShowWindow() {
@@ -41,12 +43,13 @@ namespace LostRealms.CustomEditors {
             tool.titleContent = new GUIContent("Ice Biome Tool");
         }
 
+#if UNITY_EDITOR
         private void OnEnable() {
             _sceneHeatSources = new Dictionary<Heat_Source, Gizmo_Drawer>();
             _levelBounds = Editor_Value_Holder.instance.LevelBounds;
             _heatSourceColour = Editor_Value_Holder.instance.HeatSourceColour;
         }
-
+#endif
         private void OnDisable() {
             Editor_Value_Holder.instance.LevelBounds = _levelBounds;
             Editor_Value_Holder.instance.HeatSourceColour = _heatSourceColour;
@@ -124,6 +127,7 @@ namespace LostRealms.CustomEditors {
                 _sceneLevelBounds.SetSettings(settings);
                 EditorGUI.indentLevel--;
             }
+
             if (_showLevelBounds && _sceneLevelBounds == null) { // _sceneLevelBounds == null
                 Debug.Log("Creating viewer object!");
                 GameObject obj = new GameObject();
@@ -145,6 +149,10 @@ namespace LostRealms.CustomEditors {
 
                 _groundPoint01 = (Transform)EditorGUILayout.ObjectField("Ground Point 1", _groundPoint01, typeof(Transform), true);
                 _groundPoint02 = (Transform)EditorGUILayout.ObjectField("Ground Point 2", _groundPoint02, typeof(Transform), true);
+                if (_materialHolder == null)
+                {
+                    _materialHolder = GameObject.Find("SaveSystem").GetComponent<Editor_Material_Holder>();
+                }
 
                 if (GUILayout.Button("Do Ground Setup")) {
                     Bounds bounds = new Bounds() {
@@ -160,8 +168,9 @@ namespace LostRealms.CustomEditors {
                     Collider[] caught = Physics.OverlapBox(bounds.center, bounds.extents);
                     foreach (Collider c in caught) {
                         if (c.tag != "Fadeable") continue;
-                        c.tag = "Untagged";
-                        c.transform.name = "GROUNDDDDDD";
+                        if (!c.TryGetComponent(out SurfaceMaterial soundMat)) continue;
+                        Debug.Log($"Block detected: {c.name}");
+                        soundMat.SurfaceType = _materialHolder.GetSoundMaterial(c.gameObject);
                     }
                 }
                 EditorGUI.indentLevel--;
