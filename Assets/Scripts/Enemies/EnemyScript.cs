@@ -20,9 +20,10 @@
 //  16/06/2025
 //  24/06/2025
 //  15/07/2025
+//  21/07/2025
 //
 // Last modified by: [If you're the last person to modify this script, put your name here and update the date above.]
-// - Scott
+// - George Barrett
 
 using UnityEngine;
 using System.Collections;
@@ -93,7 +94,7 @@ public class RollingEnemy : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (overrideToPatrol)
+        if (overrideToPatrol && !isCoolingDown)
         {
             StartCoroutine(Cooldown(WarhornCooldown)); // Start the cooldown coroutine when overrideToPatrol is true
             isCoolingDown = true; // Set the cooldown flag to true
@@ -163,6 +164,7 @@ public class RollingEnemy : MonoBehaviour
     public void MoveTowards()
     {
         Vector3 direction = (player.position - transform.position);
+        direction.y = 0f;
 
         if (direction.magnitude <= stoppingDistance) // Check if enemy is within stopping distance
         {
@@ -187,8 +189,13 @@ public class RollingEnemy : MonoBehaviour
 
         Transform patrolTarget = PatrolPoints[CurrentPatrolIndex]; // Gets the current patrol point based on the CurrentPatrolIndex
 
-        if (Vector3.Distance(transform.position, patrolTarget.position) < 0.5f) // Checks if the enemy is close enough to the patrol point to switch to the next one
-            CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length; // If so, it increments the CurrentPatrolIndex and wraps it around if it exceeds the length of the PatrolPoints array
+        float distancetotarget = Vector3.Distance(transform.position, patrolTarget.position);
+
+        if (distancetotarget < 0.3f)
+        {
+            CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Length;
+            return;
+        }
 
         //-----------------------
 
@@ -244,22 +251,16 @@ public class RollingEnemy : MonoBehaviour
 
         //-----------------------
 
-        if (direction != Vector3.zero)
+        if (direction.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime * 100f);
         }
 
         //-----------------------
     }
 
     //-----------------------
-
-
-
-
-
-
 
     IEnumerator Cooldown(float cooldownTime)
     {
@@ -268,11 +269,6 @@ public class RollingEnemy : MonoBehaviour
         isCoolingDown = false; // Reset the cooldown flag after waiting
         overrideToPatrol = false; // Reset the override to patrol after the cooldown
     }
-
-
-
-
-
 
 
 
@@ -303,10 +299,11 @@ public class RollingEnemy : MonoBehaviour
         {
             if (hit.collider.CompareTag("Player"))
             {
+                hit.collider.gameObject.GetComponent<Player_Health>().PlayerTakeDamage();
                 //DAMAGEPLAYERHERE
 
-                    lastlaserhittime = Time.time;
-                }
+                lastlaserhittime = Time.time;
             }
         }
     }
+}

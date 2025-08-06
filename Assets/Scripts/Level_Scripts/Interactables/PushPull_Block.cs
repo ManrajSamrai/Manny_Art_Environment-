@@ -1,17 +1,21 @@
-﻿// -----------------------------------------------------------------------------
+﻿
+
+// -----------------------------------------------------------------------------
 // File: [Push_Block]
 // Author: [Veronica]
-// Contributors: [Veronica, Jake Finney, Alex Costin]
+// Contributors: [Veronica, Jake Finney, Alex Costin] 
 // Created: [10/06/25]
 // Description: [Push and pull block ]
 // 
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [13/07/25]
-// Last modified by: [Veronica]
+// Date last modified: [24/07/25]
+// Last modified by: [Alex Costin]
 //
+// Contribution: [Alex Costin did Sound]
 // -----------------------------------------------------------------------------
+
 using LostRealms.Level;
 using LostRealms.Player;
 using System.Collections;
@@ -48,6 +52,9 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
     [Header("Interaction Distance")]
     [SerializeField] private float _maxDistance = 2.5f;
+    [Header("Grid Puzzle")]
+    [SerializeField, Tooltip("Position the cube needs to match in order to trigger part of a puzzle.")] private Transform _puzzleLocationPoint;
+    [SerializeField, Tooltip("The objects to trigger when the block is in the required position")] private Switchable_Base[] _puzzleTargets;
     //Checks
     private bool _interacting = false;
     private bool _isMoving = false;
@@ -79,7 +86,10 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
     private bool _isForBack = false;
     private FixedJoint _fixedJoint;
 
+
+    //sfx
     StudioEventEmitter _movingBlock;
+
     private void Awake()
     {
         _movingBlock = GetComponent<StudioEventEmitter>();
@@ -94,6 +104,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
 
         StartCoroutine(FallingCheck());
         StartCoroutine(Respawner());
+        StartCoroutine(PerformPuzzleCheck());
     }
     public void Interact(Player_item_Handler player)
     {
@@ -159,15 +170,11 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         _isMoving = true;
         StartCoroutine(CoolDown());
     }
-    public IEnumerator ButtonDownCheck()
-    {
 
-        yield return null;
-    }
     private void FixedUpdate()
     {
-        if (_blockRB == null || !_isMoving || _isFalling) return; 
-        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, transform.InverseTransformDirection(_blockTargetPosition) , _pushSpeed * Time.fixedDeltaTime);
+        if (_blockRB == null || !_isMoving || _isFalling) return;
+        _blockRB.transform.localPosition = Vector3.MoveTowards(_blockRB.transform.localPosition, _blockTargetPosition, _pushSpeed * Time.fixedDeltaTime);
         _blockRB.isKinematic = true;
     }
     public void PushPull()
@@ -175,8 +182,7 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         if (_blockRB == null || _playerController == null) return;
         _blockRB.isKinematic = false;
         Vector3 direction = Vector3.zero;
-        //TODO: FIX .PLAY() BRICKS GAME
-        //_movingBlock.Play();
+        PlayBlockMoveSound();
         _localPlayerDirection = _blockRB.transform.InverseTransformPoint(_playerController.transform.position);
 
         float _rayLength = 1f;
@@ -301,14 +307,19 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
                 {
                     Vector3 pivotOffset = new Vector3(0, 0.5f, 0);
 
-                    transform.position += transform.rotation * pivotOffset;
-                    transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0)
-                                                    : Quaternion.Euler(0, 0, angle);
-                    _interacting = false;
-                    if (_fixedJoint != null) Destroy(_fixedJoint);//_fixedJoint.connectedBody = null;
-                    _playerController.ResumeControls();
-                    transform.position -= transform.rotation * pivotOffset;
+                    //transform.position += transform.rotation * pivotOffset;
+                    //transform.rotation = _isForBack ? Quaternion.Euler(angle, 0, 0) : Quaternion.Euler(0, 0, angle);
+                    //_interacting = false;
+                    //if (_fixedJoint != null) Destroy(_fixedJoint);//_fixedJoint.connectedBody = null;
+                    //_playerController.ResumeControls();
+                    //transform.position -= transform.rotation * pivotOffset;
+                    //PushPull();
+                    //_blockTargetPosition = _blockRB.transform.localPosition;
+                    //_isMoving = false;
+                    //_blockRB.isKinematic = false;
                 }
+
+
                 return true;
             }
         }
@@ -382,6 +393,26 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         }
     }
 
+    private IEnumerator PerformPuzzleCheck()
+    {
+        while (gameObject.activeSelf)
+        {
+            if (!_interacting) yield return null;
+            PuzzelCheck();
+            yield return new WaitForSeconds(0.25f);
+        }
+    }
+
+    private void PuzzelCheck()
+    {
+        if (_puzzleLocationPoint == null) { return; }
+
+        for (int i = 0; i < _puzzleTargets.Length; i++)
+        {
+            Switchable_Base targ = _puzzleTargets[i];
+            targ.Switch(this, _blockRB.position == _puzzleLocationPoint.position);
+        }
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
@@ -390,6 +421,14 @@ public class PushPull_Block : MonoBehaviour, LostRealms.Level.IInteractable
         Gizmos.DrawRay(transform.position + new Vector3(-transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
         Gizmos.DrawRay(transform.position + new Vector3(transform.localScale.x, 0, -transform.localScale.z) * 0.45f, Vector3.down * 1f);
 
+
+    }
+
+    // plays the block moving sound
+    void PlayBlockMoveSound()
+    {
+        if (_movingBlock == null) { return; }
+        _movingBlock.Play();
 
     }
 }
