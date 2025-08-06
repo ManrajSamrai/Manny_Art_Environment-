@@ -83,8 +83,8 @@ namespace LostRealms.Level
                     break;
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
-                    PlayCoreSound();
+                    /*_coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
+                    PlayCoreSound();*/
                     break;
             }
             _player.DropItem(true);
