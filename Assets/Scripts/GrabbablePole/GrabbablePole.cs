@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------------
 // File: GrabbablePole 
-// Author: Szymon N
+// Author: Szymon N, Jake Finney
 // Contributors:
 // Created: 02/06/2025
 // Description: Keeps track of the poles components and their stats
@@ -8,11 +8,12 @@
 // Unity Version: 6000.0.50f1
 // Project: [Lost Realms]
 // 
-// Date last modified: 14/07/2025
-// Last modified by: Szymon N
+// Date last modified: 04/08/2025
+// Last modified by: Jake Finney
 //
 // -----------------------------------------------------------------------------
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class GrabbablePole : MonoBehaviour
 {
@@ -40,4 +41,11 @@ public class GrabbablePole : MonoBehaviour
     public bool useDownwardArc = false;
     public float swingAdjust = 1f;
 
+    [Header("VFX")]
+    public VisualEffect _tongueSplat;
+
+    private void Awake()
+    {
+        if (_tongueSplat != null) _tongueSplat.Stop();
+    }
 }
