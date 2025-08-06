@@ -127,6 +127,7 @@ namespace LostRealms.Player {
                 return false;
             }
             if(Physics.Raycast(transform.position, toCheck.Renderer.transform.position - transform.position, out RaycastHit hit, maxRadius)) {
+                if (hit.collider.isTrigger) return true;
                 return (hit.transform == toCheck.Renderer.transform || hit.transform.IsChildOf(toCheck.Renderer.transform));
             }
 
@@ -202,9 +203,11 @@ namespace LostRealms.Player {
                 _nearestInteractable = interactable;
                 renderer = intObj.GetComponent<Renderer>();
                 _nearestInteractableTransform = intObj;
+
                 if (_previousInteractable.Renderer != null) {
                     _previousInteractable.Renderer.material = _previousInteractable.PreviousMaterial;
                 }
+
                 _interactableHighlight.transform.parent = intObj.transform;
                 _interactableHighlight.transform.localPosition = Vector3.zero;
                 _interactableHighlight.transform.localScale = Vector3.one;
@@ -219,9 +222,11 @@ namespace LostRealms.Player {
         private void HighlightTarget() {
             if (_heldTorch == null && _heldItem == null) return;
             if (_heldTorch == null && !_heldItem.Throwable) return;
+
             Collider[] caught = Physics.OverlapSphere(transform.position, _throwDetectionRadius);
             float prevDist = float.MaxValue;
             Transform target = null;
+
             foreach(Collider coll in caught) {
                 if (!coll.gameObject.CompareTag("Targetable")) continue;
                 if (Vector3.Dot(transform.forward, (coll.transform.position - transform.position)) < 0.5f) continue;
@@ -230,9 +235,11 @@ namespace LostRealms.Player {
                 prevDist = dist;
                 target = coll.transform;
             }
+
             if (target == null) return;
             _nearestTarget = target;
             Renderer renderer = target.GetComponent<Renderer>();
+
             if (renderer != null) {
                 _previousTarget = new PreviousEntry() { Renderer = renderer, PreviousMaterial = renderer.material };
                 _targetableHighlight.transform.parent = target.transform;
@@ -277,13 +284,13 @@ namespace LostRealms.Player {
             _itemHighlight.transform.parent = null;
             if (_heldItem != null && _heldItem.Throwable) {
                 path = new Throw_Path() { Point0 = _heldItem.transform.position, Point1 = _heldItem.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
-                StartCoroutine(DoThrow(path));
+                StartCoroutine(DoThrow(path, false, _nearestTarget));
                 _heldItem.LockedInPlace = true;
                 _heldItem.Throw(path, _nearestTarget);
                 DropItem();
             }else if (_heldTorch != null) {
                 path = new Throw_Path() { Point0 = _heldTorch.transform.position, Point1 = _heldTorch.transform.position + (Vector3.up * 5f), Point2 = _nearestTarget.position + (Vector3.up * 1.5f), Point3 = _nearestTarget.position };
-                StartCoroutine(DoThrow(path, true));
+                StartCoroutine(DoThrow(path, true, _nearestTarget));
                 _heldTorch.GetComponent<Pickupable_Item_Base>().Throw(path, _nearestTarget);
                 _heldTorch.transform.SetParent(null);
                 _heldTorch = null;
@@ -306,13 +313,13 @@ namespace LostRealms.Player {
             _heldTorch = null;
         }
 
-        private IEnumerator DoThrow(Throw_Path path, bool useTorch = false) {
+        private IEnumerator DoThrow(Throw_Path path, bool useTorch = false, Transform target = null) {
             Transform item = useTorch ? _heldTorch.transform : _heldItem.transform;
             Pickupable_Item_Base itemBase = _heldItem;
             float currentTime = 0;
             while (currentTime < 1f && item != null) {
                 currentTime += Time.deltaTime;
-                item.position = Maths_Helpers.GetPointOnBezier(path.Point0, path.Point1, path.Point2, path.Point3, currentTime);
+                item.position = target == null ? Maths_Helpers.GetPointOnBezier(path.Point0, path.Point1, path.Point2, path.Point3, currentTime) : Maths_Helpers.GetPointOnBezier(path.Point0, path.Point1, target.position + Vector3.up * 1.5f, target.position, currentTime);
                 yield return new WaitForEndOfFrame();
             }
             if(!useTorch) itemBase.LockedInPlace = false;

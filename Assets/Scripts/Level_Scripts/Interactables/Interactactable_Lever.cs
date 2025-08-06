@@ -106,7 +106,11 @@ namespace LostRealms.Level
         void PlayLeverSound()
         {
             if (_interactSound == null) { return; }
-            _interactSound.Play();
+            try {
+                _interactSound.Play();
+            }catch(System.Exception e) {
+                Debug.LogWarning($"FMOD Error Caught! Exception: {e.Message}");
+            }
         }
 
 

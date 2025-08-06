@@ -8,7 +8,7 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [17/07/2025]
+// Date last modified: [06/08/2025]
 // Last modified by: [Jake Finney]
 //
 // -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ namespace LostRealms.Items {
         protected override IEnumerator TrackTrajectory(Throw_Path path, Transform target) {
             while (!_hitTarget) {
                 yield return new WaitForFixedUpdate();
-                if (Vector3.Distance(transform.position, path.Point3) > 0.1f) {
+                if (Vector3.Distance(transform.position, target.position) > 0.1f) {
                     continue;
                 }
                 _hitTarget = true;

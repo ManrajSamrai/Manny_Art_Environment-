@@ -10,8 +10,8 @@
 // Project: [Lost Realms]
 // 
 //
-// Date last modified: [25/07/2025]
-// Last modified by: [Alex Costin]
+// Date last modified: [06/08/2025]
+// Last modified by: [Jake Finney]
 //
 //  Contribution: [Alex Costin did sfx]
 // -----------------------------------------------------------------------------
@@ -20,7 +20,6 @@ using FMODUnity;
 using LostRealms.Player;
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace LostRealms.Level
 {
@@ -30,39 +29,6 @@ namespace LostRealms.Level
         public Action<FlammableType> OnStateUpdate;
         private InputSystem_Actions _input;
 
-        #region old flammable code
-        //private void Start() {
-        //    if (transform.parent == null || !transform.parent.CompareTag("Player")) return;
-        //    _input = new InputSystem_Actions();
-        //    _input.Enable();
-        //    _input.Player.Interact.started += OnInteract;
-        //}
-
-        //private void OnInteract(InputAction.CallbackContext context) {
-        //    Collider[] caught = Physics.OverlapSphere(transform.position, _litCheckRadius);
-        //    if (caught.Length < 1) return;
-        //    if (State == FlammableType.Unlit) {
-        //        foreach (Collider coll in caught) {
-        //            if (!coll.gameObject.CompareTag("Flammable")) continue;
-        //            if (coll.gameObject == gameObject) continue;
-        //            Flammable_Object_Base flamObj = coll.gameObject.GetComponentInParent<Flammable_Object_Base>();
-        //            if (flamObj.State != FlammableType.Lit) continue;
-        //            UpdateState(FlammableType.Lit);
-        //            break;
-        //        }
-        //    } else if (State == FlammableType.Lit) {
-        //        foreach (Collider coll in caught) {
-        //            if (!coll.gameObject.CompareTag("Flammable")) continue;
-        //            if (coll.gameObject == gameObject) continue;
-        //            Flammable_Object_Base flamObj = coll.gameObject.GetComponentInParent<Flammable_Object_Base>();
-        //            if (flamObj.State != FlammableType.Unlit) continue;
-        //            flamObj.UpdateState(FlammableType.Lit);
-        //            break;
-        //        }
-        //    }
-        //}
-        #endregion
-
         // sfx
         [SerializeField] StudioEventEmitter _heatSound;
 
@@ -71,7 +37,18 @@ namespace LostRealms.Level
             _heatSound = GetComponentInChildren<StudioEventEmitter>();
         }
 
-        void Start() { PlayHeatSound(); }
+        void Start() {
+            ToggleSounds(State == FlammableType.Lit);
+            ToggleSources(State == FlammableType.Lit);
+        }
+
+        private void ToggleSources(bool enable)
+        {
+            for (int x = 0; x < _lightSources.Length; x++)
+            {
+                _lightSources[x].SetActive(enable);
+            }
+        }
 
         public void Interact(Player_item_Handler player)
         {
@@ -95,20 +72,13 @@ namespace LostRealms.Level
             {
                 case FlammableType.Lit:
                     //Light up area
-                    PlayHeatSound();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(true);
-
-                    }
+                    ToggleSounds(true);
+                    ToggleSources(true);
                     break;
                 case FlammableType.Unlit:
                     //Remove light sources
-                    _heatSound.Stop();
-                    foreach (GameObject obj in _lightSources)
-                    {
-                        obj.SetActive(false);
-                    }
+                    ToggleSounds(false);
+                    ToggleSources(false);
                     break;
             }
         }
@@ -129,11 +99,18 @@ namespace LostRealms.Level
 
 
         // plays flame sound based on null check 
-        void PlayHeatSound()
+        void ToggleSounds(bool play)
         {
             if (_heatSound == null) { return; }
-            _heatSound.Play();
-
+            try {
+                if (play) {
+                    _heatSound.Play();
+                } else {
+                    _heatSound.Stop();
+                }
+            }catch (Exception e) {
+                Debug.LogWarning($"FMOD Error Caught! Exception: {e.Message}");
+            }
         }
 
     }

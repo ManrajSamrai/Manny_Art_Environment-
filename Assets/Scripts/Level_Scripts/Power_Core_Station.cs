@@ -10,9 +10,9 @@
 // Unity Version: [6000.0.50f1]
 // Project: [Lost Realms]
 // 
-// Date last modified: [15/07/2025] 
+// Date last modified: [04/08/2025] 
 
-// Last modified by: [Alex Costin] 
+// Last modified by: [Jake Finney] 
 //
 // Contribution: [Alex Costin did sfx]  
 // -----------------------------------------------------------------------------
@@ -83,7 +83,7 @@ namespace LostRealms.Level
                     break;
                 case Core_Charge.Charged:
                     renderer.material.EnableKeyword("_EMISSION");
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
+                    if(_coreSoundState != null) _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Insert");// plays "Insert" parameter sound
                     PlayCoreSound();
                     break;
             }
@@ -124,7 +124,7 @@ namespace LostRealms.Level
                     _switchTargets[x].SwitchTargets[y].Switch(this, _switchTargets[x].ValueToPass, false);
 
                     PlayCoreSound();
-                    _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject"); // plays "Eject" parameter sound
+                    if(_coreSoundState != null) _coreSoundState.EventInstance.setParameterByNameWithLabel("PowerCore", "Eject"); // plays "Eject" parameter sound
 
 
                 }
@@ -137,9 +137,11 @@ namespace LostRealms.Level
         {
             if (_coreSoundState == null) { return; }
 
-
-            _coreSoundState.Play();
-
+            try {
+                _coreSoundState.Play();
+            }catch(System.Exception e) {
+                Debug.LogWarning($"FMOD Error Caught! Exception: {e.Message}");
+            }
 
         }
     }
